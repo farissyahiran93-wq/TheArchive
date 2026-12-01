@@ -1,11 +1,13 @@
+import { beginHistoricalMasterOpening } from '../../src/game/masterOpeningFixture'
 import { expect, test, type Page } from '@playwright/test'
 import { lucasConversation } from '../../src/content/lucasPhoto'
-import { beginScene01, beginScene02, scene01Invitation, sendScene01Choice } from '../../src/game/scene01'
+import { beginScene02, scene01Invitation, sendScene01Choice } from '../../src/game/scene01'
+import { masterScene05Action } from '../../src/game/masterScene05'
 import { newGame } from '../../src/game/types'
-import { seedScene, settleScene } from './scene01-helper'
+import { openInvestigationBoard, seedScene, settleScene } from './scene01-helper'
 
 function afterDeparture() {
-  let save = settleScene(beginScene01({...newGame(),masterOpening:true,chapter1Edition:'ch01-v2-10'},1000))
+  let save = settleScene(beginHistoricalMasterOpening({...newGame(),masterOpening:true,chapter1Edition:'ch01-v2-10'},1000))
   for(let i=0;i<9;i++) save=settleScene(sendScene01Choice(save,'a','',true,100000*(i+1)))
   // This fixture exercises a save from the previous group screenplay.
   save={...save,prologue:{...save.prologue!,scene01:{...save.prologue!.scene01!,masterScene02Revision:3}}}
@@ -22,7 +24,10 @@ async function openLucas(page:Page) {
 
 test.use({viewport:{width:390,height:844},reducedMotion:'reduce'})
 test('Lucas shares the photo after four Sends and remembers it on the private board',async({page})=>{
-  await seedScene(page,afterDeparture())
+  const departed=afterDeparture()
+  await seedScene(page,masterScene05Action({...departed,masterScene04:{
+    version:1,revision:'v5',opened:true,beat:10,messages:[],status:'accepted',inspected:true,complete:true,preview:false,traceInstalled:true,
+  }},{type:'start'},2500000))
   await openLucas(page)
   await page.getByRole('button',{name:'OPEN LUCAS CONVERSATION'}).click()
   const chat=page.getByLabel('Lucas private conversation')
@@ -53,7 +58,7 @@ test('Lucas shares the photo after four Sends and remembers it on the private bo
   await expect(chat.getByText('I just wanted you to see who my friend was.',{exact:true})).toBeVisible()
   await expect(photo).toHaveCount(1)
   await page.getByRole('button',{name:'Go home'}).click()
-  await page.getByRole('button',{name:'Open Investigation Board'}).click()
+  await openInvestigationBoard(page)
   const index=page.getByRole('combobox',{name:'Evidence index'})
   await index.selectOption({label:'Lucas and Daniel'})
   await expect(page.getByRole('button',{name:'Enlarge source image'})).toBeVisible()

@@ -1,8 +1,9 @@
+import { beginHistoricalMasterOpening } from './masterOpeningFixture'
 import { describe, expect, it } from 'vitest'
 import { masterScene01V4Nodes } from '../content/masterScene01V4'
 import { newGame, type GameSave } from './types'
 import { normalizeSave } from './engine'
-import { beginScene01, deliverScene01, scene01Choices, scene01Invitation, sendScene01Choice } from './scene01'
+import {  deliverScene01, scene01Choices, scene01Invitation, sendScene01Choice } from './scene01'
 function drain(state: GameSave): GameSave {
   for (let i = 0; i < 100 && state.prologue?.scene01?.queue.length; i++) state = deliverScene01(state, state.prologue.scene01.queue[0].dueAt)
   return state
@@ -10,7 +11,7 @@ function drain(state: GameSave): GameSave {
 describe('Scene 1 V4', () => {
   it('plays every choice with saved replies and a voluntary invitation', () => {
     for (let branch = 0; branch < 3; branch++) {
-      let s = drain(beginScene01({ ...newGame(), masterOpening: true }, 1000))
+      let s = drain(beginHistoricalMasterOpening({ ...newGame(), masterOpening: true }, 1000))
       for (let beat = 1; beat <= 9; beat++) {
         const choices = scene01Choices(s)
         expect(choices).toHaveLength(3)

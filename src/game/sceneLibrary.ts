@@ -1,3 +1,4 @@
+import { campaign, compatibilityFixturesEnabled } from './campaign'
 import { masterChapterMetadata } from '../content/masterChapterMetadata'
 import { masterScene07Action } from './masterScene07'
 import { masterScene08Action } from './masterScene08'
@@ -20,11 +21,16 @@ export const chapterLibrary = [{ id: 'chapter-1', number: 1, title: 'The Missing
   .map(scene => ({ number: scene.number, id: scene.id, title: ({7:'The Byline',8:'The Missing Issuer',9:'The Transfer Register',10:'The Inventory Sheet'} as Record<number,string>)[scene.number] ?? scene.title })) }]
 export const libraryScenes = chapterLibrary.flatMap(chapter => chapter.scenes)
 export type LibraryScene = typeof libraryScenes[number]
-export const chapterLibraryForSave=(save:GameSave)=>save.chapter1Edition==='ch01-v2-10'?[{id:'chapter-1-v2',number:1,title:save.masterOpening?'The First Trace':'The Missing Entry',scenes:chapter1V2.scenes.map(({number,id,title})=>({number,id,title:save.masterOpening?masterChapterMetadata[0].scenes.find(scene=>scene.number===number)?.title??title:title}))}]:chapterLibrary
+export const chapterLibraryForSave=(save:GameSave)=>!compatibilityFixturesEnabled||save.masterOpening?campaign.slice(0,2):save.chapter1Edition==='ch01-v2-10'?[{id:'chapter-1-v2',number:1,title:save.masterOpening?'The First Trace':'The Missing Entry',scenes:chapter1V2.scenes.map(({number,id,title})=>({number,id,title:save.masterOpening?masterChapterMetadata[0].scenes.find(scene=>scene.number===number)?.title??title:title}))}]:chapterLibrary
 export const libraryScenesForSave=(save:GameSave)=>chapterLibraryForSave(save).flatMap(chapter=>chapter.scenes)
 
 export function sceneVisited(save: GameSave, n: number): boolean {
   const s = save.prologue?.scene01, c = save.chapter1
+  if (n >= 11 && n <= 20) return !!s?.masterScene01 && (
+    n === 11 ? !!save.chapter2Warning : n === 12 ? !!save.chapter2Discussion :
+    n === 13 ? !!save.chapter2Discussion?.lucas : n <= 15 ? (save.chapter2Recovery?.scene ?? 0) >= n :
+    (save.chapter2Finale?.scene ?? 0) >= n
+  )
   if (s?.scriptRevision !== 'final-2026-10-23' || save.chapter2Access&&save.chapter1Edition!=='ch01-v2-10') return false
   if (s.masterScene01 && n === 4) return !!save.masterScene04
   if (s.masterScene01 && n === 5) return !!save.masterScene05
@@ -51,6 +57,7 @@ export function sceneVisited(save: GameSave, n: number): boolean {
 export function sceneComplete(save: GameSave, n: number): boolean {
   const s = save.prologue?.scene01, c = save.chapter1
   if (!sceneVisited(save, n)) return false
+  if (n >= 11 && n <= 20) return save.deliveredEvents.includes(`TA-S${n}-COMPLETE`)
   if (s?.masterScene01 && n === 4) return !!save.masterScene04?.complete
   if (s?.masterScene01 && n === 5) return !!save.masterScene05?.complete
   if (s?.masterScene01 && n === 6) return !!save.masterScene06?.complete
@@ -83,7 +90,7 @@ export function resumeLabel(s: GameSave): string {
   if (s.chapter2Access) return 'The People He Left Behind · historical route'
   if (s.prologue?.scene01?.scriptRevision !== 'final-2026-10-23') return 'Saved investigation'
   const scene = [...libraryScenesForSave(s)].reverse().find(scene => sceneVisited(s, scene.number))
-  return scene ? `Chapter 1 · Scene ${String(scene.number).padStart(2, '0')} · ${scene.title}` : 'Saved investigation'
+  return scene ? `Chapter ${scene.number>10?2:1} · Scene ${String(scene.number).padStart(2, '0')} · ${scene.title}` : 'Saved investigation'
 }
 
 /** Rebase deadlines, not history. Preserve relative timing without delivering an
@@ -99,7 +106,7 @@ export function prepareReplay(entry: NonNullable<GameSave['replayEntries']>[stri
   const scene = replay.prologue?.scene01
   // A deliberate Scene 1 restart starts the current script, while Continue
   // still resumes the exact historical graph and already-delivered text.
-  if (sceneNumber === 1 && scene?.masterScene01 && (scene.masterScene01Revision !== 4 || scene.masterScene02Revision !== 4)) {
+  if (sceneNumber === 1 && scene?.masterScene01 && (scene.masterScene01Revision !== 5 || scene.masterScene02Revision !== 4)) {
     const oldIds = new Set(scene.messages.map(line => line.id))
     const base: GameSave = { ...replay,
       deliveredEvents: replay.deliveredEvents.filter(id => !oldIds.has(id)),
@@ -109,24 +116,26 @@ export function prepareReplay(entry: NonNullable<GameSave['replayEntries']>[stri
     return beginScene01(base, now)
   }
   if (sceneNumber === 2 && scene?.masterScene01 && scene.invitation === 'joined') {
-    const isGroupEvent = (id: string) => id.startsWith('TA-S02-') || id === 'TA-S03-FIRST-MESSAGE'
+    const isGroupEvent = (id: string) => /^(TA|OPEN)-S02-/.test(id) || ['TA-S03-FIRST-MESSAGE','OPEN-S03-FIRST-MESSAGE','TA-S03-ACTIVATED','OPEN-S03-ACTIVATED'].includes(id)
     const base: GameSave = { ...replay,
+      player: { name: replay.player?.name || 'Alex', pronouns: replay.player?.pronouns ?? 'he/him' },
       choices: Object.fromEntries(Object.entries(replay.choices).filter(([id]) => !isGroupEvent(id))),
+      knowledge:{player:replay.knowledge.player.filter(id=>!isGroupEvent(id)),characters:Object.fromEntries(Object.entries(replay.knowledge.characters).map(([actor,ids])=>[actor,ids.filter(id=>!isGroupEvent(id))])) as GameSave['knowledge']['characters']},
       deliveredEvents: replay.deliveredEvents.filter(id => !isGroupEvent(id)),
       notifications: replay.notifications.filter(item => !isGroupEvent(item.id)),
       messages: replay.messages.filter(item => !isGroupEvent(item.id)),
       prologue: { ...replay.prologue!, scene01: { ...scene,
-        masterScene02Revision: 4, groupScript: undefined, draft: undefined, groupNameDraft: undefined,
+        masterScene01Revision: 5, masterScene02Revision: 4, nameDisclosed: true, disclosedName: replay.player?.name || 'Alex', groupScript: undefined, draft: undefined, groupNameDraft: undefined,
         groupComplete: undefined, groupCompletedAt: undefined, lucasLeftGroup: undefined, privateHandoff: undefined,
         queue: [], groupMessages: [], groupReceipts: [],
       } },
     }
     return beginScene02(base, now)
   }
-  if(sceneNumber===4&&scene?.masterScene01&&replay.masterScene04&&replay.masterScene04.revision!=='cinematic'){
+  if(sceneNumber===4&&scene?.masterScene01&&replay.masterScene04){
     const id='TA-S04-SOPHIE-ELI-ENQUIRY',first='TA-S04-FIRST'
     const base:GameSave={...replay,masterScene04:undefined,deliveredEvents:replay.deliveredEvents.filter(x=>x!==id&&x!==first),notifications:replay.notifications.filter(x=>x.id!==first),messages:replay.messages.filter(x=>x.id!==id),knowledge:{...replay.knowledge,characters:{...replay.knowledge.characters,eli:replay.knowledge.characters.eli.filter(x=>x!==id)}}}
-    return masterScene04Action(base,{type:'start'},now)
+    return masterScene04Action(base,{type:'restart-v5'},now)
   }
   // A deliberate Scene 5 restart starts today's archive flow. Historical
   // continuing saves remain pinned to their existing conversation state.

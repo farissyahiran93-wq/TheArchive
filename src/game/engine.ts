@@ -10,6 +10,10 @@ import { validateMasterScene06 } from './masterScene06'
 import { validateMasterScene07 } from './masterScene07'
 import { validateMasterScene08 } from './masterScene08'
 import { validateMasterScene09 } from './masterScene09'
+import { validateChapter2Finale } from './chapter2Finale'
+import { validateChapter2Recovery } from './chapter2Recovery'
+import { validateChapter2Discussion } from './chapter2Discussion'
+import { validateChapter2Warning } from './chapter2Warning'
 import { validateMasterScene10 } from './masterScene10'
 import { validateLucasPhoto } from './lucasPhoto'
 import { beginOpening, deliverPhoneOpeningEvent } from './opening'
@@ -199,7 +203,7 @@ export function normalizeSave(input: unknown): GameSave {
       }
       if(scene.groupNameDraft!==undefined && (typeof scene.groupNameDraft!=='string' || scene.groupNameDraft.length>40))throw new Error('Invalid group name draft')
       if(scene.masterScene02Revision!==undefined && (![1,2,3,4].includes(Number(scene.masterScene02Revision)) || scene.masterScene01!==true))throw new Error('Invalid master Scene 2 revision')
-      if(scene.masterScene01Revision!==undefined && (![2,3,4].includes(Number(scene.masterScene01Revision)) || scene.masterScene01!==true))throw new Error('Invalid master Scene 1 revision')
+      if(scene.masterScene01Revision!==undefined && (![2,3,4,5].includes(Number(scene.masterScene01Revision)) || scene.masterScene01!==true))throw new Error('Invalid master Scene 1 revision')
       if(scene.familyPhotoRevision!==undefined&&scene.familyPhotoRevision!==1)throw new Error('Invalid family photo revision')
       if(scene.familyPhotoReply!==undefined){const r=scene.familyPhotoReply;if(!record(r)||r.draft!==undefined&&(!Number.isInteger(r.draft)||Number(r.draft)<0||Number(r.draft)>2)||r.replied!==undefined&&(!Number.isInteger(r.replied)||Number(r.replied)<0||Number(r.replied)>2))throw new Error('Invalid family photo reply')}
       if (scene.privateScene03 !== undefined) {
@@ -247,6 +251,10 @@ export function normalizeSave(input: unknown): GameSave {
   validateMasterScene08(input.masterScene08)
   validateMasterScene09(input.masterScene09)
   validateMasterScene10(input.masterScene10)
+  validateChapter2Warning(input.chapter2Warning)
+  validateChapter2Discussion(input.chapter2Discussion)
+  validateChapter2Recovery(input.chapter2Recovery)
+  validateChapter2Finale(input.chapter2Finale)
   validateLucasPhoto(input.lucasPhoto)
   const candidate = { ...input, relationships, knowledge: { ...input.knowledge, characters } } as unknown as GameSave
   // A saved chronology makes equivalent stored/journal copies normalize identically.

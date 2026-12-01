@@ -1,0 +1,6 @@
+# These source bytes are checked against published in-game or test digests.
+docs/sources/scene07-final/FULL_SCRIPT.txt text eol=lf
+docs/sources/scene08-final/FULL_SCRIPT.txt text eol=lf
+docs/sources/scene09-final/FULL_SCRIPT.txt text eol=lf
+docs/sources/scene10-final/FULL_SCRIPT.txt text eol=lf
+docs/narrative/phase-02/assets/GCRO-EXP-20261008-041.txt text eol=lf

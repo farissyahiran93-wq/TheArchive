@@ -3,11 +3,11 @@ import { ConversationFixture } from '../helpers/versionHistoryConversation'
 import { Scene04Fixture } from '../helpers/scene04Final'
 import { ActIFinalFixture } from '../helpers/actIFinal'
 import { beginScene01 } from '../../src/game/scene01'
-import { newGame, type GameSave } from '../../src/game/types'
-import { seedScene, openSophie } from './scene01-helper'
+import { newGame } from '../../src/game/types'
+import { seedScene, openSophie, readPrimarySave } from './scene01-helper'
 const click=(p:Page,name:string)=>p.getByRole('button',{name,exact:true}).first().click()
 const flush=(p:Page)=>p.waitForFunction(()=>!sessionStorage.getItem('the-archive-reboot:pending-save:v1'))
-const runtime=(p:Page):Promise<GameSave>=>p.evaluate(async()=>{const path='/src/game/store.ts';const m=await import(path);return m.useGameStore.getState().save})
+const runtime=readPrimarySave
 
 test('Bulletin Home widget stays empty until Sophie delivers the authored link, then survives restart',async({page})=>{
   await page.setViewportSize({width:375,height:812})

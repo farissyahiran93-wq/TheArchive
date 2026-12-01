@@ -1,10 +1,11 @@
+import { beginHistoricalMasterOpening } from './masterOpeningFixture'
 import { describe, expect, it } from 'vitest'
 import { masterScene03Nodes } from '../content/masterScene03'
 import { normalizeSave } from './engine'
 import { openingPresence } from './phonePresentation'
 import { sceneComplete } from './sceneLibrary'
 import { chapter1Action } from './chapter1'
-import { beginScene01, beginScene02, deliverScene01, draftScene03Choice, openScene03, pauseScene03, scene01Invitation, scene01Choices, sendScene01Choice } from './scene01'
+import {  beginScene02, deliverScene01, draftScene03Choice, openScene03, pauseScene03, scene01Invitation, scene01Choices, sendScene01Choice } from './scene01'
 import { newGame, type GameSave } from './types'
 
 function settle(s: GameSave): GameSave {
@@ -12,7 +13,7 @@ function settle(s: GameSave): GameSave {
   throw Error('Queue did not settle')
 }
 function beforePrivate(): GameSave {
-  let s=settle(beginScene01({...newGame(),masterOpening:true,chapter1Edition:'ch01-v2-10'},1000))
+  let s=settle(beginHistoricalMasterOpening({...newGame(),masterOpening:true,chapter1Edition:'ch01-v2-10'},1000))
   for(let i=0;i<9;i++)s=settle(sendScene01Choice(s,'a','',true,20000+i*1000))
   // This fixture exercises a save from the previous group screenplay.
   s={...s,prologue:{...s.prologue!,scene01:{...s.prologue!.scene01!,masterScene02Revision:3}}}

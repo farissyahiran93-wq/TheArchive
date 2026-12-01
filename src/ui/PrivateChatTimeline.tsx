@@ -1,3 +1,4 @@
+import type { CharacterId } from '../game/types'
 import type { ReactNode } from 'react'
 import { CharacterAvatar } from './CharacterAvatar'
 import './private-chat-timeline.css'
@@ -6,7 +7,7 @@ type ChatLine = { id: string; sender: string; text: string }
 
 export function PrivateChatTimeline<T extends ChatLine>({ lines, character, renderContent, typing, actorName }: {
   lines: readonly T[]
-  character: 'sophie' | 'maya' | 'lucas' | 'unknown'
+  character: CharacterId | 'unknown'
   renderContent?: (line: T) => ReactNode
   typing?: boolean
   actorName?: string

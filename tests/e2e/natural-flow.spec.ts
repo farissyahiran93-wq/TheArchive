@@ -1,13 +1,12 @@
 import { test,expect,type Page } from '@playwright/test'
 import { NaturalFixture } from '../helpers/naturalConversation'
 import { naturalInquiryQuestions } from '../../src/content/naturalConversation'
-import type { GameSave } from '../../src/game/types'
-import { seedScene,sceneReply } from './scene01-helper'
+import { seedScene,sceneReply, readPrimarySave } from './scene01-helper'
 
 const click=(p:Page,name:string)=>p.getByRole('button',{name,exact:true}).first().click()
 const home=(p:Page)=>click(p,'Go home')
 const unknown=async(p:Page)=>{await click(p,'Open Messages');await p.getByRole('button',{name:/Open Chapter 1 Unknown Sender conversation/}).click();await p.clock.runFor(120000)}
-const runtime=(p:Page):Promise<GameSave>=>p.evaluate(async()=>{const path='/src/game/store.ts';const m=await import(path);return m.useGameStore.getState().save})
+const runtime=readPrimarySave
 const flush=(p:Page)=>p.waitForFunction(()=>!sessionStorage.getItem('the-archive-reboot:pending-save:v1'))
 test.use({reducedMotion:'reduce'})
 

@@ -118,6 +118,30 @@ describe('IndexedDB save', () => {
     expect((await db.get('saves','primary') as GameSave).choices).toEqual({ stored: 'confirmed' })
   })
 
+  it('recovers the latest snapshot when a prior queued write committed before reload', async () => {
+    const base = { ...registerPlayer(newGame(),'Rae'), saveRevision: 20 }
+    await writeGame(base)
+    const first = { ...base, saveRevision: 21, choices: { reply: 'sent' } }
+    const second = { ...first, saveRevision: 22, choices: { ...first.choices, next: 'draft' } }
+    const firstReceipt = stagePendingSave(first,20)
+    stagePendingSave(second,21)
+    await writeGame(first,20,firstReceipt)
+    expect((await loadGame()).save).toEqual(second)
+    expect((await loadGame()).save).toEqual(second)
+  })
+
+  it('guards a committed revision with a receipt from a different journal', async () => {
+    const base = { ...registerPlayer(newGame(),'Rae'), saveRevision: 30 }
+    await writeGame(base)
+    const other = { ...base, saveRevision: 31, choices: { other: 'sent' } }
+    await writeGame(other,30,{revision:31,token:crypto.randomUUID()})
+    stagePendingSave({...base,saveRevision:31},30)
+    stagePendingSave({...base,saveRevision:32},31)
+    const result = await loadGame()
+    expect(result.recoveryRequired).toBe(true)
+    expect(result.save).toEqual(other)
+  })
+
   it('lets concurrent hydration of the same pending bytes finish idempotently', async () => {
     const db = await openDB('the-archive-reboot',1)
     await db.clear('saves')

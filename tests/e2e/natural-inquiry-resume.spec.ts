@@ -1,7 +1,7 @@
 import { test,expect } from '@playwright/test'
 import { NaturalFixture } from '../helpers/naturalConversation'
 import { versionHistoryDialogue } from '../../src/content/versionHistoryConversationData'
-import { seedScene,sceneReply } from './scene01-helper'
+import { seedScene,sceneReply, readPrimarySave } from './scene01-helper'
 
 test.use({reducedMotion:'reduce'})
 test('saved earlier question resumes after a real opt-in without replacing its text or sending a duplicate',async({page})=>{
@@ -26,7 +26,8 @@ test('saved earlier question resumes after a real opt-in without replacing its t
   await page.getByRole('button',{name:'SEND REQUEST',exact:true}).click()
   await expect(page.getByRole('heading',{name:'REQUEST SUBMITTED',exact:true})).toBeVisible()
   await page.clock.runFor(120000)
-  const result=await page.evaluate(async()=>{const path='/src/game/store.ts';const m=await import(path);const s=m.useGameStore.getState().save;return {receipts:s.deliveredEvents.filter((id:string)=>id==='R-GB-VH-001'),reply:s.chapter1?.correctionsDesk?.reply}})
+  const persisted=await readPrimarySave(page)
+  const result={receipts:persisted.deliveredEvents.filter(id=>id==='R-GB-VH-001'),reply:persisted.chapter1?.correctionsDesk?.reply}
   expect(result.receipts).toHaveLength(1)
   expect(result.reply).toBeUndefined()
 })

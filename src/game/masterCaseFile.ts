@@ -87,9 +87,9 @@ const historicalPhotoAssets: Record<string, string> = {
   [storyPhotos.lucasFriends.id]: '/media/chat/lucas-daniel-friends.png',
 }
 
-const openingStarId='TA-S01-V4-AFTER-05-3'
+const openingStarIds = ['TA-S01-V4-AFTER-05-3', 'TA-S01-V7-AFTER-06-2']
 export function investigationBoardAvailable(save:GameSave) {
-  return save.masterScene05?.packageStatus==='installed' || !!(save.prologue?.scene01?.masterScene01 && save.prologue.scene01.messages.some(line=>line.id===openingStarId))
+  return save.masterScene04?.traceInstalled === true || save.masterScene05?.packageStatus==='installed' || !!(save.prologue?.scene01?.masterScene01 && save.prologue.scene01.messages.some(line=>openingStarIds.includes(line.id)))
 }
 
 function discoveredEvidence(save: GameSave): CaseEvidence[] {
@@ -162,7 +162,7 @@ function discoveredEvidence(save: GameSave): CaseEvidence[] {
     const receipt = save.evidence[evidenceId]
     if (assessment && receipt) evidence.push({ id, title, description: assessment.finding, source: `Private assessment · ${assessmentLabel(assessment.outcome)}`, kind: 'finding', recordedAt: receipt.collectedAt })
   }
-  const firstStar=opening?.messages.find(line=>line.id===openingStarId)
+  const firstStar=opening?.messages.find(line=>openingStarIds.includes(line.id))
   if(firstStar)addStatement(firstStar,'Starred Contact','Sophie · private message about the shared-folder copy')
   const lucasAccount=save.lucasPhoto?.messages.find(line=>line.id==='TA-LUCAS-V3-B3-M2'||line.id==='TA-S08-LUCAS-PHOTO-INTRO')
   addStatement(lucasAccount,'Lucas’s account','Lucas · private message testimony')
@@ -187,6 +187,20 @@ function discoveredEvidence(save: GameSave): CaseEvidence[] {
   if (save.masterScene10?.warning && save.deliveredEvents.includes('TA-S10-WARNING')) {
     evidence.push({ id: 'TA-S10-WARNING-CARD', title: 'Starred number warning', description: 'Sophie described a separate warning card. Its handwriting and authorship are unverified.', source: 'Sophie · private call, family folder', kind: 'document', recordedAt: save.evidence['TA-S10-WARNING-CARD']?.collectedAt })
   }
+  const backup = save.evidence['TA-S13-BACKUP-REQUEST']
+  if (backup) evidence.push({ id: backup.id, title: 'Daniel’s backup request', description: 'Daniel discussed preserving a backup. The capture leaves its existence, contents and any transfer unverified.', source: 'Lucas · private message capture', kind: 'message', recordedAt: backup.collectedAt })
+  for (const [id, title, description] of [
+    ['TA-S14-EARLIER-EXPORT', 'Earlier Contact Export Fragment', 'Incomplete comparison source. Its original is unavailable.'],
+    ['TA-S14-STARRED-DISCREPANCY', 'Starred Entry Discrepancy', 'The later starred player entry has no match in the readable earlier region.'],
+    ['TA-S15-RECORD-FRAGMENTS', 'Recovered Record Fragments', 'Further messages, notes and partial record events. The affected entry and operator remain unresolved.'],
+    ['TA-S17-EXPORT-MODIFICATION', 'Post-Verification Record Modification', 'The modification and the starred entry share an export identifier. Operator and reason remain unavailable.'],
+    ['TA-S18-INDEPENDENT-ASSESSMENT', 'Independent Verification Assessment', 'Nora assessed the disclosed discrepancy. The available copies remain unauthenticated.'],
+    ['TA-S19-RECOVERED-AUDIO', 'Recovered Audio 003', 'Partially recovered recording. Speakers are unidentified and part of the signal is unrecoverable.'],
+    ['TA-S20-LOCKED-REVISION', 'Locked Previous Revision', 'A separate revision reference. The source requires verification and access remains locked.'],
+  ]) {
+    const finding = save.evidence[id]
+    if (finding) evidence.push({ id, title, description, source: 'TRACE · local analysis', kind: 'document', recordedAt: finding.collectedAt })
+  }
   return evidence
 }
 
@@ -209,7 +223,7 @@ export function selectMasterCaseFile(save: GameSave): MasterCaseFileView | undef
   const facts = [
     'Sophie Mercer says her brother Daniel stopped answering her messages and calls. His whereabouts are unknown.',
   ]
-  if (save.prologue?.scene01?.messages.some(line => line.id === 'TA-S01-AFTER-03-1'||line.id===openingStarId)) {
+  if (save.prologue?.scene01?.messages.some(line => line.id === 'TA-S01-AFTER-03-1'||openingStarIds.includes(line.id))) {
     facts.push('Sophie reported finding the player’s unnamed, starred number in a contact-export copy. Who marked the entry and why remain unknown.')
   }
   if (nodes.some(node => node.id === 'TA-S05-ARCHIVE-ACCEPTED')) facts.push('Unknown Sender provided an encrypted copy believed to contain Daniel’s phone data. Its source remains unverified.')

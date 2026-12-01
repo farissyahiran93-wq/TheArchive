@@ -1,13 +1,16 @@
+import { canContinueCampaign, compatibilityFixturesEnabled } from './campaign'
 import { openDB } from 'idb'
 import { newGame, type GameSave } from './types'
 import { normalizeSave } from './engine'
 
 export const DB_NAME = 'the-archive-reboot'
 const KEY = 'primary'
+const RECEIPT_KEY = 'primary:write-receipt'
+type WriteReceipt = { revision: number; token: string }
 const ARCHIVE_PREFIX = 'historical-save:'
 const PENDING_KEY = 'the-archive-reboot:pending-save:v1'
 
-type PendingSave = { baseRevision: number; save: GameSave }
+type PendingSave = { baseRevision: number; save: GameSave; receipts?: WriteReceipt[] }
 
 function pendingSave(): PendingSave | null {
   try {
@@ -19,10 +22,14 @@ function pendingSave(): PendingSave | null {
   } catch { return null }
 }
 
-export function stagePendingSave(save: GameSave, expectedRevision: number): void {
+export function stagePendingSave(save: GameSave, expectedRevision: number): WriteReceipt | undefined {
   try {
     const prior = pendingSave()
-    sessionStorage.setItem(PENDING_KEY,JSON.stringify({ baseRevision: prior?.baseRevision ?? expectedRevision, save } satisfies PendingSave))
+    const receipt = { revision: save.saveRevision ?? 0, token: crypto.randomUUID() }
+    sessionStorage.setItem(PENDING_KEY,JSON.stringify({
+      baseRevision: prior?.baseRevision ?? expectedRevision, save, receipts: [...(prior?.receipts ?? []), receipt],
+    } satisfies PendingSave))
+    return receipt
   } catch { /* IndexedDB remains the primary store; a failed journal never blocks play. */ }
 }
 
@@ -50,39 +57,54 @@ export async function loadGame(): Promise<{ save: GameSave; error?: string; reco
   let raw: unknown
   try {
     const db = await database()
-    raw = await db.get('saves', KEY)
-    const stored = raw === undefined ? newGame() : normalizeSave(raw)
-    const pending = pendingSave()
-    if (!pending) return { save: stored }
-    const storedRevision = stored.saveRevision ?? 0
-    if (storedRevision === pending.save.saveRevision) {
-      if (JSON.stringify(stored) !== JSON.stringify(pending.save)) return { save: stored, error: 'The stored and pending saves have the same revision but different content. Download the pending local backup before choosing which version to keep.', recoveryRequired: true, raw: pending.save }
-      discardPendingSave()
-      return { save: stored }
-    }
-    if (storedRevision === pending.baseRevision) {
-      try {
-        await writeGame(pending.save,storedRevision)
-        discardPendingSave()
-        return { save: pending.save }
-      } catch (error) {
-        if (!(error instanceof SaveConflictError)) throw error
-        const refreshed = normalizeSave(await db.get('saves',KEY))
-        if (refreshed.saveRevision === pending.save.saveRevision && JSON.stringify(refreshed) === JSON.stringify(pending.save)) {
-          discardPendingSave()
-          return { save: refreshed }
-        }
-        return { save: refreshed, error: 'A concurrent save used the same revision with different content. Download the pending local backup before choosing which version to keep.', recoveryRequired: true, raw: pending.save }
+    const tx = db.transaction('saves','readwrite')
+    try {
+      const pending = pendingSave()
+      const [storedRaw, receipt] = await Promise.all([
+        tx.store.get(KEY), tx.store.get(RECEIPT_KEY) as Promise<WriteReceipt | undefined>,
+      ])
+      raw = storedRaw
+      const stored = raw === undefined ? newGame() : normalizeSave(raw)
+      if (!pending) {
+        await tx.done
+        return { save: stored }
       }
+      const storedRevision = stored.saveRevision ?? 0
+      const latestRevision = pending.save.saveRevision ?? 0
+      const sameRevision = storedRevision === latestRevision
+      const sameSnapshot = sameRevision && JSON.stringify(stored) === JSON.stringify(pending.save)
+      const committedAncestor = receipt?.revision === storedRevision && pending.receipts?.some(
+        candidate => candidate.revision === storedRevision && candidate.token === receipt.token,
+      )
+      if (!sameRevision && storedRevision < latestRevision && (storedRevision === pending.baseRevision || committedAncestor)) {
+        await tx.store.put(pending.save, KEY)
+        const latestReceipt = pending.receipts?.find(candidate => candidate.revision === latestRevision)
+        if (latestReceipt) await tx.store.put(latestReceipt, RECEIPT_KEY)
+        else await tx.store.delete(RECEIPT_KEY)
+        await tx.done
+        clearPendingSave(latestRevision)
+        return { save: pending.save }
+      }
+      await tx.done
+      if (sameSnapshot) {
+        clearPendingSave(latestRevision)
+        return { save: stored }
+      }
+      return { save: stored, recoveryRequired: true, raw: pending.save, error: sameRevision
+        ? 'The stored and pending saves have the same revision but different content. Download the pending local backup before choosing which version to keep.'
+        : 'A previous write was interrupted after some progress was stored. Download the pending local backup before choosing which version to keep.' }
+    } catch (error) {
+      try { tx.abort() } catch { /* The transaction may already be closed. */ }
+      await tx.done.catch(() => undefined)
+      throw error
     }
-    return { save: stored, error: 'A previous write was interrupted after some progress was stored. Download the pending local backup before choosing which version to keep.', recoveryRequired: true, raw: pending.save }
   } catch (error) {
     const pending = pendingSave()
     return { save: newGame(), error: error instanceof Error ? error.message : 'Save could not be loaded', recoveryRequired: true, raw: pending ? { persisted: raw, pending: pending.save } : raw }
   }
 }
 
-export async function writeGame(save: GameSave, expectedRevision?: number): Promise<void> {
+export async function writeGame(save: GameSave, expectedRevision?: number, receipt?: WriteReceipt): Promise<void> {
   const db = await database()
   const tx = db.transaction('saves','readwrite')
   if (expectedRevision !== undefined) {
@@ -94,6 +116,8 @@ export async function writeGame(save: GameSave, expectedRevision?: number): Prom
     }
   }
   await tx.store.put(save, KEY)
+  if (receipt) await tx.store.put(receipt, RECEIPT_KEY)
+  else await tx.store.delete(RECEIPT_KEY)
   await tx.done
 }
 
@@ -109,6 +133,7 @@ export async function archiveAndReplaceGame(previous: GameSave, fresh: GameSave)
     await tx.store.put(stored, `${ARCHIVE_PREFIX}${Date.now()}:${crypto.randomUUID()}`)
   }
   await tx.store.put(fresh, KEY)
+  await tx.store.delete(RECEIPT_KEY)
   await tx.done
 }
 
@@ -127,8 +152,10 @@ export async function restoreHistoricalSave(key:string, current:GameSave):Promis
   const archived=await tx.store.get(key)
   if(archived===undefined){tx.abort();await tx.done.catch(()=>undefined);throw Error('Historical save unavailable')}
   const restored={...normalizeSave(archived),saveRevision:(current.saveRevision??0)+1}
+  if(!compatibilityFixturesEnabled&&!canContinueCampaign(restored)){tx.abort();await tx.done.catch(()=>undefined);throw Error('This archived save is available as a download.') }
   if(stored)await tx.store.put(stored,`${ARCHIVE_PREFIX}${Date.now()}:${crypto.randomUUID()}`)
   await tx.store.put(restored,KEY)
+  await tx.store.delete(RECEIPT_KEY)
   await tx.done
   return restored
 }
