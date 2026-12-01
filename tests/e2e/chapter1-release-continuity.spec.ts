@@ -1,5 +1,6 @@
 import { expect,test,type Page } from '@playwright/test'
 import { openSophie,sceneReply } from './scene01-helper'
+import { playChapter2 } from './chapter2-playthrough'
 import { readFileSync } from 'node:fs'
 
 const cues: {start:number;end:number;text:string}[][]=JSON.parse(readFileSync('src/content/scene07SubtitleCues.json','utf8'))
@@ -24,9 +25,9 @@ async function resumeAfterReload(page:Page) {
 
 test.use({viewport:{width:390,height:844},reducedMotion:'reduce'})
 
-test('Chapter 1 from a fresh game to the warning in one mobile save',async({page})=>{
+test('fresh game completes Chapters 1 and 2 in one mobile save',async({page})=>{
 
- test.setTimeout(600000)
+ test.setTimeout(720000)
  page.setDefaultTimeout(15000)
  await page.clock.install()
  await page.goto('/',{waitUntil:'domcontentloaded',timeout:60000})
@@ -36,23 +37,12 @@ test('Chapter 1 from a fresh game to the warning in one mobile save',async({page
  await page.getByRole('button',{name:'Open Messages',exact:true}).first().click()
  await page.getByRole('button',{name:'Open Sophie conversation',exact:true}).click()
  await page.clock.runFor(210000)
+ await page.getByRole('textbox',{name:'Your name',exact:true}).fill('Alex')
+ await page.getByRole('button',{name:'Send',exact:true}).click()
+ await page.clock.runFor(20000)
+ await sceneReply(page,'Ms.')
  for(let i=0;i<9;i++){await page.locator('.scene01-options .opening-choice').first().click();await page.getByRole('button',{name:'Send',exact:true}).click();await page.clock.runFor(210000)}
- const invitation=page.getByRole('article',{name:'Same Old Chaos invitation'})
- const members=invitation.getByRole('list',{name:'Seven original members'})
- const canonicalInvitation=await members.isVisible()
- if(canonicalInvitation){
-  await expect(members.getByRole('listitem')).toHaveCount(7)
-  await expect(members.locator('img')).toHaveCount(7)
-  await expect(invitation.getByRole('button')).toHaveCount(1)
- }else {
-  await invitation.getByRole('button',{name:'VIEW MEMBERS',exact:true}).click()
-  await expect(invitation.getByText('Sophie · Daniel · Maya · Lucas · Noah · Ana · Eli',{exact:true})).toBeVisible()
- }
- await invitation.getByRole('button',{name:'JOIN GROUP',exact:true}).click()
- if(!canonicalInvitation){
-  await page.getByRole('button',{name:'Back to inbox'}).click()
-  await page.getByRole('button',{name:'Open Same Old Chaos group conversation'}).click()
- }
+ await expect(page.getByRole('region',{name:'Same Old Chaos group conversation'})).toBeVisible()
  await page.clock.runFor(210000)
  await expect(page.getByLabel('Group participants')).toContainText('8 members')
  // Pick the middle answer on decision two to exercise a mixed route.
@@ -147,7 +137,14 @@ test('Chapter 1 from a fresh game to the warning in one mobile save',async({page
    await expect.poll(()=>resumed.evaluate((node:HTMLAudioElement)=>node.currentTime)).toBeGreaterThan(resumeCue.start-.2)
    const reconnect=page.getByRole('button',{name:'RESUME CALL'})
    if(await reconnect.isVisible())await reconnect.click()
-   await expect(page.locator('.cinematic-subtitle')).toHaveText(resumeCue.text)
+   // Real audio keeps advancing independently of the page clock after reconnect.
+   await expect.poll(async()=>{
+     const actual=await resumed.evaluate((node:HTMLAudioElement)=>({
+       time:node.currentTime, subtitle:document.querySelector('.cinematic-subtitle')?.textContent,
+     }))
+     if(actual.time<resumeCue.start-.2||actual.time>=resumeTime+6)return false
+     return cues[0].some(cue=>actual.time>=cue.start-.2&&actual.time<=cue.end+.2&&actual.subtitle===cue.text)
+   }).toBe(true)
   }
   await audio.evaluate(e=>e.dispatchEvent(new Event('ended')));await expect(page.locator('.cinematic-subtitle')).toHaveCount(0);await expect(page.locator('.phone-call-controls .opening-choice')).toHaveCount(3)
   await page.locator('.phone-call-controls .opening-choice').nth(i%3).click()
@@ -231,4 +228,9 @@ test('Chapter 1 from a fresh game to the warning in one mobile save',async({page
  await page.getByRole('button',{name:'PLAY SOPHIE’S CALL'}).click()
  for(let i=0;i<10;i++){const a=page.locator('audio');await expect(a).toHaveAttribute('src',new RegExp(`SOP10_${i<6?'VC':'VD'}_0${i<6?i+1:i-5}.mp3`));await expect(page.locator('.phone-call-controls .opening-choice')).toHaveCount(0);await a.evaluate(e=>e.dispatchEvent(new Event('ended')));const buttons=page.locator('.phone-call-controls .opening-choice');await expect(buttons).toHaveCount(3);if(i===5){await buttons.nth(2).click();await page.getByRole('button',{name:'Send',exact:true}).click();await expect(page.getByText(/Video remains off/)).toBeVisible()}await buttons.nth(i===5?0:i%3).click();await page.getByRole('button',{name:'Send',exact:true}).click();if(i===5)await page.clock.runFor(1100);if(i===2){await page.waitForFunction(()=>!sessionStorage.getItem('the-archive-reboot:pending-save:v1'));await resumeAfterReload(page);await page.getByRole('button',{name:'RESUME VOICE CLIP'}).click()}}
  await expect(page.getByLabel('Text representation of the separate warning card')).toContainText('DO NOT CONTACT THE STARRED NUMBER.');await expect(page.locator('audio')).toHaveAttribute('src',/SOP10_VD_05.mp3/);await page.locator('audio').evaluate(e=>e.dispatchEvent(new Event('ended')));await expect(page.locator('audio')).toHaveAttribute('src',/SOP10_VD_06.mp3/);await expect(page.getByRole('button',{name:'Send',exact:true})).toHaveCount(0);await page.locator('audio').evaluate(e=>e.dispatchEvent(new Event('ended')));await expect(page.getByText(/But… I already did/).first()).toBeVisible();await page.clock.runFor(3100);await expect(page.locator('.scene10-fade')).toBeVisible();await page.clock.runFor(1500);await expect(page.getByText('Chapter 2 — The Other Copy unlocked')).toBeVisible()
+ await page.getByRole('button',{name:'RETURN HOME',exact:true}).click()
+ await page.clock.runFor(35000)
+ await openSophie(page)
+ await expect(page.getByText("But I can't stop thinking about that card.",{exact:true})).toBeVisible()
+ await playChapter2(page,0)
 })

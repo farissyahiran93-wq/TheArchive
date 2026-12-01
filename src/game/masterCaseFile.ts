@@ -187,6 +187,20 @@ function discoveredEvidence(save: GameSave): CaseEvidence[] {
   if (save.masterScene10?.warning && save.deliveredEvents.includes('TA-S10-WARNING')) {
     evidence.push({ id: 'TA-S10-WARNING-CARD', title: 'Starred number warning', description: 'Sophie described a separate warning card. Its handwriting and authorship are unverified.', source: 'Sophie · private call, family folder', kind: 'document', recordedAt: save.evidence['TA-S10-WARNING-CARD']?.collectedAt })
   }
+  const backup = save.evidence['TA-S13-BACKUP-REQUEST']
+  if (backup) evidence.push({ id: backup.id, title: 'Daniel’s backup request', description: 'Daniel discussed preserving a backup. The capture leaves its existence, contents and any transfer unverified.', source: 'Lucas · private message capture', kind: 'message', recordedAt: backup.collectedAt })
+  for (const [id, title, description] of [
+    ['TA-S14-EARLIER-EXPORT', 'Earlier Contact Export Fragment', 'Incomplete comparison source. Its original is unavailable.'],
+    ['TA-S14-STARRED-DISCREPANCY', 'Starred Entry Discrepancy', 'The later starred player entry has no match in the readable earlier region.'],
+    ['TA-S15-RECORD-FRAGMENTS', 'Recovered Record Fragments', 'Further messages, notes and partial record events. The affected entry and operator remain unresolved.'],
+    ['TA-S17-EXPORT-MODIFICATION', 'Post-Verification Record Modification', 'The modification and the starred entry share an export identifier. Operator and reason remain unavailable.'],
+    ['TA-S18-INDEPENDENT-ASSESSMENT', 'Independent Verification Assessment', 'Nora assessed the disclosed discrepancy. The available copies remain unauthenticated.'],
+    ['TA-S19-RECOVERED-AUDIO', 'Recovered Audio Recording', 'Partially reconstructed dialogue from unidentified speakers. Several segments remain damaged.'],
+    ['TA-S20-LOCKED-REVISION', 'Locked Previous Revision', 'A separate revision reference. The source requires verification and access remains locked.'],
+  ]) {
+    const finding = save.evidence[id]
+    if (finding) evidence.push({ id, title, description, source: 'TRACE · local analysis', kind: 'document', recordedAt: finding.collectedAt })
+  }
   return evidence
 }
 

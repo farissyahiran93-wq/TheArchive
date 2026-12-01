@@ -87,8 +87,10 @@ export function sceneAt(number: string, picks: Record<string,string> = {}): Game
   throw new Error('No requested choice')
 }
 export async function seedScene(page: Page, save: GameSave, options?: { pauseClock?: boolean }) {
-  await page.clock.install({ time: new Date(sceneNow(save)) })
-  if(options?.pauseClock)await page.clock.pauseAt(new Date(sceneNow(save)+1000))
+  const start = sceneNow(save)
+  // Freeze before navigation. Headroom keeps clock installation latency from overtaking the fixture time.
+  await page.clock.install({ time: new Date(options?.pauseClock ? start - 60_000 : start) })
+  if(options?.pauseClock)await page.clock.pauseAt(new Date(start + 1000))
   await page.goto('/?gameplaytest=1')
   await expect(page.getByRole('button', { name: 'Unlock phone', exact: true })).toBeVisible()
   await page.evaluate(async value => {
@@ -130,4 +132,36 @@ export function sophieAttachmentReady(save:GameSave):GameSave {
 export function completeSophieConversation(save:GameSave):GameSave {
   const opened=stepSophie(sophieAttachmentReady(save),{type:'open'})
   return sophieChatReply(sophieChatReply(opened))
+}
+
+export async function readPrimarySave(page: Page): Promise<GameSave> {
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('the-archive-reboot:pending-save:v1'))).toBeNull()
+  return page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const request = indexedDB.open('the-archive-reboot', 1)
+      request.onsuccess = () => resolve(request.result)
+      request.onerror = () => reject(request.error)
+    })
+    try {
+      return await new Promise<GameSave>((resolve, reject) => {
+        const request = db.transaction('saves').objectStore('saves').get('primary')
+        request.onsuccess = () => request.result ? resolve(request.result) : reject(new Error('No primary fixture save'))
+        request.onerror = () => reject(request.error)
+      })
+    } finally {
+      db.close()
+    }
+  })
+}
+
+/** Follow the installed TRACE workspace to the board from the phone home. */
+export async function openTraceHome(page: Page) {
+  await page.getByRole('button', { name: 'Open TRACE', exact: true }).click()
+  const back = page.getByRole('button', { name: /^(BACK TO TRACE|RETURN TO TIMELINE)$/ })
+  for (let i = 0; i < 4 && await back.isVisible(); i++) await back.click()
+}
+
+export async function openInvestigationBoard(page: Page) {
+  await openTraceHome(page)
+  await page.getByRole('button', { name: 'Open Investigation Board', exact: true }).click()
 }

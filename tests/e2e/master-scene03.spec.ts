@@ -1,13 +1,14 @@
+import { beginHistoricalMasterOpening } from '../../src/game/masterOpeningFixture'
 import { expect, test } from '@playwright/test'
 import { newGame, type GameSave } from '../../src/game/types'
-import { beginScene01, beginScene02, deliverScene01, scene01Invitation, sendScene01Choice } from '../../src/game/scene01'
+import { beginScene02, deliverScene01, scene01Invitation, sendScene01Choice } from '../../src/game/scene01'
 import { openSophie, seedScene } from './scene01-helper'
 function settle(s: GameSave, stopAtHandoff=false): GameSave {
   for(let i=0;i<100;i++){const q=s.prologue?.scene01?.queue[0];if(!q || stopAtHandoff && q.id==='TA-S03-FIRST-MESSAGE')return s;s=deliverScene01(s,q.dueAt)}
   throw Error('Queue did not settle')
 }
 function beforePrivate(pending=false): GameSave {
-  let s=settle(beginScene01({...newGame(),masterOpening:true,chapter1Edition:'ch01-v2-10'},1800000000000))
+  let s=settle(beginHistoricalMasterOpening({...newGame(),masterOpening:true,chapter1Edition:'ch01-v2-10'},1800000000000))
   for(let i=0;i<9;i++)s=settle(sendScene01Choice(s,'a','',true,1800000100000+i*1000))
   // This fixture exercises a save from the previous group screenplay.
   s={...s,prologue:{...s.prologue!,scene01:{...s.prologue!.scene01!,masterScene02Revision:3}}}

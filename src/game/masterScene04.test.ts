@@ -1,15 +1,16 @@
+import { beginHistoricalMasterOpening } from './masterOpeningFixture'
 import { scene04V5 } from '../content/masterScene04V5'
 import { masterScene05Action } from './masterScene05'
 import { describe, expect, it } from 'vitest'
 import { cinematicBeats } from '../content/masterScene04Cinematic'
 import { masterScene04Action } from './masterScene04'
-import { beginScene01, beginScene02, deliverScene01, openScene03, scene01Invitation, sendScene01Choice } from './scene01'
+import {  beginScene02, deliverScene01, openScene03, scene01Invitation, sendScene01Choice } from './scene01'
 import { normalizeSave } from './engine'
 import { prepareReplay } from './sceneLibrary'
 import { newGame, type GameSave } from './types'
 function settle(s:GameSave):GameSave{for(let i=0;i<100;i++){const q=s.prologue?.scene01?.queue[0];if(!q)return s;s=deliverScene01(s,q.dueAt)}throw Error('Queue did not settle')}
 function before():GameSave{
- let s=settle(beginScene01({...newGame(),masterOpening:true,chapter1Edition:'ch01-v2-10'},1000))
+ let s=settle(beginHistoricalMasterOpening({...newGame(),masterOpening:true,chapter1Edition:'ch01-v2-10'},1000))
  for(let i=0;i<9;i++)s=settle(sendScene01Choice(s,'a','',true,20000+i*1000))
  // This fixture exercises a save from the previous group screenplay.
  s={...s,prologue:{...s.prologue!,scene01:{...s.prologue!.scene01!,masterScene02Revision:3}}}

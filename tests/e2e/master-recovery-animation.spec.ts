@@ -1,9 +1,10 @@
+import { beginHistoricalMasterOpening } from '../../src/game/masterOpeningFixture'
 import { expect, test } from '@playwright/test'
 import { scene05V3 } from '../../src/content/masterScene05V3'
 import { cinematicBeats } from '../../src/content/masterScene04Cinematic'
 import { masterScene05Action as scene5 } from '../../src/game/masterScene05'
 import { masterScene04Action as scene4 } from '../../src/game/masterScene04'
-import { beginScene01, beginScene02, deliverScene01, openScene03, scene01Invitation, sendScene01Choice } from '../../src/game/scene01'
+import { beginScene02, deliverScene01, openScene03, scene01Invitation, sendScene01Choice } from '../../src/game/scene01'
 import { newGame, type GameSave } from '../../src/game/types'
 import { prepareMasterScene05Recovery, seedScene } from './scene01-helper'
 
@@ -17,7 +18,7 @@ function settle(save: GameSave): GameSave {
 }
 
 function readyForRecovery(): GameSave {
-  let save = settle(beginScene01({ ...newGame(), masterOpening: true, chapter1Edition: 'ch01-v2-10' }, 1000))
+  let save = settle(beginHistoricalMasterOpening({ ...newGame(), masterOpening: true, chapter1Edition: 'ch01-v2-10' }, 1000))
   for (let i = 0; i < 9; i++) save = settle(sendScene01Choice(save, 'a', '', true, 20000 + i * 1000))
   // This fixture exercises a save from the previous group screenplay.
   save={...save,prologue:{...save.prologue!,scene01:{...save.prologue!.scene01!,masterScene02Revision:3}}}
@@ -39,8 +40,7 @@ function readyForRecovery(): GameSave {
 
 for (const viewport of [{ name: 'mobile', width: 393, height: 851 }, { name: 'desktop', width: 1280, height: 900 }]) test(`recovery preserves progress on reload and stops at 20% (${viewport.name})`, async ({ page }) => {
   await page.setViewportSize({ width: viewport.width, height: viewport.height })
-  await seedScene(page, readyForRecovery())
-  await page.clock.pauseAt(await page.evaluate(() => Date.now()))
+  await seedScene(page, readyForRecovery(), { pauseClock: true })
   await page.getByRole('button', { name: 'Open TRACE', exact: true }).click()
   await expect(page.getByText('Recovery: 0%', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'START RECOVERY' }).click()

@@ -10,6 +10,10 @@ import { validateMasterScene06 } from './masterScene06'
 import { validateMasterScene07 } from './masterScene07'
 import { validateMasterScene08 } from './masterScene08'
 import { validateMasterScene09 } from './masterScene09'
+import { validateChapter2Finale } from './chapter2Finale'
+import { validateChapter2Recovery } from './chapter2Recovery'
+import { validateChapter2Discussion } from './chapter2Discussion'
+import { validateChapter2Warning } from './chapter2Warning'
 import { validateMasterScene10 } from './masterScene10'
 import { validateLucasPhoto } from './lucasPhoto'
 import { beginOpening, deliverPhoneOpeningEvent } from './opening'
@@ -247,6 +251,10 @@ export function normalizeSave(input: unknown): GameSave {
   validateMasterScene08(input.masterScene08)
   validateMasterScene09(input.masterScene09)
   validateMasterScene10(input.masterScene10)
+  validateChapter2Warning(input.chapter2Warning)
+  validateChapter2Discussion(input.chapter2Discussion)
+  validateChapter2Recovery(input.chapter2Recovery)
+  validateChapter2Finale(input.chapter2Finale)
   validateLucasPhoto(input.lucasPhoto)
   const candidate = { ...input, relationships, knowledge: { ...input.knowledge, characters } } as unknown as GameSave
   // A saved chronology makes equivalent stored/journal copies normalize identically.

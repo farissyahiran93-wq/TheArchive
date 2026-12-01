@@ -1,10 +1,11 @@
+import { actNotices } from './chapter2Finale'
 import { groupTitle } from './groupTitle'
 import { traceBridgeV3, visibleUnknownMessages } from './traceBridge'
 import { canOpenScene6Register } from './investigationAccess'
 import { visibleSource, sourceState } from './sourceInvestigation'
 import type { GameSave } from './types'
 
-export type PhoneNotice = { id: string; title: string; text: string; thread: 'unknown' | 'sophie' | 'group' | 'maya' | 'lucas' | 'eli' | 'nora' | 'archive' | 'mail' | 'alerts' | 'eli-lucas' | 'maya-lucas'; avatar: string }
+export type PhoneNotice = { id: string; title: string; text: string; thread: 'unknown' | 'sophie' | 'group' | 'maya' | 'ana' | 'noah' | 'lucas' | 'eli' | 'nora' | 'archive' | 'mail' | 'alerts' | 'eli-lucas' | 'maya-lucas'; avatar: string }
 const names: Record<string, string> = { sophie: 'Sophie Mercer', maya: 'Maya Chen', lucas: 'Lucas Grey', eli: 'Eli Ward', nora: 'Nora Vance', relay: 'Relay' }
 /** Presentation of delivered events only; never advances story or grants knowledge. */
 export function phoneNotices(save: GameSave): PhoneNotice[] {
@@ -19,7 +20,18 @@ export function phoneNotices(save: GameSave): PhoneNotice[] {
     for(const line of save.masterScene04?.messages??[])if(line.sender==='unknown')incoming.push({id:line.id,title:'Unknown',text:line.text,thread:'unknown',avatar:'unknown'})
     for(const line of visibleUnknownMessages(save))if(line.sender==='unknown')incoming.push({id:line.id,title:scene.scriptRevision?'Unknown Number':'Unknown Sender',text:line.id==='CH1-ARCHIVE-FIRST'&&traceBridgeV3(save)?'New message':line.text,thread:'unknown',avatar:'unknown'})
     for(const line of save.messages)if(line.id.startsWith('CH1-')&&line.sender!=='player'&&['nora','eli','maya','lucas'].includes(line.sender))incoming.push({id:line.id,title:names[line.sender],text:line.text,thread:line.sender as PhoneNotice['thread'],avatar:line.sender})
-    incoming.push(...scene.groupMessages.filter(line => line.sender !== 'system' && line.sender !== 'player').map(line => ({ id: line.id, title: groupTitle(save), text: `${line.sender[0].toUpperCase() + line.sender.slice(1)}: ${line.text}`, thread: 'group' as const, avatar: line.sender })))
+    for (const line of save.messages) if (line.sender === 'lucas' && line.id === 'TA-S13-OPEN-1') {
+      incoming.push({ id: line.id, title: 'Lucas', text: line.text, thread: 'lucas', avatar: 'lucas' })
+    }
+    const recoveryLead = save.chapter2Recovery?.lines.find(line => line.id === 'TA-S14-LINE-1')
+    if (recoveryLead) incoming.push({ id: recoveryLead.id, title: 'Unknown', text: recoveryLead.text, thread: 'unknown', avatar: 'unknown' })
+    if(save.notifications.some(item=>item.id==='TA-S20-TRACE-REFERENCE'&&!item.read)) incoming.push({
+      id:'TA-S20-TRACE-REFERENCE',title:'TRACE',text:'Additional source reference detected',thread:'archive',avatar:'unknown',
+    })
+    for (const line of actNotices(save)) incoming.push({
+      id: line.id, title: line.contact[0].toUpperCase() + line.contact.slice(1), text: line.text, thread: line.contact, avatar: line.contact,
+    })
+    incoming.push(...scene.groupMessages.filter(line => line.sender !== 'system' && line.sender !== 'player' && (!line.id.startsWith('TA-S12-') || line.id === 'TA-S12-OPEN-1') && (!line.id.startsWith('TA-S20-') || line.id === 'TA-S20-group-NPC-1')).map(line => ({ id: line.id, title: groupTitle(save), text: `${line.sender[0].toUpperCase() + line.sender.slice(1)}: ${line.text}`, thread: 'group' as const, avatar: line.sender })))
     if (scene.invitation === 'ready' || scene.invitation === 'declined') incoming.push({ id: scene.invitation === 'ready' ? 'OPEN-S01-INVITATION' : 'OPEN-S01-DECLINED', title: 'Sophie', text: `Group invitation · ${groupTitle(save)}`, thread: 'sophie', avatar: 'sophie' })
     for (const line of save.chapter2Access?.messages ?? []) if (line.sender === 'unknown') incoming.push({ id: line.id, title: 'Unknown', text: line.text, thread: 'unknown', avatar: 'unknown' })
     for (const line of save.chapter2Access?.groupMessages ?? []) if(!['system','player'].includes(line.sender)) incoming.push({ id: line.id, title: 'FIND DANIEL', text: `${names[line.sender] ?? line.sender}: ${line.text}`, thread: 'group', avatar: line.sender })
@@ -41,6 +53,7 @@ export function phoneNotices(save: GameSave): PhoneNotice[] {
 }
 
 export function openingPresence(save: GameSave, person: string): 'online' | 'offline' {
+  if (person === 'sophie' && save.chapter2Warning) return save.deliveredEvents.includes('TA-S11-COMPLETE') ? 'offline' : 'online'
   const presence=save.chapter2Access?.story?.presence
   if(presence && Object.hasOwn(presence,person))return presence[person as 'maya']?'online':'offline'
   if(person==='sophie'&&!save.chapter2Access&&save.pendingEvents.some(e=>['CH1-SENDER-SOPHIE','CH1-ELI-INTRO','CH1-S04-LEAD','CH1-S04-FOLLOWUP'].includes(e.id)))return 'online'

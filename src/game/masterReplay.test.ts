@@ -1,6 +1,7 @@
+import { beginHistoricalMasterOpening } from './masterOpeningFixture'
 import 'fake-indexeddb/auto'
 import { describe, expect, it } from 'vitest'
-import { beginScene01,beginScene02,deliverScene01,openScene03,scene01Invitation,sendScene01Choice } from './scene01'
+import { beginScene02,deliverScene01,openScene03,scene01Invitation,sendScene01Choice } from './scene01'
 import { masterScene04Action as four, masterScene04Dialogue } from './masterScene04'
 import { masterScene05Action as five, masterRecoveryUnits } from './masterScene05'
 import { masterFragments } from '../content/masterScene05'
@@ -25,7 +26,7 @@ function finishUnknown(s: GameSave): GameSave {
  return s.masterScene04?.revision==='cinematic'?four(s,{type:'setup-trace'}):four(four(s, { type: 'inspect' }), { type: 'accept' })
 }
 function entries():GameSave{
- let s=newGame();let next=beginScene01({...s,masterOpening:true,chapter1Edition:'ch01-v2-10'},1000);s=captureSceneEntries(s,next,1000);s=settle(s)
+ let s=newGame();let next=beginHistoricalMasterOpening({...s,masterOpening:true,chapter1Edition:'ch01-v2-10'},1000);s=captureSceneEntries(s,next,1000);s=settle(s)
  for(let i=0;i<9;i++)s=settle(sendScene01Choice(s,'a','',true,20000+i*1000))
  // This fixture exercises a save from the previous group screenplay.
  s={...s,prologue:{...s.prologue!,scene01:{...s.prologue!.scene01!,masterScene02Revision:3}}}
@@ -70,8 +71,8 @@ describe('master route scene-entry checkpoints',()=>{
   const scene=entry.save.prologue!.scene01!
   const old={...entry,save:{...entry.save,deliveredEvents:entry.save.deliveredEvents.filter(id=>!id.startsWith('TA-S01-V4-')),prologue:{...entry.save.prologue!,scene01:{...scene,masterScene01Revision:undefined,nodeId:'TA-S01-OPEN-1',messages:[{id:'TA-S01-OPEN-1',sender:'sophie' as const,text:'Old opening',at:1000}],queue:[]}}}}
   const replay=prepareReplay(old,1000000,1)
-  expect(replay.prologue!.scene01!.masterScene01Revision).toBe(4)
-  expect(replay.prologue!.scene01!.messages.map(line=>line.text)).toEqual(['Hi. Sorry to message you out of nowhere.'])
+  expect(replay.prologue!.scene01!.masterScene01Revision).toBe(5)
+  expect(replay.prologue!.scene01!.messages.map(line=>line.text)).toEqual(['Hi.'])
   expect(old.save.prologue!.scene01!.messages[0].text).toBe('Old opening')
  })
  it('atomically replaces the active timeline from each recorded entry and survives reload',async()=>{

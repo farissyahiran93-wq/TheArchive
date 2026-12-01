@@ -1,11 +1,12 @@
+import { beginHistoricalMasterOpening } from '../../src/game/masterOpeningFixture'
 import { expect, test } from '@playwright/test'
 import { cinematicBeats } from '../../src/content/masterScene04Cinematic'
 import { newGame, type GameSave } from '../../src/game/types'
-import { beginScene01, beginScene02, deliverScene01, openScene03, scene01Invitation, sendScene01Choice } from '../../src/game/scene01'
-import { seedScene } from './scene01-helper'
+import { beginScene02, deliverScene01, openScene03, scene01Invitation, sendScene01Choice } from '../../src/game/scene01'
+import { sceneReply, seedScene } from './scene01-helper'
 function settle(s:GameSave):GameSave{for(let i=0;i<100;i++){const q=s.prologue?.scene01?.queue[0];if(!q)return s;s=deliverScene01(s,q.dueAt)}throw Error('Queue did not settle')}
 function before():GameSave{
- let s=settle(beginScene01({...newGame(),masterOpening:true,chapter1Edition:'ch01-v2-10'},1800000000000))
+ let s=settle(beginHistoricalMasterOpening({...newGame(),masterOpening:true,chapter1Edition:'ch01-v2-10'},1800000000000))
  for(let i=0;i<9;i++)s=settle(sendScene01Choice(s,'a','',true,1800000100000+i*1000))
  // This fixture exercises a save from the previous group screenplay.
  s={...s,prologue:{...s.prologue!,scene01:{...s.prologue!.scene01!,masterScene02Revision:3}}}
@@ -27,10 +28,12 @@ test('fresh game reaches Unknown after the actual first three scenes without lea
  await page.getByRole('button',{name:'Open Messages',exact:true}).first().click()
  await page.getByRole('button',{name:'Open Sophie conversation',exact:true}).click()
  await page.clock.runFor(210000)
+ await page.getByRole('textbox',{name:'Your name',exact:true}).fill('Alex')
+ await page.getByRole('button',{name:'Send',exact:true}).click()
+ await page.clock.runFor(20000)
+ await sceneReply(page,'Ms.')
  for(let i=0;i<9;i++){await page.locator('.scene01-options .opening-choice').first().click();await page.getByRole('button',{name:'Send',exact:true}).click();await page.clock.runFor(210000)}
- await page.getByRole('button',{name:'JOIN GROUP',exact:true}).click()
- await page.getByRole('button',{name:'Back to inbox'}).click()
- await page.getByRole('button',{name:'Open Same Old Chaos group conversation'}).click()
+ await expect(page.getByRole('region',{name:'Same Old Chaos group conversation'})).toBeVisible()
  await page.clock.runFor(210000)
  // Pick the middle answer on decision two to exercise a mixed route.
  for(let i=0;i<10;i++){

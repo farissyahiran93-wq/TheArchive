@@ -193,6 +193,10 @@ export interface GameSave {
   masterScene07?: import('./masterScene07').MasterScene07
   masterScene08?: import('./masterScene08').MasterScene08
   masterScene09?: import('./masterScene09').MasterScene09
+  chapter2Finale?: import('./chapter2Finale').Chapter2FinaleState
+  chapter2Recovery?: import('./chapter2Recovery').Chapter2RecoveryState
+  chapter2Discussion?: import('./chapter2Discussion').Chapter2DiscussionState
+  chapter2Warning?: import('./chapter2Warning').Chapter2WarningState
   masterScene10?: import('./masterScene10').MasterScene10
   lucasPhoto?: import('./lucasPhoto').LucasPhotoState
   masterOpening?: true

@@ -17,6 +17,10 @@ import { masterScene06Action, type MasterScene06Action } from './masterScene06'
 import { masterScene07Action, type MasterScene07Action } from './masterScene07'
 import { masterScene08Action, type MasterScene08Action } from './masterScene08'
 import { masterScene09Action, type MasterScene09Action } from './masterScene09'
+import { finaleAction, type FinaleAction } from './chapter2Finale'
+import { chapter2RecoveryAction, type Chapter2RecoveryAction } from './chapter2Recovery'
+import { chapter2DiscussionAction, type DiscussionAction } from './chapter2Discussion'
+import { chapter2WarningAction } from './chapter2Warning'
 import { masterScene10Action, type MasterScene10Action } from './masterScene10'
 import { advanceMasterContinuations } from './masterContinuations'
 import { familyPhotoAction, type FamilyPhotoAction } from './familyPhoto'
@@ -70,6 +74,10 @@ interface GameStore {
   masterScene07Action: (action: MasterScene07Action) => void
   masterScene08Action: (action: MasterScene08Action) => void
   masterScene09Action: (action: MasterScene09Action) => void
+  chapter2FinaleAction: (action: FinaleAction) => void
+  chapter2RecoveryAction: (action: Chapter2RecoveryAction) => void
+  chapter2DiscussionAction: (action: DiscussionAction) => void
+  chapter2WarningAction: (action: Parameters<typeof chapter2WarningAction>[1]) => void
   masterScene10Action: (action: MasterScene10Action) => void
   familyPhotoAction: (action: FamilyPhotoAction) => void
   lucasPhotoAction: (action: LucasPhotoAction) => void
@@ -251,6 +259,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
   masterScene07Action: action => commit(masterScene07Action(get().save,action)),
   masterScene08Action: action => commit(masterScene08Action(get().save,action)),
   masterScene09Action: action => commit(masterScene09Action(get().save,action)),
+  chapter2FinaleAction: action => commit(finaleAction(get().save, action)),
+  chapter2RecoveryAction: action => commit(chapter2RecoveryAction(get().save, action)),
+  chapter2DiscussionAction: action => commit(chapter2DiscussionAction(get().save, action)),
+  chapter2WarningAction: action => commit(chapter2WarningAction(get().save, action)),
   masterScene10Action: action => commit(masterScene10Action(get().save,action)),
   familyPhotoAction: action => commit(familyPhotoAction(get().save,action)),
   lucasPhotoAction: action => commit(lucasPhotoAction(get().save,action)),

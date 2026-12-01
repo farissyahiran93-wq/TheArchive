@@ -52,43 +52,43 @@ export const masterChapterMetadata = [
     "scenes": [
       {
         "number": 1,
-        "title": "After the Call"
+        "title": "The Warning Was About You"
       },
       {
         "number": 2,
-        "title": "The Marked Card"
+        "title": "An Uncomfortable Question"
       },
       {
         "number": 3,
-        "title": "Two Contact Lists"
+        "title": "What Lucas Kept"
       },
       {
         "number": 4,
-        "title": "Lucas Breaks His Silence"
+        "title": "The Other Copy"
       },
       {
         "number": 5,
-        "title": "Fragments of a Photograph"
+        "title": "The Added Entry"
       },
       {
         "number": 6,
-        "title": "The Meeting Point"
+        "title": "Beyond the Investigation"
       },
       {
         "number": 7,
-        "title": "What Maya Didn't Say"
+        "title": "Someone Changed It"
       },
       {
         "number": 8,
-        "title": "The Second Backup"
+        "title": "An Outside Perspective"
       },
       {
         "number": 9,
-        "title": "The Unsent Draft"
+        "title": "The Voice in the Static"
       },
       {
         "number": 10,
-        "title": "Two Versions of the Truth"
+        "title": "You Were Meant to Be Found"
       }
     ]
   },

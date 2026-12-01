@@ -1,3 +1,4 @@
+import { beginHistoricalMasterOpening } from '../../src/game/masterOpeningFixture'
 import { test, expect, type Page } from '@playwright/test'
 import { newGame, type GameSave } from '../../src/game/types'
 import { beginScene01, beginScene02, deliverScene01, scene01Invitation, sendScene01Choice } from '../../src/game/scene01'
@@ -30,7 +31,7 @@ test('replaying a historical Scene 2 starts V4 with a fresh roster and no old re
     return save
   }
   const now=1800000000000
-  let save=settle(beginScene01({...newGame(),masterOpening:true,chapter1Edition:'ch01-v2-10'},now))
+  let save=settle(beginHistoricalMasterOpening({...newGame(),masterOpening:true,chapter1Edition:'ch01-v2-10'},now))
   for(let i=0;i<9;i++)save=settle(sendScene01Choice(save,'a','',true,now+100000*(i+1)))
   save={...save,prologue:{...save.prologue!,scene01:{...save.prologue!.scene01!,masterScene02Revision:3}}}
   save=scene01Invitation(save,'join',now+1000000)
@@ -45,11 +46,11 @@ test('replaying a historical Scene 2 starts V4 with a fresh roster and no old re
   await page.locator('.library-scene').filter({hasText:'Same Old Chaos'}).getByRole('button',{name:'Play from this scene'}).click()
   await click(page,'Start scene')
   await page.clock.runFor(150000)
-  await expect(page.locator('[data-scene-node="TA-S02-ELI-C01"]')).toBeVisible()
+  await expect(page.locator('[data-scene-node="TA-S02-V7-C01"]')).toBeVisible()
   await expect(page.getByLabel('Group participants')).toContainText('8 members')
   await expect(page.locator('.opening-bubble.player')).toHaveCount(0)
-  await expect(page.getByText('You joined Same Old Chaos.',{exact:true})).toHaveCount(1)
-  await expect(page.getByText("Hi. I'm Eli.",{exact:true})).toHaveCount(1)
+  await expect(page.getByText('Sophie added you to Same Old Chaos.',{exact:true})).toHaveCount(1)
+  await expect(page.getByText("Hey, welcome.",{exact:true})).toHaveCount(1)
   for(let i=0;i<10;i++){
     await page.locator('.scene01-options .opening-choice').nth(i===1?1:0).click()
     await click(page,'Send')

@@ -1,6 +1,7 @@
+import { beginHistoricalMasterOpening } from './masterOpeningFixture'
 import { describe, expect, it } from 'vitest'
 import { masterScene02V3Nodes } from '../content/masterScene02V3'
-import { beginScene01, beginScene02, deliverScene01, draftGroupName, openScene03, scene01Invitation, sendScene01Choice } from './scene01'
+import {  beginScene02, deliverScene01, draftGroupName, openScene03, scene01Invitation, sendScene01Choice } from './scene01'
 import { eliGroupNodes } from '../content/masterScene02Eli'
 import { prepareReplay } from './sceneLibrary'
 import { phoneNotices } from './phonePresentation'
@@ -16,7 +17,7 @@ function settle(save: GameSave): GameSave {
   throw Error('Queue did not settle')
 }
 function joined(historical = true): GameSave {
-  let save = settle(beginScene01({ ...newGame(), masterOpening: true }, 1000))
+  let save = settle(beginHistoricalMasterOpening({ ...newGame(), masterOpening: true }, 1000))
   for (let i = 0; i < 9; i++) save = settle(sendScene01Choice(save, 'a', '', true, 20000 + i * 1000))
   if (historical) save = { ...save, prologue: { ...save.prologue!, scene01: { ...save.prologue!.scene01!, masterScene02Revision: 2 } } }
   return scene01Invitation(save, 'join')
@@ -116,7 +117,7 @@ describe('seven original friends in the revised Scene 2', () => {
     const replay = prepareReplay({save: resumed,capturedAt: 50000}, 90000, 2)
     expect(replay.prologue!.scene01!.masterScene02Revision).toBe(4)
     expect(replay.prologue!.scene01!.groupMessages).toHaveLength(1)
-    expect(settle(replay).prologue!.scene01!.nodeId).toBe('TA-S02-ELI-C01')
+    expect(settle(replay).prologue!.scene01!.nodeId).toBe('TA-S02-V7-C01')
     expect(original.prologue!.scene01!.queue[0].id).toBe('TA-S02-V3-NAME-OPEN-1')
   })
 
@@ -136,6 +137,6 @@ describe('seven original friends in the revised Scene 2', () => {
     expect(second).toEqual(first)
     expect(first.prologue!.scene01!.groupMembers).toEqual({sophie:true,maya:true,lucas:true,noah:true,ana:true,eli:true,daniel:true})
     expect(first.prologue!.scene01!.groupMessages.filter(line=>line.id==='TA-S02-PLAYER-JOINED')).toHaveLength(1)
-    expect(first.prologue!.scene01!.nodeId).toBe('TA-S02-ELI-C01')
+    expect(first.prologue!.scene01!.nodeId).toBe('TA-S02-V7-C01')
   })
 })

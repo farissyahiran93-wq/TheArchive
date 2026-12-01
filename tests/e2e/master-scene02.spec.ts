@@ -1,6 +1,7 @@
+import { beginHistoricalMasterOpening } from '../../src/game/masterOpeningFixture'
 import { expect, test } from '@playwright/test'
 import { newGame, type GameSave } from '../../src/game/types'
-import { beginScene01, deliverScene01, scene01Invitation, sendScene01Choice } from '../../src/game/scene01'
+import { deliverScene01, scene01Invitation, sendScene01Choice } from '../../src/game/scene01'
 import { seedScene } from './scene01-helper'
 
 function settle(s: GameSave): GameSave {
@@ -8,7 +9,7 @@ function settle(s: GameSave): GameSave {
   throw Error('Queue did not settle')
 }
 function ready(): GameSave {
-  let s = settle(beginScene01({ ...newGame(), masterOpening: true, chapter1Edition: 'ch01-v2-10' }, 1800000000000))
+  let s = settle(beginHistoricalMasterOpening({ ...newGame(), masterOpening: true, chapter1Edition: 'ch01-v2-10' }, 1800000000000))
   for (let i = 0; i < 9; i++) s = settle(sendScene01Choice(s, 'a', '', true, 1800000100000 + i * 1000))
   return scene01Invitation(s, 'join', 1800000200000)
 }

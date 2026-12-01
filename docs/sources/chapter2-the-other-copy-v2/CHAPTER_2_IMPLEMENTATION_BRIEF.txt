@@ -1,0 +1,4391 @@
+THE ARCHIVE — Chapter 2: The Other Copy
+Full Codex Implementation Prompt V2.0
+Versi ini merangkumi 10 scene lengkap, 100 keputusan pemain, 300 pilihan dialog berserta respons NPC, gameplay penyiasatan, perkembangan watak, TRACE Recovery sehingga 40%, Investigation Board, save compatibility dan acceptance tests.
+
+Berbeza dengan prompt sebelumnya, Codex tidak perlu mereka keseluruhan perbualan daripada contoh pendek. Struktur screenplay, branching dialogue dan progression setiap scene sudah ditetapkan.
+
+Salin keseluruhan prompt di bawah ke Codex.
+THE ARCHIVE
+CHAPTER 2 — THE OTHER COPY
+FULL NARRATIVE, SCREENPLAY, GAMEPLAY AND IMPLEMENTATION SPECIFICATION
+VERSION 2.0 — PRODUCTION TARGET
+Act as a senior game developer, professional psychological-thriller screenwriter, interactive narrative designer, game systems architect, UI/UX designer and QA engineer.
+
+Your task is to implement the complete playable Chapter 2 of THE ARCHIVE directly into the existing repository.
+
+This is not a request for a proposal, implementation plan, mock-up or demonstration.
+
+Implement the actual game functionality, complete dialogue graphs, scene transitions, investigation mechanics, media handling, evidence management, save persistence and automated tests.
+
+The target is a professional-quality interactive detective game with believable characters, emotional investment, meaningful choices and sustained psychological suspense.
+
+Do not copy the story, characters, interface or gameplay mechanics of another detective game. THE ARCHIVE must retain its own identity.
+
+PART 1 — CHAPTER SPECIFICATION
+1. Chapter Information
+- Game: THE ARCHIVE
+- Location: Greyhaven
+- Chapter 1: The First Trace
+- Chapter 2: The Other Copy
+- Total chapters: 5
+- Total scenes per chapter: 10
+- Chapter 2 global scene numbers: 11–20
+- Chapter 2 decisions: 100
+- Chapter 2 authored player options: 300
+- Starting TRACE Recovery: 20%
+- Intermediate TRACE Recovery: 30%
+- Ending TRACE Recovery: 40%
+- Investigation activities: 5
+- Target playtime: Approximately 2–3 hours, subject to actual pacing and playtesting
+- Genre: Psychological Mystery / Detective Thriller
+- Theme: Trust, conflicting evidence, personal involvement and manipulation
+Chapter 1 central question:
+
+“Where is Daniel?”
+
+Chapter 2 central question:
+
+“Why me?”
+
+The player must gradually discover that their involvement in Daniel's disappearance may not have been accidental.
+
+2. MANDATORY REPOSITORY AUDIT
+Before implementation, inspect the existing repository and identify the actual current architecture.
+
+Read and audit:
+- docs/CHAPTER_1_CANONICAL_FLOW.md
+- Latest canonical storyline documentation.
+- Character profiles.
+- Character relationship documentation.
+- Protected future plot revelations.
+- Existing Chapter 1 scene implementations.
+- Scene 10 completion state.
+- Existing Chapter 2 placeholders and legacy implementations.
+- Dialogue graph engine.
+- Message delivery engine.
+- Story progression controller.
+- TRACE application.
+- Investigation Board.
+- Phone Home interface.
+- Group chat implementation.
+- Notification system.
+- NPC typing system.
+- Player identity and pronoun utilities.
+- Relationship and disclosure systems.
+- Save-state schemas and migrations.
+- Play From Scene functionality.
+- Development, Preview and Production configurations.
+- Existing test framework.
+The latest canonical Chapter 1 flow takes priority over obsolete implementations.
+
+Do not restore discarded storylines from earlier versions.
+
+Do not create parallel game systems when an existing system can be extended.
+
+Do not unnecessarily rewrite functional Chapter 1 features.
+
+If this specification conflicts with verified protected future canon, preserve the protected canon, make the minimum necessary adjustment and document the exact conflict.
+
+3. ABSOLUTE CANONICAL RULES
+3.1 Chapter 1 Ending
+Chapter 1 ends with:
+
+SCENE 10 — THE WARNING
+
+During Sophie's final call, the player sees Daniel's handwritten warning card:
+
+DO NOT CONTACT THE STARRED NUMBER
+
+TRACE recovery remains at 20%.
+
+Chapter 2 begins from this exact narrative state.
+
+Do not replay the entire warning-card revelation.
+3.2 Starred Number
+The Starred Number IS the player's number.
+
+This is mandatory canon.
+
+The player already understands that the number marked with a star in Daniel's Contact Export belongs to them.
+
+Do not turn the Starred Number into:
+- A mysterious stranger's phone number.
+- Unknown Sender's number.
+- Rowan's number.
+- Daniel's secret contact.
+- An unidentified person's number.
+Do not create a storyline in which Sophie calls the Starred Number and receives messages from an unidentified third party.
+
+Sophie contacted the player after finding their number in the Contact Export.
+
+She discovered Daniel's warning card afterwards.
+
+The central mystery is:
+
+Why was the player's number placed in Daniel's record?
+
+Who placed it there?
+
+Why was it marked with a star?
+
+Why did Daniel write the warning?
+
+Was the player deliberately selected?
+3.3 Protected Writer-Only Information
+The following information must remain hidden from the player.
+- Rowan obtained the player's number through a public enquiry.
+- The player's number was deliberately planted.
+- Daniel wrote the warning card.
+- Sophie found the Contact Export before finding the warning card.
+- Eli Ward is the Unknown Sender.
+- Eli develops her understanding through investigation and comparison of evidence.
+- Eli does not know the entire conspiracy.
+- Detective Rachel Hayes's later investigation and rescue-related developments remain protected.
+Do not reveal these protected facts through dialogue, metadata, evidence labels, subtitles, UI identifiers, character descriptions, development logs exposed to users or Investigation Board connections.
+
+Never make Eli behave like an obvious villain.
+
+Preserve the difference between what the player knows, what individual NPCs know and what the writer knows.
+3.4 Existing Group
+The existing group is:
+
+Same Old Chaos
+
+Retain its current canonical membership and message history.
+
+Do not recreate the group.
+
+Do not rename it FIND DANIEL.
+
+Do not duplicate members.
+
+Daniel remains unavailable.
+
+Do not reintroduce existing members as strangers.
+3.5 Characters
+Preserve existing identities, appearances and relationships.
+
+Sophie Mercer:
+Daniel's younger sister. Caring, anxious, sincere and increasingly concerned about the player's involvement.
+
+Maya Chen:
+Preserve her established relationship with Daniel. Emotionally intelligent, protective and exhausted.
+
+Lucas Grey:
+Daniel's close friend. Protective, direct, skeptical but capable of changing his opinion.
+
+Eli Ward:
+Daniel's colleague. Technically competent, approachable, occasionally humorous. Publicly, she must behave like a normal member of the group.
+
+Noah Reed:
+Warm, humorous and sociable. Uses humour to manage difficult situations but understands when to be serious.
+
+Ana Pierce:
+Observant, thoughtful and emotionally perceptive. Preserve her established personality and relationship history.
+
+Nora Vance:
+Independent investigative journalist and external verification contact, subject to the latest canonical profile. Precise, guarded and careful about evidence.
+
+Unknown Sender:
+Anonymous, controlled and observant. Communicates in natural short messages. Does not possess impossible knowledge.
+
+Daniel Mercer:
+Missing and unavailable throughout Chapter 2.
+
+Player:
+Identity, personality and relationships are determined by previous selections and current choices.
+
+4. MASTER SCENE FLOW
+Scene	Title	Primary Event	Recovery
+11	The Warning Was About You	Sophie discusses the warning	20%
+12	An Uncomfortable Question	Group discussion about the player	20%
+13	What Lucas Kept	Lucas reveals Daniel's backup request	20%
+14	The Other Copy	Unknown provides another Contact Export	20%
+15	The Added Entry	TRACE recovers additional data	30%
+16	Beyond the Investigation	Social interactions with Ana, Noah and Maya	30%
+17	Someone Changed It	Record modification identified	30%
+18	An Outside Perspective	Nora independently assesses evidence	30%
+19	The Voice in the Static	Recovered audio becomes available	40%
+20	You Were Meant to Be Found	Personal involvement cliffhanger	40%Each scene contains ten player decisions.
+
+Each decision contains three authored player responses.
+
+Total:
+
+100 decisions.
+
+300 player response options.
+
+All decisions must receive contextually appropriate NPC reactions.
+
+5. SCREENPLAY IMPLEMENTATION NOTATION
+The following screenplay uses:
+- NPC NAME: Individual NPC message.
+- PLAYER A/B/C: Selectable player replies.
+- RESPONSE A/B/C: Branch-specific NPC reactions.
+- COMMON: Shared dialogue after branch convergence.
+- EVENT: Gameplay or story event.
+- ATTACHMENT: Media or document delivered through Messages.
+- PAUSE: Natural narrative delay.
+- END SCENE: Progression condition.
+When an NPC response contains multiple quoted sentences separated by a slash, deliver those as separate message bubbles with individual timing.
+
+Do not render screenplay labels in the game.
+
+Do not automatically select player responses.
+
+Add supporting natural dialogue where needed without changing the established decisions, evidence or plot direction.
+
+Use existing dialogue interpolation for player names, titles and pronouns.
+
+PART 2 — COMPLETE CHAPTER 2 SCREENPLAY
+SCENE 11 — THE WARNING WAS ABOUT YOU
+Scene Information
+Characters: Sophie Mercer, Player.
+
+Location: Private Messages.
+
+Recovery: 20%.
+
+Purpose:
+- Continue from Chapter 1.
+- Explore Sophie's guilt and uncertainty.
+- Establish the player's number as the focus of the mystery.
+- Develop Sophie's relationship with the player.
+Opening Event
+After Chapter 1 completion, return to the Phone Home or preserve the established transition behaviour.
+
+Allow unrestricted phone navigation.
+
+After a natural delay, Sophie sends a notification.
+
+SOPHIE:
+
+“Hey.”
+
+“I know we just talked.”
+
+“But I can't stop thinking about that card.”
+
+PAUSE.
+
+“Your number.”
+
+“Why would Daniel write something like that?”
+Decision 11.01
+A. “I've been thinking about it too.”
+
+RESPONSE A — SOPHIE:
+
+“Glad I'm not the only one.” / “I thought maybe I was overthinking it.”
+
+B. “It doesn't make any sense.”
+
+RESPONSE B — SOPHIE:
+
+“Exactly.” / “Nothing about it makes sense.”
+
+C. “Are you okay?”
+
+RESPONSE C — SOPHIE:
+
+“Honestly, not really.” / “I'm trying to be.”
+
+COMMON — SOPHIE:
+
+“I keep going over everything that happened.”
+Decision 11.02
+SOPHIE:
+
+“I found your number in the export.”
+
+“I thought it was something Daniel wanted me to notice.”
+
+A. “But you hadn't found the warning yet.”
+
+RESPONSE A:
+
+“No.” / “That came afterwards.”
+
+B. “You thought Daniel wanted you to contact me?”
+
+RESPONSE B:
+
+“I thought it was possible.” / “I was desperate for something to follow.”
+
+C. “Did anything else seem unusual?”
+
+RESPONSE C:
+
+“The star, mostly.” / “That's why your number stood out.”
+
+COMMON:
+
+“If I'd found the card first, things might have been different.”
+Decision 11.03
+A. “You might never have contacted me.”
+
+RESPONSE A:
+
+“Probably not.” / “Which is a strange thing to think about now.”
+
+B. “Maybe you would have called anyway.”
+
+RESPONSE B:
+
+“Maybe.” / “I don't think I was thinking very clearly.”
+
+C. “You couldn't have known.”
+
+RESPONSE C:
+
+“I know.” / “I just wish I'd known more.”
+Decision 11.04
+SOPHIE:
+
+“What if Daniel was trying to protect someone?”
+
+A. “He might have been protecting you.”
+
+RESPONSE A:
+
+“That's something he'd do.” / “He's always been like that.”
+
+B. “Maybe he was trying to protect me.”
+
+RESPONSE B:
+
+“But why?” / “What would make him worried about you?”
+
+C. “We don't know that it was about protection.”
+
+RESPONSE C:
+
+“Right.” / “I shouldn't assume that.”
+
+COMMON:
+
+“I wish I could ask him.”
+Decision 11.05
+SOPHIE:
+
+“Did you ever meet Daniel?”
+
+Use the existing Chapter 1 established answer as the factual baseline.
+
+A. “Not that I remember.”
+
+RESPONSE A:
+
+“Then I don't understand how your number ended up there.”
+
+B. “Nothing about him seems familiar.”
+
+RESPONSE B:
+
+“Okay.” / “That makes this even stranger.”
+
+C. “We've already been through what I know.”
+
+RESPONSE C:
+
+“Sorry.” / “I didn't mean to keep asking.”
+
+Do not allow the player to invent contradictory previous meetings.
+Decision 11.06
+SOPHIE:
+
+“What if somebody wanted me to find your number?”
+
+A. “That's possible.”
+
+RESPONSE A:
+
+“I hate that it actually makes sense.”
+
+B. “That sounds like a big assumption.”
+
+RESPONSE B:
+
+“Yeah.” / “I don't have anything to prove it.”
+
+C. “Then we need to find out why.”
+
+RESPONSE C:
+
+“Together?” / “Because I don't think I can figure this out alone.”
+Decision 11.07
+SOPHIE:
+
+“Can I ask you something a little selfish?”
+
+A. “Go ahead.”
+
+RESPONSE A:
+
+“Okay.”
+
+B. “You don't have to ask permission.”
+
+RESPONSE B:
+
+“Thanks.” / “I needed to hear that.”
+
+C. “Depends what it is.”
+
+RESPONSE C:
+
+“Fair enough.” / “It's nothing strange. I promise.”
+
+COMMON:
+
+“Do you regret replying to me?”
+Decision 11.08
+A. “No. I'm glad you reached out.”
+
+RESPONSE A:
+
+“Thank you.” / “That means more than you probably realise.”
+
+Increase Sophie trust.
+
+B. “I didn't expect things to get this complicated.”
+
+RESPONSE B:
+
+“Neither did I.” / “I understand.”
+
+Neutral relationship effect.
+
+C. “I'm still trying to work that out.”
+
+RESPONSE C:
+
+“That's fair.” / “I can't blame you.”
+
+Do not apply disproportionate relationship penalties.
+Decision 11.09
+SOPHIE:
+
+“I've been wondering whether to talk to the others about the card.”
+
+A. “You shouldn't have to carry this alone.”
+
+RESPONSE A:
+
+“Maybe you're right.” / “Keeping it to myself isn't helping.”
+
+B. “Only if you're comfortable.”
+
+RESPONSE B:
+
+“Thanks.” / “I need to think about it.”
+
+C. “I'd be careful about who sees it.”
+
+RESPONSE C:
+
+“Yeah.” / “We don't know enough yet.”
+
+Sophie makes her own sharing decision based on the established conversation and relationship state.
+
+Do not display an additional sharing questionnaire.
+Decision 11.10
+SOPHIE:
+
+“Whatever happens next...”
+
+“I don't want this to become your problem alone.”
+
+A. “We'll figure it out together.”
+
+RESPONSE A:
+
+“Okay.” / “Together.”
+
+B. “Let's just take it one step at a time.”
+
+RESPONSE B:
+
+“One step at a time.” / “I can do that.”
+
+C. “I need answers too, Sophie.”
+
+RESPONSE C:
+
+“I know.” / “And you deserve them.”
+
+COMMON:
+
+“Thanks for talking to me.”
+
+“I'll message you later.”
+Scene Completion
+Update existing evidence:
+- Warning Card.
+- Starred Number.
+- Player involvement.
+Do not create duplicate evidence cards.
+
+If Sophie chooses to share, schedule her group message.
+
+If she chooses not to share, preserve private knowledge.
+
+Unlock Scene 12 through the appropriate group event.
+
+END SCENE 11.
+
+SCENE 12 — AN UNCOMFORTABLE QUESTION
+Scene Information
+Characters: Same Old Chaos, Player.
+
+Recovery: 20%.
+
+Purpose:
+- Develop believable group dynamics.
+- Revisit the circumstances of the player's introduction.
+- Create tension without turning every character against the player.
+- Establish Lucas's private follow-up.
+Opening
+NOAH:
+
+“Important announcement.”
+
+ANA:
+
+“Oh no.”
+
+NOAH:
+
+“I have officially lost the ability to make decent coffee.”
+
+ATTACHMENT: Noah's unsuccessful coffee photo, if an appropriate asset exists.
+
+LUCAS:
+
+“That implies you had the ability before.”
+
+NOAH:
+
+“Unnecessary.”
+
+ELI:
+
+“Accurate, though.”
+
+MAYA:
+
+“You guys.”
+Decision 12.01
+A. “I'd still drink it.”
+
+RESPONSE A — NOAH:
+
+“Finally. Someone with taste.”
+
+B. “That looks like a crime scene.”
+
+RESPONSE B — NOAH:
+
+“Betrayal.” / “From the new person, too.”
+
+C. “How's everyone doing today?”
+
+RESPONSE C — ANA:
+
+“Getting through it, I suppose.”
+
+COMMON — MAYA:
+
+“It's nice seeing everyone talk again.”
+Conditional Main Discussion
+If Sophie shared the warning:
+
+SOPHIE:
+
+“Can I ask you guys something?”
+
+“It's about the number I found.”
+
+“Daniel left a warning telling me not to contact it.”
+
+“It was [PLAYER_NAME]'s number.”
+
+If Sophie did not share the warning:
+
+SOPHIE:
+
+“Something's been bothering me.”
+
+“I still don't understand why [PLAYER_NAME]'s number was in Daniel's contacts.”
+
+Do not reveal the warning card in this branch unless the player explicitly shares it.
+Decision 12.02
+A. “I've been wondering the same thing.”
+
+RESPONSE A — MAYA:
+
+“I don't think any of us have a good explanation.”
+
+B. “I'd like to know how it got there.”
+
+RESPONSE B — ELI:
+
+“That's probably a better question.”
+
+C. “I had nothing to do with that record.”
+
+RESPONSE C — LUCAS:
+
+“I'm not saying you did.” / “I'm asking how it happened.”
+Decision 12.03
+LUCAS:
+
+“Are we actually sure Daniel put the number there?”
+
+A. “No. That's still unknown.”
+
+RESPONSE A — ELI:
+
+“Exactly.” / “Finding an entry doesn't tell you who created it.”
+
+B. “That's what we're trying to find out.”
+
+RESPONSE B — LUCAS:
+
+“Okay.” / “Then we're asking the same question.”
+
+C. “Why are you looking at me?”
+
+RESPONSE C — LUCAS:
+
+“I'm not blaming you.” / “I'm trying to understand this.”
+Decision 12.04
+ANA:
+
+“Could it have been a normal contact Daniel forgot about?”
+
+A. “Possibly.”
+
+RESPONSE A — ANA:
+
+“Then we shouldn't rule that out yet.”
+
+B. “The star makes it unusual.”
+
+RESPONSE B — ELI:
+
+“It makes it noticeable.” / “We still don't know why.”
+
+C. “There could be another explanation.”
+
+RESPONSE C — MAYA:
+
+“I'd like to believe that.”
+Decision 12.05
+MAYA:
+
+“Does anyone remember Daniel mentioning someone we hadn't met?”
+
+NOAH:
+
+“He mentioned people from work sometimes.”
+
+ELI:
+
+“He didn't always explain who he was talking about.”
+
+A. “Could it have been work-related?”
+
+RESPONSE A — ELI:
+
+“Possibly.” / “But that's a broad guess.”
+
+B. “Maybe it had nothing to do with work.”
+
+RESPONSE B — ANA:
+
+“That could be true as well.”
+
+C. “Did he seem different before he disappeared?”
+
+RESPONSE C — MAYA:
+
+“He was quieter.” / “But I didn't know why.”
+Decision 12.06
+LUCAS:
+
+“He wasn't exactly telling us everything.”
+
+A. “Maybe he had his reasons.”
+
+RESPONSE A — LUCAS:
+
+“He usually did.”
+
+B. “You sound like you've been thinking about something.”
+
+RESPONSE B — LUCAS:
+
+“Just trying to remember a few things.”
+
+C. “Keeping secrets doesn't mean he did something wrong.”
+
+RESPONSE C — MAYA:
+
+“Thank you.”
+
+LUCAS:
+
+“I never said he did.”
+Decision 12.07
+NOAH:
+
+“I feel like we're going to drive ourselves crazy doing this.”
+
+A. “At least we're trying.”
+
+RESPONSE A — NOAH:
+
+“Yeah.” / “Better than staring at my phone all day.”
+
+B. “We should stick to things we can prove.”
+
+RESPONSE B — ELI:
+
+“Agreed.”
+
+C. “It's okay to take a break.”
+
+RESPONSE C — ANA:
+
+“Probably something we all need to hear.”
+Decision 12.08
+SOPHIE:
+
+“I just don't want anyone treating [PLAYER_NAME] like they've done something wrong.”
+
+A. “Thanks, Sophie.”
+
+RESPONSE A — SOPHIE:
+
+“Of course.”
+
+B. “I understand why everyone has questions.”
+
+RESPONSE B — LUCAS:
+
+“I appreciate that.”
+
+C. “I want the truth as much as all of you.”
+
+RESPONSE C — MAYA:
+
+“I know.”
+Decision 12.09
+LUCAS:
+
+“Actually...”
+
+“Daniel did ask me something a while back.”
+
+A. “What was it?”
+
+RESPONSE A — LUCAS:
+
+“I'm checking something.”
+
+B. “Something related to all this?”
+
+RESPONSE B — LUCAS:
+
+“I don't know yet.”
+
+C. “Take your time.”
+
+RESPONSE C — LUCAS:
+
+“Give me a minute.”
+Decision 12.10
+NOAH:
+
+“Right. Before we all start imagining the worst again.”
+
+“Anyone planning to eat today?”
+
+A. “That depends. Are you cooking?”
+
+RESPONSE A — NOAH:
+
+“Absolutely not.” / “I've already demonstrated my abilities.”
+
+B. “Maybe we should give Lucas a minute.”
+
+RESPONSE B — MAYA:
+
+“Yeah. Let's not pressure him.”
+
+C. “I'll catch up with you guys later.”
+
+RESPONSE C — ANA:
+
+“Talk later.” / “Take care.”
+Ending Event
+After a natural pause, Lucas sends a private notification.
+
+LUCAS:
+
+“Hey.”
+
+“You got a minute?”
+
+“There might be something you should see.”
+
+Unlock Scene 13.
+
+END SCENE 12.
+
+SCENE 13 — WHAT LUCAS KEPT
+Scene Information
+Characters: Lucas Grey, Player.
+
+Recovery: 20%.
+
+Gameplay: Statement Verification.
+Opening
+LUCAS:
+
+“I've been looking through my old messages.”
+
+“Found something I completely forgot about.”
+Decision 13.01
+A. “Something from Daniel?”
+
+RESPONSE A:
+
+“Yeah.” / “From before he disappeared.”
+
+B. “What did you find?”
+
+RESPONSE B:
+
+“It's easier if I show you.”
+
+C. “Is everything okay?”
+
+RESPONSE C:
+
+“I think so.” / “I'm just not sure what to make of this.”
+
+COMMON:
+
+“Here.”
+Attachment
+Filename: Lucas_Daniel_Backup_Conversation.
+
+Create a realistic screenshot matching the existing chat design.
+
+DANIEL:
+
+“If I send you something, can you keep it for me?”
+
+LUCAS:
+
+“Depends. What is it?”
+
+DANIEL:
+
+“Just a backup.”
+
+LUCAS:
+
+“A backup of what?”
+
+DANIEL:
+
+“Something I don't want to lose.”
+
+“I'll explain later.”
+
+LUCAS:
+
+“Alright.”
+
+Use canonical relative chronology.
+
+Do not fabricate a date that conflicts with the established timeline.
+
+The player opens the screenshot naturally.
+Decision 13.02
+A. “Did he actually send you the backup?”
+
+RESPONSE A:
+
+“Not that I could find.” / “I've checked the attachments.”
+
+B. “What was he trying to protect?”
+
+RESPONSE B:
+
+“I wish I knew.”
+
+C. “That doesn't sound like a normal favour.”
+
+RESPONSE C:
+
+“It didn't seem strange at the time.” / “It does now.”
+Decision 13.03
+A. “Why didn't you tell us earlier?”
+
+RESPONSE A:
+
+“Because I'd forgotten about it.” / “There wasn't much to remember.”
+
+B. “Did anything else happen after this?”
+
+RESPONSE B:
+
+“He changed the subject later.” / “We never really came back to it.”
+
+C. “Thanks for looking through your messages.”
+
+RESPONSE C:
+
+“Figured it was worth checking.”
+Decision 13.04
+LUCAS:
+
+“Daniel sometimes asked me for random favours.”
+
+“I didn't exactly question every one of them.”
+
+A. “That's normal between friends.”
+
+RESPONSE A:
+
+“Exactly.” / “You don't expect every conversation to mean something.”
+
+B. “Did he ever ask you to hide anything?”
+
+RESPONSE B:
+
+“Not that I remember.” / “Nothing like that.”
+
+C. “Maybe he was planning something.”
+
+RESPONSE C:
+
+“Maybe.” / “But I don't know what.”
+Decision 13.05
+LUCAS:
+
+“Look.”
+
+“I know I haven't exactly been welcoming.”
+
+A. “You were worried about Daniel.”
+
+RESPONSE A:
+
+“Yeah.” / “Still am.”
+
+B. “You didn't give me much of a chance.”
+
+RESPONSE B:
+
+“Fair.” / “I probably could've handled that better.”
+
+C. “Let's just focus on finding him.”
+
+RESPONSE C:
+
+“Works for me.”
+Decision 13.06
+LUCAS:
+
+“It's strange having someone new show up in the middle of all this.”
+
+A. “It's strange being that person.”
+
+RESPONSE A:
+
+“Yeah.” / “I hadn't really thought about it from your side.”
+
+B. “I didn't ask to be involved.”
+
+RESPONSE B:
+
+“I know.” / “That's becoming pretty clear.”
+
+C. “You don't have to trust me immediately.”
+
+RESPONSE C:
+
+“Good.” / “At least we're being honest.”
+Decision 13.07
+LUCAS:
+
+“If there really was another copy of something...”
+
+“Maybe he gave it to someone else.”
+
+A. “That's worth looking into.”
+
+RESPONSE A:
+
+“That's what I thought.”
+
+B. “We don't know if it was ever sent.”
+
+RESPONSE B:
+
+“True.” / “Could've just been a plan.”
+
+C. “Could he have kept it himself?”
+
+RESPONSE C:
+
+“Wouldn't surprise me.” / “Daniel liked having backups.”
+Decision 13.08
+A. “Should we tell Maya?”
+
+RESPONSE A:
+
+“Eventually.” / “I just don't want to give her false hope.”
+
+B. “Can I keep this screenshot?”
+
+RESPONSE B:
+
+“Sure.” / “That's why I sent it.”
+
+C. “Are you going to tell the others?”
+
+RESPONSE C:
+
+“Maybe.” / “Let me think about it.”
+
+Do not automatically share private screenshots to the group.
+Decision 13.09
+LUCAS:
+
+“He told me he'd explain later.”
+
+“It's funny how much you take that for granted.”
+
+A. “You thought there would be a later.”
+
+RESPONSE A:
+
+“Yeah.” / “Exactly.”
+
+B. “You'll get the chance to ask him again.”
+
+RESPONSE B:
+
+“I hope you're right.”
+
+C. “You couldn't have predicted what happened.”
+
+RESPONSE C:
+
+“I know.” / “Doesn't stop me thinking about it.”
+Decision 13.10
+LUCAS:
+
+“Anyway.”
+
+“Let me know if that screenshot helps.”
+
+A. “It might be more important than you think.”
+
+RESPONSE A:
+
+“Then I'm glad I found it.”
+
+B. “I'll see what I can do.”
+
+RESPONSE B:
+
+“Thanks.”
+
+C. “I'll keep you updated.”
+
+RESPONSE C:
+
+“Appreciate it.” / “Really.”
+Gameplay and Evidence
+Add Daniel's Backup Request to the Investigation Board after attachment discovery.
+
+Confirmed:
+
+Daniel discussed preserving a backup.
+
+Unconfirmed:
+- Whether the backup was created.
+- Whether it was sent.
+- Its contents.
+- Its recipient.
+Do not require Mark as Read.
+
+Do not identify Lucas as the backup holder.
+
+Schedule Unknown Sender's next message.
+
+END SCENE 13.
+
+SCENE 14 — THE OTHER COPY
+Scene Information
+Characters: Unknown Sender, Player.
+
+Recovery: 20%.
+
+Gameplay: Document Comparison.
+Opening
+UNKNOWN:
+
+“Are you there?”
+
+“I found something.”
+
+“It concerns the contact export Sophie sent.”
+Decision 14.01
+A. “What about it?”
+
+RESPONSE A:
+
+“There may be another version.”
+
+B. “Did you find something about my number?”
+
+RESPONSE B:
+
+“Possibly.” / “I need to check it against something first.”
+
+C. “Where did you find it?”
+
+RESPONSE C:
+
+“In the recovered data.” / “Part of an older reference survived.”
+
+COMMON:
+
+“Look at this.”
+Attachment
+DANIEL_CONTACTS_BACKUP.arc
+
+Use existing fictional attachment conventions.
+
+The file preview must be corrupted, mosaic or blurred.
+
+The player manually selects Transfer to TRACE.
+
+Do not transfer automatically.
+Decision 14.02
+A. “Another copy of Daniel's contacts?”
+
+RESPONSE A:
+
+“Part of one.” / “It's incomplete.”
+
+B. “How do you know it's the same document?”
+
+RESPONSE B:
+
+“Some of the surviving references match.” / “That's what we need to compare.”
+
+C. “Can this file be trusted?”
+
+RESPONSE C:
+
+“Not completely.” / “Treat it as another source, not an answer.”
+Decision 14.03
+A. “What should I look for?”
+
+RESPONSE A:
+
+“Start with the entries surrounding your number.”
+
+B. “Can TRACE compare them?”
+
+RESPONSE B:
+
+“It should be able to align the surviving records.”
+
+C. “Why can't you just tell me what you found?”
+
+RESPONSE C:
+
+“Because I don't want you relying only on my interpretation.” / “You should see it yourself.”
+Gameplay Event — Document Comparison
+Player opens TRACE manually.
+
+Create a side-by-side comparison interface with:
+- Sophie's Contact Export.
+- Earlier recovered copy.
+- Matching record alignment.
+- Highlightable differences.
+- Zoom or mobile-friendly stacked comparison.
+- Damaged data indicators.
+Example:
+
+COPY A — SOPHIE'S EXPORT
+
+CONTACT 006
+
+CONTACT 007 — ★ PLAYER_NUMBER
+
+CONTACT 008
+
+REVISION: LATER
+
+COPY B — EARLIER FRAGMENT
+
+CONTACT 006
+
+NO MATCHING PLAYER ENTRY
+
+CONTACT 008
+
+REVISION: EARLIER
+
+The actual entry identifiers must be adapted to the canonical record.
+
+Do not claim an entry is absent solely because an unreadable region exists.
+
+The recovered comparison region must be sufficiently readable to support the discrepancy.
+
+The player identifies:
+1. Matching surrounding entries.
+2. Difference involving the player's number.
+3. Earlier and later revision states.
+Provide contextual hints without a mandatory questionnaire.
+Decision 14.04
+After comparison, the player returns to Unknown Sender.
+
+A. “My number isn't in the earlier copy.”
+
+RESPONSE A:
+
+“That's what I noticed.”
+
+B. “There are differences between them.”
+
+RESPONSE B:
+
+“Especially around your entry.”
+
+C. “The files aren't identical.”
+
+RESPONSE C:
+
+“No.” / “And that's important.”
+Decision 14.05
+A. “Someone added my number.”
+
+RESPONSE A:
+
+“That's one possibility.” / “We still need the record history.”
+
+B. “Maybe the other copy is incomplete.”
+
+RESPONSE B:
+
+“It is.” / “But the surrounding entries give us a useful comparison.”
+
+C. “Could one of the copies be wrong?”
+
+RESPONSE C:
+
+“Absolutely.” / “That's why the source matters.”
+Decision 14.06
+UNKNOWN:
+
+“The number isn't the only thing worth paying attention to.”
+
+A. “You mean the star?”
+
+RESPONSE A:
+
+“Yes.” / “It draws attention to that specific entry.”
+
+B. “The revision difference?”
+
+RESPONSE B:
+
+“That too.” / “We need to know what happened between versions.”
+
+C. “What's bothering you about it?”
+
+RESPONSE C:
+
+“The way the entry stands out.”
+Decision 14.07
+A. “Do you think Daniel added it?”
+
+RESPONSE A:
+
+“I can't establish that.”
+
+B. “Could someone else have changed his contacts?”
+
+RESPONSE B:
+
+“Possibly.” / “But we don't have attribution.”
+
+C. “What if the document was changed, not the actual contacts?”
+
+RESPONSE C:
+
+“Good point.” / “Those aren't necessarily the same thing.”
+
+Mandatory distinction:
+
+Modification of the Contact Export does not automatically prove modification of Daniel's live phone contacts.
+Decision 14.08
+A. “Why did you wait until now to show me?”
+
+RESPONSE A:
+
+“I didn't have enough to compare earlier.”
+
+B. “What else have you recovered?”
+
+RESPONSE B:
+
+“Fragments.” / “Nothing I can confidently interpret yet.”
+
+C. “Are you hiding something from me?”
+
+RESPONSE C:
+
+“I know you're relying on information I provide.” / “That's why I want you to verify what you can.”
+Decision 14.09
+UNKNOWN:
+
+“The earlier copy has some surviving reference information.”
+
+“It might help TRACE recover more.”
+
+A. “Then let's try it.”
+
+RESPONSE A:
+
+“That's what I was hoping you'd say.”
+
+B. “What exactly would it recover?”
+
+RESPONSE B:
+
+“Possibly messages or record history.” / “I can't guarantee which.”
+
+C. “I don't want to lose what we already have.”
+
+RESPONSE C:
+
+“The existing recovery should remain intact.” / “We can work from a separate reconstruction state.”
+Decision 14.10
+A. “Let me know when it's ready.”
+
+RESPONSE A:
+
+“I will.”
+
+B. “I'll take another look at both copies.”
+
+RESPONSE B:
+
+“Good.” / “Keep them available.”
+
+C. “I still have more questions than answers.”
+
+RESPONSE C:
+
+“So do I.” / “But at least they're becoming better questions.”
+Scene Ending
+Add:
+- Earlier Contact Export Fragment.
+- Starred Entry Discrepancy.
+Do not increase recovery before Scene 15.
+
+Prepare the next reconstruction event.
+
+END SCENE 14.
+
+SCENE 15 — THE ADDED ENTRY
+Scene Information
+Characters: Unknown Sender, Player.
+
+Recovery: 20% to 30%.
+
+Gameplay: Fragment Reconstruction.
+Opening
+UNKNOWN:
+
+“I think the additional reference is usable.”
+
+“TRACE should be able to reconstruct a little more data.”
+Decision 15.01
+A. “How much more?”
+
+RESPONSE A:
+
+“Difficult to estimate.” / “We won't know until it runs.”
+
+B. “Is this going to take us past twenty percent?”
+
+RESPONSE B:
+
+“Hopefully.”
+
+C. “I'm ready.”
+
+RESPONSE C:
+
+“Alright.” / “Open TRACE when you're ready.”
+Gameplay Event
+The player opens TRACE manually.
+
+Display:
+
+ADDITIONAL REFERENCE DETECTED
+
+RECONSTRUCTION AVAILABLE
+
+Start reconstruction through intentional player interaction.
+
+Recovery begins at 20%.
+
+Create a simple fragment-matching activity.
+
+Allow players to match readable overlapping fragments to reconstruct:
+- Message content.
+- Note fragments.
+- Record identifiers.
+Do not require programming knowledge.
+
+Do not use match-three gameplay.
+
+Provide hints after unsuccessful attempts.
+
+The activity represents interaction with available reconstructed fragments, not literal recovery accuracy determined by a puzzle score.
+
+Recovery progresses to 30%.
+
+Stop at exactly 30%.
+
+Display:
+
+PARTIAL RECOVERY
+
+ADDITIONAL DATA REQUIRED
+Recovered Messages
+DANIEL:
+
+“That's not the version I checked.”
+
+UNKNOWN PARTICIPANT:
+
+[DATA UNAVAILABLE]
+
+DANIEL:
+
+“Then someone needs to explain what changed.”
+Recovered Notes
+“The newest copy isn't necessarily the correct one.”
+
+“Check what was there before it changed.”
+
+Use existing canonical wording if the repository already contains this evidence.
+Activity Logs
+VERIFICATION EVENT — RECOVERED
+
+RECORD MODIFICATION — PARTIAL
+
+AFFECTED ENTRY — UNRESOLVED
+
+OPERATOR — DATA LOST
+Audio
+AUDIO FRAGMENT DETECTED
+
+INSUFFICIENT DATA FOR PLAYBACK
+Decision 15.02
+UNKNOWN:
+
+“Anything useful?”
+
+A. “Daniel was questioning a different version.”
+
+RESPONSE A:
+
+“Then he noticed some kind of discrepancy.”
+
+B. “There are new activity records.”
+
+RESPONSE B:
+
+“Good.” / “Those may tell us when something changed.”
+
+C. “There's an audio file, but it won't open.”
+
+RESPONSE C:
+
+“I'll keep that in mind.” / “We may need more data first.”
+Decision 15.03
+A. “Daniel knew something was wrong.”
+
+RESPONSE A:
+
+“He questioned a record.” / “That's the strongest conclusion we can make right now.”
+
+B. “Could this be an ordinary work issue?”
+
+RESPONSE B:
+
+“It could.” / “We need to establish whether it connects to the export.”
+
+C. “Who was he talking to?”
+
+RESPONSE C:
+
+“The participant information hasn't survived.”
+Decision 15.04
+UNKNOWN:
+
+“The note is interesting.”
+
+“Especially what he said about the newest copy.”
+
+A. “He didn't trust the latest version.”
+
+RESPONSE A:
+
+“That seems to be what he was concerned about.”
+
+B. “Maybe he had seen an earlier one.”
+
+RESPONSE B:
+
+“Possibly.” / “Which would explain why he noticed a difference.”
+
+C. “We don't know which document he meant.”
+
+RESPONSE C:
+
+“Correct.” / “Don't assume the reference without evidence.”
+Decision 15.05
+A. “What happened after verification?”
+
+RESPONSE A:
+
+“The activity log shows a modification event.” / “Its full details are still damaged.”
+
+B. “Who made the change?”
+
+RESPONSE B:
+
+“No recoverable identity yet.”
+
+C. “Can we recover the missing details?”
+
+RESPONSE C:
+
+“Possibly.” / “Some of the identifiers may already be available elsewhere.”
+Decision 15.06
+UNKNOWN:
+
+“I wouldn't try to interpret all of this at once.”
+
+A. “You're telling me to take a break?”
+
+RESPONSE A:
+
+“Believe it or not.” / “Staring at corrupted records doesn't always help.”
+
+B. “We finally have something useful.”
+
+RESPONSE B:
+
+“We do.” / “It'll still be there when you come back.”
+
+C. “I need to understand what happened.”
+
+RESPONSE C:
+
+“So do I.” / “But we need to do it properly.”
+Decision 15.07
+A. “Have you dealt with this kind of thing before?”
+
+RESPONSE A:
+
+“Damaged records?” / “Yes.”
+
+B. “You seem to know a lot about TRACE.”
+
+RESPONSE B:
+
+“I know how to work with what it recovers.”
+
+C. “Why are you doing all this?”
+
+RESPONSE C:
+
+“Because Daniel's disappearance deserves an explanation.”
+
+Do not reveal Unknown Sender's identity.
+Decision 15.08
+A. “I'm going to ask someone else about the records.”
+
+RESPONSE A:
+
+“That's reasonable.” / “Just be careful about what you share.”
+
+B. “I'd rather keep this between us for now.”
+
+RESPONSE B:
+
+“That's your choice.”
+
+C. “I want another opinion.”
+
+RESPONSE C:
+
+“Good.” / “Evidence should survive more than one person's interpretation.”
+Decision 15.09
+UNKNOWN:
+
+“I'll see whether the audio reference can be reconstructed further.”
+
+A. “Do you think we'll hear Daniel?”
+
+RESPONSE A:
+
+“I don't know.” / “There's no reliable speaker information.”
+
+B. “What if it's something important?”
+
+RESPONSE B:
+
+“Then we'll deal with it when it's available.”
+
+C. “Don't make assumptions about the voices.”
+
+RESPONSE C:
+
+“I wasn't planning to.”
+Decision 15.10
+A. “Message me when you find something.”
+
+RESPONSE A:
+
+“I will.”
+
+B. “Try not to disappear on me.”
+
+RESPONSE B:
+
+“I'll be around.”
+
+C. “I still want to know why my number was there.”
+
+RESPONSE C:
+
+“I haven't forgotten.”
+
+COMMON:
+
+“We'll come back to that.”
+Scene Completion
+Persist recovery at 30%.
+
+Unlock recovered Messages, Notes and partial Activity Logs.
+
+Preserve Audio as unavailable.
+
+Enable natural social notifications.
+
+END SCENE 15.
+
+SCENE 16 — BEYOND THE INVESTIGATION
+Scene Information
+Characters: Ana Pierce, Noah Reed, Maya Chen, Player.
+
+Recovery: 30%.
+
+Purpose:
+
+Humanise the characters.
+
+This scene contains three independent conversations.
+
+The player may complete them in any order.
+
+Ana: 3 decisions.
+
+Noah: 3 decisions.
+
+Maya: 4 decisions.
+
+Do not force the player to complete them through an artificial task checklist.
+
+Use normal unread messages.
+
+Conversation A — ANA PIERCE
+ANA:
+
+“Random question.”
+
+“Do you ever go through old photos and completely forget why you took them?”
+
+“I found one earlier.”
+
+ATTACHMENT: A canonical old photo or location memory involving Daniel.
+Decision 16.01
+A. “All the time.”
+
+RESPONSE A:
+
+“Right?” / “Half my camera roll makes absolutely no sense.”
+
+B. “Depends what the photo is.”
+
+RESPONSE B:
+
+“Fair.” / “This one's actually quite nice.”
+
+C. “What did you find?”
+
+RESPONSE C:
+
+“Something from a while ago.”
+
+COMMON:
+
+“Daniel was in such a good mood that day.”
+Decision 16.02
+A. “What was he like back then?”
+
+RESPONSE A:
+
+“More relaxed.” / “He used to laugh at everything Noah said.”
+
+B. “You miss him.”
+
+RESPONSE B:
+
+“Yeah.” / “More than I've been saying.”
+
+C. “Was that before he became quiet?”
+
+RESPONSE C:
+
+“Long before.” / “The change was gradual.”
+Decision 16.03
+ANA:
+
+“I think everyone's so focused on finding him that we forget to talk about him sometimes.”
+
+A. “Tell me more about him sometime.”
+
+RESPONSE A:
+
+“I'd like that.”
+
+B. “Remembering the good things matters.”
+
+RESPONSE B:
+
+“Yeah.” / “It really does.”
+
+C. “I hope we get to make more memories with him.”
+
+RESPONSE C:
+
+“Me too.”
+
+COMMON:
+
+“Thanks for listening.”
+
+Complete Ana's conversation.
+
+Conversation B — NOAH REED
+NOAH:
+
+“Very important question.”
+
+ATTACHMENT: A takeaway, coffee or food photograph consistent with Noah's existing character assets.
+
+“Is this an acceptable dinner or have I officially given up?”
+Decision 16.04
+A. “That's a perfectly acceptable dinner.”
+
+RESPONSE A:
+
+“Thank you.” / “Finally, some validation.”
+
+B. “You've officially given up.”
+
+RESPONSE B:
+
+“Devastating.” / “Completely fair, but devastating.”
+
+C. “Depends. Are you sharing?”
+
+RESPONSE C:
+
+“Absolutely not.” / “Okay, maybe.”
+Decision 16.05
+NOAH:
+
+“Daniel would've had something to say about this.”
+
+“He always did.”
+
+A. “Was he a good cook?”
+
+RESPONSE A:
+
+“Better than me.” / “Which isn't exactly a difficult achievement.”
+
+B. “Sounds like you miss being teased.”
+
+RESPONSE B:
+
+“Never thought I would.” / “But yeah.”
+
+C. “What would he have said?”
+
+RESPONSE C:
+
+“Probably that I should learn to cook.” / “Again.”
+Decision 16.06
+NOAH:
+
+“It's weird.”
+
+“You get used to someone always being there.”
+
+“And then the group just feels different.”
+
+A. “You don't always have to be the funny one.”
+
+RESPONSE A:
+
+“Yeah.” / “I'm working on that.”
+
+B. “Everyone's trying to keep going.”
+
+RESPONSE B:
+
+“I know.” / “I guess we all do it differently.”
+
+C. “I'm glad you're still making everyone laugh.”
+
+RESPONSE C:
+
+“Thanks.” / “Someone has to give Lucas something to complain about.”
+
+COMMON:
+
+“Anyway.”
+
+“Thanks for the chat.”
+
+Complete Noah's conversation.
+
+Conversation C — MAYA CHEN
+MAYA:
+
+“Hey.”
+
+“Sorry I haven't messaged you properly today.”
+
+“Everything's been a bit much.”
+Decision 16.07
+A. “You don't need to apologise.”
+
+RESPONSE A:
+
+“I know.” / “Just feels like I've been neglecting everyone.”
+
+B. “How are you holding up?”
+
+RESPONSE B:
+
+“Some moments are better than others.”
+
+C. “Have you heard anything new?”
+
+RESPONSE C:
+
+“Nothing yet.” / “I keep checking.”
+Decision 16.08
+MAYA:
+
+“I still catch myself wanting to send Daniel things.”
+
+“Something funny happens and I reach for my phone.”
+
+A. “It's hard to break a habit like that.”
+
+RESPONSE A:
+
+“Especially when you don't want to break it.”
+
+B. “You can still talk about him.”
+
+RESPONSE B:
+
+“Thanks.” / “Sometimes I think people are afraid to bring him up.”
+
+C. “I hope you'll hear from him soon.”
+
+RESPONSE C:
+
+“I keep hoping.”
+Decision 16.09
+MAYA:
+
+“Can I ask how you're doing?”
+
+“You've been dealing with all of this too.”
+
+A. “I'm managing.”
+
+RESPONSE A:
+
+“Okay.” / “Just remember you don't have to handle everything alone.”
+
+B. “It's getting a little overwhelming.”
+
+RESPONSE B:
+
+“I understand.” / “Please tell us if you need some space.”
+
+C. “I just want to understand what's happening.”
+
+RESPONSE C:
+
+“Me too.”
+Decision 16.10
+MAYA:
+
+“If you're still trying to make sense of Daniel's records, you could ask Eli.”
+
+“She knew more about the technical side of his work than I ever did.”
+
+A. “I'll talk to her.”
+
+RESPONSE A:
+
+“Good.” / “She might be able to help.”
+
+B. “Do you trust her opinion?”
+
+RESPONSE B:
+
+“On something like that?” / “Yes. She's good at what she does.”
+
+C. “I might look through the records again first.”
+
+RESPONSE C:
+
+“That's fine.” / “No need to rush.”
+
+COMMON:
+
+“And thanks.”
+
+“For being here.”
+Scene Completion
+All three conversations must be accessible.
+
+Relationship adjustments persist independently.
+
+No mandatory major evidence needs to be invented for the social conversations.
+
+When progression requirements are satisfied, unlock a natural opportunity to contact Eli.
+
+END SCENE 16.
+
+SCENE 17 — SOMEONE CHANGED IT
+Scene Information
+Characters: Eli Ward, Player.
+
+Recovery: 30%.
+
+Gameplay: Record History Investigation.
+Opening
+ELI:
+
+“Hey.”
+
+“Maya mentioned you might have something you wanted to ask me.”
+
+“She didn't go into detail.”
+
+Do not let Maya disclose private evidence automatically.
+Decision 17.01
+A. “I could use your help with some records.”
+
+RESPONSE A:
+
+“Sure.” / “What sort of records?”
+
+B. “How much do you know about document revisions?”
+
+RESPONSE B:
+
+“More than I ever wanted to.” / “Occupational hazard.”
+
+C. “I need another opinion.”
+
+RESPONSE C:
+
+“Okay.” / “I'll tell you what I can.”
+Decision 17.02
+A. “I found two versions of a contact export.”
+
+RESPONSE A:
+
+“Two versions of the same source?”
+
+B. “There's a record that seems to have changed.”
+
+RESPONSE B:
+
+“Changed how?”
+
+C. “I'd rather not share the entire document.”
+
+RESPONSE C:
+
+“That's fine.” / “You can show me the relevant part if you're comfortable.”
+
+Allow full sharing, redacted sharing or general guidance.
+
+Do not force the player to disclose the full document.
+
+If no specific evidence is shared, Eli provides general verification guidance only.
+Decision 17.03
+ELI:
+
+“An export is a copy of something at a particular point.”
+
+“Two exports can differ for perfectly ordinary reasons.”
+
+A. “Even if the change happened after verification?”
+
+RESPONSE A:
+
+“That depends on what was verified.” / “We'd need the sequence.”
+
+B. “So a different copy isn't automatically suspicious?”
+
+RESPONSE B:
+
+“Exactly.”
+
+C. “How can we tell what changed?”
+
+RESPONSE C:
+
+“Look for a surviving modification event and a matching entry identifier.”
+Decision 17.04
+A. “Can a record be changed without changing the original contacts?”
+
+RESPONSE A:
+
+“Yes.” / “A generated document and its source are different things.”
+
+B. “Would a revision always leave a trace?”
+
+RESPONSE B:
+
+“Not always.” / “It depends on what the system recorded.”
+
+C. “Could damaged recovery create a false difference?”
+
+RESPONSE C:
+
+“Possibly.” / “That's why matching independent fragments matters.”
+Gameplay Event — Record History
+The player opens TRACE.
+
+Show recoverable event cards:
+
+EVENT A:
+
+VERIFICATION COMPLETE
+
+EVENT B:
+
+ENTRY MODIFICATION
+
+EVENT C:
+
+UPDATED EXPORT CREATED
+
+The player identifies the correct sequence using visible timestamps or canonical relative-order metadata.
+
+Use recoverable entry identifiers to associate the modification with the player's starred entry.
+
+Do not arbitrarily assign the modification to the player's entry without evidence.
+
+Provide accessible guidance.
+
+Upon completion display:
+
+RECORD HISTORY RECONSTRUCTED
+
+POST-VERIFICATION MODIFICATION DETECTED
+
+AFFECTED ENTRY: STARRED CONTACT
+
+OPERATOR: UNAVAILABLE
+
+REASON: UNKNOWN
+
+If the current canonical story includes reference 7-14, retain it as unresolved.
+
+Do not resurrect legacy references that have been removed.
+Decision 17.05
+If the player shares the result, Eli comments on the actual result.
+
+A. “The change happened after verification.”
+
+RESPONSE A:
+
+“Then the sequence is important.” / “The revised record wasn't identical to the verified state.”
+
+B. “I managed to connect the modification to my entry.”
+
+RESPONSE B:
+
+“That's useful.” / “At least now you're working with a specific record.”
+
+C. “The responsible identity is missing.”
+
+RESPONSE C:
+
+“Then we can't attribute the change.”
+
+If the result is withheld, use equivalent general guidance without revealing Eli's knowledge of the specific record.
+Decision 17.06
+A. “Does that mean someone deliberately changed it?”
+
+RESPONSE A:
+
+“It establishes a modification.” / “Intent is a separate question.”
+
+B. “Could Daniel have made the change himself?”
+
+RESPONSE B:
+
+“It's possible.” / “Nothing you've described establishes who did it.”
+
+C. “Could it have been an ordinary correction?”
+
+RESPONSE C:
+
+“Yes.” / “You would need more context to rule that out.”
+Decision 17.07
+A. “Why would someone mark an entry with a star?”
+
+RESPONSE A:
+
+“To draw attention to it, usually.” / “But the purpose depends on the context.”
+
+B. “Could the star have been added separately?”
+
+RESPONSE B:
+
+“Possibly.” / “Don't assume both changes came from the same action unless the log supports it.”
+
+C. “Would the modification have changed the star too?”
+
+RESPONSE C:
+
+“That depends on which fields were changed.”
+Decision 17.08
+ELI:
+
+“Sorry if I'm giving you more questions than answers.”
+
+A. “At least you're not guessing.”
+
+RESPONSE A:
+
+“I try not to.” / “Although everyone else seems to enjoy doing it.”
+
+B. “You're pretty good at explaining this.”
+
+RESPONSE B:
+
+“Finally.” / “Someone appreciates my extremely boring expertise.”
+
+C. “I was hoping for something more definite.”
+
+RESPONSE C:
+
+“I understand.” / “I just don't want to tell you something that isn't supported.”
+Decision 17.09
+A. “Did Daniel ever mention problems with records?”
+
+RESPONSE A:
+
+“He dealt with records regularly.” / “I don't know whether any particular issue connects to this.”
+
+B. “Did Daniel seem worried about his work?”
+
+RESPONSE B:
+
+“He had stressful days.” / “I wouldn't want to turn that into something it wasn't.”
+
+C. “Would you have noticed if something was wrong?”
+
+RESPONSE C:
+
+“Not necessarily.” / “Working with someone doesn't mean knowing everything about them.”
+
+Preserve protected backstory.
+Decision 17.10
+ELI:
+
+“Whatever you do next, keep the copies separate.”
+
+“Don't replace one with the other.”
+
+A. “I'll keep everything.”
+
+RESPONSE A:
+
+“Good.”
+
+B. “Thanks for helping.”
+
+RESPONSE B:
+
+“Anytime.” / “Well, within reasonable waking hours.”
+
+C. “I'll let you know if I find something else.”
+
+RESPONSE C:
+
+“Please do.” / “I'm curious where this leads.”
+Scene Completion
+Add Post-Verification Record Modification evidence.
+
+Maintain distinction between:
+- Modification confirmed.
+- Operator unknown.
+- Motive unknown.
+- Original record authenticity unresolved.
+Maya subsequently introduces Nora through a natural notification.
+
+END SCENE 17.
+
+SCENE 18 — AN OUTSIDE PERSPECTIVE
+Scene Information
+Characters: Maya Chen, Nora Vance, Player.
+
+Recovery: 30%.
+
+Purpose:
+
+Independent assessment and evidence discipline.
+Opening
+MAYA:
+
+“There's someone I think you should speak to.”
+
+“Daniel knew her.”
+
+“Her name's Nora.”
+
+“She sometimes helped him check things independently.”
+Decision 18.01
+A. “What kind of things?”
+
+RESPONSE A — MAYA:
+
+“Information he wanted another opinion on.” / “He never explained all of it to me.”
+
+B. “Do you think she knows something about Daniel?”
+
+RESPONSE B — MAYA:
+
+“I don't know.” / “But she might be able to help.”
+
+C. “Can she be trusted?”
+
+RESPONSE C — MAYA:
+
+“Daniel seemed to trust her.” / “You'll have to make up your own mind.”
+Introduction Event
+Maya asks whether she can introduce the player to Nora.
+
+Proceed through the existing consent and contact introduction convention.
+
+If the player declines direct contact, preserve a later route through Maya's voluntary introduction or a player-initiated conversation.
+
+Do not silently share private evidence.
+
+NORA:
+
+“Hello.”
+
+“Maya mentioned you were helping look into Daniel's disappearance.”
+
+“I'm Nora Vance.”
+Decision 18.02
+A. “Nice to meet you.”
+
+RESPONSE A:
+
+“Likewise.” / “Although I wish the circumstances were different.”
+
+B. “Maya said you knew Daniel.”
+
+RESPONSE B:
+
+“Yes.” / “He occasionally asked for an independent assessment.”
+
+C. “What exactly do you do?”
+
+RESPONSE C:
+
+“Investigative reporting.” / “Usually a lot less exciting than people imagine.”
+Decision 18.03
+NORA:
+
+“Before we talk about conclusions, tell me what you actually have.”
+
+A. “Two different copies of a document.”
+
+RESPONSE A:
+
+“Okay.” / “Where did each copy come from?”
+
+B. “Evidence that a record was modified.”
+
+RESPONSE B:
+
+“Is the modification visible in the record history?”
+
+C. “I'd prefer to explain without sending the files.”
+
+RESPONSE C:
+
+“That's reasonable.” / “We can discuss the limits of what you know.”
+Evidence Sharing Event
+Allow voluntary sharing of discovered evidence.
+
+Do not display writer-only information.
+
+Track each item shared with Nora separately.
+
+If evidence is withheld, Nora speaks conditionally.
+Decision 18.04
+A. “One copy came from Sophie.”
+
+RESPONSE A:
+
+“Then Sophie is the source of your copy.” / “That doesn't establish who originally produced it.”
+
+B. “The other was reconstructed.”
+
+RESPONSE B:
+
+“Then its recovery limitations matter.”
+
+C. “I'm still unsure about both sources.”
+
+RESPONSE C:
+
+“That's an important thing to acknowledge.”
+Decision 18.05
+NORA:
+
+“Let's say one version contains an entry the other doesn't.”
+
+A. “That means one of them was changed.”
+
+RESPONSE A:
+
+“It establishes a difference.” / “The record history may establish a modification.”
+
+B. “Maybe neither copy is original.”
+
+RESPONSE B:
+
+“Exactly.” / “That's something worth considering.”
+
+C. “How do we establish which is trustworthy?”
+
+RESPONSE C:
+
+“Look for independent provenance.” / “Not just another person's opinion.”
+Decision 18.06
+A. “Do you think someone was trying to hide something?”
+
+RESPONSE A:
+
+“Possibly.” / “But I wouldn't publish that as a conclusion.”
+
+B. “Could both copies be genuine?”
+
+RESPONSE B:
+
+“Yes.” / “They could represent different versions.”
+
+C. “What if Daniel noticed the same difference?”
+
+RESPONSE C:
+
+“Then a direct connection between his concern and this record would matter.”
+Decision 18.07
+NORA:
+
+“People often confuse having more information with knowing more.”
+
+A. “That sounds familiar.”
+
+RESPONSE A:
+
+“It happens to everyone.”
+
+B. “You're saying we're jumping to conclusions.”
+
+RESPONSE B:
+
+“I'm saying you have reasons to investigate.” / “Not necessarily reasons to accuse.”
+
+C. “What would you do next?”
+
+RESPONSE C:
+
+“Preserve the documents.” / “Find out what can be independently verified.”
+Decision 18.08
+A. “Did Daniel ever talk about being in danger?”
+
+RESPONSE A:
+
+“He never gave me enough to make that claim.”
+
+B. “Was Daniel worried about false records?”
+
+RESPONSE B:
+
+“He valued having information checked independently.” / “I wouldn't speculate beyond that.”
+
+C. “Was he working on something important?”
+
+RESPONSE C:
+
+“He had matters he considered worth checking.” / “I won't invent details I don't have.”
+Decision 18.09
+NORA:
+
+“Something else.”
+
+“Finding an earlier version doesn't necessarily mean you've found the original.”
+
+A. “There could be another version?”
+
+RESPONSE A:
+
+“Of course.”
+
+B. “So we're still missing part of the record history.”
+
+RESPONSE B:
+
+“Potentially.” / “That's a more careful conclusion.”
+
+C. “It feels like every answer creates another question.”
+
+RESPONSE C:
+
+“That's often what an investigation looks like.”
+Decision 18.10
+A. “I'll keep looking for the original.”
+
+RESPONSE A:
+
+“Good.” / “But don't discard what you already have.”
+
+B. “Thanks for being honest about it.”
+
+RESPONSE B:
+
+“I'd rather be useful than reassuring.”
+
+C. “Can I contact you again?”
+
+RESPONSE C:
+
+“Yes.” / “If you find something new, let me know.”
+Scene Completion
+Add an independent assessment entry where supported by actual disclosures.
+
+Do not mark either copy authenticated.
+
+Do not automatically add Nora to Same Old Chaos.
+
+Unlock the audio reconstruction event.
+
+END SCENE 18.
+
+SCENE 19 — THE VOICE IN THE STATIC
+Scene Information
+Characters: Unknown Sender, Player.
+
+Recovery: 30% to 40%.
+
+Gameplay: Audio Reconstruction.
+Opening
+UNKNOWN:
+
+“Remember the audio fragment?”
+
+“I think there's enough surviving data to reconstruct part of it.”
+Decision 19.01
+A. “Finally.”
+
+RESPONSE A:
+
+“Don't get too excited yet.” / “Most of it's still damaged.”
+
+B. “How much did you recover?”
+
+RESPONSE B:
+
+“Enough for parts of a conversation.”
+
+C. “Is it Daniel?”
+
+RESPONSE C:
+
+“I can't establish that.”
+Decision 19.02
+A. “Can I listen to it?”
+
+RESPONSE A:
+
+“TRACE should have the reconstruction available.”
+
+B. “Did you recognise any of the voices?”
+
+RESPONSE B:
+
+“No reliable identification.” / “The distortion is too severe.”
+
+C. “Are you sure it's connected to the records?”
+
+RESPONSE C:
+
+“The recovered reference suggests a possible connection.” / “The content may tell us more.”
+Gameplay Event — Audio Reconstruction
+The player opens TRACE manually.
+
+Display:
+
+AUDIO FRAGMENTS AVAILABLE
+
+RECONSTRUCTION IN PROGRESS
+
+Recovery progresses from 30% to 40%.
+
+Stop at exactly 40%.
+
+Provide:
+- Waveform.
+- Play and pause.
+- Seek within available fragments.
+- Playback resume.
+- Corrupted audio regions.
+- Synchronized subtitles.
+- Accessible transcript.
+- Replay.
+- Contextual reconstruction interaction.
+The audio must remain fictional.
+
+Do not request device microphone access or real audio recordings from the player.
+Audio Script
+[STATIC]
+
+UNKNOWN VOICE 01:
+
+“No. Leave the verified copy where it is.”
+
+UNKNOWN VOICE 02:
+
+“What about the other one?”
+
+[CORRUPTED AUDIO]
+
+UNKNOWN VOICE 01:
+
+“Daniel wasn't supposed to see it.”
+
+[STATIC]
+
+[RECORDING INTERRUPTED]
+
+Do not identify the gender or identity of either speaker.
+
+Do not make a known character recognisable through the performance.
+
+If actual audio assets are unavailable, prepare the exact audio asset manifest and implement the transcript-based functionality.
+
+Do not claim the final voice production is complete when recordings are missing.
+Decision 19.03
+UNKNOWN:
+
+“What did you make of it?”
+
+A. “They mentioned Daniel.”
+
+RESPONSE A:
+
+“Yes.” / “That's one of the clearest surviving parts.”
+
+B. “They talked about another copy.”
+
+RESPONSE B:
+
+“Which might be connected to the records.”
+
+C. “I couldn't understand everything.”
+
+RESPONSE C:
+
+“Neither could I.” / “There are substantial gaps.”
+Decision 19.04
+A. “Daniel wasn't supposed to see something.”
+
+RESPONSE A:
+
+“That's what the surviving sentence suggests.”
+
+B. “They could be talking about something unrelated.”
+
+RESPONSE B:
+
+“Correct.” / “We don't have the full context.”
+
+C. “Someone was keeping information from him.”
+
+RESPONSE C:
+
+“Possibly.” / “But we can't establish exactly what.”
+Decision 19.05
+A. “Can you identify either speaker?”
+
+RESPONSE A:
+
+“No.”
+
+B. “Can TRACE recover their identities?”
+
+RESPONSE B:
+
+“Not from the available fragments.”
+
+C. “What if one of them is someone we know?”
+
+RESPONSE C:
+
+“Then we would need reliable evidence before naming anyone.”
+Decision 19.06
+A. “Was this recorded on Daniel's phone?”
+
+RESPONSE A:
+
+“The fragment is associated with his recovered data.” / “Its original recording source isn't established.”
+
+B. “Could someone have sent him the recording?”
+
+RESPONSE B:
+
+“Possibly.” / “The transfer history hasn't survived.”
+
+C. “When was it recorded?”
+
+RESPONSE C:
+
+“The available timestamp isn't reliable enough to establish that.”
+Decision 19.07
+UNKNOWN:
+
+“The line about the verified copy stands out.”
+
+A. “It sounds like the document we found.”
+
+RESPONSE A:
+
+“It might be.” / “We need more than similar wording.”
+
+B. “Maybe Daniel found the wrong version.”
+
+RESPONSE B:
+
+“Or a version someone didn't expect him to find.”
+
+C. “We don't know which copy they meant.”
+
+RESPONSE C:
+
+“Exactly.”
+Decision 19.08
+A. “Should we tell Sophie?”
+
+RESPONSE A:
+
+“That's your decision.” / “Be clear about what's confirmed.”
+
+B. “I want to ask Nora about it.”
+
+RESPONSE B:
+
+“Another assessment could be useful.”
+
+C. “I'd rather keep it private for now.”
+
+RESPONSE C:
+
+“Understood.”
+
+Do not automatically share the recording.
+Decision 19.09
+A. “Can we recover anything else?”
+
+RESPONSE A:
+
+“Not from the fragments currently available.”
+
+B. “We're only at forty percent.”
+
+RESPONSE B:
+
+“I know.” / “There's still a lot we can't access.”
+
+C. “What if the missing part explains everything?”
+
+RESPONSE C:
+
+“It might.” / “Or it could create more questions.”
+Decision 19.10
+A. “We're getting closer.”
+
+RESPONSE A:
+
+“I hope so.”
+
+B. “This is starting to worry me.”
+
+RESPONSE B:
+
+“That's understandable.”
+
+C. “I need to know why my number was added.”
+
+RESPONSE C:
+
+“I've been thinking about that too.”
+
+COMMON:
+
+“There's something I want to check again.”
+
+“I'll message you.”
+Scene Completion
+Persist recovery at 40%.
+
+Add Recovered Audio Recording evidence.
+
+Preserve all unresolved attribution fields.
+
+Unlock Scene 20 through the next natural group event.
+
+END SCENE 19.
+
+SCENE 20 — YOU WERE MEANT TO BE FOUND
+Scene Information
+Characters: Same Old Chaos, Unknown Sender, Player.
+
+Recovery: 40%.
+
+Purpose:
+- Deliver the Chapter 2 climax.
+- Connect the starred entry with the player's involvement.
+- Leave the player personally invested.
+- Preserve future mysteries.
+Part A — Final Group Conversation
+MAYA:
+
+“Anything new?”
+
+LUCAS:
+
+“Feels like we've been going in circles today.”
+
+ANA:
+
+“Not entirely.”
+
+NOAH:
+
+“I'd like to believe we've made some progress.”
+Decision 20.01
+A. “I found something that might be important.”
+
+RESPONSE A — MAYA:
+
+“What is it?”
+
+B. “There are still too many unanswered questions.”
+
+RESPONSE B — LUCAS:
+
+“Unfortunately, yeah.”
+
+C. “We have more information, but nothing conclusive.”
+
+RESPONSE C — ELI:
+
+“Probably the fairest way to describe it.”
+Decision 20.02 — Disclosure
+A. “I'll share what I've found.”
+
+EVENT A:
+
+Allow the player to select discovered documents and audio.
+
+NPCs react only to the selected evidence.
+
+B. “I'll explain some of it.”
+
+EVENT B:
+
+Share a redacted or partial narrative summary selected by the player.
+
+C. “I'd rather verify a few things first.”
+
+EVENT C:
+
+No additional evidence is shared.
+
+MAYA:
+
+“Okay.” / “Let us know when you're ready.”
+
+Preserve isolated NPC knowledge.
+Decision 20.03
+If the discrepancy has been shared:
+
+SOPHIE:
+
+“So the number might have been put there afterwards?”
+
+Otherwise:
+
+SOPHIE:
+
+“I still wonder how we ended up contacting [PLAYER_NAME].”
+
+A. “We're getting closer to understanding it.”
+
+RESPONSE A — SOPHIE:
+
+“I hope so.”
+
+B. “We still don't know enough.”
+
+RESPONSE B — ELI:
+
+“That's important to remember.”
+
+C. “Whatever happened, it's not your fault.”
+
+RESPONSE C — SOPHIE:
+
+“Thanks.” / “I'm trying to remember that.”
+Decision 20.04
+LUCAS:
+
+“I don't want us assuming everything is connected.”
+
+A. “Neither do I.”
+
+RESPONSE A — LUCAS:
+
+“Good.”
+
+B. “There are enough similarities to investigate.”
+
+RESPONSE B — ELI:
+
+“Investigate, yes.” / “Conclude, not yet.”
+
+C. “I'm more worried about what we haven't found.”
+
+RESPONSE C — ANA:
+
+“Me too, actually.”
+Decision 20.05
+MAYA:
+
+“I think we've all had enough for today.”
+
+NOAH:
+
+“Seconded.”
+
+A. “Let's get some rest.”
+
+RESPONSE A — MAYA:
+
+“Please.”
+
+B. “I'll keep you updated if anything changes.”
+
+RESPONSE B — LUCAS:
+
+“Thanks.”
+
+C. “We're not giving up.”
+
+RESPONSE C — SOPHIE:
+
+“Never.”
+
+COMMON:
+
+NOAH:
+
+“Night, everyone.”
+
+ANA:
+
+“Goodnight.”
+
+ELI:
+
+“Try to actually sleep.”
+
+LUCAS:
+
+“Take your own advice.”
+
+ELI:
+
+“Unfair.”
+
+MAYA:
+
+“Goodnight.”
+
+Allow natural message timing.
+
+Do not instantly take every character offline.
+Part B — Unknown Sender's Final Conversation
+After a deliberate pause, deliver a private notification.
+
+UNKNOWN:
+
+“Still awake?”
+
+“I've gone through both copies again.”
+Decision 20.06
+A. “Did you find something?”
+
+RESPONSE A:
+
+“Something that's been bothering me.”
+
+B. “I was about to call it a night.”
+
+RESPONSE B:
+
+“Sorry.” / “This shouldn't take long.”
+
+C. “Is it about my number?”
+
+RESPONSE C:
+
+“Yes.”
+
+COMMON:
+
+“The earlier record we recovered doesn't contain your matching entry.”
+
+“The later one does.”
+Decision 20.07
+A. “Someone added my number.”
+
+RESPONSE A:
+
+“The recovered record history points to a modification involving your entry.”
+
+B. “Could it have been a normal update?”
+
+RESPONSE B:
+
+“Possibly.” / “But there's another part worth considering.”
+
+C. “Why would anyone choose my number?”
+
+RESPONSE C:
+
+“That's the question I keep coming back to.”
+
+COMMON:
+
+“There's also the star.”
+
+“It made your entry noticeable.”
+Decision 20.08
+A. “That's why Sophie found it.”
+
+RESPONSE A:
+
+“Exactly.” / “It stood out to her.”
+
+B. “Someone wanted the entry to stand out.”
+
+RESPONSE B:
+
+“That's a possibility.”
+
+C. “The star could mean something else.”
+
+RESPONSE C:
+
+“It could.” / “But think about what actually happened afterwards.”
+
+COMMON:
+
+“Sophie found the export.”
+
+“She saw your number.”
+
+“And she contacted you.”
+Decision 20.09
+A. “You think someone wanted her to contact me?”
+
+RESPONSE A:
+
+“I think that's a possibility we shouldn't ignore.”
+
+B. “Was I supposed to be part of this?”
+
+RESPONSE B:
+
+“I don't know.” / “But your involvement might not be incidental.”
+
+C. “Daniel specifically warned her not to contact me.”
+
+RESPONSE C:
+
+“Which makes the sequence even more interesting.”
+
+COMMON:
+
+“Think about it.”
+
+PAUSE.
+
+“I don't think the number was necessarily left there to help Sophie find Daniel.”
+
+LONGER PAUSE.
+
+“I think it might have been left there so she would find you.”
+
+Hold the tension.
+
+Do not immediately complete the chapter.
+Decision 20.10
+A. “Why me?”
+
+RESPONSE A:
+
+“I don't know.” / “Not yet.”
+
+B. “Who would do something like that?”
+
+RESPONSE B:
+
+“That's what we need to find out.”
+
+C. “What have I gotten myself into?”
+
+RESPONSE C:
+
+“I wish I could answer that.”
+
+COMMON:
+
+“But I don't think we should ignore it.”
+
+PAUSE.
+
+“Be careful.”
+
+Unknown becomes unavailable according to the established presence rules.
+
+Do not show a villain monologue.
+
+Do not reveal Rowan.
+
+Do not reveal Eli's anonymous identity.
+
+Do not present Unknown's hypothesis as verified truth.
+Part C — Final TRACE Event
+After the conversation, TRACE generates a recovery notification.
+
+The player opens TRACE manually.
+
+Display:
+
+ADDITIONAL SOURCE REFERENCE DETECTED
+
+PREVIOUS REVISION LOCATED
+
+SOURCE VERIFICATION REQUIRED
+
+ACCESS LOCKED
+
+RECOVERY: 40%
+
+The previous revision is an authoritative or potentially more complete source reference.
+
+It is not identical to the incomplete earlier fragment examined in Scene 14.
+
+Do not unlock it in Chapter 2.
+
+Do not reveal its contents.
+Part D — Chapter Completion
+Fade into a full-screen chapter completion sequence.
+
+Use dark cinematic styling consistent with THE ARCHIVE.
+
+Display:
+
+THE ARCHIVE
+
+CHAPTER 2 COMPLETE
+
+THE OTHER COPY
+
+TRACE RECOVERY
+
+40%
+
+Narrative tagline:
+
+“What if you weren't found by accident?”
+
+Display the tagline as a thematic question, not a confirmed conclusion.
+
+Then provide:
+
+CONTINUE
+
+or
+
+RETURN TO PHONE
+
+depending on the existing chapter transition architecture.
+
+Chapter 3 eligibility becomes unlocked.
+
+If Chapter 3 is not playable, display Coming Soon or the established unavailable state.
+
+Do not automatically start Chapter 3.
+
+Persist all Chapter 2 completion states.
+
+END SCENE 20.
+
+END CHAPTER 2.
+
+PART 3 — GAMEPLAY IMPLEMENTATION
+6. CHAPTER 2 GAMEPLAY ACTIVITIES
+Implement five integrated investigation activities.
+Activity 1 — Statement Verification
+Scene 13.
+
+The player opens Lucas's screenshot and examines Daniel's backup request.
+
+Requirements:
+- Authentic chat screenshot.
+- Zoom or expandable attachment view.
+- Preserve screenshot chronology.
+- Native Messages integration.
+- Evidence added through the existing discovery system.
+- No artificial Read button.
+The screenshot proves a backup was discussed, not that it was successfully transferred.
+Activity 2 — Document Comparison
+Scene 14.
+
+Implement an interactive TRACE comparison function.
+
+Features:
+- Side-by-side documents on larger screens.
+- Mobile-friendly comparison mode.
+- Highlight matching entries.
+- Identify differences.
+- Partial metadata.
+- Corrupted regions.
+- Contextual hints.
+- Persistent comparison state.
+- Replayable after completion.
+Do not use completely unreadable documents for mandatory comparison.
+Activity 3 — Fragment Reconstruction
+Scene 15.
+
+Implement simple fragment matching using visible overlapping information.
+
+Features:
+- Damaged message or note fragments.
+- Meaningful matching.
+- Contextual reconstruction feedback.
+- Accessible assistance.
+- Persistent progress.
+- Natural completion.
+Recovery reaches 30%.
+
+Do not make failure reduce permanent TRACE recovery.
+Activity 4 — Record History Investigation
+Scene 17.
+
+Present the recovered event sequence:
+
+VERIFICATION
+
+ENTRY MODIFICATION
+
+UPDATED EXPORT
+
+Allow the player to establish the relative order.
+
+Use matching record identifiers to establish the affected entry.
+
+Provide immediate understandable feedback.
+
+Do not require manual timestamp calculations or technical coding knowledge.
+Activity 5 — Audio Reconstruction
+Scene 19.
+
+Features:
+- Native audio playback.
+- Waveform.
+- Available and unavailable fragments.
+- Subtitle synchronization.
+- Replay.
+- Seek.
+- Resume.
+- Accessible transcript.
+- Persistent reconstruction state.
+Recovery reaches 40%.
+
+Do not increase recovery beyond 40%.
+
+7. TRACE APPLICATION DESIGN
+Extend the existing TRACE interface.
+
+Do not replace it with a completely different design.
+
+Preserve established styling, navigation, typography and existing data.
+Recovery State
+Chapter 1 complete: 20%.
+
+Scenes 11–14: 20%.
+
+Scene 15 complete: 30%.
+
+Scenes 16–18: 30%.
+
+Scene 19 complete: 40%.
+
+Scene 20 complete: 40%.
+
+Maintain the visible 0–100% recovery scale.
+
+Recovery percentage represents reconstructed Daniel-device data.
+
+It does not represent:
+- Number of files read.
+- Number of clues clicked.
+- Dialogue completion.
+- Mini-game scores.
+- Chapter completion percentage.
+Native TRACE Applications
+Preserve and extend:
+- Messages.
+- Notes.
+- Activity Logs.
+- Investigation Board.
+- Document Comparison.
+- Audio.
+New functions appear only when unlocked.
+
+Recovered Messages must resemble authentic messages.
+
+Recovered Notes must resemble actual notes.
+
+Activity Logs must resemble readable event records.
+
+Avoid displaying recovered content as generic task cards.
+Locked Revision
+At Chapter 2 completion:
+
+PREVIOUS REVISION LOCATED
+
+ACCESS LOCKED
+
+Do not permit unauthorized story progression beyond this state.
+
+8. INVESTIGATION BOARD
+Extend the existing movable Investigation Board.
+
+Do not replace it with a static Case File, Evidence Summary or Case Media page.
+Preserve Existing Nodes
+Retain all Chapter 1 evidence.
+
+Preserve:
+- Existing identifiers.
+- Existing character photographs.
+- Existing card positions.
+- Existing links.
+- Existing player-created layout.
+New Evidence Nodes
+Add only when discovered:
+
+Scene 13:
+
+DANIEL'S BACKUP REQUEST
+
+Scene 14:
+
+EARLIER CONTACT EXPORT FRAGMENT
+
+STARRED ENTRY DISCREPANCY
+
+Scene 15:
+
+RECOVERED RECORD FRAGMENTS
+
+Scene 17:
+
+POST-VERIFICATION RECORD MODIFICATION
+
+Scene 18:
+
+INDEPENDENT VERIFICATION ASSESSMENT
+
+Scene 19:
+
+RECOVERED AUDIO RECORDING
+
+Scene 20:
+
+LOCKED PREVIOUS REVISION
+
+Update the existing Starred Number node.
+
+Do not create a second unidentified-number node.
+Evidence Connections
+Confirmed relationship examples:
+
+DANIEL → WARNING CARD
+
+WARNING CARD → STARRED NUMBER
+
+STARRED NUMBER → PLAYER
+
+SOPHIE'S EXPORT → EARLIER COPY
+
+EARLIER COPY → ENTRY DISCREPANCY
+
+ENTRY DISCREPANCY → RECORD MODIFICATION
+
+Hypothesis examples:
+
+BACKUP REQUEST → POSSIBLE PREVIOUS COPY
+
+RECOVERED AUDIO → POSSIBLE DOCUMENT CONNECTION
+
+STARRED ENTRY → POSSIBLE DELIBERATE PLAYER INVOLVEMENT
+
+Clearly distinguish confirmed links from hypotheses.
+
+Use visual treatment consistent with the existing board.
+
+Do not make every connection a confirmed red-string accusation.
+Interactivity
+- Drag evidence cards.
+- Zoom.
+- Pan.
+- Fit Board.
+- Open evidence previews.
+- Inspect photographs.
+- View attachments.
+- Persistent card positions.
+- Automatic evidence addition.
+- Duplicate prevention.
+- Mobile touch support.
+Do not reset the entire board whenever new evidence is added.
+
+PART 4 — UI, UX AND CHARACTER SYSTEMS
+9. MESSAGING SYSTEM
+All conversations must resemble authentic smartphone messaging.
+NPC Message Bubbles
+Split substantial NPC responses into multiple bubbles.
+
+Example:
+
+Incorrect:
+
+“I've been comparing both copies and I think your number was deliberately placed there because somebody wanted Sophie to find you.”
+
+Correct:
+
+“I've been comparing both copies.”
+
+“Something doesn't add up.”
+
+“Your number was only in the later one.”
+
+PAUSE.
+
+“I think somebody wanted Sophie to find you.”
+
+Use single short bubbles where natural.
+
+Do not mechanically split every sentence.
+Typing Indicators
+Before applicable NPC messages, display the existing animated typing bubble.
+
+Do not display:
+
+“Unknown Sender is typing...”
+
+as a normal text message.
+
+Timing must account for:
+- Message length.
+- Punctuation.
+- Multiple consecutive bubbles.
+- Emotional hesitation.
+- Group conversation context.
+Short replies should not take as long as lengthy emotional responses.
+
+Ensure typing states clear correctly after:
+- Navigation.
+- Reload.
+- Scene transition.
+- App backgrounding.
+- Conversation completion.
+Player Choices
+Display choices using the established response selection design.
+
+Do not render selectable dialogue as separate reply-about-photo widgets.
+
+If an attachment requires a response, show the response in the normal player dialogue interface.
+
+Do not auto-select answers.
+
+Do not allow the next choice to appear prematurely while NPC messages are still being delivered.
+Group Chat
+Characters must:
+- Reply naturally to one another.
+- Occasionally send consecutive messages.
+- Make jokes where appropriate.
+- Disagree without repetitive hostility.
+- React to information they actually know.
+Do not structure group chats as NPCs taking turns interrogating the player.
+
+Use existing presence and typing behaviour.
+
+10. CHARACTER RELATIONSHIPS
+Use the existing relationship system.
+
+Do not introduce a second incompatible relationship model.
+
+Player choices may influence:
+- Trust.
+- Emotional closeness.
+- Willingness to share optional information.
+- Tone of later dialogue.
+- Supportive or skeptical reactions.
+- Optional social content.
+Do not make relationship scores determine objective truth.
+
+High relationship does not mean an NPC is innocent.
+
+Low relationship does not mean an NPC is guilty.
+Sophie
+Develop uncertainty, guilt and growing trust.
+
+She must retain her own decision-making autonomy.
+Lucas
+Develop gradual respect for the player.
+
+Do not reset him to his initial Chapter 1 hostility without justification.
+Maya
+Develop emotional connection and exhaustion.
+
+Preserve her established relationship with Daniel.
+
+Do not force an inappropriate romance storyline.
+Noah
+Develop friendship and genuine emotional vulnerability.
+Ana
+Develop personal connection through memories and thoughtful conversation.
+Eli
+Develop technical credibility, natural humour and trust.
+
+Do not make her dialogue suspicious simply because her hidden identity is known to the writer.
+Nora
+Develop professional respect.
+
+Her confidence must depend on evidence quality, not personal liking alone.
+Unknown Sender
+Maintain uncertainty.
+
+The player may cooperate, remain skeptical or challenge the sender.
+
+Do not require unconditional trust.
+
+11. KNOWLEDGE ISOLATION
+Implement or extend per-NPC knowledge tracking.
+
+Track separately:
+- Evidence discovered.
+- Evidence inspected.
+- Evidence shared privately.
+- Evidence shared in a group.
+- Evidence independently known.
+- Hypotheses.
+- Confirmed facts.
+- Protected writer-only information.
+Example:
+
+The player shares recovered audio with Sophie only.
+
+Sophie can discuss it.
+
+Maya cannot automatically discuss it.
+
+Lucas cannot automatically discuss it.
+
+Nora cannot automatically discuss it.
+
+Public Eli cannot openly refer to it unless a legitimate public knowledge path exists.
+Eli and Unknown Sender
+Although Eli is secretly Unknown Sender, maintain distinct public dialogue visibility.
+
+Do not reveal shared underlying identity through:
+- Identical unusual phrases used as accidental clues.
+- Impossible knowledge.
+- Incorrect notification metadata.
+- Shared public conversation identifiers.
+- Character profile links.
+- Debug information.
+- Attachment ownership.
+- Incorrect message avatars.
+Do not automatically transfer the anonymous sender's knowledge into Eli's public dialogue permissions.
+Branching Rules
+Optional sharing must remain optional.
+
+If the player withholds evidence:
+- NPC responses adapt.
+- Mandatory story progression remains available.
+- No undisclosed information leaks.
+- No forced reset.
+- No impossible dialogue.
+
+12. PLAYER IDENTITY
+Support all existing player identity configurations.
+
+Preserve:
+- Player name.
+- Selected title.
+- Pronouns.
+- Established identity settings.
+Use existing interpolation utilities.
+
+Do not hardcode male or female references.
+
+Do not hardcode Mr. or Ms.
+
+Do not request or obtain the player's actual telephone number.
+
+The Starred Number uses an existing fictional narrative identifier.
+
+Audit all 100 decisions and NPC responses for identity compatibility.
+
+13. MEDIA AND IMAGE ASSETS
+Preserve the established character appearances.
+
+Do not use generic replacement portraits.
+
+Do not change a character's facial identity between scenes.
+
+Create or prepare the following Chapter 2 assets.
+Scene 12 — Noah's Coffee
+Filename suggestion:
+
+ch02_s12_noah_failed_coffee.webp
+
+Content:
+
+An imperfect homemade coffee on an ordinary kitchen counter.
+
+Natural phone photograph.
+
+Slightly humorous.
+
+No text overlay.
+Scene 13 — Lucas and Daniel Screenshot
+Filename suggestion:
+
+ch02_s13_lucas_daniel_backup_chat
+
+Prefer native rendered fictional message UI over generating an image containing dialogue.
+
+The wording must exactly match the canonical screenshot script.
+Scene 14 — Earlier Contact Export
+Filename suggestion:
+
+ch02_s14_earlier_contacts.arc
+
+Use fictional structured data and an appropriate corrupted preview.
+
+No real telephone numbers or personal information.
+Scene 16 — Ana's Memory
+Filename suggestion:
+
+ch02_s16_ana_old_memory.webp
+
+Use an established memory or old photograph.
+
+If characters appear, preserve their existing facial identities.
+
+Use different clothing, natural poses and a believable environment.
+Scene 16 — Noah's Dinner
+Filename suggestion:
+
+ch02_s16_noah_takeaway.webp
+
+Casual takeaway photograph.
+
+Authentic smartphone perspective.
+
+Different setting from the coffee photo.
+Scene 18 — Nora Vance Profile
+Filename suggestion:
+
+nora_vance_profile.webp
+
+Use existing canonical portrait if available.
+
+If unavailable, prepare a character portrait specification without silently substituting an unrelated image.
+
+Nora should look believable as an independent journalist, not a stereotypical fictional detective.
+Scene 19 — Audio
+Filename suggestion:
+
+ch02_s19_recovered_audio_003.wav
+
+Prepare a full production manifest containing:
+- Speaker labels.
+- Exact dialogue.
+- Recording requirements.
+- Static and distortion requirements.
+- Subtitle timing.
+- Corrupted intervals.
+- Playback duration.
+- Asset format.
+Do not claim missing assets have been generated.
+
+List missing production assets in the implementation report.
+
+PART 5 — PROGRESSION AND SOFTWARE ARCHITECTURE
+14. STORY EVENT SYSTEM
+Use the existing story event queue and progression controller.
+
+Scene progression should occur through:
+- Incoming messages.
+- NPC notifications.
+- Player responses.
+- Attachment discovery.
+- TRACE interaction.
+- Natural social events.
+- Investigation completion.
+Do not display a checklist of artificial missions.
+
+Avoid recurring labels such as:
+
+INSPECT
+
+REVIEW
+
+MARK AS READ
+
+MISSION COMPLETE
+
+NEXT OBJECTIVE
+
+START NEXT SCENE
+
+unless they are explicitly required by the established game design.
+
+The player must feel like they are interacting with a fictional phone.
+
+Do not automatically navigate into TRACE whenever a file is received.
+
+Do not interrupt an active conversation with unrelated scene navigation.
+
+15. SCENE DEPENDENCIES
+Implement the following logical dependencies using the repository's existing state model.
+
+Scene 11:
+
+Requires Chapter 1 complete.
+
+Scene 12:
+
+Requires Scene 11 dialogue completion.
+
+Scene 13:
+
+Requires Scene 12 group conversation completion.
+
+Scene 14:
+
+Requires Scene 13 progression.
+
+Scene 15:
+
+Requires Scene 14 comparison discovery.
+
+Scene 16:
+
+Requires Scene 15 recovery to 30%.
+
+Scene 17:
+
+Requires the relevant Scene 16 conversations.
+
+Scene 18:
+
+Requires Scene 17 record-history discovery.
+
+Scene 19:
+
+Requires Scene 18 assessment progression.
+
+Scene 20:
+
+Requires Scene 19 recovery to 40%.
+
+Chapter 2 completion:
+
+Requires Scene 20 final conversation and discovery of the locked revision.
+
+Use persistent event identifiers.
+
+Do not allow events to trigger twice.
+
+Do not require optional disclosures for progression.
+
+Do not create a dead end when the player expresses distrust.
+
+16. SAVE AND LOAD
+Integrate Chapter 2 into the existing save architecture.
+
+Persist:
+- Chapter completion.
+- Current scene.
+- Current dialogue node.
+- Previous player selections.
+- Sent messages.
+- NPC message queues.
+- Pending typing state.
+- Message timestamps.
+- Unread notifications.
+- Relationship values.
+- Character knowledge.
+- Shared evidence.
+- TRACE recovery.
+- Reconstructed data.
+- Document comparison progress.
+- Record history progress.
+- Audio reconstruction progress.
+- Audio playback position.
+- Investigation Board layout.
+- Locked revision discovery.
+- Chapter 3 eligibility.
+Save Compatibility
+Players currently in Chapter 1 must continue normally.
+
+Players who completed Chapter 1 must enter Chapter 2 without restarting.
+
+Players with incompatible obsolete Chapter 2 states must receive an explicit, documented migration path.
+
+Do not silently delete or reset:
+- Player identity.
+- Chapter 1 history.
+- Existing relationships.
+- Existing evidence.
+- Save slots.
+Maintain compatibility with the currently supported save schema.
+Interrupted Events
+Verify recovery from interruption during:
+- NPC typing.
+- Group conversations.
+- Attachment inspection.
+- TRACE reconstruction.
+- Document comparison.
+- Record-history investigation.
+- Audio playback.
+- Chapter completion animation.
+Resume correctly without duplicated content.
+
+17. PLAY FROM SCENE
+Extend development scene selection to:
+
+Scene 11.
+
+Scene 12.
+
+Scene 13.
+
+Scene 14.
+
+Scene 15.
+
+Scene 16.
+
+Scene 17.
+
+Scene 18.
+
+Scene 19.
+
+Scene 20.
+
+Each entry must initialise the appropriate canonical prerequisites.
+
+For example:
+
+Scene 14:
+- Chapter 1 complete.
+- Scenes 11–13 completed.
+- Recovery 20%.
+- Lucas screenshot available.
+- Both relevant conversation histories valid.
+Scene 17:
+- Scenes 11–16 completed.
+- Recovery 30%.
+- Earlier Contact Export available.
+- Relevant TRACE fragments available.
+Scene 20:
+- Scenes 11–19 completed.
+- Recovery 40%.
+- Audio available.
+- Previous revision not yet unlocked.
+Respect the existing overwrite confirmation and save-slot behaviour.
+
+Scene selection must not bypass story progression in production unless that feature is intentionally part of the existing player-facing game.
+
+18. DEVELOPMENT, PREVIEW AND PRODUCTION
+Audit environment configuration.
+
+Do not confuse development preview with a released production build.
+
+Preserve existing deployment architecture.
+
+Development-only features must remain isolated.
+
+Production must not expose:
+- Debug scene skips.
+- Internal relationship values.
+- Writer-only character identities.
+- Unreleased evidence.
+- Future chapter spoilers.
+- Test accounts.
+- Test notifications.
+- Placeholder dialogue.
+- Developer recovery controls.
+Do not claim the game has been deployed unless deployment has actually occurred.
+
+Do not commit unrelated changes.
+
+Do not overwrite unrelated work in the repository.
+
+PART 6 — TESTING AND ACCEPTANCE
+19. AUTOMATED TEST REQUIREMENTS
+Implement automated coverage using the existing test framework.
+A. Canonical Continuity
+1. Chapter 2 begins after Scene 10 completion.
+2. Recovery starts at 20%.
+3. Starred Number belongs to the player.
+4. Sophie contacted the player before discovering the warning.
+5. No unidentified third party owns the Starred Number.
+6. Same Old Chaos retains its membership.
+7. Daniel remains unavailable.
+8. Existing characters are not reintroduced.
+9. Rowan's involvement remains hidden.
+10. Eli's anonymous identity remains hidden.
+B. Dialogue Graph
+11. All ten scenes are reachable.
+12. Each scene has ten authored decisions.
+13. All 100 decisions have three authored response options.
+14. All 300 response options have valid branch reactions.
+15. No choice is automatically selected.
+16. Every branch reaches a valid continuation.
+17. No unreachable mandatory dialogue nodes exist.
+18. NPC timing works correctly.
+19. Multiple message bubbles render correctly.
+20. Player identity interpolation works.
+C. Knowledge Isolation
+21. Sophie may independently share or withhold the warning.
+22. Private information does not leak to the group.
+23. Nora cannot discuss undisclosed evidence.
+24. Public Eli cannot expose anonymous-sender knowledge.
+25. Optional disclosure does not block progression.
+26. Relationship effects remain independent.
+27. Hypotheses do not become automatically confirmed facts.
+D. TRACE
+28. Chapter 1 recovered content remains available.
+29. Scene 14 supports manual attachment transfer.
+30. Document comparison identifies the correct discrepancy.
+31. Unreadable regions are not treated as confirmed absence.
+32. Scene 15 reaches exactly 30%.
+33. Scene 17 identifies the correct record sequence.
+34. Scene 19 reaches exactly 40%.
+35. Chapter 2 recovery cannot exceed 40%.
+36. Audio remains unavailable until its unlock event.
+37. Audio playback resumes correctly.
+38. Transcript fallback works.
+39. Previous Revision remains locked.
+40. Recovery progress survives reload.
+E. Investigation Board
+41. Existing evidence identifiers remain unchanged.
+42. New evidence is added only after discovery.
+43. Duplicate evidence is prevented.
+44. Board positions persist.
+45. Zoom works.
+46. Pan works.
+47. Fit Board works.
+48. Confirmed and hypothetical links remain distinguishable.
+49. Protected future evidence remains hidden.
+F. Save and Progression
+50. Chapter 1 saves remain compatible.
+51. Old save migration preserves player identity.
+52. Interrupted conversations resume correctly.
+53. Pending NPC messages are not duplicated.
+54. Notifications persist correctly.
+55. Attachments remain accessible.
+56. Social conversations support different completion orders.
+57. Scene replay uses valid prerequisites.
+58. Chapter 2 completion persists.
+59. Chapter 3 eligibility unlocks correctly.
+60. Unimplemented Chapter 3 content cannot be opened.
+G. Technical Verification
+61. TypeScript typecheck passes.
+62. Lint passes.
+63. Relevant unit tests pass.
+64. Integration tests pass.
+65. Production build passes.
+66. End-to-end Chapter 1-to-Chapter 2 transition passes.
+67. End-to-end Chapter 2 progression passes.
+68. Mobile viewport interaction works.
+69. Desktop viewport interaction works.
+70. Development-only controls remain excluded from production.
+Do not claim tests have passed if they were not executed.
+
+Do not conceal timeouts, skipped tests or environmental errors.
+
+20. MANUAL PLAYTEST REQUIREMENTS
+Perform a complete playthrough if the environment permits.
+Playthrough A — Cooperative Player
+Choose primarily supportive and investigative responses.
+
+Share evidence voluntarily.
+
+Verify complete progression.
+Playthrough B — Skeptical Player
+Challenge Unknown.
+
+Question Lucas.
+
+Withhold sensitive information.
+
+Verify complete progression without forced trust.
+Playthrough C — Private Player
+Do not share optional evidence with the group or Nora.
+
+Verify that NPCs do not know undisclosed facts.
+Playthrough D — Interrupted Player
+Reload during:
+- Scene 11 typing.
+- Scene 14 document comparison.
+- Scene 15 recovery.
+- Scene 16 social conversations.
+- Scene 17 record history.
+- Scene 19 audio.
+- Scene 20 finale.
+Verify that the game resumes correctly.
+Playthrough E — Existing Save
+Load a valid Chapter 1 completion save.
+
+Verify seamless Chapter 2 entry.
+
+Do not reset previous choices or relationships.
+
+21. QUALITY EVALUATION RUBRIC
+Evaluate the implementation using a 100-point rubric.
+Category	Maximum
+Canonical continuity	15
+Screenplay quality	15
+Character realism	10
+Meaningful branching	10
+Investigation gameplay	10
+TRACE integration	10
+Messaging and UI/UX	10
+Knowledge isolation	5
+Save compatibility	5
+Technical verification	10
+Total	100Do not automatically assign 100/100.
+
+Scores must be supported by implementation evidence and test results.
+
+Missing mandatory functionality must reduce the relevant score.
+
+Incomplete final media production must be reported.
+
+Unexecuted tests must not receive full verification credit.
+
+PART 7 — FINAL IMPLEMENTATION REPORT
+22. REQUIRED REPORT
+After completing the implementation, return a detailed report containing:
+
+A. Repository audit.
+
+B. Canonical conflicts discovered.
+
+C. Legacy Chapter 2 content removed or migrated.
+
+D. Exact files created.
+
+E. Exact files modified.
+
+F. Complete Scene 11–20 status.
+
+G. Authored decision count per scene.
+
+H. Authored option count per scene.
+
+I. Branch coverage.
+
+J. Starred Number continuity.
+
+K. Group membership continuity.
+
+L. Character development implementation.
+
+M. NPC typing and timing.
+
+N. TRACE recovery progression.
+
+O. Document Comparison implementation.
+
+P. Fragment Reconstruction implementation.
+
+Q. Record History implementation.
+
+R. Audio Reconstruction implementation.
+
+S. Investigation Board integration.
+
+T. Knowledge-isolation verification.
+
+U. Player identity support.
+
+V. Save migration.
+
+W. Play From Scene support.
+
+X. Missing media assets.
+
+Y. Development and production configuration.
+
+Z. TypeScript results.
+
+AA. Lint results.
+
+AB. Unit test results.
+
+AC. Integration test results.
+
+AD. Production build results.
+
+AE. End-to-end test results.
+
+AF. Manual playtest results.
+
+AG. Known issues and limitations.
+
+AH. Quality score using the specified rubric.
+
+AI. Final release-readiness assessment.
+
+For each scene, use an implementation status table:
+
+| Scene | Decisions | Options | Implemented | Tested | Remaining Issues |
+
+Provide actual results.
+
+Do not simply state:
+
+“Chapter 2 implemented successfully.”
+
+If anything remains incomplete, identify the exact blocker and affected functionality.
+
+23. FINAL CANONICAL FLOW
+CHAPTER 1 COMPLETE
+
+THE FIRST TRACE
+
+THE WARNING
+
+DO NOT CONTACT THE STARRED NUMBER
+
+TRACE RECOVERY: 20%
+
+↓
+
+SCENE 11
+
+THE WARNING WAS ABOUT YOU
+
+Sophie discusses why Daniel warned her not to contact the player.
+
+↓
+
+SCENE 12
+
+AN UNCOMFORTABLE QUESTION
+
+Same Old Chaos questions the circumstances of the player's involvement.
+
+↓
+
+SCENE 13
+
+WHAT LUCAS KEPT
+
+Daniel previously discussed preserving a backup.
+
+↓
+
+SCENE 14
+
+THE OTHER COPY
+
+Unknown provides an earlier Contact Export fragment.
+
+The player's number is absent from the matching recoverable earlier region.
+
+↓
+
+SCENE 15
+
+THE ADDED ENTRY
+
+TRACE recovery reaches 30%.
+
+Recovered data suggests a record modification after verification.
+
+↓
+
+SCENE 16
+
+BEYOND THE INVESTIGATION
+
+Ana, Noah and Maya develop their personal relationships with the player.
+
+↓
+
+SCENE 17
+
+SOMEONE CHANGED IT
+
+Record history associates the modification with the player's starred entry.
+
+The responsible identity remains unknown.
+
+↓
+
+SCENE 18
+
+AN OUTSIDE PERSPECTIVE
+
+Nora explains that neither available copy has been independently established as the original.
+
+↓
+
+SCENE 19
+
+THE VOICE IN THE STATIC
+
+TRACE recovery reaches 40%.
+
+Recovered audio suggests Daniel encountered information he was not expected to see.
+
+↓
+
+SCENE 20
+
+YOU WERE MEANT TO BE FOUND
+
+Unknown proposes that someone may have placed the player's number where Sophie would notice it.
+
+↓
+
+PREVIOUS REVISION LOCATED
+
+ACCESS LOCKED
+
+↓
+
+CHAPTER 2 COMPLETE
+
+THE OTHER COPY
+
+TRACE RECOVERY: 40%
+
+↓
+
+CHAPTER 3 ELIGIBILITY UNLOCKED
+
+24. PROTECTED ENDING STATE
+At Chapter 2 completion, the following must remain unresolved:
+- Daniel's actual location.
+- Daniel's current condition.
+- Why the player was selected.
+- Who obtained the player's number.
+- Who planted the player's number.
+- Why Daniel wrote the warning.
+- The full original record.
+- The identity of both recorded voices.
+- Unknown Sender's identity.
+- Rowan's involvement.
+- The complete conspiracy.
+- The ultimate antagonist's responsibility.
+- Detective Rachel Hayes's protected future role.
+Do not solve Chapter 3, Chapter 4 or Chapter 5 mysteries prematurely.
+
+FINAL DIRECTIVE
+Implement the complete Chapter 2 directly into the existing THE ARCHIVE repository.
+
+Preserve Chapter 1 canon.
+
+Implement all ten scenes and the complete authored branching screenplay.
+
+Preserve authentic smartphone messaging.
+
+Make every NPC feel like a real person.
+
+Integrate all investigation activities into TRACE.
+
+Ensure the player can distrust characters without breaking the story.
+
+Maintain evidence discipline and independent NPC knowledge.
+
+Preserve all protected plot revelations.
+
+Verify save compatibility, scene progression and production behaviour.
+
+Do not stop after creating an implementation plan.
+
+Do not report incomplete work as production-ready.
+
+The player should finish Chapter 2 with more evidence, stronger relationships and a disturbing new possibility.
+
+They were initially trying to find Daniel.
+
+Now they have to consider whether someone was trying to find them.
+
+The final question is:
+
+“Why me?”
+
+END OF MASTER IMPLEMENTATION PROMPT.
+
+
+
+
+
+Ringkasan Chapter 2 selepas implementation
+Scene baharu10
+
+Player decisions100
+
+Dialogue options300
+
+Investigation activities5
+
+Watak baharu1
+Nora Vance
+Acceptance test requirements70
+
+
+
+TRACE Recovery Progression
+Scene 10–14
+
+20%
+
+
+
+
+Scene 15–18
+
+30%
+
+
+
+
+Scene 19–20
+
+40%
+
+
+
+
+
+Cadangan ending interface
+T H E  A R C H I V E
+CHAPTER 2 COMPLETETHE OTHER COPY
+
+
+40%
+TRACE RECOVERY
+
+What if you weren't found by accident?
+
+
+PREVIOUS REVISION — ACCESS LOCKED
+
+CONTINUE
+
+
+Nota: Prompt V2.0 ini ialah specification lengkap untuk implementation, bukan pengesahan bahawa repository sudah dikemas kini. Saya menetapkan 10 keputusan dengan tiga pilihan untuk setiap scene, menjadikan 300 pilihan dialog. Kandungan canon dalam fail repository terkini masih perlu disahkan oleh Codex sebelum perubahan dibuat, khususnya supaya bukti dan revelation Chapter 2 tidak bercanggah dengan Chapter 3–5.
