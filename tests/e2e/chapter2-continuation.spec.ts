@@ -8,7 +8,18 @@ async function fixture(page:Page,f:ContinuationFixture){await seedScene(page,f.s
 async function inbox(page:Page){await page.getByRole('button',{name:'Open Messages',exact:true}).first().click()}
 async function send(page:Page,text:string,silent=false,delay=45000){await page.getByRole('button',{name:text,exact:true}).click();await page.getByRole('button',{name:silent?'Keep reading':'Send',exact:true}).click();await page.clock.runFor(delay)}
 async function reflect(page:Page,key:string,text:string){const area=page.locator(`[aria-label="${key} private reflection"]`);await area.getByRole('button',{name:text,exact:true}).click();await area.getByRole('button',{name:'Save reflection',exact:true}).click()}
-async function homeFromChat(page:Page){await page.getByRole('button',{name:'Back to inbox',exact:true}).click();await page.getByRole('button',{name:'Back to home',exact:true}).click()}
+async function passRecoveryDeadline(page:Page){
+  const dueAt=(await storedLife(page)).chapter2Access?.recovery?.dueAt
+  if(dueAt===undefined)throw new Error('Expected a saved recovery deadline')
+  const now=await page.evaluate(()=>Date.now())
+  await page.clock.fastForward(Math.max(1,dueAt-now+1))
+}
+async function homeFromChat(page:Page){
+  const dismiss=page.getByRole('button',{name:'Dismiss notification',exact:true})
+  if(await dismiss.isVisible())await dismiss.click()
+  await page.getByRole('button',{name:'Back to inbox',exact:true}).click()
+  await page.getByRole('button',{name:'Back to home',exact:true}).click()
+}
 
 test('Scenes 10–15: silent group, optional Lucas, comparison, Sophie, recovery, private help and Nora-only disclosure end at Maya',async({page})=>{
  test.setTimeout(240000)
@@ -37,7 +48,7 @@ test('Scenes 10–15: silent group, optional Lucas, comparison, Sophie, recovery
  await send(page,'It sounds like he kept promises, even small ones.')
  await send(page,"You don't need to justify missing him.")
  expect((await storedLife(page)).chapter2Access!.story!.continuation!.completed).toContain(12)
- await homeFromChat(page);await page.getByRole('button',{name:'Open TRACE',exact:true}).click();await page.getByRole('button',{name:'Review Recently Deleted results',exact:true}).click()
+ await homeFromChat(page);await passRecoveryDeadline(page);await page.getByRole('button',{name:'Open TRACE',exact:true}).click();await page.getByRole('button',{name:'Review Recently Deleted results',exact:true}).click()
  await page.getByRole('button',{name:'RD-02 · unsent_note.txt',exact:true}).click();await expect(page.getByText('PARTIAL · Author attribution from mirror index only, not verified.',{exact:false})).toBeVisible()
  await reflect(page,'R13_NOTE',"I shouldn't infer a recipient.")
  await page.getByRole('button',{name:'RD-03 · IMG_0419.thumb',exact:true}).click();await expect(page.getByRole('img',{name:/A kitchen wall/})).toBeVisible();await reflect(page,'R13_PHOTO','Leave unlinked pending a source check.')
@@ -75,7 +86,7 @@ test('Scenes 10–15: silent group, optional Lucas, comparison, Sophie, recovery
 })
 
 test('disclosure preview is retained at 320px and cancel cannot send to anyone',async({page})=>{
- await page.setViewportSize({width:320,height:720});const f=new ContinuationFixture().scene15();await fixture(page,f);await page.getByRole('button',{name:'Open TRACE',exact:true}).click()
+ await page.setViewportSize({width:320,height:720});const f=new ContinuationFixture().scene15();await fixture(page,f);await passRecoveryDeadline(page);await page.getByRole('button',{name:'Open TRACE',exact:true}).click()
  await page.getByRole('button',{name:'Tell FIND DANIEL that a Phone Mirror exists',exact:true}).click();await expect(page.getByRole('dialog',{name:'Disclosure preview',exact:true})).toBeVisible()
  const k=(await storedLife(page)).knowledge.characters
  await expect.poll(()=>page.evaluate(()=>sessionStorage.getItem('the-archive-reboot:pending-save:v1'))).toBeNull();await page.reload();await page.getByRole('button',{name:'Unlock phone',exact:true}).click();await page.getByRole('button',{name:'Open TRACE',exact:true}).click();await expect(page.getByRole('dialog',{name:'Disclosure preview',exact:true})).toBeVisible()

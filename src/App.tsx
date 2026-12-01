@@ -89,7 +89,8 @@ export default function App({ onMenu, onChapterSelect, startScene }: { onMenu?: 
   ]
   const finaleCallPhase=save.chapter1?.inventoryFinaleV2?.phase
   const finaleCallAudioFocus=['ringing','voicemail','call-first','call-second','warning','ending'].includes(finaleCallPhase??'')
-  usePhoneAudio(finaleCallAudioFocus?{...audio,music:false}:audio, soundEvents, ready)
+  const recoveryAudioFocus=app==='archive'&&save.masterScene05?.traceView==='audio'
+  usePhoneAudio(recoveryAudioFocus?{...audio,effects:false,music:false}:finaleCallAudioFocus?{...audio,music:false}:audio, soundEvents, ready)
   const authoredOpening = !!save.prologue?.scene01
   const criticalCall=['call-first','call-second','warning'].includes(save.chapter1?.inventoryFinaleV2?.phase??'')
   const nextDue = criticalCall?Infinity:Math.min(actNextDue(save),save.chapter2Recovery?.queue[0]?.dueAt??Infinity,save.chapter2Recovery?.readyAt??Infinity,save.chapter2Discussion?.group.queue[0]?.dueAt??Infinity,save.chapter2Discussion?.lucas?.queue[0]?.dueAt??Infinity,save.chapter2Warning?.queue[0]?.dueAt??Infinity,save.lucasPhoto?.pending?.dueAt??Infinity,save.masterScene04?.pending?.dueAt??Infinity,save.masterScene05?.pending?.dueAt??Infinity,save.masterScene06?.pending?.dueAt??Infinity,save.masterScene07?.chat?.pending?.dueAt??Infinity,save.masterScene07?.privacy?.pending?.dueAt??Infinity,save.masterScene08?.pending?.[0]?.dueAt??Infinity,save.masterScene09?.pending?.[0]?.dueAt??Infinity,save.masterScene09?.disclosure?.pending?.[0]?.dueAt??Infinity,chapter1NextDue(save), accessNextDue(save,playtestEnabled), (save.prologue?.scene01 ? save.prologue.scene01.queue : [...save.pendingEvents.filter(event => save.prologue?.flow !== 'mirror-first' || event.id.startsWith('OPEN-V4-')), ...(save.prologue?.queue ?? []), ...(save.prologue?.social?.queue ?? []), ...(save.prologue?.recoverySequence?.queue ?? [])]).reduce((earliest, event) => Math.min(earliest, event.dueAt), Infinity))

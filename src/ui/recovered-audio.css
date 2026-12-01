@@ -1,0 +1,11 @@
+.trace-audio { display: grid; gap: .65rem; padding: .9rem; border-radius: 10px; border: 1px solid #2a4b54; background: #102029; }
+.trace-audio-wave { display: flex; align-items: center; gap: 1px; height: 3rem; }
+.trace-audio-wave span { flex: 1; min-width: 0; background: #71d9ac; border-radius: 2px; }
+.trace-audio-wave .damaged { background: #ffc684; }
+.trace-audio input { width: 100%; margin: 0; accent-color: #71d9ac; }
+.trace-audio-times, .trace-audio-controls { display: flex; justify-content: space-between; gap: .5rem; }
+.trace-audio-times { color: #9bb3bb; font-variant-numeric: tabular-nums; font-size: .72rem; }
+.trace-audio-caption { min-height: 4.2rem; background: #0b1820; padding: .55rem .7rem; border-radius: 6px; }
+.trace-audio-caption p { margin: .25rem 0; }
+.trace-audio-caption strong, .trace-audio details { font-size: .75rem; }
+.trace-audio details li { margin-bottom: .5rem; }

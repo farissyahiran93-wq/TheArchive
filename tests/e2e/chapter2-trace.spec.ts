@@ -1,7 +1,7 @@
 import { devices, expect, test } from '@playwright/test'
 import { beginScene01 } from '../../src/game/scene01'
 import { newGame, type GameSave } from '../../src/game/types'
-import { seedScene, readPrimarySave } from './scene01-helper'
+import { seedScene, reloadScene, readPrimarySave } from './scene01-helper'
 import { playChapter2 } from './chapter2-playthrough'
 
 function checkpoint():GameSave {
@@ -25,7 +25,7 @@ test('transfers the earlier fragment by hand and compares the readable region in
   const save=checkpoint()
   save.chapter2Recovery={scene:14,turn:1,sent:[0],history:[],lines:[{id:'TA-S14-LINE-1',sender:'unknown',text:'Look at this.',at:Date.now()}],
     queue:[],opened:false,transferred:false,compared:false,fragments:[],recovered:false}
-  await seedScene(page,save)
+  await seedScene(page,save,{release:true})
   await page.getByRole('button',{name:'Open Messages',exact:true}).first().click()
   await page.getByRole('button',{name:'Open Unknown conversation',exact:true}).click()
   await expect(page.getByRole('button',{name:'Transfer to TRACE'})).toHaveCount(0)
@@ -59,29 +59,28 @@ test.describe('desktop TRACE finale',()=>{
         group:{turn:5,sent:[0,2,0,0,0],messages:[],queue:[],complete:true},
         final:{turn:5,sent:[0,0,0,0,0],messages:[],queue:[],complete:true},
       }}
-    await seedScene(page,save)
+    await seedScene(page,save,{release:true})
     await page.getByRole('button',{name:'Open TRACE',exact:true}).click()
     await expect(page.getByRole('progressbar',{name:'Dashboard archive recovery'})).toHaveAttribute('aria-valuenow','40')
     await page.getByRole('button',{name:'Open revision reference'}).click()
     await expect(page.getByRole('dialog',{name:'Chapter 2 complete'})).toBeVisible()
     await expect(page.getByText('Chapter 3 · Coming soon')).toBeVisible()
     await page.getByRole('button',{name:'Return to phone',exact:true}).click()
-    await page.reload()
-    await page.getByRole('button',{name:'Unlock phone',exact:true}).click()
+    await reloadScene(page,true)
     await page.getByRole('button',{name:'Open TRACE',exact:true}).click()
     await expect(page.getByText('ACCESS LOCKED',{exact:true})).toBeVisible()
     await context.close()
   })
 })
 
-test('reconstructs audio to 40% and retains the transcript position after reload',async({page})=>{
+test('plays Recovered Audio 003 at 40% and restores the media cursor after reload',async({page})=>{
   const save=checkpoint()
   save.deliveredEvents.push('TA-S14-COMPLETE','TA-S15-COMPLETE','TA-S16-COMPLETE','TA-S17-COMPLETE','TA-S18-COMPLETE')
   save.chapter2Recovery={scene:15,turn:10,sent:Array(10).fill(0),history:Array(10).fill(0),lines:[],queue:[],
     opened:true,transferred:true,compared:true,fragments:[0,1,2],recovered:true}
   save.chapter2Finale={scene:19,recordOrder:[2,0,1],recordMatched:true,audioAligned:[],audioSeconds:0,
     disclosures:{},draftEvidence:{},sessions:{audio:{turn:2,sent:[0,0],messages:[],queue:[]}}}
-  await seedScene(page,save)
+  await seedScene(page,save,{release:true})
   await page.getByRole('button',{name:'Open TRACE',exact:true}).click()
   await expect(page.getByRole('progressbar',{name:'Dashboard archive recovery'})).toHaveAttribute('aria-valuenow','30')
   await page.getByRole('button',{name:'Open Audio module'}).click()
@@ -89,16 +88,34 @@ test('reconstructs audio to 40% and retains the transcript position after reload
   await page.getByRole('button',{name:'Reconstruct audio fragment'}).click()
   await page.clock.runFor(8000)
   await expect(page.getByText('Recovery: 40%')).toBeVisible()
-  const position=page.getByRole('slider',{name:'Transcript position'})
+  const position=page.getByRole('slider',{name:'Playback position'})
+  const player=page.locator('audio[src*="recovered_audio_003"]')
+  await expect(page.getByText('Partially Recovered',{exact:true})).toBeVisible()
+  await page.getByRole('button',{name:'Play recording'}).click()
+  await expect(page.getByRole('button',{name:'Pause recording'})).toBeVisible()
+  await expect.poll(()=>player.evaluate(audio=>(audio as HTMLAudioElement).currentTime)).toBeGreaterThan(0)
+  await page.getByRole('button',{name:'Pause recording'}).click()
+  const duration=await player.evaluate(audio=>(audio as HTMLAudioElement).duration)
+  expect(duration).toBeCloseTo(15,0)
+  await player.evaluate(audio=>{(audio as HTMLAudioElement).currentTime=8})
+  await expect(page.locator('.trace-audio-caption')).toContainText('[AUDIO SEGMENT UNRECOVERABLE]')
+  await player.evaluate(audio=>{(audio as HTMLAudioElement).currentTime=10.5})
+  await expect(page.locator('.trace-audio-caption')).toContainText("Daniel wasn't supposed to see it.")
   await position.focus()
   await position.press('End')
-  await expect(position).toHaveValue('18')
-  await page.getByText('Full transcript',{exact:true}).click()
-  await expect(page.getByText(/Unknown voice 02/)).toBeVisible()
-  await page.reload()
-  await page.getByRole('button',{name:'Unlock phone',exact:true}).click()
+  await expect(page.locator('.trace-audio-caption')).toContainText('[RECORDING INTERRUPTED]')
+  await reloadScene(page,true)
   await page.getByRole('button',{name:'Open TRACE',exact:true}).click()
-  await expect(page.getByRole('slider',{name:'Transcript position'})).toHaveValue('18')
+  await expect.poll(async()=>Number(await position.inputValue())).toBeCloseTo(duration,1)
+  await expect(page.getByRole('button',{name:'Play recording'})).toBeVisible()
+  await page.getByRole('button',{name:'Replay from start'}).click()
+  await expect(page.getByRole('button',{name:'Pause recording'})).toBeVisible()
+  await expect.poll(()=>player.evaluate(audio=>(audio as HTMLAudioElement).currentTime)).toBeLessThan(3)
+  await page.getByRole('button',{name:'Pause recording'}).click()
+  expect((await readPrimarySave(page)).evidence['TA-S19-RECOVERED-AUDIO']).toBeDefined()
+  await page.getByRole('button',{name:'BACK TO TRACE'}).click()
+  await page.getByRole('button',{name:'Open Investigation Board'}).click()
+  await expect(page.getByRole('button',{name:'Select evidence: Recovered Audio 003',exact:true})).toBeVisible()
 })
 
 test('plays all 100 decisions from the Chapter 1 completion receipt to Chapter 3 eligibility',async({page})=>{
@@ -108,7 +125,7 @@ test('plays all 100 decisions from the Chapter 1 completion receipt to Chapter 3
   delete save.chapter2Warning
   delete save.chapter2Discussion
   completeChapter1History(save)
-  await seedScene(page,save)
+  await seedScene(page,save,{release:true})
   await playChapter2(page)
 })
 
@@ -127,7 +144,7 @@ test('resumes an existing Scene 13 save through interrupted TRACE and conversati
   save.evidence[backup.id]=backup
   const existing={id:'TA-S13-OPEN-1',sender:'lucas' as const,text:'Hey.',at:Date.now(),delivery:'delivered' as const}
   save.messages.push(existing)
-  await seedScene(page,save)
+  await seedScene(page,save,{release:true})
   await playChapter2(page,2,{fromScene14:true,interrupt:true})
   const result=await readPrimarySave(page)
   expect(result.evidence[backup.id]).toEqual(backup)
@@ -149,7 +166,7 @@ test('Supplied Chapter 2 photos open from their group and private chat messages'
     noah:{turn:0,sent:[],queue:[],messages:[{id:'TA-S16-noah-NPC-2',sender:'noah',
       text:'Is this an acceptable dinner or have I officially given up?',at:time}]},
   }}
-  await seedScene(page,save)
+  await seedScene(page,save,{release:true})
   await page.getByRole('button',{name:'Open Messages',exact:true}).first().click()
   for(const [thread,sender,photo] of [
     ['Open Same Old Chaos group conversation','Noah','Spilled homemade coffee on a kitchen counter'],

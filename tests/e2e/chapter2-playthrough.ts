@@ -33,7 +33,11 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
   const reload=async()=>{
     await page.waitForFunction(()=>!sessionStorage.getItem('the-archive-reboot:pending-save:v1'))
     await page.reload()
-    await button('Unlock phone').click()
+    const unlock=button('Unlock phone')
+    const continueGame=button(/^CONTINUE GAME/)
+    await expect(unlock.or(continueGame)).toBeVisible()
+    if(await continueGame.isVisible())await continueGame.click()
+    if(await unlock.isVisible())await unlock.click()
   }
   let sent=0
   const reply=async(count:number)=>{

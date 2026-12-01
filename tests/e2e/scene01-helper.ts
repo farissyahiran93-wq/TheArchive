@@ -86,20 +86,25 @@ export function sceneAt(number: string, picks: Record<string,string> = {}): Game
   }
   throw new Error('No requested choice')
 }
-export async function seedScene(page: Page, save: GameSave, options?: { pauseClock?: boolean }) {
+export async function seedScene(page: Page, save: GameSave, options?: { pauseClock?: boolean; release?: boolean }) {
   const start = sceneNow(save)
   // Freeze before navigation. Headroom keeps clock installation latency from overtaking the fixture time.
   await page.clock.install({ time: new Date(options?.pauseClock ? start - 60_000 : start) })
   if(options?.pauseClock)await page.clock.pauseAt(new Date(start + 1000))
-  await page.goto('/?gameplaytest=1')
-  await expect(page.getByRole('button', { name: 'Unlock phone', exact: true })).toBeVisible()
+  await page.goto(options?.release ? '/' : '/?gameplaytest=1')
+  await expect(page.getByRole('button', options?.release ? { name: /NEW GAME/ } : { name: 'Unlock phone', exact: true })).toBeVisible()
   await page.evaluate(async value => {
     const db = await new Promise<IDBDatabase>((resolve,reject) => { const request = indexedDB.open('the-archive-reboot',1); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error) })
     await new Promise<void>((resolve,reject) => { const tx = db.transaction('saves','readwrite'); tx.objectStore('saves').put(value,'primary'); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error) })
     db.close()
   }, save)
+  await reloadScene(page, options?.release)
+}
+export async function reloadScene(page: Page, release = false) {
   await page.reload()
-  await page.getByRole('button', { name: 'Unlock phone', exact: true }).click()
+  if (release) await page.getByRole('button', { name: /CONTINUE GAME/ }).click()
+  const unlock = page.getByRole('button', { name: 'Unlock phone', exact: true })
+  if (!release || await unlock.isVisible()) await unlock.click()
 }
 export async function openSophie(page: Page) {
   await page.getByRole('button', { name: 'Open Messages', exact: true }).first().click()

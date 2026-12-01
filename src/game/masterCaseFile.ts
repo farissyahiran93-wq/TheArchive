@@ -195,7 +195,7 @@ function discoveredEvidence(save: GameSave): CaseEvidence[] {
     ['TA-S15-RECORD-FRAGMENTS', 'Recovered Record Fragments', 'Further messages, notes and partial record events. The affected entry and operator remain unresolved.'],
     ['TA-S17-EXPORT-MODIFICATION', 'Post-Verification Record Modification', 'The modification and the starred entry share an export identifier. Operator and reason remain unavailable.'],
     ['TA-S18-INDEPENDENT-ASSESSMENT', 'Independent Verification Assessment', 'Nora assessed the disclosed discrepancy. The available copies remain unauthenticated.'],
-    ['TA-S19-RECOVERED-AUDIO', 'Recovered Audio Recording', 'Partially reconstructed dialogue from unidentified speakers. Several segments remain damaged.'],
+    ['TA-S19-RECOVERED-AUDIO', 'Recovered Audio 003', 'Partially recovered recording. Speakers are unidentified and part of the signal is unrecoverable.'],
     ['TA-S20-LOCKED-REVISION', 'Locked Previous Revision', 'A separate revision reference. The source requires verification and access remains locked.'],
   ]) {
     const finding = save.evidence[id]

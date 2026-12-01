@@ -244,9 +244,9 @@ function commit(next: GameSave) {
   next = captureSceneEntries(current, next)
   const expectedRevision = current.saveRevision ?? 0
   const revised = { ...next, saveRevision: expectedRevision+1 }
-  stagePendingSave(revised,expectedRevision)
+  const receipt = stagePendingSave(revised,expectedRevision)
   useGameStore.setState({ save: revised, saveError: null })
-  writeQueue = writeQueue.then(async () => { if (useGameStore.getState().recoveryRequired) return; await writeGame(revised,expectedRevision); clearPendingSave(revised.saveRevision) }).catch(error => {
+  writeQueue = writeQueue.then(async () => { if (useGameStore.getState().recoveryRequired) return; await writeGame(revised,expectedRevision,receipt); clearPendingSave(revised.saveRevision) }).catch(error => {
     useGameStore.setState({ saveError: error instanceof Error ? error.message : 'Save failed', recoveryRequired: true, recoveryRaw: useGameStore.getState().save })
   })
 }

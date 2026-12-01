@@ -42,8 +42,8 @@ No unit tests were removed or skipped. The isolated corrected suite passed all 5
 
 ## Release status
 
-The pre-stabilization browser run finished with 174 passing and 54 failing tests out of 228. The V2.2 broad development run finished with 194 passing and 35 failing out of 229. It included failures in historical routes, stale fixtures and timeouts while the development server received edits. The final focused Chapter 2 suite and the separate production-preview canonical suite passed. Release status remains media-incomplete and regression-verification-incomplete. The development run overlapped workspace edits and the complete fixed-build browser suite has yet to be verified.
+The final production artifact passed typecheck, lint, build, all 1,628 unit tests and the fresh two-chapter playthrough. The full browser run on that artifact completed with 10 passes and 222 failures out of 232. The four media assets and Chapter 3 eligibility were verified. Release verification remains incomplete because the full browser suite still has failures. See the [final regression report](CHAPTER_2_REGRESSION_REPORT.md).
 
-The timed transcript, timed seek, pause, replay and corrupt-segment visualization are usable. The prerecorded voice mix and signal waveform remain pending. Noah’s coffee and dinner images and Ana’s old memory image are integrated as chat attachments. Reused canonical portraits and the authored Lucas capture are available. See the [audio manifest](CHAPTER_2_AUDIO_MANIFEST.md).
+The final Scene 19 recording plays in TRACE with a measured waveform, synchronized subtitles and a saved playback position. Noah’s coffee and dinner images and Ana’s old memory image are integrated as chat attachments. Reused canonical portraits and the authored Lucas capture are available. See the [audio manifest](CHAPTER_2_AUDIO_MANIFEST.md).
 
 The V2.2 evidence is documented in the [browser regression report](CHAPTER_2_REGRESSION_REPORT.md) and [media asset manifest](CHAPTER_2_MEDIA_ASSET_MANIFEST.md).

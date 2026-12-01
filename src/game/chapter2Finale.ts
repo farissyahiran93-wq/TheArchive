@@ -1,3 +1,4 @@
+import { recoveredAudio } from '../content/recoveredAudio'
 import { finalActs, type FinalActor, type FinalLine } from '../content/chapter2FinalActs'
 import { npcDeliveryDelay } from './npcDelivery'
 import type { GameSave, GroupSpeaker } from './types'
@@ -167,7 +168,10 @@ export function finaleAction(save:GameSave,a:FinaleAction,now=Date.now()):GameSa
     return a.index===expected[p.audioAligned.length]?put({audioAligned:[...p.audioAligned,a.index]}):save
   }
   if(a.type==='reconstruct-audio'&&p.scene===19&&p.audioAligned.length===3&&p.audioRead===undefined&&!p.audioReadyAt)return put({audioReadyAt:now+5500})
-  if(a.type==='seek'&&p.audioRead!==undefined&&Number.isFinite(a.seconds)&&p.audioSeconds!==a.seconds)return put({audioSeconds:Math.max(0,Math.min(18,a.seconds))})
+  if(a.type==='seek'&&p.audioRead!==undefined&&Number.isFinite(a.seconds)){
+    const seconds=Math.max(0,Math.min(recoveredAudio.duration,a.seconds))
+    return p.audioSeconds===seconds?save:put({audioSeconds:seconds})
+  }
   if(a.type==='read-audio'&&p.audioRead===false)return {...put({audioRead:true}),evidence:source(save,audioId,'TRACE · partial recording, speakers unidentified',now)}
   if(a.type==='discover-revision'&&p.scene===20&&sessionDone(p,'final')&&!p.revision)return {...put({revision:true}),
     notifications:save.notifications.map(notice=>notice.id==='TA-S20-TRACE-REFERENCE'?{...notice,read:true}:notice),

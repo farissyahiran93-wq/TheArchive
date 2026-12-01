@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { beginScene01 } from '../../src/game/scene01'
 import { newGame } from '../../src/game/types'
-import { openSophie, seedScene } from './scene01-helper'
+import { openSophie, reloadScene, seedScene } from './scene01-helper'
 
 test('a completed Chapter 1 save opens Scene 11 in the existing Sophie chat', async ({ page }) => {
   const base = beginScene01({ ...newGame(), masterOpening: true }, Date.now())
@@ -15,15 +15,14 @@ test('a completed Chapter 1 save opens Scene 11 in the existing Sophie chat', as
       investigationRevision: 'public-index', query: 'GH-DSC-03-A', searched: true, matched: true,
       metadata: false, limitations: false, compared: false, saved: false,
     },
-  })
+  }, { release: true })
   await openSophie(page)
   await page.clock.runFor(30_000)
   await expect(page.getByText("But I can't stop thinking about that card.", { exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Send', exact: true })).toBeDisabled()
   await page.getByRole('button', { name: 'Are you okay?', exact: true }).click()
   await expect(page.getByText('Are you okay?', { exact: true })).toHaveCount(1)
-  await page.reload()
-  await page.getByRole('button', { name: 'Unlock phone', exact: true }).click()
+  await reloadScene(page, true)
   await openSophie(page)
   await expect(page.getByRole('button', { name: 'Are you okay?', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Send', exact: true }).click()
@@ -49,7 +48,7 @@ test('Same Old Chaos hands off to Lucas privately and the capture gates his seco
       investigationRevision: 'public-index', query: 'GH-DSC-03-A', searched: true, matched: true,
       metadata: false, limitations: false, compared: false, saved: false,
     },
-  })
+  }, { release: true })
   await page.getByRole('button', { name: 'Open Messages', exact: true }).first().click()
   await page.getByRole('button', { name: 'Open Same Old Chaos group conversation' }).click()
   await page.getByRole('button', { name: "I'll catch up with you guys later.", exact: true }).click()

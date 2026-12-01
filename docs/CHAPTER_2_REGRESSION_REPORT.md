@@ -1,15 +1,39 @@
-# Chapter 2 V2.2 browser regression investigation
+# Chapter 2 final media and release verification
+
+## Production artifact
+
+Built `dist/final-media-audio-focus` with `VITE_FINAL_RELEASE=true` on the Chapter 2 base `ee78569`. The main bundle SHA-256 is `017cb9724a4f3a249a0a9383fb967fecc9552953ab5e871317782ca9a16f37b3`. Browser runs for the final release used the same static bundle through `PLAYWRIGHT_RELEASE_DIR`. The local build was not deployed.
+
+## Build and focused verification
+
+- Typecheck, lint and production build passed. Vite reported the existing large-bundle warning.
+- The full unit run passed 1,628 of 1,628. Five byte-sensitive historical sources use LF on checkout so Windows does not invalidate pinned checksums.
+- The production media tests exercised all four assets. All three photo attachments decoded and opened and closed in their existing viewers. The MP3 played, paused, replayed, retained the media cursor after reload, showed synchronized captions, and appeared on the Investigation Board under its anonymous title.
+- The eight Chapter 1 and Chapter 2 save tests passed on the separately built compatibility preview, including the original Chapter 1 private-chat reload test. Unit tests cover an interrupted same-tab write and a distinct competing tab. The primary save and receipt are committed in one IndexedDB transaction, with no schema or slot migration. Unprovable conflicts, including intermediate writes from an older journal without matching receipts, still retain the backup safeguard.
+- The production export test passed after the assertion was updated to require hidden development controls for the release option. The legacy save remained available as a download.
+
+## Full production browser suite
+
+All 232 cases ran against the final static artifact in 5.6 minutes. **10 passed, 222 failed, and none were skipped.** The run used Chrome with the Pixel 7 profile by default, desktop contexts where required by each case, 12 workers and a 15-second default action timeout for release QA. The detailed run is in `test-results/final-media-production.json`.
+
+The passing tests cover the fresh Chapter 1 to Chapter 2 mobile playthrough, all four media assets, the recovered audio cursor and Board discovery, the full 100-decision Chapter 2 route, a resumed Scene 13 save through interrupted TRACE and conversations with persisted Chapter 3 eligibility, and the legacy save export.
+
+All 222 failed cases have browser error snapshots. 191 ended at the release menu while looking for an old direct phone-entry control, nine ended there looking for scene-development controls, and 21 ended there on other expectations. The remaining case expected the historical restore control in Settings. These results leave the full production regression gate open.
+
+Two focused compatibility checks for a completed Chapter 1 save and the Lucas handoff subsequently passed against the same artifact after the fixtures were switched to the production Continue flow. These follow-ups do not change the full-run totals. Physical devices and native packaging were outside this verification.
+
+## Historical V2.2 browser regression investigation
 
 The prior broad run reported 174 passes and 54 failures. The case table reconstructs that failure roster from the original Playwright error-context files. Observed symptoms and provisional diagnoses are kept visible until the corresponding rerun resolves them.
 
-## Isolation and build controls
+### Isolation and build controls
 
 - Baseline `2f23516` is the checked-in parent. It contains the historical access arc and lacks the new Scene 11â€“20 controllers. The isolated export uses the same Node dependencies and unchanged baseline media via directory junctions. Browser saves are local to fresh Playwright contexts at a separate origin. The actual player save was not used.
 - Port 4294 uses the compatibility development server. Port 4295 runs the isolated baseline. Port 4296 serves a fixed compatibility bundle and prevents development-server HMR from interrupting a test. Port 4297 serves a separately built production preview. Each run records artifacts to a distinct output directory.
 - Playwright uses Chrome and the Pixel 7 profile by default. The focused cases include a desktop context and damaged-document widths of 320, 375, 390 and 430 pixels. The test fixture writes only the isolated context's IndexedDB primary slot. No service-worker registration was found in the project source.
 - Existing per-test deadlines and real game typing delays are preserved. Focused tests advance Playwright's clock. The paused fixture now stops the clock before navigation, with time for the clock installation to finish before the intended pause timestamp.
 
-## Commands and observed results
+### Commands and observed results
 
 - `npm run lint` passed.
 - `npm run build -- --outDir dist/v22-production` passed, with the Vite bundle-size warning.
@@ -26,13 +50,13 @@ The prior broad run reported 174 passes and 54 failures. The case table reconstr
 - The local final-release build gate removed the Chapters & Scenes control. The production preview above was a local build and was not deployed.
 
 
-## Cross-run counts
+### Cross-run counts
 
 - Broad compatibility run: 194 passed, 35 failed, 0 skipped. Its development server saw workspace edits during the run, so the static and production retests are reported separately.
 - Original failure roster in the broad run: 25 passed and 29 failed again. In total, 54 of the original 54 have a passing broad or focused result.
 - Baseline results: 24 original cases passed and 29 failed. The Chapter 2 audio case has no baseline equivalent.
 
-## Original failure roster
+### Original failure roster
 
 | Test | Original failure | Baseline | Current broad run | Root cause or observed symptom | Resolution |
 | --- | --- | --- | --- | --- | --- |
