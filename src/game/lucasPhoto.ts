@@ -43,6 +43,9 @@ export function lucasPhotoAction(s:GameSave,a:LucasPhotoAction,now=Date.now()):G
  const p=s.lucasPhoto
  if(a.type==='start'){
   if(p||!canStartLucasConversation(s))return s
+  const apology=s.prologue?.scene01?.privateV8?.sessions.lucas
+  if(apology&&!apology.completed)return s
+  if(apology?.completed)return {...s,lucasPhoto:{version:1,revision:'conversation-v3',beat:2,messages:[],complete:false}}
   return {...s,lucasPhoto:scheduleLucasLine({version:1,revision:'conversation-v3',beat:0,messages:[],complete:false},0,now)}
  }
  if(!p)return s

@@ -4,7 +4,7 @@ import type { GameSave } from './types'
 
 /** Build a historical V4 opening without changing the current new-game entry point. */
 export function beginHistoricalMasterOpening(save: GameSave, now: number): GameSave {
-  const opening = beginScene01({ ...save, masterOpening: true }, now)
+  const opening = beginScene01({ ...save, masterOpening: true }, now, undefined, false)
   const prologue = opening.prologue!
   return enterScene01({
     ...save,

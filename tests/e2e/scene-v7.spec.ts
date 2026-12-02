@@ -1,13 +1,12 @@
 import { expect, test } from '@playwright/test'
-import { sceneTime } from './scene01-helper'
+import { beginScene01 } from '../../src/game/scene01'
+import { newGame } from '../../src/game/types'
+import { openSophie, sceneTime, seedScene, settleScene } from './scene01-helper'
 
 for (const title of ['Mr.', 'Ms.']) test(`V7 identity onboarding: ${title}`, async ({ page }) => {
   test.setTimeout(180_000)
-  await page.clock.install({ time: new Date(sceneTime) })
-  await page.goto('/?gameplaytest=1')
-  await page.getByRole('button', { name: 'Unlock phone', exact: true }).click()
-  await page.clock.runFor(20_000)
-  await page.getByRole('button', { name: 'Open notification from Sophie', exact: true }).click()
+  await seedScene(page, settleScene(beginScene01({ ...newGame(), masterOpening: true, chapter1Edition: 'ch01-v2-10' }, sceneTime, undefined, false)))
+  await openSophie(page)
   await page.clock.runFor(120_000)
   await expect(page.getByText('Can I ask your name?', { exact: true })).toBeVisible()
   await page.getByLabel('Your name', { exact: true }).fill('Alex')
@@ -23,6 +22,8 @@ for (const title of ['Mr.', 'Ms.']) test(`V7 identity onboarding: ${title}`, asy
     await page.getByRole('button', { name: 'Send', exact: true }).click()
     await page.clock.runFor(120_000)
   }
+  await page.getByRole('button', { name: 'Back to inbox', exact: true }).click()
+  await page.getByRole('button', { name: 'Open Same Old Chaos group conversation', exact: true }).click()
   await expect(page.getByText(`This is Alex.`, { exact: true })).toBeVisible()
   await expect(page.getByText(`${title === 'Mr.' ? "He's" : "She's"} the person I told you about earlier.`, { exact: true })).toBeVisible()
   await page.getByRole('button', { name: "Hi, everyone. Sophie told me what's happening. I'm sorry about Daniel.", exact: true }).click()

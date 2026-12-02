@@ -1,3 +1,4 @@
+import { v8Nodes } from './masterSceneV8'
 import { masterScene01V4Nodes } from './masterScene01V4'
 import { v7Nodes } from './masterSceneV7'
 import { eliGroupNodes } from "./masterScene02Eli"
@@ -125,7 +126,7 @@ if(sophieRead.kind==='choice')naturalGraph[sophieRead.id]={...sophieRead,choices
 /** Historical saves keep their pinned graph. Stable main choice IDs are shared, internal IDs aren't. */
 const bridgeGraph = { ...naturalGraph, ...traceBridgeNodes }
 type GraphRevision = Pick<NonNullable<OpeningState['scene01']>,
-  'scriptRevision' | 'masterScene01' | 'masterScene01Revision' | 'masterScene02Revision' | 'articleAlignment' | 'traceIntroRevision' | 'traceUiRevision' | 'naturalFlowRevision' | 'traceBridgeRevision'>
+  'openingV8' | 'scriptRevision' | 'masterScene01' | 'masterScene01Revision' | 'masterScene02Revision' | 'articleAlignment' | 'traceIntroRevision' | 'traceUiRevision' | 'naturalFlowRevision' | 'traceBridgeRevision'>
 const masterOpenings = { 1: masterScene01Nodes, 2: masterScene01V2Nodes, 3: masterScene01V3Nodes, 4: masterScene01V4Nodes }
 const friendsGraphs = Object.fromEntries(Object.entries(masterOpenings).map(([revision, opening]) => {
   const graph = { ...opening, ...friendsGroupNodes, ...masterScene03Nodes }
@@ -140,7 +141,7 @@ const eliGraphs = Object.fromEntries(Object.entries(friendsGraphs).map(([revisio
 export function actINodes(scene?: GraphRevision) {
   if (scene?.masterScene01) {
     const revision = scene.masterScene01Revision ?? 1
-    if (revision === 5) return { ...masterScene03Nodes, ...v7Nodes }
+    if (revision === 5) return { ...masterScene03Nodes, ...(scene.openingV8?v8Nodes:v7Nodes) }
     if (scene.masterScene02Revision === 4) return eliGraphs[revision]
     if (scene.masterScene02Revision === 3) return friendsGraphs[revision]
     const group = scene.masterScene02Revision === 2 ? masterScene02V3Nodes : scene.masterScene02Revision === 1 ? masterScene02V2Nodes : masterScene02Nodes

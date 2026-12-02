@@ -6,7 +6,7 @@ import { compareRecoveredFragments, fragmentExamination, masterFragments } from 
 import { recoveredConversations, recoveredNotes } from '../content/digitalArchive'
 import { masterArchiveIdentifier } from '../content/masterScene04'
 import { canRecoverActivity, scene06Units } from '../game/masterScene06'
-import { canSaveFragmentFinding, masterRecoveryUnits, type MasterScene05Action, type MasterScene05 } from '../game/masterScene05'
+import { archiveV8, canStartArchiveRecovery, canSaveFragmentFinding, masterRecoveryUnits, type MasterScene05Action, type MasterScene05 } from '../game/masterScene05'
 import { useGameStore } from '../game/store'
 import { MasterTimeline } from './MasterTimeline'
 import { EvidenceComparison, InvestigationBoardApp } from './MasterCaseFile'
@@ -85,7 +85,7 @@ export function MasterTrace({onHome}:{onHome:()=>void}) {
  const previousView=p?.traceView??'home'
  const view=['board','media','case-files','summary'].includes(previousView)?'home':previousView
  const fragment=masterFragments.find(f=>f.id===view)
- const personal=!!p?.discussion&&(view.startsWith('TA-PH-CHAT-')||view==='TA-PH-NOTE-ORDINARY-01'||view==='TA-PH-NOTE-RECORDS-01')
+ const personal=!!p?.discussion&&(view.startsWith('TA-PH-CHAT-')||!archiveV8(p)&&(view==='TA-PH-NOTE-ORDINARY-01'||view==='TA-PH-NOTE-RECORDS-01'))
  usePhoneBack(()=>boardOpen?setBoardOpen(false):act({type:'view',id:personal?(view.startsWith('TA-PH-CHAT-')?'messages':'notes'):fragment?p?.traceReturn??(fragment.category==='Messages'?'messages':'notes'):'home'}),!!p&&(boardOpen||view!=='home'))
  useEffect(()=>{act({type:'open-trace'})},[act])
  useEffect(()=>{
@@ -100,7 +100,7 @@ export function MasterTrace({onHome}:{onHome:()=>void}) {
  const navigate=(id:string)=>act({type:'view',id})
  const back=()=>{if(personal)navigate(view.startsWith('TA-PH-CHAT-')?'messages':'notes');else if(fragment)navigate(p.traceReturn??(fragment.category==='Messages'?'messages':'notes'));else navigate('home')}
  const recovery=audioReconstructed?40:chapter2Milestone??(p.discussion ? (p.recovered ? 20 : p.recoveryAnimation?.percent ?? 0) : (masterRecoveryUnits(p)+scene06Units(six))/10)
- const sourceReady=(!p.earlySetup||p.archiveStatus==='accepted'&&p.beat>=(p.conversationRevision==='archive-v3'?6:8))&&(!p.directImport||!!p.importComplete)&&!(p.conversationRevision==='archive-v3'&&p.pending)
+ const sourceReady=(!p.earlySetup||p.archiveStatus==='accepted'&&canStartArchiveRecovery(p))&&(!p.directImport||!!p.importComplete)&&!(p.conversationRevision==='archive-v3'&&p.pending)
  const modules=[
   {id:'messages',label:'Messages',icon:Mail,status:p.recovered?'PARTIAL':'LOCKED'},
   {id:'notes',label:'Notes',icon:FileText,status:p.recovered?'PARTIAL':'LOCKED'},
@@ -117,7 +117,11 @@ export function MasterTrace({onHome}:{onHome:()=>void}) {
     <section className="trace-recovery"><div><small>RECOVERY MODULE · {p.recovered?'FIRST PASS INTERRUPTED':p.recoveryAnimation?'RECOVERING':'READY'}</small><h2>Protected archive</h2><p>{sourceReady?`${masterArchiveIdentifier} · local copy · source and contents unverified`:'No source ready. Continue the conversation with Unknown.'}</p></div><button disabled={p.recovered||!!p.recoveryAnimation||!sourceReady} onClick={()=>act({type:'recover'})}>{p.recovered?'FIRST PASS INTERRUPTED':p.recoveryAnimation?'RECOVERING':'START RECOVERY'}</button><details><summary>Source metadata</summary><p>The first pass recovers partial Messages and Notes.</p></details></section>
     <Chapter2TraceRecovery/><div className="trace-section-title"><h2>Modules</h2><span>FIRST PASS / {recovery}%</span></div><div className="trace-grid">{modules.map(({id,label,icon:Icon,status})=><button className="trace-tile" key={id} onClick={()=>{if(id==='activity'&&p.discussion&&p.recovered)act({type:'read',id:'TA-PH-ACTIVITY-FIRST'});navigate(id)}} disabled={['calls','gallery','contacts'].includes(id)||id==='audio'&&!audioAvailable} aria-label={`Open ${label} module`}><span className="trace-tile-icon"><Icon size={23}/></span><strong>{label}</strong><small className={status==='LOCKED'?'locked':''}>{status}</small></button>)}<button className="trace-tile" onClick={()=>setBoardOpen(true)} aria-label="Open Investigation Board"><span className="trace-tile-icon"><ScanLine size={23}/></span><strong>Investigation Board</strong><small>LOCAL</small></button></div>
    </>}
-   <Chapter2TraceFinale view={view} onHome={onHome}/><Chapter2RecoveredContent view={view}/>{(view==='messages'||view==='notes')&&(p.discussion&&p.recovered?<PersonalLibrary key={view} view={view} onOpen={open}/>:<RecoveredLibrary key={view} view={view} recovered={p.recovered} onOpen={open}/>)}
+   <Chapter2TraceFinale view={view} onHome={onHome}/><Chapter2RecoveredContent view={view}/>{(view==='messages'||view==='notes')&&(p.discussion&&p.recovered&&!archiveV8(p)?<PersonalLibrary key={view} view={view} onOpen={open}/>:<RecoveredLibrary key={view} view={view} recovered={p.recovered} onOpen={open}/>)}
+   {view==='messages'&&archiveV8(p)&&p.recovered&&<details className="trace-module">
+     <summary>Other recovered conversations</summary>
+     <PersonalLibrary view="messages" onOpen={open}/>
+   </details>}
    {view==='activity'&&p.discussion&&p.recovered&&<MasterTimeline onSource={open}/>}
    {view==='activity'&&!(p.discussion&&p.recovered)&&<section className="trace-module"><small>ACTIVITY LOGS</small><h1>Activity Logs</h1>{!p.complete?<div className="trace-empty"><LockKeyhole/><strong>Locked</strong><p>Requires deeper recovery pass. Available in a later operation.</p></div>:!six?<p>The first pass is complete.</p>:!six.recovered?<><p>{canRecoverActivity(six)?'Deeper recovery is ready when you choose.':'Continue the conversation with Unknown before recovery.'}</p><button className="trace-action" disabled={!canRecoverActivity(six)} onClick={()=>act6({type:'recover'})}>START ACTIVITY LOG RECOVERY</button></>:<button className="trace-action" onClick={()=>navigate('timeline')}>OPEN ACTIVITY LOGS &amp; TIMELINE</button>}</section>}
    {view==='timeline'&&<MasterTimeline onSource={open}/>}

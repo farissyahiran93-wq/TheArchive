@@ -4,12 +4,12 @@ GREYHAVEN is the game, TheArchive is its repository, TRACE is its recovery appli
 
 | Scene | Official title | Playable transition |
 | --- | --- | --- |
-| 01 | A Message from Sophie | Sophie describes an unnamed, starred number in a derived export. The invitation shows the seven original friends. Join opens the group directly. |
-| 02 | Same Old Chaos | V4 delivers ten decisions with explicit Send. Daniel is offline. The roster grows from seven to eight when the player joins, then drops to seven when Lucas leaves once. His optional private conversation is separate. |
-| 03 | Just Between Us | The player opens Sophie's private message manually and sends replies through Goodbye. |
-| 04 | The Unknown Sender | V5 introduces the discrepancy between two contact copies and previews TRACE. The player can accept, defer, decline or reconsider, then explicitly install. |
-| 05 | The Digital Archive | After installation, the player sends confirmation, accepts the archive and initiates recovery. TRACE interrupts at 20% and retains recovered Messages, Notes and Activity Logs. |
-| 06 | The Missing Hour | The player opens Activity Logs and chooses Discuss with Unknown. The 19:00–20:00 gap remains unexplained. |
+| 01 | A Message from Sophie | Sophie describes an unnamed, starred number in a derived export. The revised warning leads to Sophie adding the player. The player opens the group from Messages. |
+| 02 | The Uninvited Guest | V8 follows the friends in Same Old Chaos across ten decisions and thirty options. Daniel stays offline. The group goes from eight to seven when Lucas leaves after the disagreement about privacy. The approved group photo appears in the chat. |
+| 03 | Just Between Us | Sophie shares the existing Greyhaven Bulletin article. Maya, Eli and Noah send private messages in separate threads that can be completed in any order. Sophie returns for Goodnight once the three conversations and article read are complete. |
+| 04 | The Unknown Sender | V8 introduces Unknown and the partial phone archive. The player can accept, defer, decline or reconsider the TRACE offer, then explicitly install. |
+| 05 | The Digital Archive | After installation, Unknown sends the encrypted archive. The player inspects the file, transfers it and starts recovery. TRACE interrupts at 20%. The player individually opens two message and two note fragments and visits Activity Logs. |
+| 06 | The Missing Hour | After four discussions in any order, the player revisits Activity Logs and discusses the 19:00–20:00 gap. The Board records the gap as unresolved and Sophie's existing Scene 7 call becomes available. |
 | 07 | Sophie’s Call | A sent reply precedes the call. Sophie sends Daniel_Contacts_Export and keeps the full document private. The player can submit only its damaged fragment for temporary analysis. |
 | 08 | Maya’s Last Check-In | The player opens Maya's screenshot and discusses Daniel's reference to Lucas and “another copy.” |
 | 09 | The Secondary Card | Maya shares GH-DSC-03-A in the same conversation. The player may explicitly send a limited clue to Unknown. |
@@ -21,6 +21,6 @@ The ending is **DO NOT CONTACT THE STARRED NUMBER**. Scene 10 is the final playa
 
 ## Save compatibility
 
-Continue keeps stored dialogue revisions inside the approved campaign. Play from Scene 2 opens V4 and Play from Scene 4 opens V5 from compatible entry checkpoints. Older campaign saves are available to download. An explicitly confirmed New Game archives the old primary save and retains device preferences. The normal game never converts an older campaign's progress into completed current scenes.
+Continue keeps stored dialogue revisions inside the approved campaign. Play from Scene 2 opens V8 and Play from Scene 4 opens V5 from compatible entry checkpoints. Older campaign saves are available to download. An explicitly confirmed New Game archives the old primary save and retains device preferences. The normal game never converts an older campaign's progress into completed current scenes.
 
 Archived implementation reports and source briefs describe historical decisions. Use this document and the registry for current gameplay instructions. The `compatibility-qa` browser mode is reserved for historical regression fixtures.

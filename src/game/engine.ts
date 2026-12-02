@@ -203,6 +203,23 @@ export function normalizeSave(input: unknown): GameSave {
       }
       if(scene.groupNameDraft!==undefined && (typeof scene.groupNameDraft!=='string' || scene.groupNameDraft.length>40))throw new Error('Invalid group name draft')
       if(scene.masterScene02Revision!==undefined && (![1,2,3,4].includes(Number(scene.masterScene02Revision)) || scene.masterScene01!==true))throw new Error('Invalid master Scene 2 revision')
+      if(scene.openingV8!==undefined&&typeof scene.openingV8!=='boolean'||scene.openingV8&&scene.masterScene01Revision!==5)throw new Error('Invalid V8 opening revision')
+      if(scene.privateV8!==undefined) {
+        const progress=scene.privateV8
+        if(!scene.openingV8||scene.groupComplete!==true||!record(progress)||!Number.isFinite(progress.startedAt)||
+          typeof progress.articleRead!=='boolean'||progress.scene4Due!==undefined&&!Number.isFinite(progress.scene4Due)||
+          !record(progress.sessions)||!progress.sessions.sophie)throw new Error('Invalid V8 private conversation progress')
+        const ranges:Record<string,number[]>={sophie:[0,1,2,9],maya:[3,4],eli:[5,6],noah:[7,8],lucas:[10,11],ana:[12,13]}
+        for(const [contact,session] of Object.entries(progress.sessions)){
+          if(!record(session)||!ranges[contact]?.includes(Number(session.beat))||
+            !Number.isInteger(session.nextBeat)||Number(session.nextBeat)<Number(session.beat)||Number(session.nextBeat)>Number(session.beat)+1||
+            typeof session.completed!=='boolean'||session.draft!==undefined&&![0,1,2].includes(Number(session.draft))||
+            !Array.isArray(session.sent)||session.sent.some(index=>![0,1,2].includes(index))||
+            !Array.isArray(session.queue)||session.queue.some(line=>!record(line)||line.actor!==contact||typeof line.id!=='string'||typeof line.text!=='string'||!Number.isFinite(line.dueAt))||
+            !Array.isArray(session.messages)||session.messages.some(line=>!record(line)||line.sender!==contact&&line.sender!=='player'||typeof line.id!=='string'||typeof line.text!=='string'||!Number.isFinite(line.at)))
+            throw new Error('Invalid V8 private conversation session')
+        }
+      }
       if(scene.masterScene01Revision!==undefined && (![2,3,4,5].includes(Number(scene.masterScene01Revision)) || scene.masterScene01!==true))throw new Error('Invalid master Scene 1 revision')
       if(scene.familyPhotoRevision!==undefined&&scene.familyPhotoRevision!==1)throw new Error('Invalid family photo revision')
       if(scene.familyPhotoReply!==undefined){const r=scene.familyPhotoReply;if(!record(r)||r.draft!==undefined&&(!Number.isInteger(r.draft)||Number(r.draft)<0||Number(r.draft)>2)||r.replied!==undefined&&(!Number.isInteger(r.replied)||Number(r.replied)<0||Number(r.replied)>2))throw new Error('Invalid family photo reply')}

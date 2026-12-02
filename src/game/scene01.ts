@@ -1,3 +1,5 @@
+import { v8Joined, v8GroupStart } from '../content/masterSceneV8'
+import { startPrivateV8 } from './openingPrivateV8'
 import { eliGroupStart } from "../content/masterScene02Eli"
 import { friendsGroupStart } from '../content/masterScene02Friends'
 import { groupSpeakers, groupTitle } from './groupTitle'
@@ -99,6 +101,7 @@ export function enterScene01(state: GameSave, id: string, now: number): GameSave
     return enter(changed, node.next!, now)
   }
   if (node.event === 'group-complete') {
+    if (scene.openingV8) return startPrivateV8(replace(next,{...scene,groupComplete:true,groupCompletedAt:now}),now)
     const dueAt = now + 5500
     return replace(next, { ...scene, groupComplete: true, groupCompletedAt: now, groupSourceBoundary: false, privateHandoff: { sceneId: 'ch01_sc03_just_between_us', dueAt }, queue: [{ id: scene.masterScene01 ? 'TA-S03-FIRST-MESSAGE' : 'OPEN-S03-FIRST-MESSAGE', dueAt, typing: false }] })
   }
@@ -123,7 +126,7 @@ export function enterScene01(state: GameSave, id: string, now: number): GameSave
   if (node.event === 'complete') return replace(next, { ...scene, complete: true })
   if (id === 'TA-S01-V7-JOIN') {
     const ready = replace(next, { ...scene, invitation: 'joined', complete: true })
-    const notified = { ...event(ready, 'TA-S01-SCENE02-UNLOCKED'), notifications: [...ready.notifications, { id, text: 'Sophie added you to Same Old Chaos.', read: false }] }
+    const notified = { ...event(ready, 'TA-S01-SCENE02-UNLOCKED'), notifications: ready.notifications }
     return beginScene02(notified, now)
   }
   const invitation = node.event === 'declined' || scene.masterScene01 && (state.choices['TA-S01-C09'] === 'c' || state.choices['TA-S01-V2-C09'] === 'c' || state.choices['TA-S01-V3-C09'] === 'c' || scene.messages.some(message => message.text === "I'd rather not join right now.")) ? 'declined' : 'ready'
@@ -131,12 +134,12 @@ export function enterScene01(state: GameSave, id: string, now: number): GameSave
 }
 
 /** Fresh first contact or an owner-requested new transcript; older source data remains stored. */
-export function beginScene01(state: GameSave, now = Date.now(), revision: 'legacy' | 'final-2026-10-23' = state.narrativePlan === 'ch01-master-18' ? 'final-2026-10-23' : 'legacy'): GameSave {
+export function beginScene01(state: GameSave, now = Date.now(), revision: 'legacy' | 'final-2026-10-23' = state.narrativePlan === 'ch01-master-18' ? 'final-2026-10-23' : 'legacy', openingV8 = true): GameSave {
   if (state.prologue?.scene01) return state
   const prologue: OpeningState = state.prologue ?? { dialogueVersion: 4, stage: 'chat', step: 0, messages: [], noteSeen: false, offerInspected: false, restored: false, viewed: [], indexCompared: false }
   const master = state.masterOpening === true
   const opening = master ? v7Start : revision === 'legacy' ? scene01Opening : actIFinalEntrances.scene01
-  const scene: Scene = { version: 1, ...(master ? { masterScene01: true as const, masterScene01Revision:5 as const, masterScene02Revision:4 as const, scriptRevision: 'final-2026-10-23' as const } : revision === 'legacy' ? {} : { scriptRevision: revision, articleAlignment:'2026-10-28' as const, traceIntroRevision:'2026-10-31' as const, naturalFlowRevision:'2026-11-03' as const, traceBridgeRevision:'2026-11-04' as const }), nodeId: opening, startedAt: now, introduced: false, nameDisclosed: false, invitation: 'none', invitationDismissed: false, complete: false, queue: [], messages: [], groupMessages: [] }
+  const scene: Scene = { version: 1, ...(master ? { masterScene01: true as const, openingV8, masterScene01Revision:5 as const, masterScene02Revision:4 as const, scriptRevision: 'final-2026-10-23' as const } : revision === 'legacy' ? {} : { scriptRevision: revision, articleAlignment:'2026-10-28' as const, traceIntroRevision:'2026-10-31' as const, naturalFlowRevision:'2026-11-03' as const, traceBridgeRevision:'2026-11-04' as const }), nodeId: opening, startedAt: now, introduced: false, nameDisclosed: false, invitation: 'none', invitationDismissed: false, complete: false, queue: [], messages: [], groupMessages: [] }
   const next = enter({ ...state, prologue: { ...prologue, scene01: scene } }, opening, now)
   return deliverScene01(replace(next, { ...next.prologue!.scene01!, queue: [{ id: opening, dueAt: now, typing: false }] }), now)
 }
@@ -239,7 +242,7 @@ export function sendScene01Choice(state: GameSave, choiceId: string, name = '', 
   const clean = name.trim().replace(/\s+/gu, ' ')
   if (choice.discloseName && (!clean || clean.length > 40 || /[\p{Cc}\p{Cf}<>]/u.test(clean))) return state
   const text = scene01Text(choice.text, choice.discloseName ? clean : scene.disclosedName, state.player?.pronouns)
-  if (scene.nodeId === 'TA-S01-V7-TITLE' && state.player) state = { ...state, player: { ...state.player, pronouns: choice.id === 'a' ? 'he/him' : 'she/her' } }
+  if (scene.nodeId === 'TA-S01-V7-TITLE' && state.player) state = { ...state, player: { ...state.player, pronouns: choice.id === 'a' ? 'he/him' : choice.id==='b' ? 'she/her' : 'they/them' } }
   if (scene.nodeId.startsWith('OPEN-S04-') || scene.nodeId.startsWith('OPEN-S05-')) {
     const node = actINodes(scene)[scene.nodeId]
     let next = { ...event(state,id), choices:{...state.choices,[scene.nodeId]:choice.id} }
@@ -299,6 +302,21 @@ export function scene01Invitation(state: GameSave, action: 'accept' | 'join' | '
 export function beginScene02(state: GameSave, now = Date.now()): GameSave {
   const scene = state.prologue?.scene01
   if (!scene || scene.invitation !== 'joined' || scene.groupScript === scene02Id) return state
+  if (scene.masterScene01Revision===5 && scene.openingV8!==false && !scene.groupScript) {
+    const speakers = { sophie:true, maya:true, lucas:true, noah:true, ana:true, eli:true }
+    const id='TA-S02-PLAYER-JOINED'
+    const text=`Sophie added ${scene.disclosedName??state.player?.name??'you'} to Same Old Chaos.`
+    const recipients=groupSpeakers({...scene,masterScene02Revision:4})
+    const fact='OPEN-S01-PLAYER-CODENAME'
+    const characters={...state.knowledge.characters}
+    for(const recipient of recipients)characters[recipient]=[...new Set([...characters[recipient],fact])]
+    const joined=replace({...state,knowledge:{...state.knowledge,characters}},
+      {...scene,masterScene02Revision:4,openingV8:true,groupScript:scene02Id,groupPresence:speakers,
+        groupMembers:{...speakers,daniel:true},groupReceipts:recipients.map(recipient=>({eventId:id,recipient,factIds:[fact]})),
+        groupMessages:[{id,sender:'system',text,at:now}],queue:[]})
+    return enter({...event(joined,id),notifications:[...joined.notifications,{id,text,read:false}]},
+      scene.openingV8?v8Joined:v8GroupStart,now)
+  }
   if (scene.masterScene01 && (scene.masterScene02Revision ?? 0) >= 3) {
     const speakers = { sophie: true, maya: true, lucas: true, noah: true, ana: true, ...(scene.masterScene02Revision===4?{eli:true}:{}) }
     return enter(replace(state, { ...scene, groupScript: scene02Id, groupPresence: speakers, groupMembers: { ...speakers, daniel: true }, groupReceipts: [], groupMessages: [{ id: 'TA-S02-PLAYER-JOINED', sender: 'system', text: scene.masterScene01Revision === 5 ? 'Sophie added you to Same Old Chaos.' : 'You joined Same Old Chaos.', at: now }], queue: [] }), scene.masterScene01Revision === 5 ? v7GroupStart : scene.masterScene02Revision===4?eliGroupStart:friendsGroupStart, now)

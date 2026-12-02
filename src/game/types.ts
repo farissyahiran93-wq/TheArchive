@@ -85,6 +85,8 @@ export interface OpeningState {
     version: 1
     scriptRevision?: 'final-2026-10-23'
     masterScene01?: true
+    openingV8?: boolean
+    privateV8?: import('./openingPrivateV8').PrivateV8
     masterScene01Revision?: 2 | 3 | 4 | 5
     masterScene02Revision?: 1 | 2 | 3 | 4
     groupNameDraft?: string

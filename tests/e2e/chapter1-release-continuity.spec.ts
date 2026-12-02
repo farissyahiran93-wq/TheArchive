@@ -1,3 +1,5 @@
+import { playTraceV8 } from './chapter1-trace-v8'
+import { playV8Opening } from './chapter1-v8-opening'
 import { expect,test,type Page } from '@playwright/test'
 import { openSophie,sceneReply } from './scene01-helper'
 import { playChapter2 } from './chapter2-playthrough'
@@ -29,88 +31,8 @@ test('fresh game completes Chapters 1 and 2 in one mobile save',async({page})=>{
 
  test.setTimeout(720000)
  page.setDefaultTimeout(15000)
- await page.clock.install()
- await page.goto('/',{waitUntil:'domcontentloaded',timeout:60000})
- await page.getByRole('button',{name:'NEW GAME',exact:true}).click()
- await page.getByRole('button',{name:'Unlock phone',exact:true}).click()
- await page.clock.runFor(30000)
- await page.getByRole('button',{name:'Open Messages',exact:true}).first().click()
- await page.getByRole('button',{name:'Open Sophie conversation',exact:true}).click()
- await page.clock.runFor(210000)
- await page.getByRole('textbox',{name:'Your name',exact:true}).fill('Alex')
- await page.getByRole('button',{name:'Send',exact:true}).click()
- await page.clock.runFor(20000)
- await sceneReply(page,'Ms.')
- for(let i=0;i<9;i++){await page.locator('.scene01-options .opening-choice').first().click();await page.getByRole('button',{name:'Send',exact:true}).click();await page.clock.runFor(210000)}
- await expect(page.getByRole('region',{name:'Same Old Chaos group conversation'})).toBeVisible()
- await page.clock.runFor(210000)
- await expect(page.getByLabel('Group participants')).toContainText('8 members')
- // Pick the middle answer on decision two to exercise a mixed route.
- for(let i=0;i<10;i++){
-  await page.locator('.scene01-options .opening-choice').nth(i===1?1:0).click()
-  await page.getByRole('button',{name:'Send',exact:true}).click()
-  await page.clock.runFor(210000)
- }
- await expect(page.locator('.scene01-chat')).toHaveAttribute('data-group-complete','true')
- await expect(page.getByLabel('Group participants')).toContainText('7 members')
- await expect(page.getByText('Lucas left the group.',{exact:true})).toHaveCount(1)
- await page.getByRole('button',{name:'Back to inbox'}).click()
- await page.getByRole('button',{name:'Open Sophie conversation',exact:true}).click()
- await page.clock.runFor(210000)
- for(let i=0;i<10;i++){await page.locator('.scene01-options .opening-choice').first().click();await page.getByRole('button',{name:'Send',exact:true}).click();await page.clock.runFor(210000)}
- await expect(page.locator('[aria-label="Unknown conversation"]')).toHaveCount(0)
- await page.getByRole('button',{name:'Back to inbox'}).click()
- await page.getByRole('button',{name:'Open Unknown conversation',exact:true}).click()
- await expect(page.getByRole('region',{name:'Unknown conversation'}).getByText("You're looking for Daniel Mercer.",{exact:true})).toHaveCount(1)
- const unknown=page.getByRole('region',{name:'Unknown conversation'})
- await page.clock.runFor(4000)
- await expect(unknown.getByText('I think I found something you should see.',{exact:true})).toHaveCount(1)
- for(let beat=0;beat<10;beat++){
-  if(beat===9){await unknown.getByRole('button',{name:'VIEW TRACE'}).click();await page.getByRole('button',{name:'DONE'}).click()}
-  await unknown.locator('.scene01-options .opening-choice').nth(beat===9?1:beat%3).click()
-  await unknown.getByRole('button',{name:'Send',exact:true}).click()
-  await page.clock.runFor(45000)
- }
- await expect(unknown.getByRole('button',{name:'INSTALL TRACE'})).toHaveCount(0)
- await unknown.getByRole('button',{name:/I've thought about it/}).click()
- await page.clock.runFor(45000)
- await unknown.getByRole('button',{name:'INSTALL TRACE'}).click()
- await page.clock.runFor(7000)
- await page.getByRole('button',{name:'CONTINUE',exact:true}).click()
- await unknown.getByRole('button',{name:"It's installed.",exact:true}).click()
- await unknown.getByRole('button',{name:'Send',exact:true}).click()
- await page.clock.runFor(45000)
- await expect(unknown.getByText("I'm going to send you something now.",{exact:true})).toHaveCount(1)
- const sendFirst=async()=>{
-   await page.locator('.scene01-options .opening-choice').first().click()
-   await page.getByRole('button',{name:'Send',exact:true}).click()
-   await page.clock.runFor(50000)
- }
- for(let i=0;i<3;i++)await sendFirst()
- await expect(page.getByText('DNL_PHONE_ARCHIVE.arc',{exact:true})).toBeVisible()
- await page.getByRole('button',{name:'ACCEPT TRANSFER'}).click()
- await page.clock.runFor(30000)
- for(let i=0;i<2;i++)await sendFirst()
- await page.getByRole('button',{name:'OPEN TRACE',exact:true}).click()
- await page.getByRole('button',{name:'START RECOVERY'}).click()
- await page.clock.runFor(12000)
- await expect(page.getByText('20% RECOVERED · 80% UNAVAILABLE')).toBeVisible()
- await page.getByRole('button',{name:'OPEN RECOVERED DATA'}).click()
- await page.getByRole('button',{name:'Go home'}).click()
- await page.getByRole('button',{name:'Open Messages',exact:true}).first().click()
- await page.getByRole('button',{name:'Open Unknown conversation'}).click()
- await page.clock.runFor(40000)
- for(let i=0;i<4;i++)await sendFirst()
- await page.clock.runFor(40000)
- for(const topic of ['june','maya','lucas','sophie']){
-  await page.getByLabel('Choose a discussion').selectOption(topic)
-  for(let i=0;i<2;i++){await expect(page.locator('.scene01-options .opening-choice')).toHaveCount(3);await page.locator('.scene01-options .opening-choice').first().click({force:true});await page.getByRole('button',{name:'Send',exact:true}).click({force:true});await page.clock.runFor(120000)}
- }
- await expect(page.getByText('Open Activity Logs.',{exact:true})).toHaveCount(0)
- await page.getByRole('button',{name:'Go home'}).click();await page.getByRole('button',{name:'Open TRACE'}).click();await expect(page.getByText('Recovery: 20%')).toBeVisible()
- await page.getByRole('button',{name:'Open Activity Logs module'}).click();await expect(page.getByText('Activity unavailable · 19:00–20:00')).toBeVisible();await page.getByRole('button',{name:'DISCUSS WITH UNKNOWN'}).click()
- await expect(page.getByText('A gap?',{exact:true})).toHaveCount(0);await page.locator('.scene01-options .opening-choice').first().click({force:true});await page.getByRole('button',{name:'Send',exact:true}).click({force:true});await page.clock.runFor(120000);await expect(page.getByText('A gap?',{exact:true})).toBeVisible()
- await page.locator('.scene01-options .opening-choice').first().click({force:true});await page.getByRole('button',{name:'Send',exact:true}).click({force:true});await page.clock.runFor(120000)
+ await playV8Opening(page)
+ await playTraceV8(page)
  await page.getByRole('button',{name:'Back to inbox'}).click()
  await page.getByRole('button',{name:'Open Sophie conversation'}).click()
  await expect(page.getByRole('button',{name:'Answer'})).toHaveCount(0)

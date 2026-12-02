@@ -10,7 +10,7 @@ export const masterChapterMetadata = [
       },
       {
         "number": 2,
-        "title": "Same Old Chaos"
+        "title": "The Uninvited Guest"
       },
       {
         "number": 3,

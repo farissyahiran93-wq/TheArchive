@@ -117,11 +117,11 @@ describe('seven original friends in the revised Scene 2', () => {
     const replay = prepareReplay({save: resumed,capturedAt: 50000}, 90000, 2)
     expect(replay.prologue!.scene01!.masterScene02Revision).toBe(4)
     expect(replay.prologue!.scene01!.groupMessages).toHaveLength(1)
-    expect(settle(replay).prologue!.scene01!.nodeId).toBe('TA-S02-V7-C01')
+    expect(settle(replay).prologue!.scene01!.nodeId).toBe('TA-S02-V8-C01')
     expect(original.prologue!.scene01!.queue[0].id).toBe('TA-S02-V3-NAME-OPEN-1')
   })
 
-  it.each([1, 2, 3, 4] as const)('resumes the pending Scene 2 message on revision %i and repeatedly replays it as V4', revision => {
+  it.each([1, 2, 3, 4] as const)('resumes the pending Scene 2 message on revision %i and repeatedly replays it as V8', revision => {
     const base=joined(false)
     const original=beginScene02({...base,prologue:{...base.prologue!,scene01:{
       ...base.prologue!.scene01!,masterScene01Revision:revision===1?3:4,masterScene02Revision:revision,
@@ -137,6 +137,6 @@ describe('seven original friends in the revised Scene 2', () => {
     expect(second).toEqual(first)
     expect(first.prologue!.scene01!.groupMembers).toEqual({sophie:true,maya:true,lucas:true,noah:true,ana:true,eli:true,daniel:true})
     expect(first.prologue!.scene01!.groupMessages.filter(line=>line.id==='TA-S02-PLAYER-JOINED')).toHaveLength(1)
-    expect(first.prologue!.scene01!.nodeId).toBe('TA-S02-V7-C01')
+    expect(first.prologue!.scene01!.nodeId).toBe('TA-S02-V8-C01')
   })
 })

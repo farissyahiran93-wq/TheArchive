@@ -1,3 +1,4 @@
+import { privateV8Action, tickPrivateV8, type PrivateV8Action } from './openingPrivateV8'
 import { canContinueCampaign, compatibilityFixturesEnabled, isLegacyOpeningFixture } from './campaign'
 import { developmentToolsEnabled } from './development'
 import { originAction } from './archiveOrigin'
@@ -120,6 +121,7 @@ interface GameStore {
   navigateMirror: (id?: string) => void
   compareMirrorIndex: () => void
   finishOpening: () => void
+  privateV8Action: (action: PrivateV8Action) => void
   tick: () => void
   send: (choiceId: string) => void
   readMessages: () => void
@@ -350,14 +352,15 @@ export const useGameStore = create<GameStore>((set, get) => ({
   navigateMirror: id => commit(navigateMirror(get().save, id)),
   compareMirrorIndex: () => commit(compareMirrorIndex(get().save)),
   finishOpening: () => commit(finishOpening(get().save)),
+  privateV8Action: action => commit(privateV8Action(get().save,action,Date.now())),
   tick: () => {
     const current = get().save
     const now = Date.now()
     if (current.prologue?.scene01) {
-      const opening = deliverScene01(lucasPhotoAction(current, {type:'tick'}, now), now)
+      const opening = tickPrivateV8(deliverScene01(lucasPhotoAction(current, {type:'tick'}, now), now),now)
       const chapter = compatibilityFixturesEnabled ? chapter2Access(chapter1Action(opening, { type: 'tick' }, now), { type: 'tick' }, now, playtestEnabled) : opening
       const four = masterScene04Action(chapter, { type: 'tick' }, now)
-      const five = masterScene05Action(four, { type: 'tick' }, now)
+      const five = masterScene05Action(masterScene05Action(four,{type:'import-tick'},now), { type: 'tick' }, now)
       const six = masterScene06Action(five, { type: 'tick' }, now)
       const seven = masterScene07Action(six, { type: 'tick' }, now)
       const eight = masterScene08Action(seven, { type: 'tick' }, now)
