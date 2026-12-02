@@ -1,3 +1,4 @@
+import { playChapter5 } from './chapter5-playthrough'
 import { playTraceV10 } from './chapter1-trace-v9'
 import { playV8Opening } from './chapter1-v8-opening'
 import { expect,test,type Page } from '@playwright/test'
@@ -29,7 +30,7 @@ async function resumeAfterReload(page:Page) {
 
 test.use({viewport:{width:390,height:844},reducedMotion:'reduce'})
 
-test('fresh game completes Chapters 1–4 in one mobile save', { tag: '@production' },async({page},info)=>{
+test('fresh game completes Chapters 1–5 in one mobile save', { tag: '@production' },async({page},info)=>{
 
  test.setTimeout(720000)
  page.setDefaultTimeout(15000)
@@ -128,4 +129,5 @@ test('fresh game completes Chapters 1–4 in one mobile save', { tag: '@producti
  await playChapter2(page,0,{v9:true,automatic:true})
  await playChapter3(page,info,'phone-home')
  await playChapter4(page,info,'ending')
+ await playChapter5(page,info,true)
 })

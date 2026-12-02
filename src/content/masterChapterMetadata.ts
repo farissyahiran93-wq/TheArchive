@@ -190,43 +190,43 @@ export const masterChapterMetadata = [
     "scenes": [
       {
         "number": 1,
-        "title": "The Final Recovery Key"
+        "title": "The Morning After"
       },
       {
         "number": 2,
-        "title": "The Missing Conversation"
+        "title": "The Number That Never Belonged"
       },
       {
         "number": 3,
-        "title": "The Original Index"
+        "title": "What Happened to June"
       },
       {
         "number": 4,
-        "title": "The Planted Number"
+        "title": "The Man Behind the Number"
       },
       {
         "number": 5,
-        "title": "Who Marked the Star?"
+        "title": "The Woman Behind It All"
       },
       {
         "number": 6,
-        "title": "Unknown Revealed"
+        "title": "Caught on Camera"
       },
       {
         "number": 7,
-        "title": "The Missing Hour — Revisited"
+        "title": "Don't Let Go"
       },
       {
         "number": 8,
-        "title": "Recovery Complete"
+        "title": "We Found Him"
       },
       {
         "number": 9,
-        "title": "The Final Contact"
+        "title": "The Call We've Been Waiting For"
       },
       {
         "number": 10,
-        "title": "The Archive Closes"
+        "title": "Until We Meet Again"
       }
     ]
   }

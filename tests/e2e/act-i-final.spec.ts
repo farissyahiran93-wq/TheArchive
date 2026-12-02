@@ -63,7 +63,7 @@ test('final Scene 02: private sender request preserves group, navigation and rel
   await reply(page,'What happened that night?')
   await waitForDelivery(page,page.getByRole('button',{name:'OPEN MESSAGE',exact:true}))
   await page.getByRole('button',{name:'OPEN MESSAGE',exact:true}).click()
-  await expect(page.getByText("You shouldn't be talking to her.",{exact:true})).toHaveCount(1)
+  await expect(page.getByRole('region',{name:'Unknown Number Chapter 1 conversation'}).getByText("You shouldn't be talking to her.",{exact:true})).toHaveCount(1)
   await page.getByRole('button',{name:'Who is this?',exact:true}).click()
   await page.getByRole('button',{name:'Send',exact:true}).click()
   await expect(page.getByRole('button',{name:'BLOCK NUMBER',exact:true})).toHaveCount(0)

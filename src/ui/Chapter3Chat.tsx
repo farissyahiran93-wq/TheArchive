@@ -1,9 +1,9 @@
 import { cipherAvatar } from '../game/cipherIdentity'
-import { Chapter3Ending, Chapter4Ending } from './Chapter3Trace'
+import { Chapter3Ending, Chapter4Ending, Chapter5Ending } from './Chapter3Trace'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ChevronRight } from 'lucide-react'
 import type { Chapter3Thread } from '../content/chapter3Screenplay'
-import { adrianRevealed, campaignContactName, canStartChapter4, chapter3Lines, chapter3Names, chapter3Options, chapter4CallLine } from '../game/chapter3'
+import { adrianRevealed, campaignContactName, canStartChapter4, canStartChapter5, chapter3Lines, chapter3Names, chapter3Options, chapter4CallLine } from '../game/chapter3'
 import { useGameStore } from '../game/store'
 import { CharacterAvatar } from './CharacterAvatar'
 import { PrivateChatTimeline } from './PrivateChatTimeline'
@@ -16,7 +16,7 @@ const anonymous=(thread:Chapter3Thread)=>thread==='hayes'
 
 export function Chapter3Inbox({open,older,onHome}:{open:(thread:Chapter3Thread)=>void;older:()=>void;onHome:()=>void}) {
   const save=useGameStore(s=>s.save)
-  const history=[...save.chapter3!.lines,...(save.chapter4?.lines??[])]
+  const history=[...save.chapter3!.lines,...(save.chapter4?.lines??[]),...(save.chapter5?.lines??[])]
   const threads=[...new Set(history.map(line=>line.thread).reverse())]
   return <section className="opening-screen opening-v4" aria-label="Messages inbox">
     <header className="opening-chat-header">
@@ -39,11 +39,12 @@ export function Chapter3Inbox({open,older,onHome}:{open:(thread:Chapter3Thread)=
 }
 export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBack:()=>void;earlier?:()=>void}) {
   const save=useGameStore(s=>s.save)
-  const p=save.chapter4??save.chapter3!
+  const p=save.chapter5??save.chapter4??save.chapter3!
   const act3=useGameStore(s=>s.chapter3Action)
   const act4=useGameStore(s=>s.chapter4Action)
-  const act=save.chapter4?act4:act3
-  const lines=chapter3Lines(save.chapter3!,thread).concat(save.chapter4?chapter3Lines(save.chapter4,thread):[])
+  const act5=useGameStore(s=>s.chapter5Action)
+  const act=save.chapter5?act5:save.chapter4?act4:act3
+  const lines=chapter3Lines(save.chapter3!,thread).concat(save.chapter4?chapter3Lines(save.chapter4,thread):[],save.chapter5?chapter3Lines(save.chapter5,thread):[])
   const name=campaignContactName(save,thread)
   const revealed=thread==='unknown'&&adrianRevealed(save)
   const [endingClosed,setEndingClosed]=useState(false)
@@ -52,10 +53,10 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
   const pending=p.queue[0]
   const scroll=useRef<HTMLDivElement>(null)
   const follow=useRef(true)
-  useEffect(()=>{act3({type:'read',thread});if(act===act4)act4({type:'read',thread})},[act,act3,act4,thread,lines.length])
+  useEffect(()=>{act3({type:'read',thread});if(save.chapter4)act4({type:'read',thread});if(save.chapter5)act5({type:'read',thread})},[act3,act4,act5,save.chapter4,save.chapter5,thread,lines.length])
   useLayoutEffect(()=>{const node=scroll.current;if(node&&follow.current)node.scrollTop=node.scrollHeight},[thread,lines.length,pending?.id])
   const offline=p.scene===30&&(thread==='unknown'&&p.turn>=4&&p.turn<9&&pending?.thread!=='unknown'||thread==='unknown-number'&&p.complete)
-    ||p.scene===40&&p.complete&&thread==='unknown-number'
+    ||p.scene===40&&p.complete&&thread==='unknown-number'||thread==='unknown-number'&&save.deliveredEvents.includes('TA-S48-C6-REPLY-1')
   const reply=options.length>0&&<div className="opening-actions opening-v4-composer" aria-label="Choose a reply">
     <div className="scene01-options">{options.map(([text],index)=><button key={index} className="opening-choice" aria-pressed={p.draft===index}
       onClick={()=>act({type:'draft',thread,index})}>{text}</button>)}</div>
@@ -72,6 +73,9 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
       <button className="opening-choice" onClick={onBack}>Back to inbox</button>
     </PhoneCallScreen>
   }
+  if(thread==='daniel'&&p.scene===49&&p.turn===2&&!pending)return <PhoneCallScreen phase="ringing" caller="Daniel Mercer" character="daniel">{reply}
+    <button className="opening-choice" onClick={onBack}>Back to inbox</button>
+  </PhoneCallScreen>
   return <section className="opening-screen opening-v4 scene01-chat" aria-label={name+' conversation'}>
     <header className="opening-chat-header">
       <button className="icon-button bare" aria-label="Back to inbox" onClick={onBack}><ArrowLeft/></button>
@@ -85,8 +89,8 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
       const node=event.currentTarget
       follow.current=node.scrollHeight-node.scrollTop-node.clientHeight<80
     }}>
-      <PrivateChatTimeline lines={lines} character={thread==='group'?'sophie':anonymous(thread)?'unknown':thread as Exclude<Chapter3Thread,'group'|'hayes'|'unknown-number'>}
-        noAvatar={anonymous(thread)} avatarCharacter={thread==='unknown'?cipherAvatar(save):thread==='unknown-number'?'unknown-number':undefined} actorName={pending?.thread===thread&&pending.sender!=='player'&&pending.sender!=='daniel'&&pending.sender!=='unidentified'&&pending.sender!=='call-status'?campaignContactName(save,pending.sender):name}
+      <PrivateChatTimeline lines={lines} character={thread==='group'?'sophie':thread==='hayes'||thread==='unknown-number'||thread==='daniel'?'unknown':thread}
+        noAvatar={anonymous(thread)} avatarCharacter={thread==='unknown'?cipherAvatar(save):thread==='unknown-number'||thread==='daniel'?thread:undefined} actorName={pending?.thread===thread&&pending.sender!=='player'&&pending.sender!=='daniel'&&pending.sender!=='unidentified'&&pending.sender!=='call-status'?campaignContactName(save,pending.sender):name}
         actorFor={thread==='group'?line=>line.sender==='player'?'sophie':line.sender as 'sophie'|'maya'|'ana'|'noah'|'eli':undefined}
         renderContent={line=>{
           if(line.sender==='player')return
@@ -98,8 +102,9 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
         typing={pending?.thread===thread}/>
     </div>
     {reply}
-    {thread==='unknown-number'&&p.complete&&!endingClosed&&(save.chapter4
-      ?<Chapter4Ending close={()=>{setEndingClosed(true);onBack()}}/>
+    {thread==='sophie'&&save.chapter5?.complete&&!save.chapter5.endingSeen&&<Chapter5Ending close={()=>act5({type:'dismiss-ending'})} messages={onBack}/>}
+    {thread==='unknown-number'&&!save.chapter5&&p.complete&&!endingClosed&&(save.chapter4
+      ?<Chapter4Ending close={()=>{setEndingClosed(true);onBack()}} begin5={canStartChapter5(save)?()=>{act5({type:'start'});onBack()}:undefined}/>
       :<Chapter3Ending close={()=>setEndingClosed(true)} begin4={canStartChapter4(save)?()=>{act4({type:'start'});setEndingClosed(true);onBack()}:undefined}/>)}
   </section>
 }

@@ -127,6 +127,7 @@ export function normalizeSave(input: unknown): GameSave {
   }
   validateChapter3(input.chapter3)
   validateChapter3(input.chapter4,'chapter4')
+  validateChapter3(input.chapter5,'chapter5')
   validateCampaignRecovery(input.traceCampaign)
   validateChapter1(input.chapter1)
   if(input.chapter1Edition!==undefined&&input.chapter1Edition!=='ch01-v2-10')throw new Error('Invalid Chapter 1 edition')

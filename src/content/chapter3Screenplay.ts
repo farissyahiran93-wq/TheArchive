@@ -1,7 +1,7 @@
 // Owner screenplay. Each turn stores a contact, incoming bubbles, three responses, and shared follow-up.
-export type Chapter3Actor = 'sophie'|'eli'|'unknown'|'unknown-number'|'maya'|'ana'|'noah'|'lucas'|'nora'|'hayes'
+export type Chapter3Actor = 'sophie'|'eli'|'unknown'|'unknown-number'|'maya'|'ana'|'noah'|'lucas'|'nora'|'hayes'|'daniel'
 export type Chapter3Thread = Chapter3Actor|'group'
-export type CampaignActor = Chapter3Actor|'daniel'|'unidentified'|'call-status'
+export type CampaignActor = Chapter3Actor|'unidentified'|'call-status'
 type Bubble = [CampaignActor, string, Chapter3Thread?]
 type Decision = [Chapter3Thread, Bubble[], [string, Bubble[]][], Bubble[]]
 export type CampaignScene = [number, Decision[], Bubble[]]

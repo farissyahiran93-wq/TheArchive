@@ -12,11 +12,11 @@ const chapterOneCheckpointIds = [
 export const campaign = masterChapterMetadata.map(chapter => ({
   ...chapter,
   id: `chapter-${chapter.number}`,
-  playable: chapter.number <= 4,
+  playable: chapter.number <= 5,
   recoveryPercent: chapter.number * 20,
   scenes: chapter.scenes.map(scene => ({
     ...scene,
-    number: chapter.number >= 2 && chapter.number <= 4 ? (chapter.number-1)*10 + scene.number : scene.number,
+    number: chapter.number >= 2 ? (chapter.number-1)*10 + scene.number : scene.number,
     id: chapter.number === 1 ? chapterOneCheckpointIds[scene.number - 1] : `chapter-${chapter.number}-scene-${scene.number}`,
   })),
 }))
