@@ -65,9 +65,8 @@ it.each([0,1,2])('plays all ten group decisions and ten private decisions on bra
        expect(s.prologue!.scene01!.privateV8!.sessions[who]!.messages.some(m=>m.text===line.text)).toBe(true)
    }
  }
- expect(v8PrivateOptions(s,'sophie')).toHaveLength(0)
+ expect(s.prologue?.scene01?.privateV8?.articleRead).toBe(false)
  expect(s.masterScene04).toBeUndefined()
- s=drain(privateV8Action(s,{type:'article-read'},600000))
  expect(v8PrivateOptions(s,'sophie')).toHaveLength(3)
  expect(s.prologue?.scene01?.privateV8?.sessions.maya?.messages.filter(m=>m.photo)).toHaveLength(1)
  s=pm(s,'sophie',branch)

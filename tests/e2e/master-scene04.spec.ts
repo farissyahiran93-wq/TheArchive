@@ -22,7 +22,7 @@ function before():GameSave{
 test.use({reducedMotion:'reduce',viewport:{width:390,height:844}})
 test('fresh game reaches Unknown after V8 and can install TRACE',async({page})=>{
  test.setTimeout(480000)
- await playV8Opening(page)
+ await playV8Opening(page,true)
  await playTraceV8(page)
 })
 test('cinematic conversation preserves typing and continues to Scene 5 after TRACE installation',async({page})=>{

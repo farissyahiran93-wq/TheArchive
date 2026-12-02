@@ -1,7 +1,7 @@
 import { expect,type Page } from '@playwright/test'
 import { sceneReply } from './scene01-helper'
 
-export async function playV8Opening(page:Page) {
+export async function playV8Opening(page:Page, readArticle = false) {
  await page.clock.install()
  await page.goto('/',{waitUntil:'domcontentloaded',timeout:60000})
  await page.getByRole('button',{name:'NEW GAME',exact:true}).click()
@@ -62,10 +62,14 @@ export async function playV8Opening(page:Page) {
  }
  for(let i=0;i<3;i++)await v8Reply()
  await dismiss()
- await page.getByRole('button',{name:'READ ARTICLE',exact:true}).click()
- await expect(page.getByRole('region',{name:'Greyhaven Bulletin public article'})).toBeVisible()
- await page.getByRole('button',{name:'Mark as read',exact:true}).click()
- await page.getByRole('button',{name:'Close article',exact:true}).click()
+ if (readArticle) {
+  await page.getByRole('button',{name:'Read article',exact:true}).click()
+  const article=page.getByRole('region',{name:'Greyhaven Bulletin public article'})
+  await expect(article.getByRole('heading',{name:/Police Launch Search/})).toBeVisible()
+  await expect(article.getByText('By Nora Vance')).toBeVisible()
+  await expect(article.getByRole('button',{name:/Mark as read|TRACE|Message Desk/i})).toHaveCount(0)
+  await article.getByRole('button',{name:'Close article',exact:true}).click()
+ }
  for(const contact of ['noah','maya','eli']){
   await dismiss()
   await inbox.click()

@@ -1,3 +1,4 @@
+import { captureStoryDate } from './storyDate'
 import { privateV8Action, tickPrivateV8, type PrivateV8Action } from './openingPrivateV8'
 import { canContinueCampaign, compatibilityFixturesEnabled, isLegacyOpeningFixture } from './campaign'
 import { developmentToolsEnabled } from './development'
@@ -393,7 +394,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       if (get().recoveryRequired) return false
       const current = get().save
       const revision = current.saveRevision ?? 0
-      const fresh = { ...newGame(), chapter1Edition:'ch01-v2-10' as const, masterOpening:true as const, saveRevision: revision + 1, settings: { reduceMotion: current.settings.reduceMotion } }
+      const fresh = { ...newGame(), storyDate: captureStoryDate(), chapter1Edition:'ch01-v2-10' as const, masterOpening:true as const, saveRevision: revision + 1, settings: { reduceMotion: current.settings.reduceMotion } }
       await archiveAndReplaceGame(current, fresh)
       discardPendingSave()
       set({ save: fresh, saveError: null })

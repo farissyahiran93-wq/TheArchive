@@ -1,3 +1,4 @@
+import type { StoryDate } from './storyDate'
 export type Pronouns = 'she/her' | 'he/him' | 'they/them' | 'prefer not to say'
 export type GroupSpeaker = 'sophie' | 'maya' | 'lucas' | 'noah' | 'ana' | 'eli'
 export type CharacterId = GroupSpeaker | 'daniel' | 'nora'
@@ -188,6 +189,7 @@ export interface OpeningState {
 }
 
 export interface GameSave {
+  storyDate?: StoryDate
   masterScene04?: import('./masterScene04').MasterScene04
   masterScene05?: import('./masterScene05').MasterScene05
   masterCaseFile?: import('./masterCaseFile').MasterCaseFileState

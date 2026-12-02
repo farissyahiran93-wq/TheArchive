@@ -1,0 +1,14 @@
+.trace-puzzle-preview{margin:auto;min-height:100vh;max-width:32rem;padding:1.25rem;color:#d4f0e5;background:#101b20;color-scheme:dark}
+.trace-puzzle-preview a{color:#9de6d0}
+.trace-puzzle-preview nav{display:flex;flex-wrap:wrap;gap:.4rem}
+.trace-puzzle-preview button{border:1px solid #8aaca3;background:#25383c;color:#e8fff6;border-radius:.45rem;padding:.5rem;font:inherit;cursor:pointer}
+.trace-puzzle-preview button[aria-current],.trace-puzzle-preview button[aria-pressed=true]{outline:2px solid #fff;outline-offset:1px}
+.trace-puzzle-preview button:focus-visible,.trace-puzzle-preview a:focus-visible{outline:2px solid #ffe1a0;outline-offset:2px}
+.trace-puzzle-preview button:disabled{opacity:.55;cursor:default}
+.trace-puzzle-grid{width:min(100%,26rem);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.3rem;touch-action:none;margin-block:1rem}
+.trace-puzzle-grid .trace-puzzle-block{aspect-ratio:1;min-width:0;padding:0;font-size:clamp(1.15rem,6vw,1.8rem)}
+.trace-puzzle-grid .block-0{color:#82e6ff;background:#234954}
+.trace-puzzle-grid .block-1{color:#ffadcf;background:#532c45}
+.trace-puzzle-grid .block-2{color:#ffdf98;background:#4a3a25}
+.trace-puzzle-grid .block-3{color:#c4b4ff;background:#3d335c}
+.trace-puzzle-grid .block-4{color:#82edaa;background:#234a39}

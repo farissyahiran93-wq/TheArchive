@@ -1,3 +1,4 @@
+import { legacyStoryDate } from './storyDate'
 import { validateChapter1 } from './chapter1'
 import { upgradeUnansweredTraceBridge } from './traceBridge'
 import { mirrorConnections, mirrorEntry, mirrorPairKey, recoverySources } from '../content/mirror'
@@ -116,6 +117,12 @@ export function canUnlockEpisode(state: GameSave, episodeId: string): boolean {
 export function normalizeSave(input: unknown): GameSave {
   const record = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
   if (!record(input) || input.schemaVersion !== 1) throw new Error('Unsupported save schema')
+  if (input.storyDate !== undefined) {
+    if (!record(input.storyDate) || typeof input.storyDate.start !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(input.storyDate.start) ||
+      typeof input.storyDate.timeZone !== 'string' || !input.storyDate.timeZone) throw new Error('Invalid story date')
+    const date = new Date(input.storyDate.start + 'T00:00:00Z')
+    if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0,10) !== input.storyDate.start) throw new Error('Invalid story date')
+  }
   validateChapter1(input.chapter1)
   if(input.chapter1Edition!==undefined&&input.chapter1Edition!=='ch01-v2-10')throw new Error('Invalid Chapter 1 edition')
   if(input.chapter1Edition==='ch01-v2-10'&&input.chapter1!==undefined&&(!record(input.chapter1)||input.chapter1.version!==1))throw new Error('Invalid Chapter 1 v2 state')
@@ -207,7 +214,7 @@ export function normalizeSave(input: unknown): GameSave {
       if(scene.privateV8!==undefined) {
         const progress=scene.privateV8
         if(!scene.openingV8||scene.groupComplete!==true||!record(progress)||!Number.isFinite(progress.startedAt)||
-          typeof progress.articleRead!=='boolean'||progress.scene4Due!==undefined&&!Number.isFinite(progress.scene4Due)||
+          progress.articleEdition!==undefined&&progress.articleEdition!==2||typeof progress.articleRead!=='boolean'||progress.scene4Due!==undefined&&!Number.isFinite(progress.scene4Due)||
           !record(progress.sessions)||!progress.sessions.sophie)throw new Error('Invalid V8 private conversation progress')
         const ranges:Record<string,number[]>={sophie:[0,1,2,9],maya:[3,4],eli:[5,6],noah:[7,8],lucas:[10,11],ana:[12,13]}
         for(const [contact,session] of Object.entries(progress.sessions)){
@@ -277,7 +284,11 @@ export function normalizeSave(input: unknown): GameSave {
   // A saved chronology makes equivalent stored/journal copies normalize identically.
   const scene=candidate.prologue?.scene01
   const checkpointAt=Math.max(scene?.startedAt??0,...scene?.messages.map(m=>m.at)??[],...scene?.groupMessages.map(m=>m.at)??[])
-  return upgradeUnansweredTraceBridge(removeObsoleteContactBlocking(candidate,checkpointAt))
+  const startedAt = candidate.prologue?.scene01?.startedAt
+  const withStoryDate = !candidate.storyDate && candidate.prologue?.scene01?.openingV8 && typeof startedAt === 'number' && Number.isFinite(new Date(startedAt).getTime())
+    ? { ...candidate, storyDate: legacyStoryDate(startedAt) }
+    : candidate
+  return upgradeUnansweredTraceBridge(removeObsoleteContactBlocking(withStoryDate,checkpointAt))
 }
 
 /** Forward, idempotent compatibility repair. The v1 database and unrelated progress stay intact. */

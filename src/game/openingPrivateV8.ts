@@ -1,3 +1,4 @@
+import { bulletinConversation } from '../content/bulletinConversation'
 import { scene04SideBeats } from '../content/scene04SideBeats'
 import { v8Private, type V8Line } from '../content/openingV8Script'
 import { masterScene04Action } from './masterScene04'
@@ -17,7 +18,7 @@ type Session = {
   queue:Pending[]; messages:Message[]
 }
 export type PrivateV8 = {
-  startedAt:number; articleRead:boolean; scene4Due?:number;
+  startedAt:number; articleEdition?:2; articleRead:boolean; scene4Due?:number;
   sessions:Partial<Record<V8Contact,Session>>
 }
 export type PrivateV8Action =
@@ -33,33 +34,41 @@ const queue = (contact:V8Contact, key:string, lines:V8Line[], now:number) =>
 const session = (contact:V8Contact, beat:number, now:number):Session => ({
   beat,nextBeat:beat,completed:false,sent:[],messages:[],queue:queue(contact,`C${beat+1}-PRE`,privateBeats[beat].before,now),
 })
+const getBeat = (progress: PrivateV8, beat: number) =>
+  beat === 2 && progress.articleEdition === 2 ? bulletinConversation : privateBeats[beat]
+
 export const v8ArticleAvailable = (save:GameSave) =>
   !!save.prologue?.scene01?.messages.some(line=>line.id.startsWith('TA-S03-V8-')&&line.attachment==='article')
 export const v8PrivateOptions = (save:GameSave,contact:V8Contact) => {
   const s=save.prologue?.scene01?.privateV8?.sessions[contact]
-  return s&&!s.completed&&!s.queue.length ? privateBeats[s.beat].options : []
+  return s&&!s.completed&&!s.queue.length ? getBeat(save.prologue!.scene01!.privateV8!,s.beat).options : []
 }
 export function startPrivateV8(save:GameSave, now:number):GameSave {
   const scene=save.prologue?.scene01
   if(!scene?.openingV8||!scene.groupComplete||scene.privateV8||scene.privateScene03)return save
   return put({...save,deliveredEvents:[...save.deliveredEvents,'TA-S02-SCENE03-UNLOCKED']},{
-    startedAt:now,articleRead:!!save.chapter1?.publicStory?.flags.includes('article-inspected'),
+    startedAt:now,articleEdition:2,articleRead:!!save.chapter1?.publicStory?.flags.includes('article-inspected'),
     sessions:{sophie:session('sophie',0,now+3500)},
   })
 }
 export function v8PrivateNextDue(save:GameSave) {
   const p=save.prologue?.scene01?.privateV8
+  if(p&&readyForGoodnight(p))return p.startedAt
   if(p&&save.masterScene04?.revision==='v8'&&!p.sessions.ana)return save.masterScene04.messages[0]?.at??p.startedAt
   return p?Math.min(p.scene4Due??Infinity,...threads.map(contact=>p.sessions[contact]?.queue[0]?.dueAt??Infinity)):Infinity
 }
+function readyForGoodnight(p: PrivateV8) {
+  const { sophie,maya,eli,noah }=p.sessions
+  return sophie?.completed&&sophie.beat===2&&maya?.completed&&eli?.completed&&noah?.completed
+}
 function progress(save:GameSave, now:number):GameSave {
   const p=save.prologue!.scene01!.privateV8!
-  const { sophie,maya,eli,noah }=p.sessions
+  const { sophie,maya }=p.sessions
   if(sophie?.completed&&sophie.beat===2&&!maya){
     return put(save,{...p,sessions:{...p.sessions,maya:session('maya',3,now+2700),
       eli:session('eli',5,now+6200),noah:session('noah',7,now+8800)}})
   }
-  if(sophie?.completed&&sophie.beat===2&&maya?.completed&&eli?.completed&&noah?.completed&&p.articleRead){
+  if(sophie&&readyForGoodnight(p)){
     return put(save,{...p,sessions:{...p.sessions,sophie:{
       ...session('sophie',9,now+5200),sent:sophie.sent,messages:sophie.messages,
     }}})
@@ -91,6 +100,7 @@ function deliver(save:GameSave,p:PrivateV8,contact:V8Contact,message:Message):Ga
 export function tickPrivateV8(save:GameSave, now:number):GameSave {
   const p=save.prologue?.scene01?.privateV8
   if(!p)return save
+  if(readyForGoodnight(p))return progress(save,now)
   if(p.scene4Due!==undefined&&p.scene4Due<=now)
     return masterScene04Action(put(save,{...p,scene4Due:undefined}),{type:'start'},now)
   if(save.masterScene04?.revision==='v8'&&!p.sessions.ana){
@@ -132,7 +142,7 @@ export function privateV8Action(save:GameSave,a:PrivateV8Action,now:number):Game
   if(!choice)return save
   const upcoming=s.beat+1
   const continueThread=upcoming<=lastBeat[a.contact]&&!(a.contact==='sophie'&&upcoming===3)
-  const batch=[...choice.reply,...privateBeats[s.beat].after,...(continueThread?privateBeats[upcoming].before:[])]
+  const batch=[...choice.reply,...getBeat(p,s.beat).after,...(continueThread?getBeat(p,upcoming).before:[])]
   const message:Message={id:`TA-S${a.contact==='lucas'||a.contact==='ana'?'04':'03'}-V8-${a.contact}-C${upcoming}-SEND`,sender:'player',text:choice.text,at:now}
   const pause=s.beat===1?2000:s.beat===7?700:0
   const next:Session={...s,nextBeat:upcoming,draft:undefined,sent:[...s.sent,s.draft!],

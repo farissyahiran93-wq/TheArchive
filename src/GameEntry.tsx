@@ -1,3 +1,4 @@
+import { TraceRecoveryPreview } from './ui/TraceRecoveryPreview'
 import { developmentToolsEnabled } from './game/development'
 import { canContinueCampaign, compatibilityFixturesEnabled, isLegacyOpeningFixture } from './game/campaign'
 import { useEffect, useState } from 'react'
@@ -28,7 +29,7 @@ export default function GameEntry() {
     return()=>{active=false;void listener.then(handle=>handle.remove())}
   },[])
   useEffect(()=>{
-    if(playing)return
+  if(playing)return
     const back=()=>setPage(p=>p==='scenes'?'chapters':'main')
     const key=(e:KeyboardEvent)=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))back()}
     window.addEventListener('keydown',key);window.addEventListener('popstate',back)
@@ -40,6 +41,7 @@ export default function GameEntry() {
   // Reuse the existing recoverable-save screen, preserving its backup controls.
   if(recoveryRequired)return <><App/>{exitDialog}</>
   if(!ready)return <><div className="boot-message">Opening GREYHAVEN…</div>{exitDialog}</>
+  if(developmentToolsEnabled&&!playing&&new URLSearchParams(location.search).has('trace-recovery-preview'))return <TraceRecoveryPreview/>
   if(playing)return <><App key={session} onMenu={leave} onChapterSelect={developmentToolsEnabled ? ()=>{suspendRuntime();setPage('chapters');setPlaying(false)} : undefined} startScene={startScene}/>{exitDialog}</>
   return <><MainMenu save={save} page={page} onPage={setPage} error={error||saveError||undefined} onContinue={enter} onBeginChapter2={()=>{if(!compatibilityFixturesEnabled)return;if(!useGameStore.getState().save.chapter2Access)useGameStore.getState().continueChapter2();enter()}} onRestore={async key=>useGameStore.getState().restoreHistorical(key)} onNewGame={async()=>{
     setError('');const ok=await useGameStore.getState().restartStory()
