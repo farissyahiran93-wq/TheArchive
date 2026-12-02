@@ -40,6 +40,12 @@ All 222 originally failing cases were matched to a passing case in the final rep
 
 One production save ran from a fresh game through all three endings. The production suite also covered an independent Chapter 2 save, TRACE puzzle resume, V8 migration, recovered audio and photographs, automatic recovery at 50% and 60%, Previous Revision, Chapter 4 eligibility and reopening the Chapter 3 ending. The compatibility project retained historical save, media, layout and route coverage.
 
+## Verification on main
+
+The local merge commit `5b96a5eb` was verified from the primary workspace. Typecheck, Oxlint and the production build passed. Vitest passed all 1,684 tests in 99 files. The complete Playwright suite passed all 239 cases again with zero failed and zero skipped. Its production project included a fresh save through all three endings and the independent Chapter 2 save through the Chapter 3 ending. The production JavaScript bundle matched the previously verified development build by SHA-256.
+
+The machine-readable rerun is `test-results/chapter1-3-main.json`. The scope ends at Chapter 3. Chapter 4 eligibility persists after Chapter 3, and the missing waterfront photograph retains its existing text fallback.
+
 ## Original failure inventory
 
 The original production run reported 16 passed and 222 failed. The table records the first blocking assertion for each failure. An entry mismatch describes what prevented the test from reaching its assertions. It does not establish whether the underlying behavior works.
