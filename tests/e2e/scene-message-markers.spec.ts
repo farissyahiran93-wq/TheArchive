@@ -36,7 +36,7 @@ test('FINAL FIND DANIEL keeps one Sophie scene marker across actors, Send, typin
   await expect(bubbles).toHaveText(history)
   await markers.scrollIntoViewIfNeeded()
   await expect(markers).toBeInViewport()
-  await page.screenshot({ path: 'artifacts/scene-message-markers/find-daniel.png' })
+  await page.screenshot({ path: test.info().outputPath('find-daniel.png') })
 })
 
 test('Sophie history retains separate markers for first contact and the actual private scene', async ({ page }) => {

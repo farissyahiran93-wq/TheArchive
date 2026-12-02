@@ -30,7 +30,7 @@ for (const width of [320, 390]) test(`Sophie groups avatars and the group stays 
   expect(incoming.some(row => !row.end)).toBe(true)
   expect(Math.max(...incoming.map(row => row.x)) - Math.min(...incoming.map(row => row.x))).toBeLessThan(2)
   await expect(chat.getByRole('button', { name: 'Open FIND DANIEL →', exact: true })).toHaveCount(0)
-  await page.screenshot({ path: `artifacts/chat-polish/sophie-${width}.png` })
+  await page.screenshot({ path: test.info().outputPath(`sophie-${width}.png`) })
   await page.getByRole('button', { name: 'Back to inbox' }).click()
   await page.getByRole('button', { name: 'Open FIND DANIEL group conversation' }).click()
   await expect(page.getByRole('region', { name: 'FIND DANIEL group conversation', exact: true })).toBeVisible()

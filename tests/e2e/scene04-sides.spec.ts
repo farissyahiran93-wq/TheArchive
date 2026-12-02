@@ -3,7 +3,7 @@ import { beginScene01 } from '../../src/game/scene01'
 import { newGame,type GameSave } from '../../src/game/types'
 import { reloadScene,seedScene } from './scene01-helper'
 
-test('Scene 4 side chats restore a Lucas draft while Ana sends her waterfront photo',async({page})=>{
+test('Scene 4 side chats restore a Lucas draft while Ana sends her waterfront photo', { tag: '@production' },async({page})=>{
  const now=Date.now()
  const base=beginScene01({...newGame(),masterOpening:true},now)
  const scene=base.prologue!.scene01!

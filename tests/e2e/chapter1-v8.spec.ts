@@ -13,7 +13,7 @@ function settle(save:GameSave) {
   }
 }
 
-test('V8 parallel chats preserve a draft through reload and deliver other unread messages',async({page})=>{
+test('V8 parallel chats preserve a draft through reload and deliver other unread messages', { tag: '@production' },async({page})=>{
   let now=Date.now()
   let save=settle(beginScene01({...newGame(),masterOpening:true},now))
   for(let i=0;i<21;i++){

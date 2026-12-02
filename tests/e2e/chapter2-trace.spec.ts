@@ -21,7 +21,7 @@ function checkpoint():GameSave {
   }
 }
 
-test('transfers the earlier fragment by hand and compares the readable region in TRACE',async({page})=>{
+test('transfers the earlier fragment by hand and compares the readable region in TRACE', { tag: '@production' },async({page})=>{
   const save=checkpoint()
   save.chapter2Recovery={scene:14,turn:1,sent:[0],history:[],lines:[{id:'TA-S14-LINE-1',sender:'unknown',text:'Look at this.',at:Date.now()}],
     queue:[],opened:false,transferred:false,compared:false,fragments:[],recovered:false}
@@ -47,7 +47,7 @@ test('transfers the earlier fragment by hand and compares the readable region in
 })
 
 test.describe('desktop TRACE finale',()=>{
-  test('reopens a completed final conversation and locates the locked revision',async({browser})=>{
+  test('reopens a completed final conversation and locates the locked revision', { tag: '@production' },async({browser})=>{
     const context=await browser.newContext({...devices['Desktop Chrome'],baseURL:'http://127.0.0.1:'+String(process.env.PLAYWRIGHT_PORT??4174)})
     const page=await context.newPage()
     const save=checkpoint()
@@ -73,7 +73,7 @@ test.describe('desktop TRACE finale',()=>{
   })
 })
 
-test('plays Recovered Audio 003 at 40% and restores the media cursor after reload',async({page})=>{
+test('plays Recovered Audio 003 at 40% and restores the media cursor after reload', { tag: '@production' },async({page})=>{
   const save=checkpoint()
   save.deliveredEvents.push('TA-S14-COMPLETE','TA-S15-COMPLETE','TA-S16-COMPLETE','TA-S17-COMPLETE','TA-S18-COMPLETE')
   save.chapter2Recovery={scene:15,turn:10,sent:Array(10).fill(0),history:Array(10).fill(0),lines:[],queue:[],
@@ -118,7 +118,7 @@ test('plays Recovered Audio 003 at 40% and restores the media cursor after reloa
   await expect(page.getByRole('button',{name:'Select evidence: Recovered Audio 003',exact:true})).toBeVisible()
 })
 
-test('plays all 100 decisions from the Chapter 1 completion receipt to Chapter 3 eligibility',async({page})=>{
+test('plays all 100 decisions from the Chapter 1 completion receipt to Chapter 3 eligibility', { tag: '@production' },async({page})=>{
   test.setTimeout(480_000)
   const save=checkpoint()
   save.deliveredEvents=['TA-S10-COMPLETE','TA-CH01-COMPLETE','TA-CH02-UNLOCKED']
@@ -136,7 +136,7 @@ function completeChapter1History(save:GameSave){
     analysis:false,compared:false,reviewed:false,saved:false,complete:true}
 }
 
-test('resumes an existing Scene 13 save through interrupted TRACE and conversations',async({page})=>{
+test('resumes an existing Scene 13 save through interrupted TRACE and conversations', { tag: '@production' },async({page})=>{
   test.setTimeout(480_000)
   const save=checkpoint()
   completeChapter1History(save)
@@ -152,7 +152,7 @@ test('resumes an existing Scene 13 save through interrupted TRACE and conversati
   expect(result.unlockedEpisodes).toContain('chapter3')
 })
 
-test('Supplied Chapter 2 photos open from their group and private chat messages',async({page})=>{
+test('Supplied Chapter 2 photos open from their group and private chat messages', { tag: '@production' },async({page})=>{
   const save=checkpoint()
   save.deliveredEvents.push('TA-S14-COMPLETE','TA-S15-COMPLETE')
   save.chapter2Recovery={scene:15,turn:10,sent:Array(10).fill(0),history:Array(10).fill(0),lines:[],queue:[],
@@ -184,7 +184,7 @@ test('Supplied Chapter 2 photos open from their group and private chat messages'
   }
 })
 
-test('migrates completed V8 TRACE checkpoints without replaying chat or changing its date',async({page})=>{
+test('migrates completed V8 TRACE checkpoints without replaying chat or changing its date', { tag: '@production' },async({page})=>{
   const save=checkpoint()
   const scene=save.prologue!.scene01!
   scene.openingV8=true

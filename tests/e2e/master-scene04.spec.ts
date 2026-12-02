@@ -20,7 +20,7 @@ function before():GameSave{
  return s
 }
 test.use({reducedMotion:'reduce',viewport:{width:390,height:844}})
-test('fresh game reaches Unknown after V8 and can install TRACE',async({page})=>{
+test('fresh game reaches Unknown after V8 and can install TRACE', { tag: '@production' },async({page})=>{
  test.setTimeout(480000)
  await playV8Opening(page,true)
  await playTraceV9(page)

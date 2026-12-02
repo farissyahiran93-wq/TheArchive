@@ -26,7 +26,7 @@ export function MasterUnknownConversation({onBack}:{onBack:()=>void}) {
   useEffect(()=>{if(recovery?.lines.length)recover({type:'read'})},[recover,recovery?.lines.length])
   const p=useGameStore(s=>s.save.masterScene04),act=useGameStore(s=>s.masterScene04Action)
   const markRead=useGameStore(s=>s.masterScene04Action)
-  useEffect(()=>{if(scene05?.conversationRevision==='archive-v8'||scene05?.campaignV9)markRead({type:'read'})},[markRead,scene05?.conversationRevision,scene05?.messages.length,scene06?.messages.length])
+  useEffect(()=>{if(scene05?.conversationRevision==='archive-v8'||scene05?.campaignV9)markRead({type:'read'})},[markRead,scene05?.campaignV9,scene05?.conversationRevision,scene05?.messages.length,scene06?.messages.length])
   const reduceMotion=useGameStore(s=>s.save.settings.reduceMotion)
   const disclosure=useGameStore(s=>s.save.masterScene09?.disclosure)
   const scroll=useRef<HTMLDivElement>(null),nearEnd=useRef(true)

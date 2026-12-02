@@ -3,6 +3,7 @@ import { playV8Opening } from './chapter1-v8-opening'
 import { expect,test,type Page } from '@playwright/test'
 import { openSophie,sceneReply } from './scene01-helper'
 import { playChapter2 } from './chapter2-playthrough'
+import { playChapter3 } from './chapter3-playthrough'
 import { readFileSync } from 'node:fs'
 
 const cues: {start:number;end:number;text:string}[][]=JSON.parse(readFileSync('src/content/scene07SubtitleCues.json','utf8'))
@@ -27,7 +28,7 @@ async function resumeAfterReload(page:Page) {
 
 test.use({viewport:{width:390,height:844},reducedMotion:'reduce'})
 
-test('fresh game completes Chapters 1 and 2 in one mobile save',async({page})=>{
+test('fresh game completes Chapters 1–3 in one mobile save', { tag: '@production' },async({page},info)=>{
 
  test.setTimeout(720000)
  page.setDefaultTimeout(15000)
@@ -124,4 +125,5 @@ test('fresh game completes Chapters 1 and 2 in one mobile save',async({page})=>{
  await openSophie(page)
  await expect(page.getByText("But I can't stop thinking about that card.",{exact:true})).toBeVisible()
  await playChapter2(page,0,{v9:true})
+ await playChapter3(page,info,'phone-home')
 })

@@ -1,13 +1,14 @@
 import { expect, test } from '@playwright/test'
 import { recoveryMove, startRecoveryMission, swapRecoveryBlocks } from '../../src/game/recoveryPuzzle'
 
-test('TRACE Recovery preview plays real missions and is excluded from production', async ({ page }) => {
+test('production excludes the TRACE recovery preview', { tag: '@production' }, async ({ page }) => {
   await page.goto('/?trace-recovery-preview')
-  if (process.env.PLAYWRIGHT_RELEASE_DIR && !process.env.PLAYWRIGHT_TRACE_PREVIEW_QA) {
-    await expect(page.getByRole('heading', { name: 'GREYHAVEN' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'TRACE Recovery' })).toHaveCount(0)
-    return
-  }
+  await expect(page.getByRole('heading', { name: 'GREYHAVEN' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'TRACE Recovery' })).toHaveCount(0)
+})
+
+test('TRACE Recovery preview plays real missions in compatibility QA', async ({ page }) => {
+  await page.goto('/?trace-recovery-preview')
   const grid = page.getByLabel('Recovery blocks')
   const block = (cell: number) => grid.getByRole('button', { name: new RegExp('row ' + (Math.floor(cell / 6) + 1) + ', column ' + (cell % 6 + 1) + '$') })
   await expect(grid.getByRole('button')).toHaveCount(36)

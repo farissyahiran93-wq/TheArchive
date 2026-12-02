@@ -3,7 +3,7 @@ import { beginScene01 } from '../../src/game/scene01'
 import { newGame, type GameSave } from '../../src/game/types'
 import { openSophie, reloadScene, seedScene } from './scene01-helper'
 
-test('optional Bulletin preview and full article retain their saved publication date', async ({ page }, info) => {
+test('optional Bulletin preview and full article retain their saved publication date', { tag: '@production' }, async ({ page }, info) => {
   const at = Date.UTC(2026, 11, 1, 10)
   const date = { start: '2026-12-01', timeZone: 'Asia/Kuala_Lumpur' }
   const initial = beginScene01({ ...newGame(), masterOpening: true, storyDate: date }, at)

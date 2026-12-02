@@ -3,7 +3,7 @@ import { beginScene01 } from '../../src/game/scene01'
 import { newGame } from '../../src/game/types'
 import { openSophie, reloadScene, seedScene } from './scene01-helper'
 
-test('a completed Chapter 1 save opens Scene 11 in the existing Sophie chat', async ({ page }) => {
+test('a completed Chapter 1 save opens Scene 11 in the existing Sophie chat', { tag: '@production' }, async ({ page }) => {
   const base = beginScene01({ ...newGame(), masterOpening: true }, Date.now())
   const opening = base.prologue!.scene01!
   await seedScene(page, {
@@ -31,7 +31,7 @@ test('a completed Chapter 1 save opens Scene 11 in the existing Sophie chat', as
   await expect(page.getByText('Are you okay?', { exact: true })).toHaveCount(1)
 })
 
-test('Same Old Chaos hands off to Lucas privately and the capture gates his second reply', async ({ page }) => {
+test('V9 hands off to Lucas privately and keeps the backup capture optional', { tag: '@production' }, async ({ page }) => {
   const base = beginScene01({ ...newGame(), masterOpening: true }, Date.now())
   const opening = base.prologue!.scene01!
   await seedScene(page, {
@@ -40,6 +40,7 @@ test('Same Old Chaos hands off to Lucas privately and the capture gates his seco
       groupScript: 'ch01_sc02_uninvited_guest', groupComplete: true, lucasLeftGroup: true, nodeId: 'TA-S03-COMPLETE',
       groupMembers: { sophie: true, maya: true, lucas: false, noah: true, ana: true, eli: true, daniel: true },
     } },
+    traceCampaign: { completed: 4 },
     deliveredEvents: [...base.deliveredEvents, 'TA-CH01-COMPLETE', 'TA-S11-COMPLETE'],
     chapter2Warning: { turn: 10, sent: Array(10).fill(2), queue: [] },
     chapter2Discussion: { group: { turn: 9, sent: Array(9).fill(2), queue: [] } },
@@ -63,9 +64,10 @@ test('Same Old Chaos hands off to Lucas privately and the capture gates his seco
   await page.getByRole('button', { name: 'What did you find?', exact: true }).click()
   await page.getByRole('button', { name: 'Send', exact: true }).click()
   await page.clock.runFor(10_000)
-  await expect(page.getByRole('button', { name: 'Did he actually send you the backup?' })).toHaveCount(0)
+  const nextReply = page.getByRole('button', { name: 'Did he actually send you the backup?' })
+  await expect(nextReply).toBeVisible()
   await page.getByRole('button', { name: 'Open Lucas and Daniel’s chat capture' }).click()
   await expect(page.getByRole('dialog').getByText('Just a backup.')).toBeVisible()
   await page.getByRole('button', { name: 'Close capture' }).click()
-  await expect(page.getByRole('button', { name: 'Did he actually send you the backup?' })).toBeVisible()
+  await expect(nextReply).toBeVisible()
 })

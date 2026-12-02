@@ -1,9 +1,12 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  server: { watch: { ignored: ['**/android/**', '**/.npm-cache/**', '**/.gradle-user-home/**'] } },
-  test: { environment: 'jsdom', exclude: ['tests/e2e/**', 'node_modules/**'] },
+  server: { watch: { ignored: ['**/android/**', '**/.npm-cache/**', '**/.gradle-user-home/**', '**/test-results/**'] } },
+  test: {
+    environment: 'jsdom',
+    exclude: [...configDefaults.exclude, 'tests/e2e/**', '**/test-results/**'],
+  },
 })
