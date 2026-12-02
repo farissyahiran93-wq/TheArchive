@@ -7,11 +7,11 @@ GREYHAVEN is the game, TheArchive is its repository, TRACE is its recovery appli
 | 01 | A Message from Sophie | Sophie describes an unnamed, starred number in a derived export. The revised warning leads to Sophie adding the player. The player opens the group from Messages. |
 | 02 | The Uninvited Guest | V8 follows the friends in Same Old Chaos across ten decisions and thirty options. Daniel stays offline. The group goes from eight to seven when Lucas leaves after the disagreement about privacy. The approved group photo appears in the chat. |
 | 03 | Just Between Us | Sophie shares Nora Vance's Greyhaven Bulletin article as optional reading. Its publication date is three calendar days before the saved New Game date. Maya, Eli and Noah send private messages in separate threads that can be completed in any order. Sophie returns for Goodnight once those three conversations are complete. |
-| 04 | The Unknown Sender | V8 introduces Unknown and the partial phone archive. The player can accept, defer, decline or reconsider the TRACE offer, then explicitly install. |
-| 05 | The Digital Archive | After installation, Unknown sends the encrypted archive. The player inspects the file, transfers it and starts recovery. TRACE interrupts at 20%. The player individually opens two message and two note fragments and visits Activity Logs. |
-| 06 | The Missing Hour | After four discussions in any order, the player revisits Activity Logs and discusses the 19:00–20:00 gap. The Board records the gap as unresolved and Sophie's existing Scene 7 call becomes available. |
+| 04 | The Unknown Sender | Unknown introduces the partial archive in five decisions. The player can accept, defer, decline or reconsider TRACE, then explicitly install. The encrypted copy links automatically. |
+| 05 | The Digital Archive | TRACE Levels 1–2 reach 10%. Messages and Notes unlock automatically. Unknown discusses the recovered excerpts in two decisions. |
+| 06 | The Missing Hour | TRACE Levels 3–4 reach 20%. Unknown explains the 19:00–20:00 gap and the player responds. The Board registers the unresolved gap and Sophie’s Scene 7 call becomes available. |
 | 07 | Sophie’s Call | A sent reply precedes the call. Sophie sends Daniel_Contacts_Export and keeps the full document private. The player can submit only its damaged fragment for temporary analysis. |
-| 08 | Maya’s Last Check-In | The player opens Maya's screenshot and discusses Daniel's reference to Lucas and “another copy.” |
+| 08 | Maya’s Last Check-In | Maya shares a screenshot for optional viewing and discusses Daniel's reference to Lucas and “another copy.” |
 | 09 | The Secondary Card | Maya shares GH-DSC-03-A in the same conversation. The player may explicitly send a limited clue to Unknown. |
 | 10 | The Warning | The public inventory matches the reference. A separate physical handwritten card appears in Sophie's final call. The warning ends Chapter 1 and marks Chapter 2 — The Other Copy as the next chapter. |
 

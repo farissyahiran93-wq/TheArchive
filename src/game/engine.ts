@@ -1,3 +1,4 @@
+import { validateCampaignRecovery } from './campaignRecovery'
 import { legacyStoryDate } from './storyDate'
 import { validateChapter1 } from './chapter1'
 import { upgradeUnansweredTraceBridge } from './traceBridge'
@@ -123,6 +124,7 @@ export function normalizeSave(input: unknown): GameSave {
     const date = new Date(input.storyDate.start + 'T00:00:00Z')
     if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0,10) !== input.storyDate.start) throw new Error('Invalid story date')
   }
+  validateCampaignRecovery(input.traceCampaign)
   validateChapter1(input.chapter1)
   if(input.chapter1Edition!==undefined&&input.chapter1Edition!=='ch01-v2-10')throw new Error('Invalid Chapter 1 edition')
   if(input.chapter1Edition==='ch01-v2-10'&&input.chapter1!==undefined&&(!record(input.chapter1)||input.chapter1.version!==1))throw new Error('Invalid Chapter 1 v2 state')

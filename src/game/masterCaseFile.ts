@@ -125,9 +125,9 @@ function discoveredEvidence(save: GameSave): CaseEvidence[] {
   }
   if (five?.recovered) {
     for (const fragment of masterFragments) {
-      if (!five.read.includes(fragment.id)) continue
+      if (!save.traceCampaign && !five.read.includes(fragment.id)) continue
       const examination = fragmentExamination[fragment.id]
-      if (!(five.discussion && fragment.category === 'Notes')) evidence.push({ id: fragment.id, title: examination.title, description: fragment.body, source: 'TRACE first pass · incomplete archive fragment, source unverified', kind: fragment.category === 'Messages' ? 'message' : 'note', recordedAt: save.evidence[fragment.id]?.collectedAt })
+      if (save.traceCampaign || !(five.discussion && fragment.category === 'Notes')) evidence.push({ id: fragment.id, title: examination.title, description: fragment.body, source: 'TRACE first pass · incomplete archive fragment, source unverified', kind: fragment.category === 'Messages' ? 'message' : 'note', recordedAt: save.evidence[fragment.id]?.collectedAt })
       const savedFinding=save.evidence[fragment.id]
       if (five.saved.includes(fragment.id)&&savedFinding&&five.observations?.includes(fragment.id)) {
         evidence.push({ id: `${fragment.id}-FINDING`, title: `${examination.title} observation`, description: examination.observation, source: `Private observation · ${examination.title} · source unverified`, kind: 'finding', recordedAt: savedFinding.collectedAt })
@@ -141,12 +141,12 @@ function discoveredEvidence(save: GameSave): CaseEvidence[] {
     }
     for (const note of recoveredNotes) {
       const id = note.id === 'dinner' ? 'TA-PH-NOTE-ORDINARY-01' : 'TA-PH-NOTE-RECORDS-01'
-      if (five.read.includes(id)) evidence.push({ id, title: note.title, description: note.body, source: 'TRACE · recovered note', kind: 'note' })
+      if (!save.traceCampaign && five.read.includes(id)) evidence.push({ id, title: note.title, description: note.body, source: 'TRACE · recovered note', kind: 'note' })
     }
   }
   if (six?.recovered) {
     for (const event of activityEvents) {
-      if (!six.inspected.includes(event.id)) continue
+      if (!save.traceCampaign && !six.inspected.includes(event.id)) continue
       evidence.push({ id: event.id, title: event.kind, description: `${event.text} ${event.uncertainty}`, source: 'TRACE activity recovery · device clock unverified', kind: 'log', timestamp: event.raw })
     }
   }

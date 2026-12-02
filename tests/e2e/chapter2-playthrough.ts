@@ -1,6 +1,8 @@
-import { expect, type Page } from '@playwright/test'
+import { playMission } from './chapter1-trace-v9'
+import { readPrimarySave } from './scene01-helper'
+import { expect, test, type Page } from '@playwright/test'
 
-export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,interrupt=false}={}){
+export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,interrupt=false,v9=false}={}){
 
   const button=(name:string|RegExp)=>page.getByRole('button',{name,exact:typeof name==='string'})
   const reveal=async(target:ReturnType<typeof button>)=>{
@@ -57,13 +59,25 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
     await reply(10)
     await chat('Open Lucas private photo conversation')
     await reply(1)
+  if(!v9){
     await reveal(button('Open Lucas and Daniel’s chat capture'))
     await button('Open Lucas and Daniel’s chat capture').click()
     await button('Close capture').click()
+  }
     await reply(9)
   }
   await chat('Open Unknown conversation')
   await reply(1)
+  if(v9){
+    await reply(2)
+    await reveal(page.getByText(/I compared the two copies/))
+    await page.screenshot({path:test.info().outputPath('document-comparison-chat.png')})
+    await reply(8)
+    await traceHome()
+    await playMission(page,5);await playMission(page,6)
+    await page.screenshot({path:test.info().outputPath('recovery-30.png')})
+  }
+  if(!v9){
   await reveal(button('Open attachment'))
   await button('Open attachment').click()
   if(interrupt){
@@ -97,6 +111,7 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
     await traceHome()
   }
   await page.clock.fastForward(10_000)
+  }
   await expect(page.getByText('Recovery: 30%')).toBeVisible()
   await chat('Open Unknown conversation')
   await reply(9)
@@ -113,6 +128,7 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
   }
   await chat('Open eli private conversation')
   await reply(4)
+  if(!v9){
   await traceHome()
   for(const name of [/Verification complete/,/Entry modification/,/Updated export created/,/^Contact 007/]){
     await reveal(button(name))
@@ -124,6 +140,7 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
     }
   }
   await chat('Open eli private conversation')
+  }
   await reply(6)
   await chat('Open Maya Scene 8 conversation')
   await reply(1)
@@ -143,6 +160,11 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
   await chat('Open Unknown conversation')
   await reply(2)
   await traceHome()
+  if(v9){
+    await playMission(page,7);await playMission(page,8)
+    await page.screenshot({path:test.info().outputPath('recovery-40.png')})
+  }
+  if(!v9){
   await button('Open Audio module').click()
   for(const label of [/Opening static/,/Second voice and damaged/,/End marker/]){
     await reveal(button(label))
@@ -152,7 +174,14 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
   await page.clock.fastForward(10_000)
   await expect(page.getByText('Recovery: 40%')).toBeVisible()
   await page.getByText('Full transcript',{exact:true}).click()
+  }
   await chat('Open Unknown conversation')
+  if(v9){
+    const recovered=page.getByText('Recovered Audio 003',{exact:true})
+    await reveal(recovered)
+    await recovered.scrollIntoViewIfNeeded()
+    await page.screenshot({path:test.info().outputPath('recovered-audio-chat.png')})
+  }
   await reply(8)
   await chat('Open Same Old Chaos group conversation')
   await expect(page.getByLabel('Group participants')).not.toContainText('Lucas')
@@ -167,8 +196,23 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
     await reply(4)
   }else await reply(5)
   await traceHome()
+  if(!v9){
   await reveal(button('Open revision reference'))
   await button('Open revision reference').click()
-  await expect(page.getByRole('dialog',{name:'Chapter 2 complete'})).toBeVisible()
+  }
+  const ending=page.getByRole('dialog',{name:'Chapter 2 complete'})
+  if(v9)await reveal(ending)
+  await expect(ending).toBeVisible()
+  if(v9){
+    await page.screenshot({path:test.info().outputPath('chapter2-completion.png')})
+    await ending.getByRole('button',{name:'Return to phone'}).click()
+    await expect(page.getByRole('button',{name:'Open TRACE',exact:true})).toBeVisible()
+    await reload()
+    const save=await readPrimarySave(page)
+    expect(save.traceCampaign?.completed).toBe(8)
+    expect(save.deliveredEvents).toContain('TA-CH03-ELIGIBLE')
+    expect(save.unlockedEpisodes).toContain('chapter3')
+    expect(save.chapter2Finale?.revision).toBe(true)
+  }
   expect(sent).toBe(fromScene14?70:100)
 }

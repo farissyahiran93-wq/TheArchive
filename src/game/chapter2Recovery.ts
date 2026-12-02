@@ -5,6 +5,7 @@ import type { GameSave } from './types'
 type RecoveryLine = { id: string; sender: 'unknown' | 'player'; text: string; at: number }
 export interface Chapter2RecoveryState {
   scene: 14 | 15
+  campaignDialogue?: true
   turn: number
   draft?: number
   sent: number[]
@@ -34,11 +35,20 @@ const gate = (progress: Chapter2RecoveryState) =>
 
 function schedule(texts: string[], now: number) {
   let dueAt = now
-  return texts.map((text, index) => ({ text, dueAt: dueAt += npcDeliveryDelay('eli', text, index) }))
+  return texts.map((text, index) => ({ text, dueAt: dueAt += npcDeliveryDelay('unknown', text, index) }))
 }
 
-function script(scene: 14 | 15) {
-  return scene === 14 ? otherCopy : addedEntry
+const comparisonTurns=otherCopy.turns.map((turn,index)=>index===2?{...turn,options:[
+  {text:"What did you look at?",replies:["The surviving entries on either side of yours. Their references line up."]},
+  {text:"Can TRACE compare them?",replies:["It can align the readable parts. The damaged blocks are still missing."]},
+  {text:"What can't the copy tell us?",replies:["Anything that depends on the missing portion. I can only compare what survived."]},
+]}:index===3?{...turn,options:[
+  {text:"Could someone have added my number later?",replies:["Possibly. The missing part prevents us from saying for certain yet."]},
+  {text:"Could Daniel have known me anyway?",replies:["The comparison can't tell us who Daniel personally knew."]},
+  {text:"Can you tell who changed it?",replies:["No. There’s no operator identity in this comparison."]},
+]}:turn)
+function script(scene: 14 | 15, v9 = false) {
+  return scene === 14 ? v9?{...otherCopy,turns:comparisonTurns}:otherCopy : addedEntry
 }
 
 function evidence(save: GameSave, id: string, source: string, now: number) {
@@ -48,6 +58,7 @@ function evidence(save: GameSave, id: string, source: string, now: number) {
 export function recoveryPercent(save: GameSave, now = Date.now()) {
   const progress = save.chapter2Recovery
   if (!progress) return undefined
+  if(save.traceCampaign)return save.traceCampaign.completed*5
   if (save.chapter2Finale?.audioRead !== undefined) return 40
   if (progress.recovered) return 30
   return progress.readyAt === undefined ? 20 : Math.min(29, Math.max(20, 30 - Math.ceil((progress.readyAt - now) / 550)))
@@ -57,10 +68,24 @@ export function advanceChapter2Recovery(save: GameSave, now: number): GameSave {
   if (!save.deliveredEvents.includes('TA-S13-COMPLETE')) return save
   const p = save.chapter2Recovery
   if (!p) return { ...save, chapter2Recovery: {
-    scene: 14, turn: 0, sent: [], history: [], lines: [], queue: schedule(otherCopy.opening, now + 2200),
+    scene: 14, ...(save.traceCampaign?{campaignDialogue:true as const}:{}), turn: 0, sent: [], history: [], lines: [], queue: schedule(save.traceCampaign?[...otherCopy.opening.slice(0,2),"It concerns a contact export in my copy."]:otherCopy.opening, now + 2200),
     opened: false, transferred: false, compared: false, fragments: [], recovered: false,
   } }
-  if (p.readyAt !== undefined && p.readyAt <= now && !p.recovered) return {
+  if(save.traceCampaign&&!p.queue.length){
+    if(p.scene===14&&p.turn>=1&&!p.transferred)return {...save,chapter2Recovery:{...p,transferred:true},
+      evidence:evidence(save,earlierExportId,'Unknown · incomplete contact export fragment; original unavailable',now)}
+    if(p.scene===14&&p.turn>=3&&!p.compared)return {...save,chapter2Recovery:{...p,compared:true,queue:schedule([
+        "I compared the two copies. Your starred entry has no match in the readable part of the earlier fragment.",
+        "The damaged area still leaves us with a gap. I can't say what the full earlier copy contained or who changed it.",
+      ],now)},
+      evidence:evidence(save,discrepancyId,'TRACE · compared readable matching region; later starred entry has no match in the earlier fragment',now)}
+    if(p.scene===15&&p.turn>=1&&!p.recovered&&save.traceCampaign.completed>=6)return {
+      ...save,chapter2Recovery:{...p,recovered:true,readyAt:undefined,
+        queue:schedule(["The missions finished. TRACE has recovered partial messages, notes and record events."],now)},
+      evidence:evidence(save,reconstructionId,'TRACE · partial messages, notes and record events from additional local reference',now),
+    }
+  }
+  if (!save.traceCampaign && p.readyAt !== undefined && p.readyAt <= now && !p.recovered) return {
     ...save,
     evidence: evidence(save, reconstructionId, 'TRACE · partial messages, notes and record events from additional local reference', now),
     chapter2Recovery: { ...p, recovered: true, readyAt: undefined },
@@ -75,15 +100,16 @@ export function advanceChapter2Recovery(save: GameSave, now: number): GameSave {
   if (complete && p.scene === 14) Object.assign(next, {
     scene: 15, turn: 0, history: p.sent, sent: [], queue: schedule(addedEntry.opening, now + 2400),
   })
-  return { ...save, deliveredEvents: events, chapter2Recovery: next,
+  const settled = { ...save, deliveredEvents: events, chapter2Recovery: next,
     notifications: [...save.notifications, { id, text: 'Unknown: ' + line.text, read: false }],
   }
+  return save.traceCampaign&&!next.queue.length&&!complete?advanceChapter2Recovery(settled,now):settled
 }
 
 export function recoveryOptions(save: GameSave) {
   const p = save.chapter2Recovery
   if (!p || p.queue.length || !gate(p)) return []
-  return script(p.scene).turns[p.turn]?.options ?? []
+  return script(p.scene,!!p.campaignDialogue).turns[p.turn]?.options ?? []
 }
 
 export function chapter2RecoveryAction(save: GameSave, action: Chapter2RecoveryAction, now = Date.now()): GameSave {
@@ -115,13 +141,13 @@ export function chapter2RecoveryAction(save: GameSave, action: Chapter2RecoveryA
   const options = recoveryOptions(save)
   if (action.type === 'draft' && options[action.option] && p.draft !== action.option) return put({ draft: action.option })
   if (action.type !== 'send' || p.draft === undefined || !options[p.draft]) return save
-  const turn = script(p.scene).turns[p.turn]
+  const turn = script(p.scene,!!p.campaignDialogue).turns[p.turn]
   const id = `TA-S${p.scene}-C${p.turn + 1}-PLAYER`
   const text = options[p.draft].text
   return {
     ...put({ turn: p.turn + 1, draft: undefined, sent: [...p.sent, p.draft],
       lines: [...p.lines, { id, sender: 'player', text, at: now }],
-      queue: schedule([...options[p.draft].replies, ...turn.closing, ...(script(p.scene).turns[p.turn + 1]?.prompts ?? [])], now),
+      queue: schedule([...options[p.draft].replies, ...turn.closing, ...(script(p.scene,!!p.campaignDialogue).turns[p.turn + 1]?.prompts ?? [])], now),
     }),
     deliveredEvents: [...save.deliveredEvents, id],
   }

@@ -1,5 +1,8 @@
 # TheArchive — Five-Chapter Master Plan
 
+> The [V9 Unknown Sender continuity](THEARCHIVE_UNKNOWN_V9_CANON.md) supersedes this document’s earlier identity, source and reveal planning. Earlier entries describe the historical plan.
+
+
 > **Canon lock update:** the [owner decisions and dated source chain](THEARCHIVE_CANON_LOCK_2026-11-05.md) control the starred-number and rescue details. Daniel authored the warning; Rowan obtained the number from a restricted internal enquiry system. Lucas as second-backup custodian remains proposed. The five chapters and fifty titles are unchanged.
 
 **Status: MASTER PLANNING ONLY · 5 November 2026 · SPOILER / DEVELOPER ONLY**

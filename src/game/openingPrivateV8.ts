@@ -54,7 +54,7 @@ export function startPrivateV8(save:GameSave, now:number):GameSave {
 export function v8PrivateNextDue(save:GameSave) {
   const p=save.prologue?.scene01?.privateV8
   if(p&&readyForGoodnight(p))return p.startedAt
-  if(p&&save.masterScene04?.revision==='v8'&&!p.sessions.ana)return save.masterScene04.messages[0]?.at??p.startedAt
+  if(p&&['v8','v9'].includes(save.masterScene04?.revision??'')&&!p.sessions.ana)return save.masterScene04?.messages[0]?.at??p.startedAt
   return p?Math.min(p.scene4Due??Infinity,...threads.map(contact=>p.sessions[contact]?.queue[0]?.dueAt??Infinity)):Infinity
 }
 function readyForGoodnight(p: PrivateV8) {
@@ -103,7 +103,7 @@ export function tickPrivateV8(save:GameSave, now:number):GameSave {
   if(readyForGoodnight(p))return progress(save,now)
   if(p.scene4Due!==undefined&&p.scene4Due<=now)
     return masterScene04Action(put(save,{...p,scene4Due:undefined}),{type:'start'},now)
-  if(save.masterScene04?.revision==='v8'&&!p.sessions.ana){
+  if(['v8','v9'].includes(save.masterScene04?.revision??'')&&!p.sessions.ana){
     return put(save,{...p,sessions:{...p.sessions,
       ...(save.prologue?.scene01?.lucasLeftGroup&&!save.lucasPhoto?{lucas:session('lucas',10,now+2800)}:{}),
       ana:session('ana',12,now+5700),

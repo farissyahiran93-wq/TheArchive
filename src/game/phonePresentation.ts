@@ -23,6 +23,8 @@ export function phoneNotices(save: GameSave): PhoneNotice[] {
     for(const line of save.masterScene09?.messages??[])if(line.sender==='maya')incoming.push({id:line.id,title:'Maya',text:line.photo?'Photo':line.text,thread:'maya',avatar:'maya'})
     for(const line of save.masterScene09?.disclosure?.messages??[])if(line.sender==='unknown')incoming.push({id:line.id,title:'Unknown',text:line.text,thread:'unknown',avatar:'unknown'})
     for(const line of save.masterScene04?.messages??[])if(line.sender==='unknown'&&(!scene.privateV8||line.id!=='TA-S04-OPEN-2'))incoming.push({id:line.id,title:scene.privateV8&&line.id==='TA-S04-FIRST'?'Unknown Number':'Unknown',text:scene.privateV8&&line.id==='TA-S04-FIRST'?'1 new message':line.text,thread:'unknown',avatar:'unknown'})
+    if(save.traceCampaign)for(const line of [...(save.masterScene05?.messages??[]),...(save.masterScene06?.messages??[])])
+      if(line.sender==='unknown')incoming.push({id:line.id,title:'Unknown',text:line.text,thread:'unknown',avatar:'unknown'})
     for(const line of visibleUnknownMessages(save))if(line.sender==='unknown')incoming.push({id:line.id,title:scene.scriptRevision?'Unknown Number':'Unknown Sender',text:line.id==='CH1-ARCHIVE-FIRST'&&traceBridgeV3(save)?'New message':line.text,thread:'unknown',avatar:'unknown'})
     for(const line of save.messages)if(line.id.startsWith('CH1-')&&line.sender!=='player'&&['nora','eli','maya','lucas'].includes(line.sender))incoming.push({id:line.id,title:names[line.sender],text:line.text,thread:line.sender as PhoneNotice['thread'],avatar:line.sender})
     for (const line of save.messages) if (line.sender === 'lucas' && line.id === 'TA-S13-OPEN-1') {

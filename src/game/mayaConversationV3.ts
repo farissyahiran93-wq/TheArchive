@@ -53,7 +53,9 @@ export function mayaConversationAction(save: GameSave, scene: 'masterScene08' | 
     const queue = p.pending
     if (!queue?.length || queue[0].dueAt > now) return save
     const item = queue[0]
-    const pending = remainingLines(queue, now)
+    let pending = remainingLines(queue, now)
+    const autoOpen=!!save.traceCampaign&&checkIn&&p.beat===3&&!p.opened&&!pending&&(p.received||item.kind==='capture')
+    if(autoOpen)pending=queueMayaLines(prefix+'-OPEN',captureFollowup,now)
     const duplicate = p.messages.some(message => message.id === item.id)
     const line: MayaLine = { id:item.id, text:item.text, sender:'maya', at:now }
     if (item.kind === 'capture' || item.kind === 'card') line.attachment = item.kind
@@ -66,7 +68,7 @@ export function mayaConversationAction(save: GameSave, scene: 'masterScene08' | 
     const attachmentId = item.kind === 'capture' ? captureId : item.kind === 'card' ? referenceCardId : storyPhotos.mayaMugs.id
     return {
       ...save,
-      [scene]: {...p, received, complete, pending, messages:duplicate ? p.messages : [...p.messages, line]},
+      [scene]: {...p, received, opened:p.opened||autoOpen, complete, pending, messages:duplicate ? p.messages : [...p.messages, line]},
       messages: duplicate ? save.messages : [...save.messages, { id:item.id, text:item.kind ? item.kind === 'capture' ? 'Screenshot' : 'Photo' : item.text, sender:'maya', channel:'messages', delivery:'delivered', at:now, ...(item.kind ? {attachmentIds:[attachmentId]} : {}) }],
       deliveredEvents: [...new Set([...save.deliveredEvents, item.id, ...sourceEvent, ...(complete ? completedEvents : [])])],
     }

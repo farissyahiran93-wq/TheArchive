@@ -91,5 +91,5 @@ export async function playV8Opening(page:Page, readArticle = false) {
  await expect(page.locator('[aria-label="Unknown conversation"]')).toHaveCount(0)
  await page.getByRole('button',{name:'Back to inbox'}).click()
  await page.getByRole('button',{name:'Open Unknown conversation',exact:true}).click()
- await expect(page.getByRole('region',{name:'Unknown conversation'}).getByText("You've been asking questions about Daniel Mercer.",{exact:true})).toHaveCount(1)
+ await expect(page.getByRole('region',{name:'Unknown conversation'}).getByText("Have you been talking to Daniel Mercer's friends?",{exact:true})).toHaveCount(1)
 }

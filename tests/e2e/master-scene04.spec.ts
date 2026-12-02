@@ -1,4 +1,4 @@
-import { playTraceV8 } from './chapter1-trace-v8'
+import { playTraceV9 } from './chapter1-trace-v9'
 import { playV8Opening } from './chapter1-v8-opening'
 import { beginHistoricalMasterOpening } from '../../src/game/masterOpeningFixture'
 import { expect, test } from '@playwright/test'
@@ -23,7 +23,7 @@ test.use({reducedMotion:'reduce',viewport:{width:390,height:844}})
 test('fresh game reaches Unknown after V8 and can install TRACE',async({page})=>{
  test.setTimeout(480000)
  await playV8Opening(page,true)
- await playTraceV8(page)
+ await playTraceV9(page)
 })
 test('cinematic conversation preserves typing and continues to Scene 5 after TRACE installation',async({page})=>{
  await page.setViewportSize({width:320,height:720})

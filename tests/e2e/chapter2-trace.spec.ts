@@ -5,7 +5,7 @@ import { seedScene, reloadScene, readPrimarySave } from './scene01-helper'
 import { playChapter2 } from './chapter2-playthrough'
 
 function checkpoint():GameSave {
-  const save=beginScene01({...newGame(),masterOpening:true},Date.now())
+  const save=beginScene01({...newGame(),masterOpening:true},Date.now(),undefined,false)
   const opening=save.prologue!.scene01!
   return {...save,deliveredEvents:['TA-CH01-COMPLETE','TA-S11-COMPLETE','TA-S12-COMPLETE','TA-S13-COMPLETE'],
     chapter2Warning:{turn:10,sent:Array(10).fill(2),queue:[]},
@@ -182,4 +182,27 @@ test('Supplied Chapter 2 photos open from their group and private chat messages'
     await page.getByRole('button',{name:'Close photo'}).click()
     await page.getByRole('button',{name:'Back to inbox'}).click()
   }
+})
+
+test('migrates completed V8 TRACE checkpoints without replaying chat or changing its date',async({page})=>{
+  const save=checkpoint()
+  const scene=save.prologue!.scene01!
+  scene.openingV8=true
+  save.storyDate={start:'2026-12-01',timeZone:'Asia/Kuala_Lumpur'}
+  save.deliveredEvents.push('TA-S14-COMPLETE','TA-S15-COMPLETE','TA-S16-COMPLETE','TA-S17-COMPLETE','TA-S18-COMPLETE')
+  save.chapter2Recovery={scene:15,turn:10,sent:Array(10).fill(0),history:Array(10).fill(0),lines:[],queue:[],
+    opened:true,transferred:true,compared:true,fragments:[0,1,2],recovered:true}
+  save.chapter2Finale={scene:19,recordOrder:[2,0,1],recordMatched:true,audioAligned:[1,2,0],audioSeconds:6,audioRead:false,
+    disclosures:{},draftEvidence:{},sessions:{audio:{turn:2,sent:[0,0],messages:[],queue:[]}}}
+  await seedScene(page,save,{release:true})
+  await page.getByRole('button',{name:'Open TRACE',exact:true}).click()
+  await expect(page.getByRole('progressbar',{name:'Dashboard archive recovery'})).toHaveAttribute('aria-valuenow','40')
+  await page.waitForFunction(()=>!sessionStorage.getItem('the-archive-reboot:pending-save:v1'))
+  expect((await readPrimarySave(page)).chapter2Finale?.sessions.audio?.sent).toEqual([0,0])
+  await reloadScene(page,true)
+  const migrated=await readPrimarySave(page)
+  expect(migrated.storyDate).toEqual(save.storyDate)
+  expect(migrated.traceCampaign?.completed).toBe(8)
+  expect(migrated.chapter2Finale?.audioSeconds).toBe(6)
+  expect(migrated.evidence['TA-S19-RECOVERED-AUDIO']).toBeDefined()
 })

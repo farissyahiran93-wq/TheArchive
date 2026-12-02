@@ -189,6 +189,8 @@ export interface OpeningState {
 }
 
 export interface GameSave {
+  bulletinOpened?: true
+  traceCampaign?: import('./campaignRecovery').CampaignRecovery
   storyDate?: StoryDate
   masterScene04?: import('./masterScene04').MasterScene04
   masterScene05?: import('./masterScene05').MasterScene05

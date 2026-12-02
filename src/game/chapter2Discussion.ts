@@ -85,7 +85,7 @@ export function advanceChapter2Discussion(save: GameSave, now: number): GameSave
 
 export function discussionOptions(save: GameSave, thread: 'group' | 'lucas') {
   const state = save.chapter2Discussion?.[thread]
-  if (!state || state.queue.length || (thread === 'lucas' && state.turn === 1 && !save.evidence[backupEvidenceId])) return []
+  if (!state || state.queue.length || (thread === 'lucas' && state.turn === 1 && !save.traceCampaign && !save.evidence[backupEvidenceId])) return []
   if (thread === 'group' && state.turn === 8 && save.prologue?.scene01?.groupMembers?.lucas !== true) {
     return [
       { text: 'Do you think he remembers anything useful?', replies: [['maya', 'I don’t know yet.']] as DiscussionLine[] },
