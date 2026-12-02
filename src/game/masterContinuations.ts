@@ -1,4 +1,5 @@
 import type { GameSave } from './types'
+import { missionLimit } from './campaignRecovery'
 import { masterScene05Action } from './masterScene05'
 import { masterScene06Action } from './masterScene06'
 import { masterScene07Action } from './masterScene07'
@@ -16,6 +17,10 @@ import { masterScene10Action } from './masterScene10'
 export function advanceMasterContinuations(save:GameSave, now=Date.now()):GameSave {
  if(!save.prologue?.scene01?.masterScene01)return save
  let next=save
+ if(next.masterScene04?.revision==='v10'&&next.traceCampaign){
+   const completed=missionLimit(next)
+   if(completed>next.traceCampaign.completed)next={...next,traceCampaign:{...next.traceCampaign,completed}}
+ }
  if(!next.masterScene06&&!next.masterScene07&&!next.masterScene08&&!next.masterScene09&&!next.masterScene10)next=masterScene05Action(next,{type:'start'},now)
  if(next.traceCampaign&&next.masterScene05&&!next.masterScene05.pending)next=masterScene05Action(next,{type:'tick'},now)
  if(!next.masterScene07&&!next.masterScene08&&!next.masterScene09&&!next.masterScene10)next=masterScene06Action(next,{type:'start'},now)

@@ -2,7 +2,7 @@ import { playMission } from './chapter1-trace-v9'
 import { readPrimarySave } from './scene01-helper'
 import { expect, test, type Page } from '@playwright/test'
 
-export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,interrupt=false,v9=false}={}){
+export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,interrupt=false,v9=false,automatic=false}={}){
 
   const button=(name:string|RegExp)=>page.getByRole('button',{name,exact:typeof name==='string'})
   const reveal=async(target:ReturnType<typeof button>)=>{
@@ -28,9 +28,10 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
   }
   const chat=async(name:string)=>{
     await app('Open Messages')
-    await reveal(button(name))
+    const row=button(automatic&&name==='Open Unknown conversation'?'Open Cipher conversation':name)
+    await reveal(row)
     await dismiss()
-    await button(name).click()
+    await row.click()
   }
   const reload=async()=>{
     await page.waitForFunction(()=>!sessionStorage.getItem('the-archive-reboot:pending-save:v1'))
@@ -74,7 +75,7 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
     await page.screenshot({path:test.info().outputPath('document-comparison-chat.png')})
     await reply(8)
     await traceHome()
-    await playMission(page,5);await playMission(page,6)
+    if(!automatic){await playMission(page,5);await playMission(page,6)}
     await page.screenshot({path:test.info().outputPath('recovery-30.png')})
   }
   if(!v9){
@@ -161,7 +162,7 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
   await reply(2)
   await traceHome()
   if(v9){
-    await playMission(page,7);await playMission(page,8)
+    if(!automatic){await playMission(page,7);await playMission(page,8)}
     await page.screenshot({path:test.info().outputPath('recovery-40.png')})
   }
   if(!v9){

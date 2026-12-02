@@ -1,5 +1,7 @@
 # 05 — Character bible and voice guide
 
+> Historical planning record. [V10 canon](../../STORY_BIBLE_V10.md) supersedes the former Rowan Bell death premise. Rowan is alive in the current storyline.
+
 **Private spoilers.** Ages, roles and core arcs are from SB2 §4; word-level examples below are **new test snippets**, not finished dialogue. All ages are as stated for 2026 unless noted. No precise birthdays are invented. Character dialogue is natural contemporary English; technical terms are explained in context. The player is an adult civilian with optional pronouns (SB2 §1; P01).
 
 ## Conversation design rules for everyone

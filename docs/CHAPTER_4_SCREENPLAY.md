@@ -1,8 +1,6 @@
-# Chapter 4 screenplay
+# Chapter 4 screenplay V10
 
-100 decisions and 300 responses. Each response has its own immediate reaction before shared dialogue. Scene 37 uses the same conversation handle before and after the reveal.
-
-The runtime source is `src/content/chapter4Screenplay.ts`. This screenplay contains developer spoilers.
+Developer screenplay. 100 decisions and 300 options. The runtime source is `src/content/chapter4Screenplay.ts`.
 
 ## Scene 31 — After the Revelation
 
@@ -694,70 +692,70 @@ The runtime source is `src/content/chapter4Screenplay.ts`. This screenplay conta
 - **Eli** — The recovered materials support the possibility that someone knew Daniel was examining the older version.
 - **Eli** — That makes the conversation harder to dismiss.
 
-### 35.05 — Unknown Sender
+### 35.05 — Cipher
 
-- **Unknown Sender** — I've recovered another part of the available record.
-- **Unknown Sender** — It's not everything.
-- **Unknown Sender** — But it supports what Daniel was trying to establish.
+- **Cipher** — I've recovered another part of the available record.
+- **Cipher** — It's not everything.
+- **Cipher** — But it supports what Daniel was trying to establish.
 
 - **A** — What did you recover?
-  - **Unknown Sender** — The new part is a set of references.
+  - **Cipher** — The new part is a set of references.
 - **B** — How did you know we were looking into this?
-  - **Unknown Sender** — I was tracing the revisions on my side.
+  - **Cipher** — I was tracing the revisions on my side.
 - **C** — You always seem to know when we find something.
-  - **Unknown Sender** — I've been keeping an eye on my copy.
+  - **Cipher** — I've been keeping an eye on my copy.
 
-- **Unknown Sender** — Daniel left more information than anyone realised.
-- **Unknown Sender** — I've been trying to make sense of what survived.
+- **Cipher** — Daniel left more information than anyone realised.
+- **Cipher** — I've been trying to make sense of what survived.
 
-### 35.06 — Unknown Sender
+### 35.06 — Cipher
 
 - **A** — Why are you so invested in June's case?
-  - **Unknown Sender** — I can't give you a detached answer to that.
+  - **Cipher** — I can't give you a detached answer to that.
 - **B** — How well did you know Daniel?
-  - **Unknown Sender** — Enough that I took his concern seriously.
+  - **Cipher** — Enough that I took his concern seriously.
 - **C** — When are you going to tell me who you are?
-  - **Unknown Sender** — I haven't worked out how to say it yet.
+  - **Cipher** — I haven't worked out how to say it yet.
 
-- **Unknown Sender** — I knew about June long before I knew Daniel.
-- **Unknown Sender** — That's all I can tell you right now.
+- **Cipher** — I knew about June long before I knew Daniel.
+- **Cipher** — That's all I can tell you right now.
 
-### 35.07 — Unknown Sender
+### 35.07 — Cipher
 
 - **A** — June meant something to you.
-  - **Unknown Sender** — That's a fair thing to hear in my answer.
+  - **Cipher** — That's a fair thing to hear in my answer.
 - **B** — You're hiding something personal.
-  - **Unknown Sender** — There are parts I haven't been ready to share.
+  - **Cipher** — There are parts I haven't been ready to share.
 - **C** — I think you know more than you're saying.
-  - **Unknown Sender** — There are things I know and things I've only feared.
+  - **Cipher** — There are things I know and things I've only feared.
 
-- **Unknown Sender** — There are things that are difficult to explain to someone who wasn't there.
-- **Unknown Sender** — And things that become difficult to say after years of silence.
+- **Cipher** — There are things that are difficult to explain to someone who wasn't there.
+- **Cipher** — And things that become difficult to say after years of silence.
 
-### 35.08 — Unknown Sender
+### 35.08 — Cipher
 
 - **A** — You can trust me.
-  - **Unknown Sender** — I'm beginning to believe that.
+  - **Cipher** — I'm beginning to believe that.
 - **B** — Trust needs to work both ways.
-  - **Unknown Sender** — You're right. I've asked more of you than I've given.
+  - **Cipher** — You're right. I've asked more of you than I've given.
 - **C** — How do I know you're not using me?
-  - **Unknown Sender** — I understand why you would think that.
+  - **Cipher** — I understand why you would think that.
 
-- **Unknown Sender** — Finding Daniel matters to me too.
+- **Cipher** — Finding Daniel matters to me too.
 
-### 35.09 — Unknown Sender
+### 35.09 — Cipher
 
-- **Unknown Sender** — Have you received any other unusual messages?
+- **Cipher** — Have you received any other unusual messages?
 
 - **A** — There has been another unknown number.
-  - **Unknown Sender** — Has that number asked anything of you?
+  - **Cipher** — Has that number asked anything of you?
 - **B** — Why? Are you expecting something?
-  - **Unknown Sender** — I don't know what's coming. That's why I'm asking.
+  - **Cipher** — I don't know what's coming. That's why I'm asking.
 - **C** — Is there someone else involved in this?
-  - **Unknown Sender** — I'd be surprised if we had the whole picture.
+  - **Cipher** — I'd be surprised if we had the whole picture.
 
-- **Unknown Sender** — Be careful about assuming every anonymous message comes from me.
-- **Unknown Sender** — It doesn't.
+- **Cipher** — Be careful about assuming every anonymous message comes from me.
+- **Cipher** — It doesn't.
 
 ### 35.10 — Unknown Number
 
@@ -912,160 +910,160 @@ The runtime source is `src/content/chapter4Screenplay.ts`. This screenplay conta
 - **Sophie** — I'll talk to her.
 - **Sophie** — I don't want Daniel coming home to find that we've all stopped speaking to each other.
 
-### 36.10 — Unknown Sender
+### 36.10 — Cipher
 
-- **Unknown Sender** — There's something I need to tell you.
-- **Unknown Sender** — There is something I've been avoiding.
+- **Cipher** — There's something I need to tell you.
+- **Cipher** — There is something I've been avoiding.
 
 - **A** — Then stop avoiding it.
-  - **Unknown Sender** — I know I've made you wait.
+  - **Cipher** — I know I've made you wait.
 - **B** — Is this about your identity?
-  - **Unknown Sender** — Yes. Among other things.
+  - **Cipher** — Yes. Among other things.
 - **C** — Whatever it is, tell me.
-  - **Unknown Sender** — I need you to hear the whole thing.
+  - **Cipher** — I need you to hear the whole thing.
 
-- **Unknown Sender** — You've done enough to deserve the truth.
+- **Cipher** — You've done enough to deserve the truth.
 
 ## Scene 37 — The Anonymous Truth
 
-### 37.01 — Unknown Sender
+### 37.01 — Cipher
 
-- **Unknown Sender** — I've been trying to decide how to tell you this.
-- **Unknown Sender** — I'm not particularly good at trusting people.
+- **Cipher** — I've been trying to decide how to tell you this.
+- **Cipher** — I'm not particularly good at trusting people.
 
 - **A** — I've noticed.
-  - **Unknown Sender** — I haven't exactly hidden that part.
+  - **Cipher** — I haven't exactly hidden that part.
 - **B** — You can start with your name.
-  - **Unknown Sender** — I owe you one, and an explanation.
+  - **Cipher** — I owe you one, and an explanation.
 - **C** — Why did you hide who you were?
-  - **Unknown Sender** — It wasn't meant as a trick.
+  - **Cipher** — It wasn't meant as a trick.
 
-- **Unknown Sender** — Because the last time I trusted the wrong people, it cost my family more than I can explain.
+- **Cipher** — Because the last time I trusted the wrong people, it cost my family more than I can explain.
 
-### 37.02 — Unknown Sender
+### 37.02 — Cipher
 
-- **Unknown Sender** — Nora told you June had a younger sibling.
-- **Unknown Sender** — Didn't she?
+- **Cipher** — Nora told you June had a younger sibling.
+- **Cipher** — Didn't she?
 
 - **A** — Yes. She mentioned that.
-  - **Unknown Sender** — I thought she'd probably come across it.
+  - **Cipher** — I thought she'd probably come across it.
 - **B** — How do you know about that?
-  - **Unknown Sender** — Because I've had to live with it.
+  - **Cipher** — Because I've had to live with it.
 - **C** — Wait. Are you saying what I think you're saying?
-  - **Unknown Sender** — I think you already understand.
+  - **Cipher** — I think you already understand.
 
-- **Unknown Sender** — June Ellis was my sister.
+- **Cipher** — June Ellis was my sister.
 
-### 37.03 — Unknown Sender
+### 37.03 — Cipher
 
-- **A** — You're June's sibling?
-  - **Unknown Sender** — Yes. That's why I can't stay out of this.
+- **A** — You're her brother?
+  - **Cipher** — Yes. That's why I can't stay out of this.
 - **B** — You've been trying to find out what happened to her.
-  - **Unknown Sender** — It started before Daniel and I ever spoke.
+  - **Cipher** — It started before Daniel and I ever spoke.
 - **C** — Why didn't you tell me from the beginning?
-  - **Unknown Sender** — I was afraid of what you might do with the answer.
+  - **Cipher** — I was afraid of what you might do with the answer.
 
-- **Unknown Sender** — My name is Adrian.
-- **Unknown Sender** — Adrian Ellis.
+- **Cipher** — My name is Adrian.
+- **Cipher** — Adrian Ellis.
 
-### 37.04 — Unknown Sender
+### 37.04 — Adrian
 
 - **Adrian** — Everyone else moved on.
 - **Adrian** — I know that's what people are supposed to do.
 - **Adrian** — But June was my sister.
 
 - **A** — You never stopped looking for answers.
-  - **Unknown Sender** — I couldn't leave the contradictions alone.
+  - **Adrian** — I couldn't leave the contradictions alone.
 - **B** — I'm sorry about what happened to her.
-  - **Unknown Sender** — Thank you for saying that.
+  - **Adrian** — Thank you for saying that.
 - **C** — You thought the official account was wrong?
-  - **Unknown Sender** — There were parts I couldn't reconcile.
+  - **Adrian** — There were parts I couldn't reconcile.
 
 - **Adrian** — I didn't need another person telling me to accept what happened.
 - **Adrian** — I needed someone to explain why the story kept changing.
 
-### 37.05 — Unknown Sender
+### 37.05 — Adrian
 
 - **Adrian** — Then Daniel contacted me.
 - **Adrian** — Out of nowhere.
 
 - **A** — What did he tell you?
-  - **Unknown Sender** — He started by asking about June.
+  - **Adrian** — He started by asking about June.
 - **B** — Did you already know him?
-  - **Unknown Sender** — No. I didn't recognize his name at first.
+  - **Adrian** — No. I didn't recognize his name at first.
 - **C** — Why did he contact you?
-  - **Unknown Sender** — He'd found a detail he thought her family should see.
+  - **Adrian** — He'd found a detail he thought her family should see.
 
 - **Adrian** — He said he'd come across something connected to June.
 - **Adrian** — He wouldn't make promises.
 - **Adrian** — He just asked if I wanted to see what he'd found.
 
-### 37.06 — Unknown Sender
+### 37.06 — Adrian
 
 - **Adrian** — I expected another person who wanted something from me.
 - **Adrian** — Instead, he spent most of that first conversation listening.
 
 - **A** — Daniel believed you.
-  - **Unknown Sender** — He didn't tell me what I ought to feel.
+  - **Adrian** — He didn't tell me what I ought to feel.
 - **B** — That sounds like the Daniel everyone describes.
-  - **Unknown Sender** — I'm beginning to see he did that for other people too.
+  - **Adrian** — I'm beginning to see he did that for other people too.
 - **C** — Did he show you the original record?
-  - **Unknown Sender** — Not the full original.
+  - **Adrian** — Not the full original.
 
 - **Adrian** — He told me my questions were reasonable.
 - **Adrian** — You have no idea how much that meant after all those years.
 
-### 37.07 — Unknown Sender
+### 37.07 — Adrian
 
-- **A** — Why did you hide your identity from me?
-  - **Unknown Sender** — I did it because I was afraid of being wrong about you.
-- **B** — Did you think I was involved somehow?
-  - **Unknown Sender** — I considered it. I didn't have a reason to conclude it.
-- **C** — Were you afraid of the people connected to June?
-  - **Unknown Sender** — Afraid of causing the same trouble again, yes.
+- **A** — Why did you call yourself Cipher?
+  - **Adrian** — It was a name I could use without bringing my family into it.
+- **B** — Were you afraid I'd tell someone who you were?
+  - **Adrian** — I was afraid of trusting the wrong person again.
+- **C** — Did you think I was involved?
+  - **Adrian** — The number raised questions. It didn't answer them.
 
 - **Adrian** — At first, I didn't know what to think of you.
 - **Adrian** — I knew your number was connected to what happened after Daniel started asking questions.
 - **Adrian** — I didn't know why.
 - **Adrian** — I needed to know whether contacting you was a mistake.
 
-### 37.08 — Unknown Sender
+### 37.08 — Adrian
 
 - **A** — Where did you get my number?
-  - **Unknown Sender** — I saw it in material Daniel shared.
+  - **Adrian** — I saw it in material Daniel shared.
 - **B** — So you knew I wasn't originally part of this?
-  - **Unknown Sender** — I didn't know when you had become connected.
+  - **Adrian** — I didn't know when you had become connected.
 - **C** — Did Daniel give you my number?
-  - **Unknown Sender** — I can't tell you who put it there.
+  - **Adrian** — I can't tell you who put it there.
 
-- **Adrian** — Your number was in the material Daniel shared. The public enquiry gave me a way to reach out.
-- **Adrian** — The number also mattered because of the recovered material.
-- **Adrian** — But I couldn't explain why it was already there.
-- **Adrian** — That's why I didn't know whether I could trust you.
+- **Adrian** — I found your number through the public enquiry connected to Daniel's disappearance.
+- **Adrian** — Then I realised the same number was connected to the recovered material.
+- **Adrian** — That made me even more cautious.
+- **Adrian** — I still don't know why someone put it there.
 
-### 37.09 — Unknown Sender
+### 37.09 — Adrian
 
 - **Adrian** — I know I've asked you to trust someone who refused to give you a name.
 - **Adrian** — That wasn't fair.
 
 - **A** — I understand why you did it.
-  - **Unknown Sender** — Thank you. I didn't expect you to understand.
+  - **Adrian** — Thank you. I didn't expect you to understand.
 - **B** — I wish you'd told me sooner.
-  - **Unknown Sender** — You deserved that much. I'm sorry.
+  - **Adrian** — You deserved that much. I'm sorry.
 - **C** — I'll trust you when you stop keeping things from me.
-  - **Unknown Sender** — That's fair. I'll have to earn it.
+  - **Adrian** — That's fair. I'll have to earn it.
 
-### 37.10 — Unknown Sender
+### 37.10 — Adrian
 
 - **Adrian** — There is one more thing.
 - **Adrian** — The last conversation I had with Daniel.
 
 - **A** — What happened?
-  - **Unknown Sender** — I only have part of what he left me.
+  - **Adrian** — I only have part of what he left me.
 - **B** — Did he know he was in danger?
-  - **Unknown Sender** — He was talking like someone who needed a contingency.
+  - **Adrian** — He was talking like someone who needed a contingency.
 - **C** — Please tell me you still have it.
-  - **Unknown Sender** — I have enough to show you what he asked.
+  - **Adrian** — I have enough to show you what he asked.
 
 - **Adrian** — I kept everything that survived.
 - **Adrian** — I thought he was being paranoid.
@@ -1073,115 +1071,115 @@ The runtime source is `src/content/chapter4Screenplay.ts`. This screenplay conta
 
 ## Scene 38 — Daniel's Last Request
 
-### 38.01 — Unknown Sender
+### 38.01 — Adrian
 
 - **Adrian** — Daniel was worried about what would happen to the original information.
 - **Adrian** — He believed that if everything remained in one place, it could be lost.
 
 - **A** — So he was protecting the evidence.
-  - **Unknown Sender** — That's what I understand now.
+  - **Adrian** — That's what I understand now.
 - **B** — Did he know someone was looking for it?
-  - **Unknown Sender** — I think he'd allowed for the possibility.
+  - **Adrian** — I think he'd allowed for the possibility.
 - **C** — Was that why he contacted you?
-  - **Unknown Sender** — It was one of the reasons, yes.
+  - **Adrian** — It was one of the reasons, yes.
 
 - **Adrian** — He wanted someone outside his normal work environment to know what he'd found.
 - **Adrian** — Someone with a reason not to forget.
 
-### 38.02 — Unknown Sender
+### 38.02 — Adrian
 
 - **Adrian** — He told me that if communication stopped, I shouldn't assume the problem had gone away.
 
 - **A** — He was expecting something to happen.
-  - **Unknown Sender** — He was trying to plan without saying what he expected.
+  - **Adrian** — He was trying to plan without saying what he expected.
 - **B** — He must have been frightened.
-  - **Unknown Sender** — I hear that in it now.
+  - **Adrian** — I hear that in it now.
 - **C** — What did he expect you to do?
-  - **Unknown Sender** — He wanted me to be able to do one thing if he couldn't.
+  - **Adrian** — He wanted me to be able to do one thing if he couldn't.
 
 - **Adrian** — He wanted me to preserve what I had.
 - **Adrian** — And make sure the information didn't disappear with him.
 
-### 38.03 — Unknown Sender
+### 38.03 — Adrian
 
 - **Adrian** — That's why I started recovering the available material when he went missing.
 - **Adrian** — Not because I wanted to play detective.
 - **Adrian** — Because I didn't know what else to do.
 
 - **A** — That's how TRACE became part of this.
-  - **Unknown Sender** — TRACE gave me a way to recover some context.
+  - **Adrian** — TRACE gave me a way to recover some context.
 - **B** — You were carrying out Daniel's request.
-  - **Unknown Sender** — I did what I thought he'd asked of me.
+  - **Adrian** — I did what I thought he'd asked of me.
 - **C** — Why didn't you go straight to the police?
-  - **Unknown Sender** — I didn't yet know how to tell a lead from a damaged file.
+  - **Adrian** — I didn't yet know how to tell a lead from a damaged file.
 
 - **Adrian** — I had fragments, suspicions and a promise I'd made.
 - **Adrian** — I didn't know which parts could be trusted.
 
-### 38.04 — Unknown Sender
+### 38.04 — Adrian
 
 - **A** — Why did you decide to involve me?
-  - **Unknown Sender** — I wanted to see if you could make sense of that entry.
+  - **Adrian** — I wanted to see if you could make sense of that entry.
 - **B** — Did Daniel know I'd become part of this?
-  - **Unknown Sender** — He never told me he expected this.
+  - **Adrian** — He never told me he expected this.
 - **C** — Were you testing whether I knew something?
-  - **Unknown Sender** — I was trying to find out what the number meant.
+  - **Adrian** — I was trying to find out what the number meant.
 
 - **Adrian** — At first, I wanted to understand why your number mattered.
 - **Adrian** — Then I saw that you were trying to help Sophie.
 - **Adrian** — And you kept helping, even when you didn't have to.
 
-### 38.05 — Unknown Sender
+### 38.05 — Adrian
 
 - **Adrian** — There's something important about that number.
 - **Adrian** — It appears where it shouldn't.
 
 - **A** — Someone deliberately connected me to Daniel.
-  - **Unknown Sender** — It looks like a link somebody wanted preserved.
+  - **Adrian** — It looks like a link somebody wanted preserved.
 - **B** — Someone might have wanted us to believe I was involved.
-  - **Unknown Sender** — That is one possibility.
+  - **Adrian** — That is one possibility.
 - **C** — Could the record itself have been manipulated?
-  - **Unknown Sender** — We already know some material was altered.
+  - **Adrian** — We already know some material was altered.
 
 - **Adrian** — Exactly why we can't accept the recovered information without context.
 - **Adrian** — A genuine record can still contain something deliberately misleading.
 
-### 38.06 — Unknown Sender
+### 38.06 — Adrian
 
 - **A** — What was Daniel ultimately trying to prove?
-  - **Unknown Sender** — I think he wanted a version someone could check independently.
+  - **Adrian** — I think he wanted a version someone could check independently.
 - **B** — Was June's death preventable?
-  - **Unknown Sender** — I can't answer that with the material we have.
+  - **Adrian** — I can't answer that with the material we have.
 - **C** — Was someone trying to hide their responsibility?
-  - **Unknown Sender** — Someone may have had a reason, but the record doesn't name them.
+  - **Adrian** — Someone may have had a reason, but the record doesn't name them.
 
 - **Adrian** — He believed the original record could change how people understood what happened.
 - **Adrian** — For my family, that meant everything.
 - **Adrian** — For someone else, it might have meant losing everything.
 
-### 38.07 — Unknown Sender
+### 38.07 — Adrian
 
 - **A** — Do you want justice or revenge?
-  - **Unknown Sender** — Revenge wouldn't tell me what happened to her.
+  - **Adrian** — Revenge wouldn't tell me what happened to her.
 - **B** — What would finding the truth mean to you?
-  - **Unknown Sender** — It would mean we could stop arguing over which version of her story survived.
+  - **Adrian** — It would mean we could stop arguing over which version of her story survived.
 - **C** — Is finding Daniel more important now?
-  - **Unknown Sender** — Finding him has to come first now.
+  - **Adrian** — Finding him has to come first now.
 
 - **Adrian** — For a long time, I thought answers would be enough.
 - **Adrian** — Now there's another family waiting for someone to come home.
 - **Adrian** — I don't want Sophie to go through what I did.
 
-### 38.08 — Unknown Sender
+### 38.08 — Adrian
 
 - **Adrian** — I think she deserves to know who I am.
 
 - **A** — You should tell her yourself.
-  - **Unknown Sender** — I owe her that conversation.
+  - **Adrian** — I owe her that conversation.
 - **B** — I think she's ready to hear the truth.
-  - **Unknown Sender** — Then I'll give her the chance to decide for herself.
+  - **Adrian** — Then I'll give her the chance to decide for herself.
 - **C** — Explain everything, especially Daniel's involvement.
-  - **Unknown Sender** — I'll start with what he asked me to do.
+  - **Adrian** — I'll start with what he asked me to do.
 
 - **Adrian** — I'll contact her properly.
 - **Adrian** — No more anonymous messages.
@@ -1189,7 +1187,7 @@ The runtime source is `src/content/chapter4Screenplay.ts`. This screenplay conta
 ### 38.09 — Sophie
 
 - **Sophie** — Adrian just told me everything.
-- **Sophie** — June was their sister.
+- **Sophie** — June was his sister.
 - **Sophie** — I don't even know what to say.
 
 - **A** — Daniel was trying to help someone who had lost their family.
@@ -1283,17 +1281,17 @@ The runtime source is `src/content/chapter4Screenplay.ts`. This screenplay conta
 - **Eli** — But some of the surrounding information is still incomplete.
 - **Eli** — We're closer than we were yesterday.
 
-### 39.05 — Unknown Sender
+### 39.05 — Adrian
 
 - **Adrian** — I've recovered another portion of the surviving information.
 - **Adrian** — Eli's findings make a lot more sense now.
 
 - **A** — What does this mean for Daniel?
-  - **Unknown Sender** — It gives Hayes another place to start looking.
+  - **Adrian** — It gives Hayes another place to start looking.
 - **B** — Does it confirm the original record was authentic?
-  - **Unknown Sender** — It shows what was referenced, not that every line was authentic.
+  - **Adrian** — It shows what was referenced, not that every line was authentic.
 - **C** — Send whatever you can to Detective Hayes.
-  - **Unknown Sender** — I can give her the part we recovered.
+  - **Adrian** — I can give her the part we recovered.
 
 - **Adrian** — It strengthens the connection between Daniel's investigation and June's records.
 - **Adrian** — I've made the relevant material available.
@@ -1374,17 +1372,16 @@ The runtime source is `src/content/chapter4Screenplay.ts`. This screenplay conta
 
 ### 40.01 — Unknown Number
 
-- **Unknown Number** — Well?
-- **Unknown Number** — Do you want to hear him?
+- **Unknown Number** — Still waiting.
 
 - **A** — Let me speak to Daniel.
   - **Unknown Number** — You don't get to choose the terms.
-- **B** — How do I know it's really him?
-  - **Unknown Number** — Ask him if you're so sure.
+- **B** — How do I know this isn't a trick?
+  - **Unknown Number** — Listen for yourself.
 - **C** — What do you want?
-  - **Unknown Number** — Your attention. For now.
+  - **Unknown Number** — Your attention.
 
-- **Unknown Number** — You'll know soon enough.
+- **Unknown Number** — I think it's time you understood what you're dealing with.
 
 ### 40.02 — Sophie
 
@@ -1449,28 +1446,27 @@ The runtime source is `src/content/chapter4Screenplay.ts`. This screenplay conta
 - **Daniel** — Can you hear me?
 
 - **A** — Daniel? Is that really you?
-  - **Daniel** — I don't know whose voice that is.
-- **B** — Daniel, are you hurt?
-  - **Daniel** — I can talk. That's all for now.
-- **C** — We're trying to find you. Can you hear me?
-  - **Daniel** — I can hear you. Who sent you?
+  - **Daniel** — I can hear you.
+- **B** — Daniel, are you okay?
+  - **Daniel** — I can talk. For now.
+- **C** — We're trying to find you.
+  - **Daniel** — Find me?
 
 - **Daniel** — Who is this?
-- **Daniel** — Wait...
-- **Daniel** — Sophie?
+- **Daniel** — How do you know my name?
 
 ### 40.07 — Unknown Number
 
-- **A** — What did you call your blue umbrella?
-  - **Daniel** — Why are you asking about that?
-- **B** — Daniel, what did you and Sophie call that umbrella?
-  - **Daniel** — Sophie told you about it?
-- **C** — Sophie wants to know what you called your childhood umbrella.
-  - **Daniel** — From when we were little?
+- **A** — Sophie asked me to help find you. What did you call your blue umbrella?
+  - **Daniel** — Sophie? Is she okay?
+- **B** — I'm helping your sister. What did you call your childhood umbrella?
+  - **Daniel** — My sister? Is Sophie okay?
+- **C** — Your friends have been looking for you. What did you and Sophie call that umbrella?
+  - **Daniel** — Sophie knows about this? Is she okay?
 
 - **Daniel** — The umbrella?
 - **Daniel** — The Blue Boat.
-- **Call** — [A faint laugh]
+- **Call** — [A faint, exhausted laugh]
 - **Daniel** — She still remembers that?
 
 ### 40.08 — Unknown Number
@@ -1483,10 +1479,10 @@ The runtime source is `src/content/chapter4Screenplay.ts`. This screenplay conta
   - **Daniel** — Then listen. I don't have long.
 
 - **Daniel** — Listen to me.
-- **Daniel** — The records...
-- **Daniel** — They don't understand what I kept.
-- **Call** — [Static]
-- **Daniel** — Don't let them—
+- **Daniel** — Whatever they're telling you...
+- **Daniel** — Don't believe—
+- **Unidentified Voice** — That's enough.
+- **Daniel** — Wait—
 - **Call** — Call ended.
 
 ### 40.09 — Same Old Chaos
@@ -1512,17 +1508,18 @@ The runtime source is `src/content/chapter4Screenplay.ts`. This screenplay conta
 
 ### 40.10 — Unknown Number
 
-- **Unknown Number** — Satisfied?
+- **Unknown Number** — Now do you understand?
 
 - **A** — Let him go.
-  - **Unknown Number** — That isn't your decision.
-- **B** — What do you want from us?
-  - **Unknown Number** — What we want hasn't changed.
-- **C** — The police are going to find him.
-  - **Unknown Number** — They don't know where to start.
+  - **Unknown Number** — That's not your decision.
+- **B** — What do you want?
+  - **Unknown Number** — For this to end.
+- **C** — Why are you keeping him there?
+  - **Unknown Number** — Daniel knows something he shouldn't.
 
-- **Unknown Number** — Daniel made a mistake.
-- **Unknown Number** — He thought keeping another copy would protect him.
-- **Unknown Number** — It didn't.
-- **Unknown Number** — If you want him back...
-- **Unknown Number** — Find the original before we do.
+- **Unknown Number** — He should have left the past alone.
+- **Unknown Number** — Instead, he decided to involve other people.
+- **Unknown Number** — Stop looking into June Ellis.
+- **Unknown Number** — Stop asking about those records.
+- **Unknown Number** — You've already seen what happens to people who don't listen.
+- **Unknown Number** — Don't make this worse for Daniel.

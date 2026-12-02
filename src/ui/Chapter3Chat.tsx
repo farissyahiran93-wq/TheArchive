@@ -1,3 +1,4 @@
+import { cipherAvatar } from '../game/cipherIdentity'
 import { Chapter3Ending, Chapter4Ending } from './Chapter3Trace'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ChevronRight } from 'lucide-react'
@@ -11,7 +12,7 @@ import { NpcPhotoMessage } from './NpcPhotoMessage'
 import { RecoveredAudioPlayer } from './RecoveredAudioPlayer'
 import { anaMemoryPhoto } from '../content/storyPhotos'
 
-const anonymous=(thread:Chapter3Thread)=>thread==='unknown-number'||thread==='hayes'
+const anonymous=(thread:Chapter3Thread)=>thread==='hayes'
 
 export function Chapter3Inbox({open,older,onHome}:{open:(thread:Chapter3Thread)=>void;older:()=>void;onHome:()=>void}) {
   const save=useGameStore(s=>s.save)
@@ -27,7 +28,7 @@ export function Chapter3Inbox({open,older,onHome}:{open:(thread:Chapter3Thread)=
         const name=campaignContactName(save,thread)
         const unread=lines.filter(line=>save.notifications.some(n=>n.id===line.id&&!n.read)).length
         return <button key={thread} className="thread-row" onClick={()=>open(thread)} aria-label={'Open '+name+' conversation'}>
-          {!anonymous(thread)&&<CharacterAvatar character={thread==='group'?'sophie':thread==='unknown'&&adrianRevealed(save)?'adrian':thread} fallback="AE" className="contact-avatar"/>}
+          {!anonymous(thread)&&<CharacterAvatar character={thread==='group'?'sophie':thread==='unknown'?cipherAvatar(save):thread} fallback={thread==='unknown'?'AE':'?'} className="contact-avatar"/>}
           <span className="thread-text"><strong>{name}</strong><small>{lines.at(-1)?.text}</small></span>
           <span className="thread-meta"><ChevronRight size={15}/>{unread>0&&<b>{unread}</b>}</span>
         </button>
@@ -53,7 +54,7 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
   const follow=useRef(true)
   useEffect(()=>{act3({type:'read',thread});if(act===act4)act4({type:'read',thread})},[act,act3,act4,thread,lines.length])
   useLayoutEffect(()=>{const node=scroll.current;if(node&&follow.current)node.scrollTop=node.scrollHeight},[thread,lines.length,pending?.id])
-  const offline=p.scene===30&&(thread==='unknown'&&p.turn>=4&&pending?.thread!=='unknown'||thread==='unknown-number'&&p.complete)
+  const offline=p.scene===30&&(thread==='unknown'&&p.turn>=4&&p.turn<9&&pending?.thread!=='unknown'||thread==='unknown-number'&&p.complete)
     ||p.scene===40&&p.complete&&thread==='unknown-number'
   const reply=options.length>0&&<div className="opening-actions opening-v4-composer" aria-label="Choose a reply">
     <div className="scene01-options">{options.map(([text],index)=><button key={index} className="opening-choice" aria-pressed={p.draft===index}
@@ -74,7 +75,7 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
   return <section className="opening-screen opening-v4 scene01-chat" aria-label={name+' conversation'}>
     <header className="opening-chat-header">
       <button className="icon-button bare" aria-label="Back to inbox" onClick={onBack}><ArrowLeft/></button>
-      {!anonymous(thread)&&<CharacterAvatar character={thread==='group'?'sophie':revealed?'adrian':thread} fallback="AE" className="opening-avatar"/>}
+      {!anonymous(thread)&&<CharacterAvatar character={thread==='group'?'sophie':thread==='unknown'?cipherAvatar(save):thread} fallback={revealed?'AE':'?'} className="opening-avatar"/>}
       <div><strong>{name}</strong>{offline&&<small>Offline</small>}</div>
       {revealed&&<button className="opening-choice" aria-expanded={profileOpen} onClick={()=>setProfileOpen(!profileOpen)}>Profile</button>}
       {earlier&&<button className="opening-choice" onClick={earlier}>Earlier messages</button>}
@@ -85,7 +86,7 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
       follow.current=node.scrollHeight-node.scrollTop-node.clientHeight<80
     }}>
       <PrivateChatTimeline lines={lines} character={thread==='group'?'sophie':anonymous(thread)?'unknown':thread as Exclude<Chapter3Thread,'group'|'hayes'|'unknown-number'>}
-        noAvatar={anonymous(thread)} avatarCharacter={revealed?'adrian':undefined} actorName={pending?.thread===thread&&pending.sender!=='player'&&pending.sender!=='daniel'&&pending.sender!=='unidentified'&&pending.sender!=='call-status'?campaignContactName(save,pending.sender):name}
+        noAvatar={anonymous(thread)} avatarCharacter={thread==='unknown'?cipherAvatar(save):thread==='unknown-number'?'unknown-number':undefined} actorName={pending?.thread===thread&&pending.sender!=='player'&&pending.sender!=='daniel'&&pending.sender!=='unidentified'&&pending.sender!=='call-status'?campaignContactName(save,pending.sender):name}
         actorFor={thread==='group'?line=>line.sender==='player'?'sophie':line.sender as 'sophie'|'maya'|'ana'|'noah'|'eli':undefined}
         renderContent={line=>{
           if(line.sender==='player')return

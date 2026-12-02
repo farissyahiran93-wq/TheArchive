@@ -52,7 +52,7 @@ export function Chapter4Ending({close}:{close:()=>void}) {
   return <div className="trace-recovery-overlay chapter4-ending" role="dialog" aria-modal="true" aria-label="Chapter 4 complete">
     <div className="trace-recovery-panel chapter3-ending-panel">
       <small>GREYHAVEN</small><h1>Chapter 4 Complete</h1><h2>The Buried Truth</h2>
-      <p>Some truths were never meant to be found.</p>
+      <p>The past was never buried. It was waiting.</p>
       <p>TRACE recovery · 80%</p><p>Chapter 5 unlocked · The Final Connection</p>
       <button className="trace-action" onClick={close}>Return to phone</button>
     </div>

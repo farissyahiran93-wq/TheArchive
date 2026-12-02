@@ -1,4 +1,5 @@
-import { adrianRevealed, campaignContactName, chapter4CallLine } from './chapter3'
+import { cipherAvatar } from './cipherIdentity'
+import { campaignContactName, chapter4CallLine } from './chapter3'
 import { actNotices } from './chapter2Finale'
 import { groupTitle } from './groupTitle'
 import { traceBridgeV3, visibleUnknownMessages } from './traceBridge'
@@ -39,7 +40,7 @@ export function phoneNotices(save: GameSave): PhoneNotice[] {
     for(const line of [...(save.chapter3?.lines??[]),...(save.chapter4?.lines??[])])
       if(line.sender!=='player'&&!chapter4CallLine(line))incoming.push({
         id:line.id,title:campaignContactName(save,line.thread),text:line.text,thread:line.thread,
-        avatar:line.thread==='unknown-number'||line.thread==='hayes'||line.thread==='unknown'&&adrianRevealed(save)?undefined:line.sender,
+        avatar:line.thread==='unknown-number'||line.thread==='hayes'?undefined:line.sender,
       })
     for(const notice of save.notifications)if(/^TA-S(23|28|35|39)-RECOVERY$/.test(notice.id))
       incoming.push({id:notice.id,title:'TRACE',text:notice.text,thread:'archive'})
@@ -55,7 +56,7 @@ export function phoneNotices(save: GameSave): PhoneNotice[] {
     for(const id of ['eli-lucas','maya-lucas'] as const){const notice=save.notifications.find(n=>n.id===(id==='eli-lucas'?'C2-SPY-ELI-UNLOCK':'C2-SPY-MAYA-UNLOCK'));if(notice)incoming.push({id:notice.id,title:'SPY · READ ONLY',text:notice.text,thread:id,avatar:'unknown'})}
     if(save.chapter1?.correctionsDesk?.replyDelivered)incoming.push({id:'EV-S06-DESK-REPLY-001',title:'Greyhaven Bulletin — Corrections Desk',text:'Re: your article question',thread:save.chapter1.correctionsDesk.flowRevision==='2026-10-31'?'mail':'archive',avatar:'unknown'})
     for(const [p,title] of [[save.chapter1?.byline,'Greyhaven Bulletin — Reporter Inbox'],[save.chapter1?.issuer,'Greyhaven Civic Services — Routing Inbox'],[save.chapter1?.transferRegister,'Greyhaven Records Centre'],[save.chapter1?.inventorySheet,'Records Centre']] as const)if(p?.reply)incoming.push({id:p.reply.id,title,text:p.reply.id==='EV-S10-CATALOGUE-DESK-REPLY-001'?'Catalogue enquiry reply':title.includes('Bulletin')?'Reply to your article question':title.includes('Records Centre')?'Reply to your series question':'Your locating question',thread:'archive',avatar:'unknown'})
-    return adrianRevealed(save)?incoming.map(notice=>notice.thread==='unknown'?{...notice,title:campaignContactName(save,'unknown'),avatar:undefined}:notice):incoming
+    return incoming.map(notice=>notice.thread==='unknown'&&(save.masterScene04||save.chapter3)?{...notice,title:campaignContactName(save,'unknown'),avatar:cipherAvatar(save)}:notice.thread==='unknown-number'?{...notice,avatar:'unknown-number'}:notice)
   }
   const identified = save.deliveredEvents.some(id => id.startsWith('OPEN-V4-FIRST-ANSWER-')) || save.prologue?.restored || !!save.prologue && save.prologue.dialogueVersion !== 4
   const notices: PhoneNotice[] = []

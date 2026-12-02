@@ -1,4 +1,4 @@
-import { adrianRevealed } from '../game/chapter3'
+import { cipherAvatar, cipherName } from '../game/cipherIdentity'
 import { activeAct } from '../game/chapter2Finale'
 import { Chapter2ActComposer, Chapter2ActLines } from './Chapter2ActChat'
 import { recoveryOptions } from '../game/chapter2Recovery'
@@ -12,13 +12,13 @@ import { useGameStore } from '../game/store'
 import { CharacterAvatar } from './CharacterAvatar'
 import { readMenuPreferences } from '../game/menuPreferences'
 import { MasterScene05Conversation } from './MasterScene05Conversation'
-import { UnknownTypingBubble } from './UnknownTypingBubble'
 import { TraceInstallation } from './TraceInstallation'
 import './opening.css'
 import './opening-v4.css'
 
 export function MasterUnknownConversation({onBack}:{onBack:()=>void}) {
-  const revealed=useGameStore(s=>adrianRevealed(s.save))
+  const name=useGameStore(s=>cipherName(s.save))
+  const avatar=useGameStore(s=>cipherAvatar(s.save))
   const scene05=useGameStore(s=>s.save.masterScene05), scene06=useGameStore(s=>s.save.masterScene06)
   const recovery=useGameStore(s=>s.save.chapter2Recovery), recover=useGameStore(s=>s.chapter2RecoveryAction)
   const recoveryChoices=useGameStore(s=>s.save)
@@ -38,12 +38,12 @@ export function MasterUnknownConversation({onBack}:{onBack:()=>void}) {
   const beat=masterScene04Dialogue(p.revision)[p.beat]
   const toolPreview=usesScene04ToolPreview(p)
   const canProceed=!p.complete&&(p.status==='offered'||p.status==='accepted')
-  return <section className="opening-screen opening-v4 scene01-chat" aria-label="Unknown conversation" data-scene-node={`TA-S04-C${String(p.beat+1).padStart(2,'0')}`}>
-    <header className="opening-chat-header"><button className="icon-button bare" aria-label="Back to inbox" onClick={onBack}><ArrowLeft size={21}/></button><CharacterAvatar character={revealed?'adrian':'unknown'} fallback={revealed?'AE':'?'} className="opening-avatar"/><div><strong>{revealed?'Adrian Ellis':p.revision==='v8'||p.revision==='v9'?'Unknown Number':'Unknown'}</strong><small>{p.revision==='v8'&&(p.pending||scene05?.pending||scene06?.pending)?'Online · Identity unverified':!disclosure&&usesScene04Install(p)&&['accepted','deferred','declined'].includes(p.status)?'Offline · Identity unverified':'Identity unverified'}</small></div></header>
+  return <section className="opening-screen opening-v4 scene01-chat" aria-label={p.revision==='v10'?name+' conversation':'Unknown conversation'} data-scene-node={`TA-S04-C${String(p.beat+1).padStart(2,'0')}`}>
+    <header className="opening-chat-header"><button className="icon-button bare" aria-label="Back to inbox" onClick={onBack}><ArrowLeft size={21}/></button><CharacterAvatar character={avatar} fallback={avatar==='adrian'?'AE':'?'} className="opening-avatar"/><div><strong>{name}</strong><small>{p.revision==='v8'&&(p.pending||scene05?.pending||scene06?.pending)?'Online · Identity unverified':!disclosure&&usesScene04Install(p)&&['accepted','deferred','declined'].includes(p.status)?'Offline · Identity unverified':'Identity unverified'}</small></div></header>
     <div className="opening-thread" ref={scroll} onScroll={e=>{const el=e.currentTarget;nearEnd.current=el.scrollHeight-el.scrollTop-el.clientHeight<90}}>
-      <PrivateChatTimeline character="unknown" avatarCharacter={revealed?'adrian':undefined} lines={p.messages}/>
+      <PrivateChatTimeline character="unknown" avatarCharacter={avatar} actorName={name} lines={p.messages}/>
 
-      {p.pending&&<UnknownTypingBubble/>}
+      {p.pending&&<PrivateChatTimeline character="unknown" avatarCharacter={avatar} actorName={name} lines={[]} typing/>}
       {(p.status!=='conversation'||usesScene04Install(p)&&p.revision!=='v8'&&p.beat===9&&!p.pending)&&<article className="scene01-invitation" aria-label={toolPreview?'TRACE information':'Encrypted archive offer'}>
         <strong>{toolPreview?(usesScene04Install(p)?'TRACE · DATA RECOVERY INTERFACE':'TRACE · tool information'):masterArchiveIdentifier}</strong>
         <p>{toolPreview?(usesScene04Install(p)?'Status: Not connected · Recovery: 0% · Source: Not loaded':'A viewer for incomplete recovered data. Its developer and safety claims are unverified. Proceeding does not install it.'):'Encrypted archive · Source claimed by Unknown · Authenticity unverified'}</p>
@@ -51,10 +51,10 @@ export function MasterUnknownConversation({onBack}:{onBack:()=>void}) {
         {!recoveryChoices.traceCampaign&&<button className="opening-choice" onClick={()=>act({type:'inspect'})}>{toolPreview?(usesScene04Install(p)?'VIEW TRACE':'INSPECT TRACE INFORMATION'):'INSPECT METADATA'}</button>}
         {canProceed&&!usesScene04Install(p)&&<button className="opening-primary" onClick={()=>act({type:'accept'})}>{toolPreview?'PROCEED':'ACCEPT ARCHIVE'}</button>}
         {p.status==='offered'&&!usesScene04Install(p)&&<><button className="opening-choice" onClick={()=>act({type:'defer'})}>NOT NOW</button><button className="opening-choice" onClick={()=>act({type:'decline'})}>DECLINE FOR NOW</button></>}
-        {['deferred','declined'].includes(p.status)&&<button className="opening-choice" onClick={()=>act({type:'reconsider'})}>{usesScene04Install(p)?"I've thought about it. Send me TRACE. · Send":'RECONSIDER OFFER'}</button>}
+        {p.revision!=='v10'&&['deferred','declined'].includes(p.status)&&<button className="opening-choice" onClick={()=>act({type:'reconsider'})}>{usesScene04Install(p)?"I've thought about it. Send me TRACE. · Send":'RECONSIDER OFFER'}</button>}
       </article>}
       {p.complete&&usesScene04Install(p)&&!p.traceInstalled&&p.traceInstallStartedAt===undefined&&<article className="scene01-invitation" aria-label="TRACE setup"><strong>TRACE setup is available</strong><p>Local simulated interface · source and safety unverified · no contacts or location access. No archive will be opened and no recovery will start.</p><button className="opening-primary" onClick={()=>act({type:'begin-trace-install'})}>INSTALL TRACE</button></article>}
-      {p.complete&&(!usesScene04Install(p)||p.traceInstalled)&&<MasterScene05Conversation/>}
+      {(p.revision==='v10'?!!scene05:p.complete&&(!usesScene04Install(p)||p.traceInstalled))&&<MasterScene05Conversation/>}
       <MasterCardDisclosure/>
       {recovery&&<PrivateChatTimeline character="unknown" lines={recovery.lines} typing={!!recovery.queue.length}/>}
       {finale&&<Chapter2ActLines contact="unknown"/>}

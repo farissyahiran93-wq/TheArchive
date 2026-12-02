@@ -34,7 +34,7 @@ it.each([0,1,2])('plays all Chapter 4 scenes on response %i with saved queues an
   }
  }
  expect(campaignChatRecovery(save)).toBe(60)
- expect(campaignContactName(save,'unknown')).toBe('Unknown Sender')
+ expect(campaignContactName(save,'unknown')).toBe('Cipher')
  for(const [scene,turns] of chapter4Screenplay){
   expect(turns).toHaveLength(10)
   for(const [turn,[thread,,authored]] of turns.entries()){
@@ -71,7 +71,7 @@ it.each([0,1,2])('plays all Chapter 4 scenes on response %i with saved queues an
  expect(lines.filter(line=>line.sender==='player')).toHaveLength(100)
  expect(lines.filter(line=>line.thread==='group').every(line=>!['lucas','unknown','hayes','nora','unknown-number'].includes(line.sender))).toBe(true)
  expect(lines.filter(line=>line.text==='The Blue Boat.')).toHaveLength(1)
- expect(lines.at(-1)).toMatchObject({thread:'unknown-number',text:'Find the original before we do.'})
+ expect(lines.at(-1)).toMatchObject({thread:'unknown-number',text:"Don't make this worse for Daniel."})
  expect(new Set(lines.map(line=>line.id)).size).toBe(lines.length)
  for(const [scene,entries] of Object.entries(chapter4Evidence))
   for(const [key] of entries)expect(restored.evidence['TA-S'+scene+'-'+key]).toBeDefined()

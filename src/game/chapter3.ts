@@ -1,3 +1,4 @@
+import { cipherName } from './cipherIdentity'
 import { chapter4Screenplay } from '../content/chapter4Screenplay'
 import { chapter3Screenplay, type CampaignActor, type CampaignScene, type Chapter3Thread } from '../content/chapter3Screenplay'
 import { npcDeliveryDelay } from './npcDelivery'
@@ -56,7 +57,7 @@ export const campaignChatRecovery=(save:GameSave)=>save.deliveredEvents.includes
 export const chapter3Lines=(p:Chapter3State,thread:Chapter3Thread)=>p.lines.filter(line=>line.thread===thread)
 export const adrianRevealed=(save:GameSave)=>save.deliveredEvents.includes('TA-S37-IDENTITY')
 export function campaignContactName(save:GameSave,thread:Chapter3Thread) {
-  return thread==='unknown'&&adrianRevealed(save)?'Adrian Ellis':chapter3Names[thread]
+  return thread==='unknown'?cipherName(save):chapter3Names[thread]
 }
 export const chapter4CallLine=(line:{id:string;thread:Chapter3Thread})=>line.thread==='unknown-number'
   &&/^TA-S40-C(?:5-NEXT|[67]-|8-REPLY)/.test(line.id)

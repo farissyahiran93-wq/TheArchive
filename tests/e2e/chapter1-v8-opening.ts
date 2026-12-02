@@ -90,6 +90,6 @@ export async function playV8Opening(page:Page, readArticle = false) {
  await dismiss()
  await expect(page.locator('[aria-label="Unknown conversation"]')).toHaveCount(0)
  await page.getByRole('button',{name:'Back to inbox'}).click()
- await page.getByRole('button',{name:'Open Unknown conversation',exact:true}).click()
- await expect(page.getByRole('region',{name:'Unknown conversation'}).getByText("Have you been talking to Daniel Mercer's friends?",{exact:true})).toHaveCount(1)
+ await page.getByRole('button',{name:'Open Unknown Sender conversation',exact:true}).click()
+ await expect(page.getByRole('region',{name:'Unknown Sender conversation'}).getByText("You're the person Sophie contacted, aren't you?",{exact:true})).toHaveCount(1)
 }

@@ -1,15 +1,15 @@
 # Chapter 1 — The First Trace
 
-GREYHAVEN is the game, TheArchive is its repository, TRACE is its recovery application, and Same Old Chaos is its group chat. The campaign registry is `src/game/campaign.ts`, which consumes the official titles from `src/content/masterChapterMetadata.ts`. Chapter 2 continues through the saved Scene 10 completion receipt. Chapters 3–5 remain planning entries. The recovery milestones are 20%, 40%, 60%, 80% and 100%.
+GREYHAVEN is the game, TheArchive is its repository, TRACE is its recovery application, and Same Old Chaos is its group chat. The campaign registry is `src/game/campaign.ts`, which consumes the official titles from `src/content/masterChapterMetadata.ts`. Chapter 2 continues through the saved Scene 10 completion receipt. Chapters 3–4 continue from persisted completion receipts. Chapter 5 remains in planning. The recovery milestones are 20%, 40%, 60%, 80% and 100%.
 
 | Scene | Official title | Playable transition |
 | --- | --- | --- |
 | 01 | A Message from Sophie | Sophie describes an unnamed, starred number in a derived export. The revised warning leads to Sophie adding the player. The player opens the group from Messages. |
 | 02 | The Uninvited Guest | V8 follows the friends in Same Old Chaos across ten decisions and thirty options. Daniel stays offline. The group goes from eight to seven when Lucas leaves after the disagreement about privacy. The approved group photo appears in the chat. |
 | 03 | Just Between Us | Sophie shares Nora Vance's Greyhaven Bulletin article as optional reading. Its publication date is three calendar days before the saved New Game date. Maya, Eli and Noah send private messages in separate threads that can be completed in any order. Sophie returns for Goodnight once those three conversations are complete. |
-| 04 | The Unknown Sender | Unknown introduces the partial archive in five decisions. The player can accept, defer, decline or reconsider TRACE, then explicitly install. The encrypted copy links automatically. |
-| 05 | The Digital Archive | TRACE Levels 1–2 reach 10%. Messages and Notes unlock automatically. Unknown discusses the recovered excerpts in two decisions. |
-| 06 | The Missing Hour | TRACE Levels 3–4 reach 20%. Unknown explains the 19:00–20:00 gap and the player responds. The Board registers the unresolved gap and Sophie’s Scene 7 call becomes available. |
+| 04 | Cipher | The anonymous contact introduces a partial archive and adopts Cipher as a codename. V10 has ten decisions. Accepting, deferring or declining the optional viewer all lead to the same chat continuation. |
+| 05 | The Digital Archive | On V10, narrated recovery reaches 10% and Cipher discusses the recovered excerpts over ten decisions. V9 preserves its two decisions and existing TRACE missions. |
+| 06 | The Missing Hour | On V10, narrated recovery reaches 20%. Cipher discusses the 19:00–20:00 gap over ten decisions. The Board registers the unresolved gap and Sophie’s Scene 7 call becomes available. |
 | 07 | Sophie’s Call | A sent reply precedes the call. Sophie sends Daniel_Contacts_Export and keeps the full document private. The player can submit only its damaged fragment for temporary analysis. |
 | 08 | Maya’s Last Check-In | Maya shares a screenshot for optional viewing and discusses Daniel's reference to Lucas and “another copy.” |
 | 09 | The Secondary Card | Maya shares GH-DSC-03-A in the same conversation. The player may explicitly send a limited clue to Unknown. |

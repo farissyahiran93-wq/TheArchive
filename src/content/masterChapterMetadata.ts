@@ -18,7 +18,7 @@ export const masterChapterMetadata = [
       },
       {
         "number": 4,
-        "title": "The Unknown Sender"
+        "title": "Cipher"
       },
       {
         "number": 5,

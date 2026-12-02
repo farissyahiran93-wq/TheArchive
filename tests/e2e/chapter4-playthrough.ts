@@ -15,7 +15,7 @@ export async function playChapter4(page:Page,info:TestInfo,entry:'ending'|'home'
  await begin.click()
  let contact=''
  let identity=false
- const contactName=(thread:keyof typeof chapter3Names)=>thread==='unknown'&&identity?'Adrian Ellis':chapter3Names[thread]
+ const contactName=(thread:keyof typeof chapter3Names)=>thread==='unknown'?(identity?'Adrian Ellis':'Cipher'):chapter3Names[thread]
  const openThread=async(thread:keyof typeof chapter3Names)=>{
   await dismiss()
   const row=button('Open '+contactName(thread)+' conversation')
@@ -55,7 +55,7 @@ export async function playChapter4(page:Page,info:TestInfo,entry:'ending'|'home'
     await page.getByText('Recovered Audio 003',{exact:true}).click()
    }
    if(scene===37&&index===2){
-    await expect(page.getByRole('region',{name:'Unknown Sender conversation'})).toBeVisible()
+    await expect(page.getByRole('region',{name:'Cipher conversation'})).toBeVisible()
     await expect(button('Profile')).toHaveCount(0)
    }
    if(scene===37&&index===3){

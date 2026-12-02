@@ -13,6 +13,6 @@ The Buried Truth starts through Continue to Chapter 4 from a completed Chapter 3
 | 37 | June's younger sibling gives their name at decision 37.03. The same chat updates on delivery. | 70% |
 | 38 | Adrian explains Daniel's request and contacts Sophie independently. | 70% |
 | 39 | Hayes follows the new leads. Linked material becomes available during decision 39.05. | 80% |
-| 40 | The call uses Sophie's childhood memory as personal corroboration. Unknown Number sends a final demand and goes offline. | 80% |
+| 40 | The call uses Sophie's childhood memory as personal corroboration. Unknown Number warns the player to stop investigating June and goes offline. | 80% |
 
 The recovery changes and Investigation Board entries are saved by dialogue delivery. TRACE, the board, photos and the recovered audio player can be opened independently. The final call uses the existing call presentation with a persisted text transcript. The ending records Chapter 5 eligibility and remains accessible from phone Home.

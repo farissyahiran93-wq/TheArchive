@@ -1,4 +1,4 @@
-import { playTraceV9 } from './chapter1-trace-v9'
+import { playTraceV10 } from './chapter1-trace-v9'
 import { playV8Opening } from './chapter1-v8-opening'
 import { expect,test,type Page } from '@playwright/test'
 import { openSophie,sceneReply } from './scene01-helper'
@@ -34,7 +34,7 @@ test('fresh game completes Chapters 1–4 in one mobile save', { tag: '@producti
  test.setTimeout(720000)
  page.setDefaultTimeout(15000)
  await playV8Opening(page)
- await playTraceV9(page)
+ await playTraceV10(page)
  await page.getByRole('button',{name:'Back to inbox'}).click()
  await page.getByRole('button',{name:'Open Sophie conversation'}).click()
  await expect(page.getByRole('button',{name:'Answer'})).toHaveCount(0)
@@ -125,7 +125,7 @@ test('fresh game completes Chapters 1–4 in one mobile save', { tag: '@producti
  await page.clock.runFor(35000)
  await openSophie(page)
  await expect(page.getByText("But I can't stop thinking about that card.",{exact:true})).toBeVisible()
- await playChapter2(page,0,{v9:true})
+ await playChapter2(page,0,{v9:true,automatic:true})
  await playChapter3(page,info,'phone-home')
  await playChapter4(page,info,'ending')
 })

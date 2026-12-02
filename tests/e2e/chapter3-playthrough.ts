@@ -21,11 +21,11 @@ export async function playChapter3(page:Page,info:TestInfo,entry:'chapter2-endin
   for(const [index,[thread,,,]] of turns.entries()){
    if(contact!==thread){
     if(contact){await dismiss();await button('Back to inbox').click()}
-    const row=button('Open '+chapter3Names[thread]+' conversation')
+    const row=button('Open '+(thread==='unknown'?'Cipher':chapter3Names[thread])+' conversation')
     await reveal(row);await dismiss();await row.click()
     contact=thread
    }
-   const choices=page.getByRole('region',{name:chapter3Names[thread]+' conversation'}).locator('.scene01-options button')
+   const choices=page.getByRole('region',{name:(thread==='unknown'?'Cipher':chapter3Names[thread])+' conversation'}).locator('.scene01-options button')
    await reveal(choices.first())
    await expect(choices).toHaveCount(3)
    await dismiss()
@@ -55,6 +55,9 @@ export async function playChapter3(page:Page,info:TestInfo,entry:'chapter2-endin
    }
   }
  }
+ await dismiss()
+ await button('Back to inbox').click()
+ await button('Open Unknown Number conversation').click()
  const ending=page.getByRole('dialog',{name:'Chapter 3 complete'})
  await reveal(ending)
  await page.screenshot({path:info.outputPath('chapter3-ending.png')})
