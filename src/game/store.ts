@@ -1,3 +1,4 @@
+import { chapter3Action, type Chapter3Action } from './chapter3'
 import { campaignRecoveryAction, migrateCampaignRecovery, type CampaignRecoveryAction } from './campaignRecovery'
 import { captureStoryDate } from './storyDate'
 import { privateV8Action, tickPrivateV8, type PrivateV8Action } from './openingPrivateV8'
@@ -124,6 +125,7 @@ interface GameStore {
   compareMirrorIndex: () => void
   finishOpening: () => void
   openBulletinArticle: () => void
+  chapter3Action: (action:Chapter3Action) => void
   campaignRecoveryAction: (action: CampaignRecoveryAction) => void
   privateV8Action: (action: PrivateV8Action) => void
   tick: () => void
@@ -361,6 +363,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if(!save.bulletinOpened&&save.prologue?.scene01?.messages.some(line=>line.attachment==='article'))
       commit({...save,bulletinOpened:true})
   },
+  chapter3Action: action => commit(chapter3Action(get().save,action)),
   campaignRecoveryAction: action => {
     const current=get().save,now=Date.now()
     const next=campaignRecoveryAction(current,action,playtestEnabled)
@@ -379,7 +382,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       const seven = masterScene07Action(six, { type: 'tick' }, now)
       const eight = masterScene08Action(seven, { type: 'tick' }, now)
       const nine = masterScene09Action(eight, { type: 'tick' }, now)
-      commit(masterScene09Action(nine, { type: 'tick-disclosure' }, now))
+      commit(chapter3Action(masterScene09Action(nine, { type: 'tick-disclosure' }, now),{type:'tick'},now))
       return
     }
     if (current.prologue?.flow === 'mirror-first') {

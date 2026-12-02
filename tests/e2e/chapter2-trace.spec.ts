@@ -64,7 +64,7 @@ test.describe('desktop TRACE finale',()=>{
     await expect(page.getByRole('progressbar',{name:'Dashboard archive recovery'})).toHaveAttribute('aria-valuenow','40')
     await page.getByRole('button',{name:'Open revision reference'}).click()
     await expect(page.getByRole('dialog',{name:'Chapter 2 complete'})).toBeVisible()
-    await expect(page.getByText('Chapter 3 · Coming soon')).toBeVisible()
+    await expect(page.getByRole('button',{name:'Continue to Chapter 3',exact:true})).toBeVisible()
     await page.getByRole('button',{name:'Return to phone',exact:true}).click()
     await reloadScene(page,true)
     await page.getByRole('button',{name:'Open TRACE',exact:true}).click()

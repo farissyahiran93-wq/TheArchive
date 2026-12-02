@@ -1,3 +1,4 @@
+import { validateChapter3 } from './chapter3'
 import { validateCampaignRecovery } from './campaignRecovery'
 import { legacyStoryDate } from './storyDate'
 import { validateChapter1 } from './chapter1'
@@ -124,6 +125,7 @@ export function normalizeSave(input: unknown): GameSave {
     const date = new Date(input.storyDate.start + 'T00:00:00Z')
     if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0,10) !== input.storyDate.start) throw new Error('Invalid story date')
   }
+  validateChapter3(input.chapter3)
   validateCampaignRecovery(input.traceCampaign)
   validateChapter1(input.chapter1)
   if(input.chapter1Edition!==undefined&&input.chapter1Edition!=='ch01-v2-10')throw new Error('Invalid Chapter 1 edition')

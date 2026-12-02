@@ -1,3 +1,4 @@
+import { chapter3Evidence } from './chapter3'
 import { hasTransferredScene07Export } from './masterScene07'
 import { fragmentExamination, masterFragments } from '../content/masterScene05'
 import { characterArtwork } from '../content/characters'
@@ -200,6 +201,10 @@ function discoveredEvidence(save: GameSave): CaseEvidence[] {
   ]) {
     const finding = save.evidence[id]
     if (finding) evidence.push({ id, title, description, source: 'TRACE · local analysis', kind: 'document', recordedAt: finding.collectedAt })
+  }
+  for(const [scene,entries] of Object.entries(chapter3Evidence))for(const [key,title,description] of entries){
+    const id='TA-S'+scene+'-'+key, receipt=save.evidence[id]
+    if(receipt)evidence.push({id,title,description,source:'Chapter 3 · conversation or recovered record',kind:'finding',recordedAt:receipt.collectedAt})
   }
   return evidence
 }

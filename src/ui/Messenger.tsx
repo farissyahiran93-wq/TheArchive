@@ -1,3 +1,7 @@
+import { ArrowLeft } from 'lucide-react'
+import { Chapter3Chat, Chapter3Inbox } from './Chapter3Chat'
+import { chapter3Names } from '../game/chapter3'
+import type { Chapter3Thread } from '../content/chapter3Screenplay'
 import { V8PrivateChat } from './V8PrivateChat'
 import { compatibilityFixturesEnabled } from '../game/campaign'
 import { canStartLucasConversation } from '../game/lucasPhoto'
@@ -151,8 +155,9 @@ function GroupHistory({ onBack }: { onBack: () => void }) {
   return <section className="chat-screen native-messenger" aria-label="FIND DANIEL group conversation"><header className="chat-header native-chat-header"><button className="icon-button bare native-back-button" onClick={onBack} aria-label="Back to inbox"><ChevronLeft size={29}/><span>Messages</span></button><div className="native-chat-contact"><span className="contact-avatar">FD</span><span className="chat-title"><strong>FIND DANIEL</strong><small>{social?.members.filter(id => id !== 'player').join(', ') || 'Group inactive'}</small></span></div></header><div className="chat-scroll">{social?.messages.map(message => message.sender === 'system' ? <div className="opening-group-system" key={message.id}>{message.text}</div> : <div key={message.id} className={`opening-group-line ${message.sender === 'player' ? 'player' : ''}`}><strong>{message.sender === 'player' ? 'You' : message.sender[0].toUpperCase() + message.sender.slice(1)}</strong><SceneStartMarker line={message} markers={markers}/><div className={`opening-bubble ${message.sender === 'player' ? 'player' : 'sophie'}`}>{message.text}</div></div>)}</div><div className="composer composer-wait">Offline</div></section>
 }
 
-export function Messenger({ onHome, initialThread = null, onThreadChange }: { onHome: () => void; onThreadChange?:(thread:'ana'|'noah'|'professional'|'desk'|'unknown'|'sophie'|'group'|'maya'|'eli'|'lucas'|'nora'|'eli-lucas'|'maya-lucas'|null)=>void; initialThread?: 'ana' | 'noah' | 'professional' | 'desk' | 'unknown' | 'group' | 'eli-lucas' | 'maya-lucas' | 'maya' | 'sophie' | FollowupContact | null }) {
-  const [threadOpen, setThreadValue] = useState<'ana' | 'noah' | 'professional' | 'desk' | 'unknown' | 'eli-lucas' | 'maya-lucas' | 'lucas-photo' | 'fixture' | 'maya' | 'sophie' | 'group' | FollowupContact | null>(initialThread)
+export function Messenger({ onHome, initialThread = null, onThreadChange }: { onHome: () => void; onThreadChange?:(thread:'ana'|'noah'|'professional'|'desk'|'unknown'|'sophie'|'group'|'maya'|'eli'|'lucas'|'nora'|'eli-lucas'|'maya-lucas'|'hayes'|'unknown-number'|null)=>void; initialThread?: 'ana' | 'noah' | 'professional' | 'desk' | 'unknown' | 'group' | 'eli-lucas' | 'maya-lucas' | 'maya' | 'sophie' | FollowupContact | 'hayes' | 'unknown-number' | null }) {
+  const [threadOpen, setThreadValue] = useState<'ana' | 'noah' | 'professional' | 'desk' | 'unknown' | 'eli-lucas' | 'maya-lucas' | 'lucas-photo' | 'fixture' | 'maya' | 'sophie' | 'group' | FollowupContact | 'hayes' | 'unknown-number' | null>(initialThread)
+  const [older,setOlder]=useState(false)
   const setThreadOpen=(thread:typeof threadOpen)=>{setThreadValue(thread);if(thread!=='fixture'&&thread!=='lucas-photo')onThreadChange?.(thread)}
   usePhoneBack(()=>setThreadOpen(null),!!threadOpen)
   const [relay, setRelay] = useState(false)
@@ -165,6 +170,17 @@ export function Messenger({ onHome, initialThread = null, onThreadChange }: { on
   useEffect(()=>{accessAction({type:'continuation-messages-open'})},[accessAction,comparisonComplete])
   const devTools = compatibilityFixturesEnabled && new URLSearchParams(window.location.search).has('devtools')
   useEffect(() => { if (devTools) openFixture() }, [openFixture, devTools])
+  if(save.chapter3&&!older){
+    if(!threadOpen)return <Chapter3Inbox open={setThreadOpen} older={()=>setOlder(true)} onHome={onHome}/>
+    const thread=(threadOpen==='lucas-photo'?'lucas':threadOpen) as Chapter3Thread
+    if(Object.hasOwn(chapter3Names,thread))return <Chapter3Chat thread={thread}
+      onBack={()=>setThreadOpen(null)} earlier={thread==='hayes'||thread==='unknown-number'?undefined:()=>setOlder(true)}/>
+  }
+  if(!threadOpen&&save.chapter3&&older)return <section className="opening-screen opening-v4">
+    <header className="opening-chat-header"><button className="icon-button bare" aria-label="Back to Chapter 3 inbox" onClick={()=>setOlder(false)}><ArrowLeft/></button><strong>Earlier conversations</strong></header>
+    <div className="opening-thread">{(['sophie','group','unknown','maya','noah','ana','eli','nora','lucas-photo'] as const).map(thread=><button
+      className="thread-row" key={thread} onClick={()=>setThreadOpen(thread)}>{chapter3Names[thread==='lucas-photo'?'lucas':thread]}</button>)}</div>
+  </section>
   const reunion=save.chapter2Access?.story
   if(threadOpen==='professional'&&save.chapter1?.byline)return <SourceInvestigation sceneNumber={7} messagesMode onHome={()=>setThreadOpen(null)}/>
   if(threadOpen==='desk'&&save.chapter1?.correctionsDesk)return <CorrectionsDesk messagesMode onHome={()=>setThreadOpen(null)}/>

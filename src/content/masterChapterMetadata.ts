@@ -94,53 +94,53 @@ export const masterChapterMetadata = [
   },
   {
     "number": 3,
-    "title": "The Broken Timeline",
+    "title": "The Hidden Record",
     "scenes": [
       {
         "number": 1,
-        "title": "The Voice Fragment"
+        "title": "What Daniel Never Told Us"
       },
       {
         "number": 2,
-        "title": "The Wrong Date"
+        "title": "Axiom Recovery"
       },
       {
         "number": 3,
-        "title": "Maya's Account"
+        "title": "The Record That Changed"
       },
       {
         "number": 4,
-        "title": "Lucas's Missing Message"
+        "title": "An Ordinary Evening"
       },
       {
         "number": 5,
-        "title": "The Last Known Place"
+        "title": "The Woman in the Record"
       },
       {
         "number": 6,
-        "title": "The Camera Gap"
+        "title": "Someone Was Asking"
       },
       {
         "number": 7,
-        "title": "The Archive Key"
+        "title": "Before Everything Changed"
       },
       {
         "number": 8,
-        "title": "Two Timelines"
+        "title": "The Original Copy"
       },
       {
         "number": 9,
-        "title": "Who Was There?"
+        "title": "What He Was Protecting"
       },
       {
         "number": 10,
-        "title": "The Last Sighting"
+        "title": "I’m Still Here"
       }
     ]
   },
   {
     "number": 4,
-    "title": "The Hidden Hand",
+    "title": "The Silent Witness",
     "scenes": [
       {
         "number": 1,

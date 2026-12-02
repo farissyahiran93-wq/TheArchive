@@ -1,3 +1,4 @@
+import { chapter3Names } from './chapter3'
 import { actNotices } from './chapter2Finale'
 import { groupTitle } from './groupTitle'
 import { traceBridgeV3, visibleUnknownMessages } from './traceBridge'
@@ -5,7 +6,7 @@ import { canOpenScene6Register } from './investigationAccess'
 import { visibleSource, sourceState } from './sourceInvestigation'
 import type { GameSave } from './types'
 
-export type PhoneNotice = { id: string; title: string; text: string; thread: 'unknown' | 'sophie' | 'group' | 'maya' | 'ana' | 'noah' | 'lucas' | 'eli' | 'nora' | 'archive' | 'mail' | 'alerts' | 'eli-lucas' | 'maya-lucas'; avatar: string }
+export type PhoneNotice = { id: string; title: string; text: string; thread: 'unknown' | 'sophie' | 'group' | 'maya' | 'ana' | 'noah' | 'lucas' | 'eli' | 'nora' | 'archive' | 'mail' | 'alerts' | 'eli-lucas' | 'maya-lucas' | 'hayes' | 'unknown-number'; avatar?: string }
 const names: Record<string, string> = { sophie: 'Sophie Mercer', maya: 'Maya Chen', lucas: 'Lucas Grey', eli: 'Eli Ward', nora: 'Nora Vance', relay: 'Relay' }
 /** Presentation of delivered events only; never advances story or grants knowledge. */
 export function phoneNotices(save: GameSave): PhoneNotice[] {
@@ -35,6 +36,12 @@ export function phoneNotices(save: GameSave): PhoneNotice[] {
     if(save.notifications.some(item=>item.id==='TA-S20-TRACE-REFERENCE'&&!item.read)) incoming.push({
       id:'TA-S20-TRACE-REFERENCE',title:'TRACE',text:'Additional source reference detected',thread:'archive',avatar:'unknown',
     })
+    for(const line of save.chapter3?.lines??[])if(line.sender!=='player')incoming.push({
+      id:line.id, title:chapter3Names[line.thread], text:line.text, thread:line.thread,
+      avatar:line.thread==='unknown-number'||line.thread==='hayes'?undefined:line.sender,
+    })
+    for(const notice of save.notifications)if(/^TA-S(23|28)-RECOVERY$/.test(notice.id))
+      incoming.push({id:notice.id,title:'TRACE',text:notice.text,thread:'archive'})
     for (const line of actNotices(save)) incoming.push({
       id: line.id, title: line.contact[0].toUpperCase() + line.contact.slice(1), text: line.text, thread: line.contact, avatar: line.contact,
     })
