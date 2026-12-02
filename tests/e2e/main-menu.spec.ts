@@ -24,7 +24,7 @@ const click=async(page:Page,name:string)=>page.getByRole('button',{name,exact:tr
 const returnToMenu=async(page:Page)=>{if(await page.getByRole('button',{name:'Go home',exact:true}).isVisible())await click(page,'Go home');await click(page,'Show home page 2');await click(page,'Open Settings');await click(page,'Main Menu')}
 const entry=()=>captureSceneEntries(newGame(),beginScene01(newGame(),1800000000000),1800000000000)
 
-test('replaying a historical Scene 2 starts V4 with a fresh roster and no old reply',async({page})=>{
+test('replaying a historical Scene 2 starts V8 with a fresh roster and no old reply',async({page})=>{
   test.setTimeout(240000)
   const settle=(save:GameSave)=>{
     while(save.prologue?.scene01?.queue[0])save=deliverScene01(save,save.prologue.scene01.queue[0].dueAt)
@@ -43,21 +43,27 @@ test('replaying a historical Scene 2 starts V4 with a fresh roster and no old re
   await seed(page,save)
   await click(page,'CHAPTERS & SCENES')
   await page.locator('.chapter-card').first().click()
-  await page.locator('.library-scene').filter({hasText:'Same Old Chaos'}).getByRole('button',{name:'Play from this scene'}).click()
+  await page.locator('.library-scene').filter({hasText:'The Uninvited Guest'}).getByRole('button',{name:'Play from this scene'}).click()
   await click(page,'Start scene')
-  await page.clock.runFor(150000)
-  await expect(page.locator('[data-scene-node="TA-S02-V7-C01"]')).toBeVisible()
+  const dismiss=async()=>{const notice=page.getByRole('button',{name:'Dismiss notification'});while(await notice.isVisible())await notice.click()}
+  const advanceUntil=async(target:ReturnType<Page['locator']>)=>{
+    for(let i=0;i<55&&!await target.isVisible();i++)await page.clock.fastForward(6000)
+    await expect(target).toBeVisible()
+  }
+  await advanceUntil(page.locator('[data-scene-node="TA-S02-V8-C01"]'))
   await expect(page.getByLabel('Group participants')).toContainText('8 members')
   await expect(page.locator('.opening-bubble.player')).toHaveCount(0)
-  await expect(page.getByText('Sophie added you to Same Old Chaos.',{exact:true})).toHaveCount(1)
-  await expect(page.getByText("Hey, welcome.",{exact:true})).toHaveCount(1)
+  await expect(page.locator('.opening-group-system').filter({hasText:/^Sophie added .+ to Same Old Chaos\.$/})).toHaveCount(1)
+  await expect(page.getByText("Hey. Welcome.",{exact:true})).toHaveCount(1)
   for(let i=0;i<10;i++){
+    await dismiss()
     await page.locator('.scene01-options .opening-choice').nth(i===1?1:0).click()
     await click(page,'Send')
-    await page.clock.runFor(170000)
+    await advanceUntil(i===9?page.locator('[data-group-complete="true"]'):
+      page.locator(`[data-scene-node="TA-S02-V8-C${String(i+2).padStart(2,'0')}"]`))
   }
   await expect(page.getByLabel('Group participants')).toContainText('7 members')
-  await expect(page.getByText('Lucas left the group.',{exact:true})).toHaveCount(1)
+  await expect(page.getByText('Lucas Grey left the group.',{exact:true})).toHaveCount(1)
   await expect(page.locator('.scene01-chat')).toHaveAttribute('data-group-complete','true')
 })
 
@@ -135,8 +141,10 @@ test('starting a scene again replaces the primary save and continues with new ch
   await click(page,'CHAPTERS & SCENES');await page.locator('.chapter-card').first().click();await click(page,'Play from this scene')
   await expect(page.getByRole('dialog',{name:'Start this scene again?'})).toBeVisible()
   await click(page,'Cancel');expect(await persisted(page)).toBe(before)
-  await click(page,'Play from this scene');await click(page,'Start scene');await page.clock.runFor(120000)
-  await expect(page.locator('[data-scene-node="OPEN-S01-C01"]')).toBeVisible()
+  await click(page,'Play from this scene');await click(page,'Start scene')
+  const firstDecision=page.locator('[data-scene-node="OPEN-S01-C01"]')
+  for(let step=0;step<24&&!await firstDecision.isVisible();step++)await page.clock.fastForward(5000)
+  await expect(firstDecision).toBeVisible()
   expect(await persisted(page)).not.toBe(before)
   const count=await page.locator('.opening-bubble.player').count()
   await page.locator('.scene01-options .opening-choice').nth(1).click()

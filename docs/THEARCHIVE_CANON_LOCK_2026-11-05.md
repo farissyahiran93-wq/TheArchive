@@ -1,5 +1,8 @@
 # TheArchive — canon lock and implementation readiness
 
+> The [V9 Unknown Sender continuity](THEARCHIVE_UNKNOWN_V9_CANON.md) supersedes this document’s earlier identity, source and reveal planning. Earlier entries describe the historical plan.
+
+
 **Owner decisions · 5 November 2026 · SPOILER / DEVELOPER ONLY.** This document controls the starred-number continuity where older proposed chains conflict. It records future story canon and production assumptions, not implemented gameplay. Five chapters, ten scenes each and TRACE's 20/40/60/80/100% chapter targets remain fixed.
 
 ## Locked narrative decisions

@@ -5,7 +5,7 @@ import { seedScene, openSophie, settleScene } from './scene01-helper'
 
 test.use({ reducedMotion: 'reduce' })
 
-test('new game delivers the first message on Home without opening the chat', async ({ page }) => {
+test('new game delivers the first message on Home without opening the chat', { tag: '@production' }, async ({ page }) => {
   await page.clock.install()
   await page.goto('/')
   await page.getByRole('button', { name: 'NEW GAME', exact: true }).click()

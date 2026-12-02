@@ -1,10 +1,12 @@
+import { V8PrivateComposer, V8PrivateHistory } from './V8PrivateChat'
 import { anaMemoryPhoto, noahChapter2Photos } from '../content/storyPhotos'
 import { NpcPhotoMessage } from './NpcPhotoMessage'
 import { ArrowLeft, Send } from 'lucide-react'
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { activeAct, finaleOptions, shareableFinaleEvidence, type ActContact, type ActThread } from '../game/chapter2Finale'
 import { useGameStore } from '../game/store'
 import { CharacterAvatar } from './CharacterAvatar'
+import { RecoveredAudioPlayer } from './RecoveredAudioPlayer'
 import { PrivateChatTimeline } from './PrivateChatTimeline'
 
 const displayName = (contact:string) => contact[0].toUpperCase()+contact.slice(1)
@@ -18,6 +20,8 @@ export function Chapter2ActLines({contact}:{contact:ActContact}) {
   useEffect(()=>{if(lines.length)act({type:'read',contact})},[act,contact,lines.length])
   const photo=contact==='ana'?anaMemoryPhoto:contact==='noah'?noahChapter2Photos.dinner:undefined
   return <PrivateChatTimeline character={contact} lines={lines} typing={!!typing} renderContent={line=>{
+    if(contact==='unknown'&&save.traceCampaign&&line.text==='TRACE recovered part of the recording. I can’t identify the speakers.')
+      return <><div className="opening-bubble sophie">{line.text}</div><details><summary>Recovered Audio 003</summary><RecoveredAudioPlayer/></details></>
     if(!photo||line.sender!==contact||line.id!==photo.id)return undefined
     return <>
       <NpcPhotoMessage src={photo.src} alt={photo.alt} sender={displayName(contact)}/>
@@ -55,6 +59,8 @@ export function Chapter2ActComposer({thread}:{thread?:ActThread}) {
 export function Chapter2ActChat({contact,onBack}:{contact:ActContact;onBack:()=>void}) {
   const save=useGameStore(s=>s.save)
   const thread=activeAct(save,contact)
+  const [sideOpen,setSideOpen]=useState(false)
+  const earlierAna=save.prologue?.scene01?.privateV8?.sessions.ana?.completed===false
   const scroll=useRef<HTMLDivElement>(null)
   const session=thread&&save.chapter2Finale?.sessions[thread]
   const history=contact==='maya'?[...(save.masterScene08?.messages??[]),...(save.masterScene09?.messages??[])]:[]
@@ -65,8 +71,10 @@ export function Chapter2ActChat({contact,onBack}:{contact:ActContact;onBack:()=>
       <CharacterAvatar character={contact} className="opening-avatar"/><div><strong>{displayName(contact)}</strong><small>{session&&!session.complete?'Online':'Offline'}</small></div></header>
     <div className="opening-thread" ref={scroll}>
       {history.map(line=><div key={line.id} className={`opening-bubble ${line.sender==='player'?'player':'sophie'}`}>{line.text}</div>)}
-      <Chapter2ActLines contact={contact}/>
+      {(contact==='eli'||contact==='noah'||contact==='ana')&&<V8PrivateHistory contact={contact}/>}<Chapter2ActLines contact={contact}/>
     </div>
-    <Chapter2ActComposer thread={thread}/>
+    {contact==='ana'&&earlierAna&&<button className="opening-choice" onClick={()=>setSideOpen(value=>!value)}>{sideOpen?'Back to current conversation':'Reply to Ana’s earlier message'}</button>}
+    {sideOpen&&earlierAna&&<V8PrivateComposer contact="ana"/>}
+    {(!sideOpen||!earlierAna)&&<Chapter2ActComposer thread={thread}/>}
   </section>
 }

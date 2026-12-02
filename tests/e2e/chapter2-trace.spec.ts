@@ -5,7 +5,7 @@ import { seedScene, reloadScene, readPrimarySave } from './scene01-helper'
 import { playChapter2 } from './chapter2-playthrough'
 
 function checkpoint():GameSave {
-  const save=beginScene01({...newGame(),masterOpening:true},Date.now())
+  const save=beginScene01({...newGame(),masterOpening:true},Date.now(),undefined,false)
   const opening=save.prologue!.scene01!
   return {...save,deliveredEvents:['TA-CH01-COMPLETE','TA-S11-COMPLETE','TA-S12-COMPLETE','TA-S13-COMPLETE'],
     chapter2Warning:{turn:10,sent:Array(10).fill(2),queue:[]},
@@ -21,7 +21,7 @@ function checkpoint():GameSave {
   }
 }
 
-test('transfers the earlier fragment by hand and compares the readable region in TRACE',async({page})=>{
+test('transfers the earlier fragment by hand and compares the readable region in TRACE', { tag: '@production' },async({page})=>{
   const save=checkpoint()
   save.chapter2Recovery={scene:14,turn:1,sent:[0],history:[],lines:[{id:'TA-S14-LINE-1',sender:'unknown',text:'Look at this.',at:Date.now()}],
     queue:[],opened:false,transferred:false,compared:false,fragments:[],recovered:false}
@@ -47,7 +47,7 @@ test('transfers the earlier fragment by hand and compares the readable region in
 })
 
 test.describe('desktop TRACE finale',()=>{
-  test('reopens a completed final conversation and locates the locked revision',async({browser})=>{
+  test('reopens a completed final conversation and locates the locked revision', { tag: '@production' },async({browser})=>{
     const context=await browser.newContext({...devices['Desktop Chrome'],baseURL:'http://127.0.0.1:'+String(process.env.PLAYWRIGHT_PORT??4174)})
     const page=await context.newPage()
     const save=checkpoint()
@@ -64,7 +64,7 @@ test.describe('desktop TRACE finale',()=>{
     await expect(page.getByRole('progressbar',{name:'Dashboard archive recovery'})).toHaveAttribute('aria-valuenow','40')
     await page.getByRole('button',{name:'Open revision reference'}).click()
     await expect(page.getByRole('dialog',{name:'Chapter 2 complete'})).toBeVisible()
-    await expect(page.getByText('Chapter 3 · Coming soon')).toBeVisible()
+    await expect(page.getByRole('button',{name:'Continue to Chapter 3',exact:true})).toBeVisible()
     await page.getByRole('button',{name:'Return to phone',exact:true}).click()
     await reloadScene(page,true)
     await page.getByRole('button',{name:'Open TRACE',exact:true}).click()
@@ -73,7 +73,7 @@ test.describe('desktop TRACE finale',()=>{
   })
 })
 
-test('plays Recovered Audio 003 at 40% and restores the media cursor after reload',async({page})=>{
+test('plays Recovered Audio 003 at 40% and restores the media cursor after reload', { tag: '@production' },async({page})=>{
   const save=checkpoint()
   save.deliveredEvents.push('TA-S14-COMPLETE','TA-S15-COMPLETE','TA-S16-COMPLETE','TA-S17-COMPLETE','TA-S18-COMPLETE')
   save.chapter2Recovery={scene:15,turn:10,sent:Array(10).fill(0),history:Array(10).fill(0),lines:[],queue:[],
@@ -118,7 +118,7 @@ test('plays Recovered Audio 003 at 40% and restores the media cursor after reloa
   await expect(page.getByRole('button',{name:'Select evidence: Recovered Audio 003',exact:true})).toBeVisible()
 })
 
-test('plays all 100 decisions from the Chapter 1 completion receipt to Chapter 3 eligibility',async({page})=>{
+test('plays all 100 decisions from the Chapter 1 completion receipt to Chapter 3 eligibility', { tag: '@production' },async({page})=>{
   test.setTimeout(480_000)
   const save=checkpoint()
   save.deliveredEvents=['TA-S10-COMPLETE','TA-CH01-COMPLETE','TA-CH02-UNLOCKED']
@@ -136,7 +136,7 @@ function completeChapter1History(save:GameSave){
     analysis:false,compared:false,reviewed:false,saved:false,complete:true}
 }
 
-test('resumes an existing Scene 13 save through interrupted TRACE and conversations',async({page})=>{
+test('resumes an existing Scene 13 save through interrupted TRACE and conversations', { tag: '@production' },async({page})=>{
   test.setTimeout(480_000)
   const save=checkpoint()
   completeChapter1History(save)
@@ -152,7 +152,7 @@ test('resumes an existing Scene 13 save through interrupted TRACE and conversati
   expect(result.unlockedEpisodes).toContain('chapter3')
 })
 
-test('Supplied Chapter 2 photos open from their group and private chat messages',async({page})=>{
+test('Supplied Chapter 2 photos open from their group and private chat messages', { tag: '@production' },async({page})=>{
   const save=checkpoint()
   save.deliveredEvents.push('TA-S14-COMPLETE','TA-S15-COMPLETE')
   save.chapter2Recovery={scene:15,turn:10,sent:Array(10).fill(0),history:Array(10).fill(0),lines:[],queue:[],
@@ -182,4 +182,27 @@ test('Supplied Chapter 2 photos open from their group and private chat messages'
     await page.getByRole('button',{name:'Close photo'}).click()
     await page.getByRole('button',{name:'Back to inbox'}).click()
   }
+})
+
+test('migrates completed V8 TRACE checkpoints without replaying chat or changing its date', { tag: '@production' },async({page})=>{
+  const save=checkpoint()
+  const scene=save.prologue!.scene01!
+  scene.openingV8=true
+  save.storyDate={start:'2026-12-01',timeZone:'Asia/Kuala_Lumpur'}
+  save.deliveredEvents.push('TA-S14-COMPLETE','TA-S15-COMPLETE','TA-S16-COMPLETE','TA-S17-COMPLETE','TA-S18-COMPLETE')
+  save.chapter2Recovery={scene:15,turn:10,sent:Array(10).fill(0),history:Array(10).fill(0),lines:[],queue:[],
+    opened:true,transferred:true,compared:true,fragments:[0,1,2],recovered:true}
+  save.chapter2Finale={scene:19,recordOrder:[2,0,1],recordMatched:true,audioAligned:[1,2,0],audioSeconds:6,audioRead:false,
+    disclosures:{},draftEvidence:{},sessions:{audio:{turn:2,sent:[0,0],messages:[],queue:[]}}}
+  await seedScene(page,save,{release:true})
+  await page.getByRole('button',{name:'Open TRACE',exact:true}).click()
+  await expect(page.getByRole('progressbar',{name:'Dashboard archive recovery'})).toHaveAttribute('aria-valuenow','40')
+  await page.waitForFunction(()=>!sessionStorage.getItem('the-archive-reboot:pending-save:v1'))
+  expect((await readPrimarySave(page)).chapter2Finale?.sessions.audio?.sent).toEqual([0,0])
+  await reloadScene(page,true)
+  const migrated=await readPrimarySave(page)
+  expect(migrated.storyDate).toEqual(save.storyDate)
+  expect(migrated.traceCampaign?.completed).toBe(8)
+  expect(migrated.chapter2Finale?.audioSeconds).toBe(6)
+  expect(migrated.evidence['TA-S19-RECOVERED-AUDIO']).toBeDefined()
 })

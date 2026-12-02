@@ -8,7 +8,7 @@ function drain(save: GameSave): GameSave {
   return save
 }
 test('Sophie describes the photo, unnamed starred entry and group without naming its members', async ({ page }) => {
-  let save = drain(beginScene01({ ...newGame(), masterOpening: true, chapter1Edition: 'ch01-v2-10' }, 1000))
+  let save = drain(beginScene01({ ...newGame(), masterOpening: true, chapter1Edition: 'ch01-v2-10' }, 1000, undefined, false))
   save = drain(sendScene01Choice(save, 'name', 'Alex', true, 2000))
   save = drain(sendScene01Choice(save, 'a', '', true, 3000))
   for (let i = 0; i < 5; i++) save = drain(sendScene01Choice(save, 'a', '', true, 4000 + i * 1000))

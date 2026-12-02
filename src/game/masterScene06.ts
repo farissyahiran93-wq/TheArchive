@@ -1,3 +1,5 @@
+import { timelineDecision, timelineRecovered } from '../content/campaignRecoveryDialogue'
+import { scene06V8 } from '../content/scene06V8'
 import { activityEvents, missingHourSources, partialSyncReceipt, reconstructionReportBeat, scene06Beats, missingHourConversation } from '../content/masterScene06'
 import { scene06V3 } from '../content/masterScene06V3'
 import { masterFragments } from '../content/masterScene05'
@@ -5,9 +7,9 @@ import type { GameSave } from './types'
 import { npcDeliveryDelay } from './npcDelivery'
 
 export interface MasterScene06 {
- version:1; revision?:'investigation'; beat:number; draft?:number; messages:{id:string;sender:'unknown'|'player';text:string;at:number}[];
+ version:1; campaignV9?:true; revision?:'investigation'; beat:number; draft?:number; messages:{id:string;sender:'unknown'|'player';text:string;at:number}[];
  pending?:{id:string;text:string;dueAt:number;remaining?:string[];after?:'topic'|'bridge'|'complete'};
- scriptVersion?:'ch1-s5-s6-v3'; activeTopic?:'maya'|'sophie'|'lucas'|'june'|'gap'; completedTopics?:('maya'|'sophie'|'lucas'|'june')[]; missingHourAvailable?:boolean;
+ scriptVersion?:'ch1-s5-s6-v3'|'v8'; activeTopic?:'maya'|'sophie'|'lucas'|'june'|'gap'; completedTopics?:('maya'|'sophie'|'lucas'|'june')[]; missingHourAvailable?:boolean;
  timelineRevision?:'reconstruction'; comparison?:[string,string]; gapCompared?:boolean;
  firstPass20?:boolean;
  timelineFlags?:string[]; timelineHypothesis?:{text:string;sources:[string,string]};
@@ -31,9 +33,9 @@ export function canDocumentMissingHour(p:MasterScene06):boolean {
  const first=p.order.indexOf(missingHourSources[0])
  return !p.saved&&hasGapBounds(p)&&first>=0&&p.order[first+1]===missingHourSources[1]
 }
-export const canReplyInMasterScene06=(p:MasterScene06)=>p.scriptVersion==='ch1-s5-s6-v3'?!!p.activeTopic&&!p.pending&&!p.complete:!p.pending&&!p.complete&&(p.beat<8||p.beat<10&&p.saved)
+export const canReplyInMasterScene06=(p:MasterScene06)=>p.campaignV9?p.recovered&&!p.pending&&!p.complete&&p.beat===0:p.scriptVersion!==undefined?!!p.activeTopic&&!p.pending&&!p.complete:!p.pending&&!p.complete&&(p.beat<8||p.beat<10&&p.saved)
 export const canRecoverActivity=(p:MasterScene06)=>!p.pending&&!p.recovered&&p.beat<=8
-export const masterScene06Beat=(p:MasterScene06)=>p.scriptVersion==='ch1-s5-s6-v3'?{choices:(scene06V3[p.beat]??scene06V3[9]).choices,replies:(scene06V3[p.beat]??scene06V3[9]).branches.map(lines=>lines.join(' '))}:p.firstPass20?missingHourConversation[p.beat]:p.beat===8&&!p.reportSent?reconstructionReportBeat:scene06Beats[p.beat]
+export const masterScene06Beat=(p:MasterScene06)=>p.campaignV9?timelineDecision:p.scriptVersion==='v8'?{choices:scene06V8[Math.min(p.beat,9)].choices,replies:scene06V8[Math.min(p.beat,9)].replies.map(lines=>lines.join(' '))}:p.scriptVersion==='ch1-s5-s6-v3'?{choices:(scene06V3[p.beat]??scene06V3[9]).choices,replies:(scene06V3[p.beat]??scene06V3[9]).branches.map(lines=>lines.join(' '))}:p.firstPass20?missingHourConversation[p.beat]:p.beat===8&&!p.reportSent?reconstructionReportBeat:scene06Beats[p.beat]
 const closing='The export is its own source. Ask her about it when you are ready; I will not send your timeline to her.'
 const naturalClosing='Ask Sophie when you are ready. I will keep your timeline private.'
 const queueReply=(id:string,text:string,now:number,beat:number)=>({id,text,dueAt:now+Math.min(7000,npcDeliveryDelay('eli',text,beat))})
@@ -55,8 +57,12 @@ export function masterScene06Action(s:GameSave,a:MasterScene06Action,now=Date.no
  if(a.type==='start'){
   const five=s.masterScene05
   if(p||!five?.complete||five.packageStatus!=='installed'||!five.recovered||!s.masterScene04?.complete||!s.deliveredEvents.includes('TA-S05-FINDINGS-SENT'))return s
+  if(s.traceCampaign&&!five.complete)return s
+  if(s.traceCampaign)return {...s,masterScene06:{version:1,campaignV9:true,revision:'investigation',beat:0,
+    messages:[],recovered:false,inspected:[],order:[],uncertainty:false,syncAcknowledged:false,gapAcknowledged:false,
+    saved:false,reportReviewed:false,reportSent:false,complete:false}}
   const revised=five.revision==='trace-first'
-  if(five.conversationRevision==='archive-v3'){const lines=['So. You found something.',"I know twenty percent doesn't sound like much.","But if even a few of Daniel's conversations survived, we might have somewhere to start.",'What caught your attention?'];return {...s,masterScene06:{version:1,revision:'investigation',scriptVersion:'ch1-s5-s6-v3',firstPass20:true,beat:0,messages:[],pending:{id:'TA-S06-V3-INTRO',text:lines[0],dueAt:now+1200,remaining:lines.slice(1)},completedTopics:[],recovered:true,inspected:[],order:[],uncertainty:false,syncAcknowledged:false,gapAcknowledged:false,saved:false,reportReviewed:false,reportSent:false,complete:false}}}
+  if(five.conversationRevision==='archive-v3'||five.conversationRevision==='archive-v8'){const v8=five.conversationRevision==='archive-v8';const lines=v8?["You've had some time to look through the recovered information.",'Was there anything you wanted to talk about?']:['So. You found something.',"I know twenty percent doesn't sound like much.","But if even a few of Daniel's conversations survived, we might have somewhere to start.",'What caught your attention?'];return {...s,masterScene06:{version:1,revision:'investigation',scriptVersion:v8?'v8':'ch1-s5-s6-v3',firstPass20:true,beat:0,messages:[],pending:{id:'TA-S06-V3-INTRO',text:lines[0],dueAt:now+1200,remaining:lines.slice(1)},completedTopics:[],recovered:true,inspected:[],order:[],uncertainty:false,syncAcknowledged:false,gapAcknowledged:false,saved:false,reportReviewed:false,reportSent:false,complete:false}}}
   const firstPass20=!!five.discussion
   const intro=firstPass20?'There are activity records in what you recovered. Take a look at the times. See if anything stands out.':five.examination==='evidence'
    ?'There may be activity records in another segment. Compare the device times with what you could recover. What can you point to in the records, and what is still missing?'
@@ -65,34 +71,56 @@ export function masterScene06Action(s:GameSave,a:MasterScene06Action,now=Date.no
  }
  if(!p)return s
  const put=(v:MasterScene06):GameSave=>({...s,masterScene06:v})
- if(p.scriptVersion==='ch1-s5-s6-v3'){
+ if(p.campaignV9){
+  const queue=(id:string,[text,...remaining]:string[])=>({...queueReply(id,text,now,0),remaining})
+  if(a.type==='tick'&&p.pending&&p.pending.dueAt<=now){
+   const {id,text,remaining}=p.pending
+   const updated={...p,messages:[...p.messages,{id,text,sender:'unknown' as const,at:now}],pending:remaining?.length?queue(id+'-next',remaining):undefined}
+   const next={...put(updated),notifications:[...s.notifications,{id,text,read:false}],deliveredEvents:[...s.deliveredEvents,id]}
+   if(updated.beat!==10||updated.pending)return next
+   const recorded=recordMissingHour(next,{...updated,inspected:[...missingHourSources],comparison:[...missingHourSources]},now)
+   return completeScene(recorded,recorded.masterScene06!,now)
+  }
+  if(a.type==='tick'&&!p.recovered&&(s.traceCampaign?.completed??0)>=4)
+    return put({...p,recovered:true,pending:queue('TA-S06-V9-RECOVERED',timelineRecovered)})
+  if(a.type==='draft'&&canReplyInMasterScene06(p)&&timelineDecision.choices[a.index])return put({...p,draft:a.index})
+  if(a.type==='send'&&canReplyInMasterScene06(p)&&p.draft!==undefined){
+   const id='TA-S06-V9-D1-P'
+   return {...put({...p,beat:10,draft:undefined,messages:[...p.messages,{id,sender:'player',text:timelineDecision.choices[p.draft],at:now}],
+     pending:queue('TA-S06-V9-D1-U',[timelineDecision.replies[p.draft],...timelineDecision.after])}),deliveredEvents:[...s.deliveredEvents,id]}
+  }
+  return s
+ }
+ if(p.scriptVersion!==undefined){
+  const v8=p.scriptVersion==='v8'
   if(a.type==='tick'&&p.pending&&p.pending.dueAt<=now){
    const pending=p.pending,[text,...remaining]=pending.remaining??[]
    const messages=[...p.messages,{id:pending.id,sender:'unknown' as const,text:pending.text,at:now}]
-   if(text)return put({...p,messages,pending:{id:`${pending.id}-next`,text,dueAt:now+Math.min(5000,npcDeliveryDelay('eli',text,p.beat)),remaining,after:pending.after}})
+   if(v8){s={...s,deliveredEvents:[...new Set([...s.deliveredEvents,pending.id])],notifications:[...s.notifications,{id:pending.id,text:pending.text,read:false}]}}
+   if(text)return {...s,masterScene06:{...p,messages,pending:{id:`${pending.id}-next`,text,dueAt:now+Math.min(5000,npcDeliveryDelay('eli',text,p.beat)),remaining,after:pending.after}}}
    if(pending.after==='complete'){const next=recordMissingHour(s,{...p,messages,pending:undefined},now);return completeScene(next,next.masterScene06!,now)}
    if(pending.after==='topic'&&p.activeTopic&&p.activeTopic!=='gap'){
     const completedTopics=[...new Set([...(p.completedTopics??[]),p.activeTopic])]
     const evidenceId={maya:'TA-PH-CHAT-MAYA',sophie:'TA-PH-CHAT-SOPHIE',lucas:'TA-PH-CHAT-LUCAS',june:'TA-PH-NOTE-RECORDS-01'}[p.activeTopic]
-    if(s.masterScene05&&!s.masterScene05.read.includes(evidenceId))s={...s,masterScene05:{...s.masterScene05,read:[...s.masterScene05.read,evidenceId]}}
-    if(completedTopics.length===4){const lines=["We've gone through quite a lot.","Something still doesn't feel right.","Is there anything else that doesn't add up?",'All right.','Let me know what you find.'];return {...s,masterScene06:{...p,messages,activeTopic:undefined,completedTopics,pending:{id:'TA-S06-V3-BRIDGE',text:lines[0],dueAt:now+1200,remaining:lines.slice(1),after:'bridge'}}}}
+    if(!v8&&s.masterScene05&&!s.masterScene05.read.includes(evidenceId))s={...s,masterScene05:{...s.masterScene05,read:[...s.masterScene05.read,evidenceId]}}
+    if(completedTopics.length===4){const lines=v8?["There's still something about those activity records that bothers me.",'Open the timeline again.','Look at the section between 19:00 and 20:00.']:["We've gone through quite a lot.","Something still doesn't feel right.","Is there anything else that doesn't add up?",'All right.','Let me know what you find.'];return {...s,masterScene06:{...p,messages,activeTopic:undefined,completedTopics,pending:{id:'TA-S06-V3-BRIDGE',text:lines[0],dueAt:now+1200,remaining:lines.slice(1),after:'bridge'}}}}
     return {...s,masterScene06:{...p,messages,activeTopic:undefined,completedTopics,pending:undefined}}
    }
-   return put({...p,messages,pending:undefined,...(pending.after==='bridge'?{missingHourAvailable:true}:{})})
+   return {...s,masterScene06:{...p,messages,pending:undefined,...(pending.after==='bridge'?{missingHourAvailable:true}:{})}}
   }
   if(a.type==='topic'&&!p.pending&&!p.activeTopic&&!p.complete&&!p.completedTopics?.includes(a.topic)){
    const index={maya:0,sophie:2,lucas:4,june:6}[a.topic]
-   return put({...p,activeTopic:a.topic,beat:index,draft:undefined})
+   return put({...p,activeTopic:a.topic,beat:index,draft:undefined,...(v8?{pending:{...queueReply('TA-S06-V8-TOPIC-'+a.topic,scene06V8[index].intro[0],now,index),remaining:scene06V8[index].intro.slice(1)}}:{})})
   }
   if(a.type==='draft'&&canReplyInMasterScene06(p)&&Number.isInteger(a.index)&&a.index>=0&&a.index<3)return put({...p,draft:a.index})
   if(a.type==='send'&&p.draft!==undefined&&canReplyInMasterScene06(p)){
-   const n=p.beat,choice=p.draft,beat=scene06V3[n],lines=[...beat.branches[choice],...beat.follow]
+   const n=p.beat,choice=p.draft,beat=scene06V3[n],lines=v8?[...scene06V8[n].replies[choice],...scene06V8[n].common,...(n%2===0?scene06V8[n+1].intro:[])]:[...beat.branches[choice],...beat.follow]
    const [text,...remaining]=lines,after=n===9?'complete':n%2===1?'topic':undefined
    return put({...p,beat:n+1,draft:undefined,messages:[...p.messages,{id:`TA-S06-V3-D${n+1}-P-${choice}`,sender:'player',text:beat.choices[choice],at:now}],pending:{id:`TA-S06-V3-D${n+1}-U-${choice}`,text,dueAt:now+Math.min(5000,npcDeliveryDelay('eli',text,n)),remaining,after}})
   }
   if(a.type==='inspect-gap'&&p.missingHourAvailable&&!p.pending&&!p.activeTopic&&p.draft===undefined&&!p.complete){
    const inspected=[...new Set([...p.inspected,...missingHourSources])]
-   return put({...p,inspected,comparison:[...missingHourSources],activeTopic:'gap',beat:8})
+   return put({...p,inspected,comparison:[...missingHourSources],activeTopic:'gap',beat:8,...(v8?{pending:queueReply('TA-S06-V8-GAP',scene06V8[8].intro[0],now,8)}:{})})
   }
   if(a.type==='inspect'&&p.recovered&&ids.includes(a.id)&&!p.inspected.includes(a.id))return put({...p,inspected:[...p.inspected,a.id]})
   return s
@@ -150,7 +178,7 @@ export function validateMasterScene06(value:unknown):void {
  if(!p||p.version!==1||!Number.isInteger(p.beat)||p.beat<0||p.beat>10||!Array.isArray(p.messages)||!Array.isArray(p.inspected)||!Array.isArray(p.order)||p.inspected.some(id=>!ids.includes(id))||p.order.some(id=>!p.inspected.includes(id))||new Set(p.order).size!==p.order.length||['recovered','uncertainty','syncAcknowledged','gapAcknowledged','saved','reportReviewed','reportSent','complete'].some(k=>typeof p[k as keyof MasterScene06]!=='boolean')||p.revision!==undefined&&p.revision!=='investigation'||p.pending!==undefined&&(p.revision!=='investigation'||!p.pending||typeof p.pending.id!=='string'||typeof p.pending.text!=='string'||!Number.isFinite(p.pending.dueAt))||p.saved&&(!hasGapBounds(p)||p.timelineRevision==='reconstruction'&&!p.gapCompared)||p.reportSent&&!p.saved||p.complete&&(!p.saved||p.beat!==10||!!p.pending))throw Error('Invalid Scene 6 progress')
  if(p.timelineRevision!==undefined&&(p.revision!=='investigation'||p.timelineRevision!=='reconstruction'))throw Error('Invalid timeline reconstruction route')
  if(p.firstPass20!==undefined&&(typeof p.firstPass20!=='boolean'||p.firstPass20&&!p.recovered))throw Error('Invalid first-pass recovery')
- if(p.scriptVersion!==undefined&&(p.scriptVersion!=='ch1-s5-s6-v3'||!p.firstPass20||!Array.isArray(p.completedTopics)||p.completedTopics.some(id=>!['maya','sophie','lucas','june'].includes(id))||new Set(p.completedTopics).size!==p.completedTopics.length||p.activeTopic!==undefined&&!['maya','sophie','lucas','june','gap'].includes(p.activeTopic)||p.missingHourAvailable!==undefined&&typeof p.missingHourAvailable!=='boolean'||p.missingHourAvailable&&p.completedTopics.length!==4||p.activeTopic==='gap'&&!p.missingHourAvailable))throw Error('Invalid Scene 6 conversation')
+ if(p.scriptVersion!==undefined&&(!['ch1-s5-s6-v3','v8'].includes(p.scriptVersion)||!p.firstPass20||!Array.isArray(p.completedTopics)||p.completedTopics.some(id=>!['maya','sophie','lucas','june'].includes(id))||new Set(p.completedTopics).size!==p.completedTopics.length||p.activeTopic!==undefined&&!['maya','sophie','lucas','june','gap'].includes(p.activeTopic)||p.missingHourAvailable!==undefined&&typeof p.missingHourAvailable!=='boolean'||p.missingHourAvailable&&p.completedTopics.length!==4||p.activeTopic==='gap'&&!p.missingHourAvailable))throw Error('Invalid Scene 6 conversation')
  if(p.pending?.remaining!==undefined&&(!Array.isArray(p.pending.remaining)||p.pending.remaining.some(text=>typeof text!=='string')))throw Error('Invalid Scene 6 reply queue')
 
  const validComparison=(pair:[string,string])=>p.recovered&&Array.isArray(pair)&&pair.length===2&&isValidTimePair(p,pair)

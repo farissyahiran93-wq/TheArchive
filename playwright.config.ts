@@ -1,19 +1,36 @@
 import { defineConfig, devices } from '@playwright/test'
 
 process.env.ARCHIVE_COMPATIBILITY_FIXTURES = '1'
-const port = Number(process.env.PLAYWRIGHT_PORT ?? 4174)
-const staticCompatibilityBuild = process.env.PLAYWRIGHT_STATIC_COMPAT === '1'
-const releaseBuild = process.env.PLAYWRIGHT_RELEASE_DIR
-const baseURL = `http://127.0.0.1:${port}`
+
+const productionPort = Number(process.env.PLAYWRIGHT_PORT ?? 4174)
+const compatibilityPort = Number(process.env.PLAYWRIGHT_COMPAT_PORT ?? productionPort + 1)
+const productionUrl = `http://127.0.0.1:${productionPort}`
+const compatibilityUrl = `http://127.0.0.1:${compatibilityPort}`
+const suppliedBuild = process.env.PLAYWRIGHT_RELEASE_DIR
+const productionBuild = suppliedBuild ?? 'dist/e2e-production'
+const preview = `npm run preview -- --outDir ${JSON.stringify(productionBuild)} --host 127.0.0.1 --port ${productionPort} --strictPort`
 
 export default defineConfig({
   timeout: 90_000,
   testDir: './tests/e2e',
-  testIgnore: releaseBuild ? [] : '**/canonical-campaign.spec.ts',
-  use: { baseURL, ...devices['Pixel 7'], channel: 'chrome', ...(releaseBuild ? { actionTimeout: 15_000 } : {}) },
-  webServer: { command: releaseBuild
-    ? `npm run preview -- --outDir ${JSON.stringify(releaseBuild)} --host 127.0.0.1 --port ${port} --strictPort`
-    : staticCompatibilityBuild
-    ? `npm run preview -- --outDir dist/browser-compat --host 127.0.0.1 --port ${port} --strictPort`
-    : `npm run dev -- --mode compatibility-qa --host 127.0.0.1 --port ${port} --strictPort`, url: baseURL, reuseExistingServer: !releaseBuild && !staticCompatibilityBuild && !process.env.CI && !process.env.PLAYWRIGHT_PORT, timeout: 30_000 },
+  use: { ...devices['Pixel 7'], channel: 'chrome' },
+  projects: [
+    { name: 'production', grep: /@production/, use: { baseURL: productionUrl, actionTimeout: 15_000 } },
+    { name: 'compatibility', grepInvert: /@production/, use: { baseURL: compatibilityUrl } },
+  ],
+  webServer: [
+    {
+      command: suppliedBuild ? preview : `npm run build -- --outDir ${JSON.stringify(productionBuild)} && ${preview}`,
+      env: { VITE_FINAL_RELEASE: 'true' },
+      url: productionUrl,
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
+    {
+      command: `npm run dev -- --mode compatibility-qa --host 127.0.0.1 --port ${compatibilityPort} --strictPort`,
+      url: compatibilityUrl,
+      reuseExistingServer: false,
+      timeout: 30_000,
+    },
+  ],
 })

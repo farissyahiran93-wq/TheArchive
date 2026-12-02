@@ -1,3 +1,4 @@
+import { V8PrivateHistory } from './V8PrivateChat'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, Send } from 'lucide-react'
 import { activeAct } from '../game/chapter2Finale'
@@ -66,7 +67,7 @@ export function MasterScene08Chat({onBack,onUnknown}:{onBack:()=>void;onUnknown:
  return <section className="opening-screen opening-v4 scene01-chat" aria-label="Maya conversation">
   <header className="opening-chat-header"><button className="icon-button bare" onClick={onBack} aria-label="Back to inbox"><ArrowLeft/></button><CharacterAvatar character="maya" className="opening-avatar"/><div><strong>Maya Chen</strong><small>Private conversation</small></div></header>
   <div className="opening-thread" ref={scroll} onScroll={e=>{const el=e.currentTarget;nearEnd.current=el.scrollHeight-el.scrollTop-el.clientHeight<90;if(nearEnd.current)setNewCount(0)}}>
-   <PrivateChatTimeline character="maya" lines={lines} renderContent={attachment} typing={typing}/>
+   <V8PrivateHistory contact="maya"/><PrivateChatTimeline character="maya" lines={lines} renderContent={attachment} typing={typing}/>
    {finale&&<Chapter2ActLines contact="maya"/>}
   </div>
   <Chapter2ActComposer thread={finale}/>

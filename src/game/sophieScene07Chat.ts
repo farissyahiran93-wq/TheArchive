@@ -70,10 +70,15 @@ export function advanceSophieChat(save: GameSave, p: MasterScene07, action: Mast
   const batch = sophieScene07Chat[stage]
   if(stage==='relay'&&index===1)save=relay(save,'maya','sophie','I found an old conversation with Daniel. There’s something in it I’d like to show them.',now)
   const id = stage === 'export' && index === batch.length-1 ? scene07AttachmentId : `TA-S07-TEXT-${stage}-${index}`
-  save = deliver(save,id,batch[index],'sophie',now)
+  const text=save.traceCampaign&&stage==='opened'?'The star sits beside your number. I still can’t tell why.':batch[index]
+  save = deliver(save,id,text,'sophie',now)
+  if(save.traceCampaign&&id===scene07AttachmentId&&!save.evidence['TA-EX-STARRED-ENTRY'])
+    save={...save,evidence:{...save.evidence,'TA-EX-STARRED-ENTRY':{id:'TA-EX-STARRED-ENTRY',
+      source:'Sophie · family copy of the Contact Export; starred number matches the player; original unverified',
+      verified:false,collectedAt:now}}}
   if (index+1 < batch.length) return put(queued(stage, now, index+1))
   if (stage === 'invite') return put({stage:'calling',pending:{index:0,dueAt:now+1600}})
-  if (stage === 'export') return put({stage:'attachment'})
+  if (stage === 'export') return save.traceCampaign?put(queued('opened',now),{opened:true}):put({stage:'attachment'})
   if (stage === 'relay') {
     save=relay(save,'sophie','maya','I’ve been talking to them about the contact export. You can message them about the conversation you found.',now)
     save={...save,deliveredEvents:[...new Set([...save.deliveredEvents,'TA-S07-COMPLETE','TA-S07-SCENE08-UNLOCKED'])]}

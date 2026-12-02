@@ -11,7 +11,7 @@ function drain(s: GameSave): GameSave {
   return s
 }
 it.each(['a', 'b', 'c'].flatMap(branch => ['a', 'b'].map(title => [branch, title])))('plays V7 branch %s with title %s', (branch, title) => {
-  let s = drain(beginScene01({ ...newGame(), masterOpening: true }, 1000))
+  let s = drain(beginScene01({ ...newGame(), masterOpening: true }, 1000, undefined, false))
   expect(s.prologue?.scene01?.nodeId).toBe('TA-S01-V7-NAME')
   s = normalizeSave(JSON.parse(JSON.stringify(draftGroupName(s, 'Alex'))))
   expect(s.prologue?.scene01?.groupNameDraft).toBe('Alex')
@@ -56,7 +56,7 @@ it.each(['a', 'b', 'c'].flatMap(branch => ['a', 'b'].map(title => [branch, title
 })
 
 it('keeps a saved V4 cursor on the original graph', () => {
-  const fresh = drain(beginScene01({ ...newGame(), masterOpening: true }, 1000))
+  const fresh = drain(beginScene01({ ...newGame(), masterOpening: true }, 1000, undefined, false))
   const scene = { ...fresh.prologue!.scene01!, masterScene01Revision: 4 as const, nodeId: 'TA-S01-V4-C01' }
   const restored = normalizeSave(JSON.parse(JSON.stringify({ ...fresh, prologue: { ...fresh.prologue!, scene01: scene } })))
   expect(actINodes(restored.prologue!.scene01!)['TA-S01-V4-C01']).toMatchObject({ kind: 'choice' })
@@ -64,19 +64,19 @@ it('keeps a saved V4 cursor on the original graph', () => {
 })
 
 it('preserves a name with punctuation and non-ASCII characters', () => {
-  let s = drain(beginScene01({ ...newGame(), masterOpening: true }, 1000))
+  let s = drain(beginScene01({ ...newGame(), masterOpening: true }, 1000, undefined, false))
   s = drain(sendScene01Choice(s, 'name', 'Álya O’Neil', true, 2000))
   expect(s.player?.name).toBe('Álya O’Neil')
   expect(s.prologue?.scene01?.messages.some(m => m.text === 'Hi, Álya O’Neil.')).toBe(true)
 })
 
 it('restarts Scene 2 with the latest dialogue and a complete test identity', () => {
-  let s = drain(beginScene01({ ...newGame(), masterOpening: true }, 1000))
+  let s = drain(beginScene01({ ...newGame(), masterOpening: true }, 1000, undefined, false))
   s = drain(sendScene01Choice(s, 'name', 'Nadia', true, 2000))
   s = drain(sendScene01Choice(s, 'b', '', true, 3000))
   for (let i = 0; i < 9; i++) s = drain(sendScene01Choice(s, 'a', '', true, 4000 + i * 1000))
   const replay = drain(prepareReplay({ save: s, capturedAt: 15000 }, 16000, 2))
-  expect(replay.prologue?.scene01?.nodeId).toBe('TA-S02-V7-C01')
+  expect(replay.prologue?.scene01?.nodeId).toBe('TA-S02-V8-C01')
   expect(replay.player).toEqual({ name: 'Nadia', pronouns: 'she/her' })
   expect(replay.prologue?.scene01?.groupMessages.filter(m => m.id === 'TA-S02-PLAYER-JOINED')).toHaveLength(1)
 })

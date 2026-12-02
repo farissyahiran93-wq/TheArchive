@@ -83,7 +83,27 @@ export function advanceChapter2Finale(save:GameSave,now:number):GameSave {
   const p=save.chapter2Finale
   if(!p)return patch(save,{scene:16,sessions:{ana:open('ana',now+2000),noah:open('noah',now+5200),maya:open('maya',now+8000)},
     recordOrder:[],audioAligned:[],audioSeconds:0,disclosures:{},draftEvidence:{}})
-  if(p.audioReadyAt!==undefined&&p.audioReadyAt<=now)return patch(save,{...p,audioReadyAt:undefined,audioRead:false})
+  if(save.traceCampaign){
+    const eli=p.sessions.eli,audio=p.sessions.audio
+    if(p.scene===17&&eli?.turn===4&&!eli.queue.length&&!p.recordMatched)return patch({
+      ...save,evidence:source(save,recordId,'TRACE · matching export entry and modification event; operator and reason unavailable',now)
+    },{...p,recordMatched:true,sessions:{...p.sessions,eli:{...eli,queue:enqueue([
+      ['eli','The modification came after verification. The identifier matches the starred entry in the later export.'],
+      ['eli','That tells us which record changed. It doesn’t tell us who changed it or why.'],
+    ],now)}}})
+    if(p.scene===19&&audio?.turn===2&&!audio.queue.length&&p.audioRead!==true&&save.traceCampaign.completed>=8)
+      return patch({...save,evidence:source(save,audioId,'TRACE · partial recording, speakers unidentified',now)},{
+        ...p,audioRead:true,audioReadyAt:undefined,sessions:{...p.sessions,audio:{...audio,queue:enqueue([
+          ['unknown','TRACE recovered part of the recording. I can’t identify the speakers.'],
+          ['unknown','“No. Leave the verified copy where it is.”'],
+          ['unknown','“What about the other one?”'],
+          ['unknown','[Corrupted section]'],
+          ['unknown',"“Daniel wasn't supposed to see it.”"],
+        ],now)}}
+      })
+    if(p.scene===20&&sessionDone(p,'final')&&!p.revision)return finaleAction(save,{type:'discover-revision'},now)
+  }
+  if(!save.traceCampaign&&p.audioReadyAt!==undefined&&p.audioReadyAt<=now)return patch(save,{...p,audioReadyAt:undefined,audioRead:false})
   const newScene = p.scene===16&&sessionDone(p,'ana','noah','maya')?17:
     p.scene===17&&sessionDone(p,'eli')?18:
     p.scene===18&&sessionDone(p,'nora')?19:
@@ -113,7 +133,7 @@ export function advanceChapter2Finale(save:GameSave,now:number):GameSave {
   if(key==='group'&&next.speaker!=='unknown'&&next.speaker!=='nora') result=writeGroup(result,{...message,sender:next.speaker},[])
   if(key==='nora'&&complete&&p.disclosures.nora?.includes(discrepancy))result={...result,
     evidence:source(result,assessmentId,'Nora · independent assessment. Neither available copy is authenticated.',now)}
-  return complete ? advanceChapter2Finale(result,now) : result
+  return complete||save.traceCampaign&&!rest.length ? advanceChapter2Finale(result,now) : result
 }
 
 function writeGroup(save:GameSave,line:{id:string;sender:GroupSpeaker|'player';text:string;at:number},facts:string[]):GameSave{
@@ -134,7 +154,10 @@ export function finaleOptions(save:GameSave,thread:ActThread) {
   const p=save.chapter2Finale,s=p?.sessions[thread]
   if(!p||!s||s.queue.length||s.complete)return []
   if(thread==='eli'&&s.turn===4&&!p.recordMatched || thread==='audio'&&s.turn===2&&!p.audioRead)return []
-  return finalActs[thread].turns[s.turn]?.options??[]
+  const options=finalActs[thread].turns[s.turn]?.options??[]
+  if(save.traceCampaign&&save.bulletinOpened&&thread==='nora'&&s.turn===0)
+    return [{text:'Are you the journalist who wrote the Bulletin article about Daniel?',replies:[['nora','Yes. I wrote that story after his family reported him missing.']]},...options.slice(1)] as typeof options
+  return options
 }
 
 export function finaleAction(save:GameSave,a:FinaleAction,now=Date.now()):GameSave {

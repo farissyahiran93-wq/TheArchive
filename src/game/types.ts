@@ -1,3 +1,4 @@
+import type { StoryDate } from './storyDate'
 export type Pronouns = 'she/her' | 'he/him' | 'they/them' | 'prefer not to say'
 export type GroupSpeaker = 'sophie' | 'maya' | 'lucas' | 'noah' | 'ana' | 'eli'
 export type CharacterId = GroupSpeaker | 'daniel' | 'nora'
@@ -85,6 +86,8 @@ export interface OpeningState {
     version: 1
     scriptRevision?: 'final-2026-10-23'
     masterScene01?: true
+    openingV8?: boolean
+    privateV8?: import('./openingPrivateV8').PrivateV8
     masterScene01Revision?: 2 | 3 | 4 | 5
     masterScene02Revision?: 1 | 2 | 3 | 4
     groupNameDraft?: string
@@ -186,6 +189,10 @@ export interface OpeningState {
 }
 
 export interface GameSave {
+  chapter3?: import('./chapter3').Chapter3State
+  bulletinOpened?: true
+  traceCampaign?: import('./campaignRecovery').CampaignRecovery
+  storyDate?: StoryDate
   masterScene04?: import('./masterScene04').MasterScene04
   masterScene05?: import('./masterScene05').MasterScene05
   masterCaseFile?: import('./masterCaseFile').MasterCaseFileState

@@ -2,19 +2,10 @@ import { expect, test } from '@playwright/test'
 import { newGame } from '../../src/game/types'
 import { beginLegacyScene01 } from '../../src/game/scene01'
 
-test('normal entry ignores old route switches and keeps an obsolete save available for export', async ({ page }) => {
+test('normal entry ignores old route switches and keeps an obsolete save available for export', { tag: '@production' }, async ({ page }) => {
   await page.goto('/?legacyopening=1&gameplaytest=1&devtools=1')
   await expect(page.getByRole('main', { name: 'GREYHAVEN main menu' })).toBeVisible()
-  if (process.env.PLAYWRIGHT_RELEASE_DIR) {
-    await expect(page.getByRole('button', { name: 'CHAPTERS & SCENES' })).toHaveCount(0)
-  } else {
-    await page.getByRole('button', { name: 'CHAPTERS & SCENES' }).click()
-    await expect(page.locator('.chapter-card')).toHaveCount(5)
-    await expect(page.locator('.chapter-card:disabled')).toHaveCount(4)
-    await page.locator('.chapter-card').first().click()
-    await expect(page.locator('.library-scene')).toHaveCount(10)
-    await expect(page.getByText(/The Missing Entry|The Byline|The Transfer Register/)).toHaveCount(0)
-  }
+  await expect(page.getByRole('button', { name: 'CHAPTERS & SCENES' })).toHaveCount(0)
   const old = beginLegacyScene01(newGame(), 1000)
   const saved = await page.evaluate(async save => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {

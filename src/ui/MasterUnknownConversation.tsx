@@ -25,6 +25,8 @@ export function MasterUnknownConversation({onBack}:{onBack:()=>void}) {
   const finaleCount=finale?recoveryChoices.chapter2Finale?.sessions[finale]?.messages.length:0
   useEffect(()=>{if(recovery?.lines.length)recover({type:'read'})},[recover,recovery?.lines.length])
   const p=useGameStore(s=>s.save.masterScene04),act=useGameStore(s=>s.masterScene04Action)
+  const markRead=useGameStore(s=>s.masterScene04Action)
+  useEffect(()=>{if(scene05?.conversationRevision==='archive-v8'||scene05?.campaignV9)markRead({type:'read'})},[markRead,scene05?.campaignV9,scene05?.conversationRevision,scene05?.messages.length,scene06?.messages.length])
   const reduceMotion=useGameStore(s=>s.save.settings.reduceMotion)
   const disclosure=useGameStore(s=>s.save.masterScene09?.disclosure)
   const scroll=useRef<HTMLDivElement>(null),nearEnd=useRef(true)
@@ -35,16 +37,16 @@ export function MasterUnknownConversation({onBack}:{onBack:()=>void}) {
   const toolPreview=usesScene04ToolPreview(p)
   const canProceed=!p.complete&&(p.status==='offered'||p.status==='accepted')
   return <section className="opening-screen opening-v4 scene01-chat" aria-label="Unknown conversation" data-scene-node={`TA-S04-C${String(p.beat+1).padStart(2,'0')}`}>
-    <header className="opening-chat-header"><button className="icon-button bare" aria-label="Back to inbox" onClick={onBack}><ArrowLeft size={21}/></button><CharacterAvatar character="unknown" fallback="?" className="opening-avatar"/><div><strong>Unknown</strong><small>{!disclosure&&usesScene04Install(p)&&['accepted','deferred','declined'].includes(p.status)?'Offline · Identity unverified':'Identity unverified'}</small></div></header>
+    <header className="opening-chat-header"><button className="icon-button bare" aria-label="Back to inbox" onClick={onBack}><ArrowLeft size={21}/></button><CharacterAvatar character="unknown" fallback="?" className="opening-avatar"/><div><strong>{p.revision==='v8'||p.revision==='v9'?'Unknown Number':'Unknown'}</strong><small>{p.revision==='v8'&&(p.pending||scene05?.pending||scene06?.pending)?'Online · Identity unverified':!disclosure&&usesScene04Install(p)&&['accepted','deferred','declined'].includes(p.status)?'Offline · Identity unverified':'Identity unverified'}</small></div></header>
     <div className="opening-thread" ref={scroll} onScroll={e=>{const el=e.currentTarget;nearEnd.current=el.scrollHeight-el.scrollTop-el.clientHeight<90}}>
       <PrivateChatTimeline character="unknown" lines={p.messages}/>
 
       {p.pending&&<UnknownTypingBubble/>}
-      {(p.status!=='conversation'||usesScene04Install(p)&&p.beat===9&&!p.pending)&&<article className="scene01-invitation" aria-label={toolPreview?'TRACE information':'Encrypted archive offer'}>
+      {(p.status!=='conversation'||usesScene04Install(p)&&p.revision!=='v8'&&p.beat===9&&!p.pending)&&<article className="scene01-invitation" aria-label={toolPreview?'TRACE information':'Encrypted archive offer'}>
         <strong>{toolPreview?(usesScene04Install(p)?'TRACE · DATA RECOVERY INTERFACE':'TRACE · tool information'):masterArchiveIdentifier}</strong>
         <p>{toolPreview?(usesScene04Install(p)?'Status: Not connected · Recovery: 0% · Source: Not loaded':'A viewer for incomplete recovered data. Its developer and safety claims are unverified. Proceeding does not install it.'):'Encrypted archive · Source claimed by Unknown · Authenticity unverified'}</p>
         <p>{p.status==='accepted'?'Ready to continue':p.status==='deferred'?'Deferred':p.status==='declined'?'Declined for now':'Continue when you’re ready.'}</p>
-        <button className="opening-choice" onClick={()=>act({type:'inspect'})}>{toolPreview?(usesScene04Install(p)?'VIEW TRACE':'INSPECT TRACE INFORMATION'):'INSPECT METADATA'}</button>
+        {!recoveryChoices.traceCampaign&&<button className="opening-choice" onClick={()=>act({type:'inspect'})}>{toolPreview?(usesScene04Install(p)?'VIEW TRACE':'INSPECT TRACE INFORMATION'):'INSPECT METADATA'}</button>}
         {canProceed&&!usesScene04Install(p)&&<button className="opening-primary" onClick={()=>act({type:'accept'})}>{toolPreview?'PROCEED':'ACCEPT ARCHIVE'}</button>}
         {p.status==='offered'&&!usesScene04Install(p)&&<><button className="opening-choice" onClick={()=>act({type:'defer'})}>NOT NOW</button><button className="opening-choice" onClick={()=>act({type:'decline'})}>DECLINE FOR NOW</button></>}
         {['deferred','declined'].includes(p.status)&&<button className="opening-choice" onClick={()=>act({type:'reconsider'})}>{usesScene04Install(p)?"I've thought about it. Send me TRACE. · Send":'RECONSIDER OFFER'}</button>}
@@ -54,7 +56,7 @@ export function MasterUnknownConversation({onBack}:{onBack:()=>void}) {
       <MasterCardDisclosure/>
       {recovery&&<PrivateChatTimeline character="unknown" lines={recovery.lines} typing={!!recovery.queue.length}/>}
       {finale&&<Chapter2ActLines contact="unknown"/>}
-      {recovery&&recovery.turn>=1&&!recovery.transferred&&<article className="scene01-invitation">
+      {!recoveryChoices.traceCampaign&&recovery&&recovery.turn>=1&&!recovery.transferred&&<article className="scene01-invitation">
         <strong>DANIEL_CONTACTS_BACKUP.arc</strong>
         <p>Incomplete Contact Export · unverified source</p>
         {recovery.opened?<><p>Preview · surrounding entries partially readable · remaining blocks damaged.</p><pre aria-label="Damaged export preview">CONTACT 006 · ▓▓▓▓

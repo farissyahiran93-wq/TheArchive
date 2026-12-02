@@ -4,14 +4,14 @@ GREYHAVEN is the game, TheArchive is its repository, TRACE is its recovery appli
 
 | Scene | Official title | Playable transition |
 | --- | --- | --- |
-| 01 | A Message from Sophie | Sophie describes an unnamed, starred number in a derived export. The invitation shows the seven original friends. Join opens the group directly. |
-| 02 | Same Old Chaos | V4 delivers ten decisions with explicit Send. Daniel is offline. The roster grows from seven to eight when the player joins, then drops to seven when Lucas leaves once. His optional private conversation is separate. |
-| 03 | Just Between Us | The player opens Sophie's private message manually and sends replies through Goodbye. |
-| 04 | The Unknown Sender | V5 introduces the discrepancy between two contact copies and previews TRACE. The player can accept, defer, decline or reconsider, then explicitly install. |
-| 05 | The Digital Archive | After installation, the player sends confirmation, accepts the archive and initiates recovery. TRACE interrupts at 20% and retains recovered Messages, Notes and Activity Logs. |
-| 06 | The Missing Hour | The player opens Activity Logs and chooses Discuss with Unknown. The 19:00–20:00 gap remains unexplained. |
+| 01 | A Message from Sophie | Sophie describes an unnamed, starred number in a derived export. The revised warning leads to Sophie adding the player. The player opens the group from Messages. |
+| 02 | The Uninvited Guest | V8 follows the friends in Same Old Chaos across ten decisions and thirty options. Daniel stays offline. The group goes from eight to seven when Lucas leaves after the disagreement about privacy. The approved group photo appears in the chat. |
+| 03 | Just Between Us | Sophie shares Nora Vance's Greyhaven Bulletin article as optional reading. Its publication date is three calendar days before the saved New Game date. Maya, Eli and Noah send private messages in separate threads that can be completed in any order. Sophie returns for Goodnight once those three conversations are complete. |
+| 04 | The Unknown Sender | Unknown introduces the partial archive in five decisions. The player can accept, defer, decline or reconsider TRACE, then explicitly install. The encrypted copy links automatically. |
+| 05 | The Digital Archive | TRACE Levels 1–2 reach 10%. Messages and Notes unlock automatically. Unknown discusses the recovered excerpts in two decisions. |
+| 06 | The Missing Hour | TRACE Levels 3–4 reach 20%. Unknown explains the 19:00–20:00 gap and the player responds. The Board registers the unresolved gap and Sophie’s Scene 7 call becomes available. |
 | 07 | Sophie’s Call | A sent reply precedes the call. Sophie sends Daniel_Contacts_Export and keeps the full document private. The player can submit only its damaged fragment for temporary analysis. |
-| 08 | Maya’s Last Check-In | The player opens Maya's screenshot and discusses Daniel's reference to Lucas and “another copy.” |
+| 08 | Maya’s Last Check-In | Maya shares a screenshot for optional viewing and discusses Daniel's reference to Lucas and “another copy.” |
 | 09 | The Secondary Card | Maya shares GH-DSC-03-A in the same conversation. The player may explicitly send a limited clue to Unknown. |
 | 10 | The Warning | The public inventory matches the reference. A separate physical handwritten card appears in Sophie's final call. The warning ends Chapter 1 and marks Chapter 2 — The Other Copy as the next chapter. |
 
@@ -21,6 +21,6 @@ The ending is **DO NOT CONTACT THE STARRED NUMBER**. Scene 10 is the final playa
 
 ## Save compatibility
 
-Continue keeps stored dialogue revisions inside the approved campaign. Play from Scene 2 opens V4 and Play from Scene 4 opens V5 from compatible entry checkpoints. Older campaign saves are available to download. An explicitly confirmed New Game archives the old primary save and retains device preferences. The normal game never converts an older campaign's progress into completed current scenes.
+Continue keeps stored dialogue revisions inside the approved campaign. Play from Scene 2 opens V8 and Play from Scene 4 opens V5 from compatible entry checkpoints. Older campaign saves are available to download. An explicitly confirmed New Game archives the old primary save and retains device preferences. The normal game never converts an older campaign's progress into completed current scenes.
 
 Archived implementation reports and source briefs describe historical decisions. Use this document and the registry for current gameplay instructions. The `compatibility-qa` browser mode is reserved for historical regression fixtures.

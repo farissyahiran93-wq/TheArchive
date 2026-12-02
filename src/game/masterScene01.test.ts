@@ -7,7 +7,7 @@ import { familyPhotoAction } from './familyPhoto'
 import { storyPhotos, familyPhotoReplies } from '../content/storyPhotos'
 
 function oldOpening(): GameSave {
-  const state = beginScene01({ ...newGame(), masterOpening: true }, 1000)
+  const state = beginScene01({ ...newGame(), masterOpening: true }, 1000, undefined, false)
   const scene = { ...state.prologue!.scene01!, masterScene01Revision: undefined, familyPhotoRevision: 1 as const, messages: [] }
   return enterScene01({ ...state, deliveredEvents: [], notifications: [], prologue: { ...state.prologue!, scene01: scene } }, masterScene01Start, 1000)
 }

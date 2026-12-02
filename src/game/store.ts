@@ -1,3 +1,7 @@
+import { chapter3Action, type Chapter3Action } from './chapter3'
+import { campaignRecoveryAction, migrateCampaignRecovery, type CampaignRecoveryAction } from './campaignRecovery'
+import { captureStoryDate } from './storyDate'
+import { privateV8Action, tickPrivateV8, type PrivateV8Action } from './openingPrivateV8'
 import { canContinueCampaign, compatibilityFixturesEnabled, isLegacyOpeningFixture } from './campaign'
 import { developmentToolsEnabled } from './development'
 import { originAction } from './archiveOrigin'
@@ -120,6 +124,10 @@ interface GameStore {
   navigateMirror: (id?: string) => void
   compareMirrorIndex: () => void
   finishOpening: () => void
+  openBulletinArticle: () => void
+  chapter3Action: (action:Chapter3Action) => void
+  campaignRecoveryAction: (action: CampaignRecoveryAction) => void
+  privateV8Action: (action: PrivateV8Action) => void
   tick: () => void
   send: (choiceId: string) => void
   readMessages: () => void
@@ -241,7 +249,7 @@ function commit(next: GameSave) {
   const current = useGameStore.getState().save
   next = advanceMasterContinuations(next)
   if (next === current) return
-  next = captureSceneEntries(current, next)
+  if (developmentToolsEnabled || !next.traceCampaign) next = captureSceneEntries(current, next)
   const expectedRevision = current.saveRevision ?? 0
   const revised = { ...next, saveRevision: expectedRevision+1 }
   const receipt = stagePendingSave(revised,expectedRevision)
@@ -303,7 +311,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       const result = await loadGame()
       set({ save: result.save, ready: true, saveError: result.error ?? null, recoveryRequired: result.recoveryRequired ?? false, recoveryRaw: result.raw })
       if(!compatibilityFixturesEnabled&&!canContinueCampaign(result.save))return
-    if(!result.recoveryRequired){const continued=advanceMasterContinuations(result.save);if(continued!==result.save){commit(continued);result.save=get().save}}
+    if(!result.recoveryRequired){const continued=advanceMasterContinuations(compatibilityFixturesEnabled?result.save:migrateCampaignRecovery(result.save));if(continued!==result.save){commit(continued);result.save=get().save}}
       if(!result.recoveryRequired){const migrated=resumeScene0607(result.save,Date.now());if(migrated!==result.save){commit(migrated);result.save=get().save}}
       if (!result.recoveryRequired && result.save.prologue?.scene01?.invitation === 'joined' && !result.save.prologue.scene01.groupScript && !result.save.prologue.scene01.masterScene01) { commit(beginScene02(result.save)); return }
       if (!result.recoveryRequired && result.save.prologue?.scene01?.nodeId === 'OPEN-S02-SOURCE-BOUNDARY') { commit(resumeScene02(result.save)); return }
@@ -320,7 +328,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const result = await loadGame()
     set({ save: result.save, ready: true, saveError: result.error ?? null, recoveryRequired: result.recoveryRequired ?? false, recoveryRaw: result.raw })
     if(!compatibilityFixturesEnabled&&!canContinueCampaign(result.save))return
-    if(!result.recoveryRequired){const continued=advanceMasterContinuations(result.save);if(continued!==result.save){commit(continued);result.save=get().save}}
+    if(!result.recoveryRequired){const continued=advanceMasterContinuations(compatibilityFixturesEnabled?result.save:migrateCampaignRecovery(result.save));if(continued!==result.save){commit(continued);result.save=get().save}}
       if(!result.recoveryRequired){const migrated=resumeScene0607(result.save,Date.now());if(migrated!==result.save){commit(migrated);result.save=get().save}}
     if (!result.recoveryRequired && result.save.prologue?.scene01?.invitation === 'joined' && !result.save.prologue.scene01.groupScript && !result.save.prologue.scene01.masterScene01) { commit(beginScene02(result.save)); return }
     if (!result.recoveryRequired && result.save.prologue?.scene01?.nodeId === 'OPEN-S02-SOURCE-BOUNDARY') { commit(resumeScene02(result.save)); return }
@@ -350,19 +358,31 @@ export const useGameStore = create<GameStore>((set, get) => ({
   navigateMirror: id => commit(navigateMirror(get().save, id)),
   compareMirrorIndex: () => commit(compareMirrorIndex(get().save)),
   finishOpening: () => commit(finishOpening(get().save)),
+  openBulletinArticle: () => {
+    const save=get().save
+    if(!save.bulletinOpened&&save.prologue?.scene01?.messages.some(line=>line.attachment==='article'))
+      commit({...save,bulletinOpened:true})
+  },
+  chapter3Action: action => commit(chapter3Action(get().save,action)),
+  campaignRecoveryAction: action => {
+    const current=get().save,now=Date.now()
+    const next=campaignRecoveryAction(current,action,playtestEnabled)
+    if(next!==current) commit(masterScene06Action(masterScene05Action(next,{type:'tick'},now),{type:'tick'},now))
+  },
+  privateV8Action: action => commit(privateV8Action(get().save,action,Date.now())),
   tick: () => {
     const current = get().save
     const now = Date.now()
     if (current.prologue?.scene01) {
-      const opening = deliverScene01(lucasPhotoAction(current, {type:'tick'}, now), now)
+      const opening = tickPrivateV8(deliverScene01(lucasPhotoAction(current, {type:'tick'}, now), now),now)
       const chapter = compatibilityFixturesEnabled ? chapter2Access(chapter1Action(opening, { type: 'tick' }, now), { type: 'tick' }, now, playtestEnabled) : opening
       const four = masterScene04Action(chapter, { type: 'tick' }, now)
-      const five = masterScene05Action(four, { type: 'tick' }, now)
+      const five = masterScene05Action(masterScene05Action(four,{type:'import-tick'},now), { type: 'tick' }, now)
       const six = masterScene06Action(five, { type: 'tick' }, now)
       const seven = masterScene07Action(six, { type: 'tick' }, now)
       const eight = masterScene08Action(seven, { type: 'tick' }, now)
       const nine = masterScene09Action(eight, { type: 'tick' }, now)
-      commit(masterScene09Action(nine, { type: 'tick-disclosure' }, now))
+      commit(chapter3Action(masterScene09Action(nine, { type: 'tick-disclosure' }, now),{type:'tick'},now))
       return
     }
     if (current.prologue?.flow === 'mirror-first') {
@@ -390,7 +410,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       if (get().recoveryRequired) return false
       const current = get().save
       const revision = current.saveRevision ?? 0
-      const fresh = { ...newGame(), chapter1Edition:'ch01-v2-10' as const, masterOpening:true as const, saveRevision: revision + 1, settings: { reduceMotion: current.settings.reduceMotion } }
+      const fresh = { ...newGame(), storyDate: captureStoryDate(), traceCampaign: { completed: 0 }, chapter1Edition:'ch01-v2-10' as const, masterOpening:true as const, saveRevision: revision + 1, settings: { reduceMotion: current.settings.reduceMotion } }
       await archiveAndReplaceGame(current, fresh)
       discardPendingSave()
       set({ save: fresh, saveError: null })
