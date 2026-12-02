@@ -140,53 +140,53 @@ export const masterChapterMetadata = [
   },
   {
     "number": 4,
-    "title": "The Silent Witness",
+    "title": "The Buried Truth",
     "scenes": [
       {
         "number": 1,
-        "title": "The Access ID"
+        "title": "After the Revelation"
       },
       {
         "number": 2,
-        "title": "The Redacted Ledger"
+        "title": "What Eli Knows"
       },
       {
         "number": 3,
-        "title": "The Restricted Conversation"
+        "title": "Someone Named June"
       },
       {
         "number": 4,
-        "title": "Sophie's Decision"
+        "title": "The Connection"
       },
       {
         "number": 5,
-        "title": "The Person Behind TRACE"
+        "title": "A Familiar Voice"
       },
       {
         "number": 6,
-        "title": "The Altered Contact"
+        "title": "No More Secrets"
       },
       {
         "number": 7,
-        "title": "The Watcher's Account"
+        "title": "The Anonymous Truth"
       },
       {
         "number": 8,
-        "title": "The Offer"
+        "title": "Daniel's Last Request"
       },
       {
         "number": 9,
-        "title": "Trust Under Pressure"
+        "title": "We're Getting Close"
       },
       {
         "number": 10,
-        "title": "The Live Signal"
+        "title": "He's Still Alive"
       }
     ]
   },
   {
     "number": 5,
-    "title": "The Original Record",
+    "title": "The Final Connection",
     "scenes": [
       {
         "number": 1,

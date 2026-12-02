@@ -61,5 +61,5 @@ export async function playChapter3(page:Page,info:TestInfo,entry:'chapter2-endin
  expect((await readPrimarySave(page)).deliveredEvents).toContain('TA-CH04-ELIGIBLE')
  await reloadScene(page,true)
  await button('Chapter 3 complete · View ending').click()
- await expect(ending).toContainText('The Silent Witness')
+ await expect(ending).toContainText('The Buried Truth')
 }

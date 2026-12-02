@@ -1,9 +1,11 @@
 // Owner screenplay. Each turn stores a contact, incoming bubbles, three responses, and shared follow-up.
 export type Chapter3Actor = 'sophie'|'eli'|'unknown'|'unknown-number'|'maya'|'ana'|'noah'|'lucas'|'nora'|'hayes'
 export type Chapter3Thread = Chapter3Actor|'group'
-type Bubble = [Chapter3Actor, string]
+export type CampaignActor = Chapter3Actor|'daniel'|'unidentified'|'call-status'
+type Bubble = [CampaignActor, string, Chapter3Thread?]
 type Decision = [Chapter3Thread, Bubble[], [string, Bubble[]][], Bubble[]]
-export const chapter3Screenplay: [number, Decision[], Bubble[]][] = [
+export type CampaignScene = [number, Decision[], Bubble[]]
+export const chapter3Screenplay: CampaignScene[] = [
   [21, [
     ["sophie", [["sophie", "Hey."], ["sophie", "Are you still awake?"], ["sophie", "I've been thinking about that recording."], ["sophie", "There might be something I should have told you earlier."]], [["Of course. What's wrong?", [["sophie", "Nothing new. At least, I hope not."]]], ["Is this about Daniel?", [["sophie", "Yeah. About the weeks before he disappeared."]]], ["You can tell me anything.", [["sophie", "Thanks. I think I need to stop keeping things to myself."]]]], []],
     ["sophie", [["sophie", "I used to think Daniel's job was the most boring thing in the world."], ["sophie", "Computers. Old documents. Endless coffee."]], [["What exactly did he do?", [["sophie", "He worked in digital records recovery."]]], ["You never mentioned where he worked.", [["sophie", "Right. It's a company called Axiom Recovery."]]], ["Somehow that sounds important now.", [["sophie", "That's exactly what I've been thinking."]]]], []],

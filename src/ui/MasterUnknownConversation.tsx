@@ -1,3 +1,4 @@
+import { adrianRevealed } from '../game/chapter3'
 import { activeAct } from '../game/chapter2Finale'
 import { Chapter2ActComposer, Chapter2ActLines } from './Chapter2ActChat'
 import { recoveryOptions } from '../game/chapter2Recovery'
@@ -17,6 +18,7 @@ import './opening.css'
 import './opening-v4.css'
 
 export function MasterUnknownConversation({onBack}:{onBack:()=>void}) {
+  const revealed=useGameStore(s=>adrianRevealed(s.save))
   const scene05=useGameStore(s=>s.save.masterScene05), scene06=useGameStore(s=>s.save.masterScene06)
   const recovery=useGameStore(s=>s.save.chapter2Recovery), recover=useGameStore(s=>s.chapter2RecoveryAction)
   const recoveryChoices=useGameStore(s=>s.save)
@@ -37,9 +39,9 @@ export function MasterUnknownConversation({onBack}:{onBack:()=>void}) {
   const toolPreview=usesScene04ToolPreview(p)
   const canProceed=!p.complete&&(p.status==='offered'||p.status==='accepted')
   return <section className="opening-screen opening-v4 scene01-chat" aria-label="Unknown conversation" data-scene-node={`TA-S04-C${String(p.beat+1).padStart(2,'0')}`}>
-    <header className="opening-chat-header"><button className="icon-button bare" aria-label="Back to inbox" onClick={onBack}><ArrowLeft size={21}/></button><CharacterAvatar character="unknown" fallback="?" className="opening-avatar"/><div><strong>{p.revision==='v8'||p.revision==='v9'?'Unknown Number':'Unknown'}</strong><small>{p.revision==='v8'&&(p.pending||scene05?.pending||scene06?.pending)?'Online · Identity unverified':!disclosure&&usesScene04Install(p)&&['accepted','deferred','declined'].includes(p.status)?'Offline · Identity unverified':'Identity unverified'}</small></div></header>
+    <header className="opening-chat-header"><button className="icon-button bare" aria-label="Back to inbox" onClick={onBack}><ArrowLeft size={21}/></button><CharacterAvatar character={revealed?'adrian':'unknown'} fallback={revealed?'AE':'?'} className="opening-avatar"/><div><strong>{revealed?'Adrian Ellis':p.revision==='v8'||p.revision==='v9'?'Unknown Number':'Unknown'}</strong><small>{p.revision==='v8'&&(p.pending||scene05?.pending||scene06?.pending)?'Online · Identity unverified':!disclosure&&usesScene04Install(p)&&['accepted','deferred','declined'].includes(p.status)?'Offline · Identity unverified':'Identity unverified'}</small></div></header>
     <div className="opening-thread" ref={scroll} onScroll={e=>{const el=e.currentTarget;nearEnd.current=el.scrollHeight-el.scrollTop-el.clientHeight<90}}>
-      <PrivateChatTimeline character="unknown" lines={p.messages}/>
+      <PrivateChatTimeline character="unknown" avatarCharacter={revealed?'adrian':undefined} lines={p.messages}/>
 
       {p.pending&&<UnknownTypingBubble/>}
       {(p.status!=='conversation'||usesScene04Install(p)&&p.revision!=='v8'&&p.beat===9&&!p.pending)&&<article className="scene01-invitation" aria-label={toolPreview?'TRACE information':'Encrypted archive offer'}>

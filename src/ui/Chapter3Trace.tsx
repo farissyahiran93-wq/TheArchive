@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { canStartChapter3, chapter3Recovery } from '../game/chapter3'
+import { canStartChapter3, canStartChapter4, chapter3Recovery } from '../game/chapter3'
 import { useGameStore } from '../game/store'
 
 const revisions=[
@@ -21,24 +21,40 @@ export function Chapter3TraceRecords() {
 
 export function Chapter3HomeActions({openMessages}:{openMessages:()=>void}) {
   const save=useGameStore(s=>s.save)
-  const act=useGameStore(s=>s.chapter3Action)
-  const [ending,setEnding]=useState(false)
-  const complete=save.chapter3?.complete
-  if(complete)return <>
-    <button className="story-home-alert" onClick={()=>setEnding(true)}>Chapter 3 complete · View ending</button>
-    {ending&&<Chapter3Ending close={()=>setEnding(false)}/>}
+  const start3=useGameStore(s=>s.chapter3Action)
+  const start4=useGameStore(s=>s.chapter4Action)
+  const [ending,setEnding]=useState<3|4>()
+  const begin4=canStartChapter4(save)?()=>{start4({type:'start'});setEnding(undefined);openMessages()}:undefined
+  if(save.chapter3?.complete)return <>
+    {begin4&&<button className="story-home-alert" onClick={begin4}>Continue to Chapter 4</button>}
+    {save.chapter4?.complete&&<button className="story-home-alert" onClick={()=>setEnding(4)}>Chapter 4 complete · View ending</button>}
+    <button className="story-home-alert" onClick={()=>setEnding(3)}>Chapter 3 complete · View ending</button>
+    {ending===3&&<Chapter3Ending close={()=>setEnding(undefined)} begin4={begin4}/>}
+    {ending===4&&<Chapter4Ending close={()=>setEnding(undefined)}/>}
   </>
   if(!canStartChapter3(save))return null
-  return <button className="story-home-alert" onClick={()=>{act({type:'start'});openMessages()}}>Continue to Chapter 3</button>
+  return <button className="story-home-alert" onClick={()=>{start3({type:'start'});openMessages()}}>Continue to Chapter 3</button>
 }
 
-export function Chapter3Ending({close}:{close:()=>void}) {
+export function Chapter3Ending({close,begin4}:{close:()=>void;begin4?:()=>void}) {
   return <div className="trace-recovery-overlay" role="dialog" aria-modal="true" aria-label="Chapter 3 complete">
       <div className="trace-recovery-panel chapter3-ending-panel">
         <small>GREYHAVEN</small><h1>Chapter 3 Complete</h1><h2>The Hidden Record</h2>
-        <p>TRACE recovery · 60%</p><p>Chapter 4 unlocked · The Silent Witness</p>
+        <p>TRACE recovery · 60%</p><p>Chapter 4 unlocked · The Buried Truth</p>
         <p>Some people disappear because they have something to hide. Others disappear because they know too much.</p>
+        {begin4&&<button className="trace-action" onClick={begin4}>Continue to Chapter 4</button>}
         <button className="trace-action" onClick={close}>Return to phone</button>
       </div>
     </div>
+}
+
+export function Chapter4Ending({close}:{close:()=>void}) {
+  return <div className="trace-recovery-overlay chapter4-ending" role="dialog" aria-modal="true" aria-label="Chapter 4 complete">
+    <div className="trace-recovery-panel chapter3-ending-panel">
+      <small>GREYHAVEN</small><h1>Chapter 4 Complete</h1><h2>The Buried Truth</h2>
+      <p>Some truths were never meant to be found.</p>
+      <p>TRACE recovery · 80%</p><p>Chapter 5 unlocked · The Final Connection</p>
+      <button className="trace-action" onClick={close}>Return to phone</button>
+    </div>
+  </div>
 }
