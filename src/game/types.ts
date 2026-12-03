@@ -190,6 +190,8 @@ export interface OpeningState {
 
 export interface GameSave {
   chapter3?: import('./chapter3').Chapter3State
+  chapter4?: import('./chapter3').Chapter3State
+  chapter5?: import('./chapter3').Chapter3State
   bulletinOpened?: true
   traceCampaign?: import('./campaignRecovery').CampaignRecovery
   storyDate?: StoryDate

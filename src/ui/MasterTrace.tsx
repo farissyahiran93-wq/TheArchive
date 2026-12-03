@@ -1,5 +1,5 @@
 import { Chapter3TraceRecords } from './Chapter3Trace'
-import { chapter3Recovery } from '../game/chapter3'
+import { campaignChatRecovery } from '../game/chapter3'
 import { earlierExportId, discrepancyId, reconstructionId } from '../game/chapter2Recovery'
 import { CampaignRecoveryMissions } from './CampaignRecoveryMissions'
 import { Chapter2TraceFinale } from './Chapter2TraceFinale'
@@ -81,7 +81,7 @@ function RecoveredLibrary({view,recovered,onOpen}:{view:'messages'|'notes';recov
 }
 export function MasterTrace({onHome}:{onHome:()=>void}) {
  const campaign=useGameStore(s=>s.save.traceCampaign)
- const nextRecovery=useGameStore(s=>chapter3Recovery(s.save))
+ const nextRecovery=useGameStore(s=>campaignChatRecovery(s.save))
  const evidence=useGameStore(s=>s.save.evidence)
  const audioAvailable=useGameStore(s=>s.save.traceCampaign?s.save.chapter2Finale?.audioRead!==undefined:(s.save.chapter2Finale?.sessions.audio?.turn??0)>=2)
  const audioReconstructed=useGameStore(s=>s.save.chapter2Finale?.audioRead)!==undefined

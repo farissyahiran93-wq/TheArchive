@@ -12,7 +12,7 @@ export type CampaignRecoveryAction =
   | {type:'test-win'}
 
 export function missionLimit(save:GameSave) {
-  if (!save.masterScene04?.traceInstalled) return 0
+  if (!save.masterScene04?.traceInstalled&&!(save.masterScene04?.revision==='v10'&&save.deliveredEvents.includes('TA-S04-SCENE05-UNLOCKED'))) return 0
   if (save.chapter2Finale?.sessions.audio && save.chapter2Finale.sessions.audio.turn >= 2) return 8
   if (save.chapter2Recovery?.scene === 15 && save.chapter2Recovery.turn >= 1) return 6
   return save.masterScene05?.complete ? 4 : 2

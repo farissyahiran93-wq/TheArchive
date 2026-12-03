@@ -1,9 +1,11 @@
 // Owner screenplay. Each turn stores a contact, incoming bubbles, three responses, and shared follow-up.
-export type Chapter3Actor = 'sophie'|'eli'|'unknown'|'unknown-number'|'maya'|'ana'|'noah'|'lucas'|'nora'|'hayes'
+export type Chapter3Actor = 'sophie'|'eli'|'unknown'|'unknown-number'|'maya'|'ana'|'noah'|'lucas'|'nora'|'hayes'|'daniel'
 export type Chapter3Thread = Chapter3Actor|'group'
-type Bubble = [Chapter3Actor, string]
+export type CampaignActor = Chapter3Actor|'unidentified'|'call-status'
+type Bubble = [CampaignActor, string, Chapter3Thread?]
 type Decision = [Chapter3Thread, Bubble[], [string, Bubble[]][], Bubble[]]
-export const chapter3Screenplay: [number, Decision[], Bubble[]][] = [
+export type CampaignScene = [number, Decision[], Bubble[]]
+export const chapter3Screenplay: CampaignScene[] = [
   [21, [
     ["sophie", [["sophie", "Hey."], ["sophie", "Are you still awake?"], ["sophie", "I've been thinking about that recording."], ["sophie", "There might be something I should have told you earlier."]], [["Of course. What's wrong?", [["sophie", "Nothing new. At least, I hope not."]]], ["Is this about Daniel?", [["sophie", "Yeah. About the weeks before he disappeared."]]], ["You can tell me anything.", [["sophie", "Thanks. I think I need to stop keeping things to myself."]]]], []],
     ["sophie", [["sophie", "I used to think Daniel's job was the most boring thing in the world."], ["sophie", "Computers. Old documents. Endless coffee."]], [["What exactly did he do?", [["sophie", "He worked in digital records recovery."]]], ["You never mentioned where he worked.", [["sophie", "Right. It's a company called Axiom Recovery."]]], ["Somehow that sounds important now.", [["sophie", "That's exactly what I've been thinking."]]]], []],
@@ -121,7 +123,7 @@ export const chapter3Screenplay: [number, Decision[], Bubble[]][] = [
     ["sophie", [["sophie", "I found an old voicemail from Daniel."], ["sophie", "Just him asking if I wanted anything from the store."]], [["Sometimes those are the hardest things to hear.", [["sophie", "Exactly."]]], ["Do you still listen to it?", [["sophie", "More often than I'd like to admit."]]], ["He'll have plenty to say when he's back.", [["sophie", "I hope he does."]]]], []],
     ["sophie", [["sophie", "It's strange how ordinary things become important."], ["sophie", "I used to ignore half his calls."]], [["Everyone does that sometimes.", [["sophie", "Yeah. I know."]]], ["He knew you cared about him.", [["sophie", "I hope he did."]]], ["You'll make more memories together.", [["sophie", "That's what I want."]]]], []],
     ["sophie", [["sophie", "Thank you for staying."]], [["I'm here.", [["sophie", "That means a lot."]]], ["You don't have to thank me.", [["sophie", "I want to."]]], ["We're going to find him.", [["sophie", "I believe you."]]]], [["sophie", "Goodnight."]]],
-    ["unknown-number", [["unknown-number", "Are you there?"]], [["Who is this?", [["unknown-number", "I don't have much time."]]], ["How did you get my number?", [["unknown-number", "Please. Just listen."]]], ["What do you want?", [["unknown-number", "I need you to understand something."]]]], [["unknown-number", "The record wasn't supposed to be found."], ["unknown-number", "You've already seen too much."]]],
-    ["unknown-number", [], [["Are you talking about Daniel?", [["unknown-number", "Yes."]]], ["Who are you?", [["unknown-number", "I can't tell you that yet."]]], ["What happened to Daniel?", [["unknown-number", "Listen carefully."]]]], []],
-  ], [["unknown-number", "They told you I disappeared."], ["unknown-number", "I need you to know something."], ["unknown-number", "I'm still here."]]],
+    ["unknown-number", [["unknown-number", "You should stop asking questions."], ["unknown-number", "This doesn't concern you."]], [["Who are you?", [["unknown-number", "You don't need to know who I am."]]], ["Is this about Daniel?", [["unknown-number", "And it can stay that way."]]], ["Why are you threatening me?", [["unknown-number", "Consider it advice."]]]], [["unknown-number", "Just listen."]]],
+    ["unknown", [], [["Did you just message me from another number?", [["unknown", "Another number? No."]]], ["Someone has been threatening me.", [["unknown", "That wasn't me."]]], ["Do you know anything about this number?", [["unknown", "I don't recognize that number."]]]], [["unknown", "This is the only account I've used to contact you."], ["unknown", "Keep the messages. And don't agree to meet them."]]],
+  ], [["unknown-number", "They told you I disappeared.", "unknown-number"], ["unknown-number", "I need you to know something.", "unknown-number"], ["unknown-number", "I'm still here.", "unknown-number"]]],
 ]

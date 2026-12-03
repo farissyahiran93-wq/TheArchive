@@ -18,7 +18,7 @@ export const masterChapterMetadata = [
       },
       {
         "number": 4,
-        "title": "The Unknown Sender"
+        "title": "Cipher"
       },
       {
         "number": 5,
@@ -140,93 +140,93 @@ export const masterChapterMetadata = [
   },
   {
     "number": 4,
-    "title": "The Silent Witness",
+    "title": "The Buried Truth",
     "scenes": [
       {
         "number": 1,
-        "title": "The Access ID"
+        "title": "After the Revelation"
       },
       {
         "number": 2,
-        "title": "The Redacted Ledger"
+        "title": "What Eli Knows"
       },
       {
         "number": 3,
-        "title": "The Restricted Conversation"
+        "title": "Someone Named June"
       },
       {
         "number": 4,
-        "title": "Sophie's Decision"
+        "title": "The Connection"
       },
       {
         "number": 5,
-        "title": "The Person Behind TRACE"
+        "title": "A Familiar Voice"
       },
       {
         "number": 6,
-        "title": "The Altered Contact"
+        "title": "No More Secrets"
       },
       {
         "number": 7,
-        "title": "The Watcher's Account"
+        "title": "The Anonymous Truth"
       },
       {
         "number": 8,
-        "title": "The Offer"
+        "title": "Daniel's Last Request"
       },
       {
         "number": 9,
-        "title": "Trust Under Pressure"
+        "title": "We're Getting Close"
       },
       {
         "number": 10,
-        "title": "The Live Signal"
+        "title": "He's Still Alive"
       }
     ]
   },
   {
     "number": 5,
-    "title": "The Original Record",
+    "title": "The Final Connection",
     "scenes": [
       {
         "number": 1,
-        "title": "The Final Recovery Key"
+        "title": "The Morning After"
       },
       {
         "number": 2,
-        "title": "The Missing Conversation"
+        "title": "The Number That Never Belonged"
       },
       {
         "number": 3,
-        "title": "The Original Index"
+        "title": "What Happened to June"
       },
       {
         "number": 4,
-        "title": "The Planted Number"
+        "title": "The Man Behind the Number"
       },
       {
         "number": 5,
-        "title": "Who Marked the Star?"
+        "title": "Vivian's Secret"
       },
       {
         "number": 6,
-        "title": "Unknown Revealed"
+        "title": "The Forgotten Building"
       },
       {
         "number": 7,
-        "title": "The Missing Hour — Revisited"
+        "title": "He's Inside"
       },
       {
         "number": 8,
-        "title": "Recovery Complete"
+        "title": "Bring Him Home"
       },
       {
         "number": 9,
-        "title": "The Final Contact"
+        "title": "Finally, Daniel"
       },
       {
         "number": 10,
-        "title": "The Archive Closes"
+        "title": "Until We Meet Again"
       }
     ]
   }

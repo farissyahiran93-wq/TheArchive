@@ -43,6 +43,7 @@ test('Lucas shares the photo after four Sends and remembers it on the private bo
       await page.reload()
       await page.getByRole('button',{name:'Unlock phone'}).click()
       await openLucas(page)
+      for(let step=0;step<12&&!await choice.isVisible();step++)await page.clock.fastForward(5000)
       await expect(choice).toHaveAttribute('aria-pressed','true')
     }
     if(beat===4){

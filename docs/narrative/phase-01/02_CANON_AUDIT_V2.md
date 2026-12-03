@@ -1,5 +1,7 @@
 # 02 — Story Bible v2 canon audit
 
+> Historical planning record. [V10 canon](../../STORY_BIBLE_V10.md) supersedes the former Rowan Bell death premise. Rowan is alive in the current storyline.
+
 **Private spoilers.** Read against the entire 398-line SB2, not the unrelated sibling workspace bible. The Phase 00 statement that SB2 was unavailable was accurate *for that phase*; SB2 has now been located in an earlier attachment. The original text has not been edited. `C/P/O` definitions are in [the index](00_INDEX.md).
 
 ## Source-reference table

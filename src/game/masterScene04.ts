@@ -1,3 +1,5 @@
+import { cipherV10 } from '../content/cipherV10'
+import { cipherAliasReceipt } from './cipherIdentity'
 import { unknownV9 } from '../content/unknownV9'
 import { scene04V8 } from '../content/scene04V8'
 import { scene04V5 } from '../content/masterScene04V5'
@@ -9,17 +11,18 @@ import { traceInstallDuration } from './traceInstallation'
 import type { GameSave } from './types'
 
 export interface MasterScene04 {
-  version: 1; revision?:'trace-first'|'guarded-chat'|'cinematic'|'v5'|'v8'|'v9'; opened: boolean; beat: number; draft?: number; messages: { id:string; sender:'unknown'|'player'; text:string; at:number }[];
+  version: 1; revision?:'trace-first'|'guarded-chat'|'cinematic'|'v5'|'v8'|'v9'|'v10'; opened: boolean; beat: number; draft?: number; messages: { id:string; sender:'unknown'|'player'; text:string; at:number }[];
   status:'conversation'|'offered'|'deferred'|'declined'|'accepted'; inspected:boolean; complete:boolean; preview:boolean; traceInstalled?:boolean; traceInstallStartedAt?:number; pending?:{id:string;text:string;dueAt:number; remaining?:string[]; finalStatus?:'offered'|'deferred'|'declined'|'accepted'}
 }
 export type MasterScene04Action = {type:'restart-v5'} | {type:'start'|'open'|'read'|'close'|'send'|'tick'|'inspect'|'close-preview'|'begin-trace-install'|'setup-trace'|'accept'|'defer'|'decline'|'reconsider'} | {type:'draft';index:number}
 const put=(s:GameSave,p:MasterScene04):GameSave=>({...s,masterScene04:p})
 const event=(s:GameSave,id:string):GameSave=>s.deliveredEvents.includes(id)?s:{...s,deliveredEvents:[...s.deliveredEvents,id]}
 
-export const usesScene04Install = (p?: MasterScene04) => p?.revision === 'cinematic' || p?.revision === 'v5' || p?.revision === 'v8' || p?.revision === 'v9'
+export const usesScene04Install = (p?: MasterScene04) => p?.revision === 'cinematic' || p?.revision === 'v5' || p?.revision === 'v8' || p?.revision === 'v9' || p?.revision === 'v10'
 export const usesScene04ToolPreview = (p?: MasterScene04) => p?.revision === 'trace-first' || p?.revision === 'guarded-chat' || usesScene04Install(p)
 
 export function masterScene04Dialogue(revision: MasterScene04['revision']) {
+  if (revision === 'v10') return cipherV10
   if (revision === 'v9') return unknownV9
   if (revision === 'v8') return scene04V8
   if (revision === 'v5') return scene04V5
@@ -37,7 +40,7 @@ export function masterScene04Action(s:GameSave,a:MasterScene04Action,now=Date.no
     const id='TA-S04-FIRST'
     const v8=a.type==='start'&&!!scene.privateV8
     const v9=!!s.traceCampaign&&v8
-    const opening=v9?unknownV9[0].intro[0]:v8?scene04V8[0].intro[0]:"You're looking for Daniel Mercer."
+    const opening=v9?cipherV10[0].intro[0]:v8?scene04V8[0].intro[0]:"You're looking for Daniel Mercer."
     const v5=a.type==='restart-v5'||scene.masterScene02Revision===4
     const enquiry='TA-S04-SOPHIE-ELI-ENQUIRY'
     if(v5&&!v9&&!s.deliveredEvents.includes(enquiry)){
@@ -45,7 +48,7 @@ export function masterScene04Action(s:GameSave,a:MasterScene04Action,now=Date.no
       s={...s,knowledge:{...s.knowledge,characters:{...s.knowledge.characters,eli:[...new Set([...s.knowledge.characters.eli,enquiry])]}},
         messages:[...s.messages,{id:enquiry,sender:'sophie',recipient:'eli',text:'I contacted the owner of the starred number from that export. Can you check whether the entry is in the records you can access?',at:now,delivery:'delivered'}]}
     }
-    p={version:1,revision:v9?'v9':v8?'v8':v5?'v5':'cinematic',opened:false,beat:0,messages:[{id,sender:'unknown',text:opening,at:now}],pending:v8?undefined:{id:'TA-S04-OPEN-2',text:v5?'I think I found something you should see.':'I think I can help.',dueAt:now+2500},status:'conversation',inspected:false,complete:false,preview:false}
+    p={version:1,revision:v9?'v10':v8?'v8':v5?'v5':'cinematic',opened:false,beat:0,messages:[{id,sender:'unknown',text:opening,at:now}],pending:v9?{id:'TA-S04-OPEN-2',text:cipherV10[0].intro[1],dueAt:now+1700}:v8?undefined:{id:'TA-S04-OPEN-2',text:v5?'I think I found something you should see.':'I think I can help.',dueAt:now+2500},status:'conversation',inspected:false,complete:false,preview:false}
     s=event(s,id)
     s={...s,notifications:[...s.notifications,{id,text:opening,read:false}]}
     return put(s,p)
@@ -56,6 +59,7 @@ export function masterScene04Action(s:GameSave,a:MasterScene04Action,now=Date.no
     const pending=p.pending
     const messages=p.messages.some(m=>m.id===pending.id)?p.messages:[...p.messages,{id:pending.id,sender:'unknown' as const,text:pending.text,at:now}]
     s=event(s,pending.id)
+    if(p.revision==='v10'&&pending.text==='Call me Cipher.')s=event(s,cipherAliasReceipt)
     if (!((p.revision==='guarded-chat'||usesScene04Install(p))&&p.opened) && !s.notifications.some(n=>n.id===pending.id)) {
       s={...s,notifications:[...s.notifications,{id:pending.id,text:pending.text,read:false}]}
     }
@@ -63,6 +67,11 @@ export function masterScene04Action(s:GameSave,a:MasterScene04Action,now=Date.no
       const [next,...remaining]=pending.remaining??[]
       if(next)return put(s,{...p,messages,pending:{id:`${pending.id}-next`,text:next,dueAt:now+Math.max(700,Math.min(3200,600+next.length*32))+(p.revision==='v5'&&['Your number appears in one copy.',"It's called TRACE.",'Actually...'].includes(next)?950:0),remaining,finalStatus:pending.finalStatus}})
       const status=pending.finalStatus??'conversation'
+      if(p.revision==='v10'&&pending.finalStatus){
+        s=event(event(s,'TA-S04-COMPLETE'),'TA-S04-SCENE05-UNLOCKED')
+        if(status==='accepted')s=event(s,'TA-S04-TRACE-INSTALLED')
+        return put(s,{...p,messages,pending:undefined,status,complete:status==='accepted',traceInstalled:status==='accepted'})
+      }
       if(status==='accepted'&&p.revision!=='v5'&&p.revision!=='v8'&&p.revision!=='v9')s=event(event(event(s,'TA-S04-TRACE-PROCEED'),'TA-S04-COMPLETE'),'TA-S04-SCENE05-UNLOCKED')
       if(p.revision==='v8'&&pending.finalStatus)s=event(s,'TA-S04-INTRO-COMPLETE')
       return put(s,{...p,pending:undefined,messages,status,complete:status==='accepted'})
@@ -88,12 +97,12 @@ export function masterScene04Action(s:GameSave,a:MasterScene04Action,now=Date.no
     if(!s.traceCampaign&&(p.revision==='v5'||p.revision==='v8'))s={...s,knowledge:{...s.knowledge,characters:{...s.knowledge.characters,eli:[...new Set([...s.knowledge.characters.eli,outgoing])]}}}
     s={...s,choices:{...s.choices,[`TA-S04-C${n}`]:String(choice)}}
     if(usesScene04Install(p)){
-      const item=(p.revision==='v9'?unknownV9:p.revision==='v8'?scene04V8:p.revision==='v5'?scene04V5:cinematicBeats)[p.beat]
-      const sequence=p.revision==='v9'?[...item.replies[choice],...item.common,...(unknownV9[p.beat+1]?.intro??[])]:p.revision==='v8'
+      const item=(p.revision==='v10'?cipherV10:p.revision==='v9'?unknownV9:p.revision==='v8'?scene04V8:p.revision==='v5'?scene04V5:cinematicBeats)[p.beat]
+      const sequence=p.revision==='v10'?[...item.replies[choice],...item.common,...(cipherV10[p.beat+1]?.intro??[])]:p.revision==='v9'?[...item.replies[choice],...item.common,...(unknownV9[p.beat+1]?.intro??[])]:p.revision==='v8'
         ? [item.replies[choice].join(' '),item.common.join(' '),scene04V8[p.beat+1]?.intro.join(' ')].filter((line):line is string=>!!line)
         : [...item.replies[choice],...item.common]
       const ending=choice===0?['One more thing.','If you find something that looks out of place...','Don’t ignore it just because the rest seems normal.','That’s what I did at first.']:[]
-      const all=[...sequence,...(p.beat===9&&p.revision!=='v5'&&p.revision!=='v8'&&p.revision!=='v9'?ending:[])]
+      const all=[...sequence,...(p.beat===9&&p.revision!=='v5'&&p.revision!=='v8'&&p.revision!=='v9'&&p.revision!=='v10'?ending:[])]
       const [text,...remaining]=all
       const finalStatus=p.beat===beats.length-1?(choice===0?'accepted':choice===1?'deferred':'declined'):undefined
       return put(s,{...p,beat:p.beat+1,draft:undefined,messages,pending:{id:incoming,text,dueAt:now+Math.max(700,Math.min(3200,600+text.length*32)),remaining,finalStatus}})
@@ -108,7 +117,7 @@ export function masterScene04Action(s:GameSave,a:MasterScene04Action,now=Date.no
   if(a.type==='setup-trace'&&p.opened&&usesScene04Install(p)&&p.complete&&!p.traceInstalled&&((p.revision!=='v5'&&p.revision!=='v8'&&p.revision!=='v9'&&p.traceInstallStartedAt===undefined)||(p.traceInstallStartedAt!==undefined&&now-p.traceInstallStartedAt>=traceInstallDuration)))return put(event(event(event(s,'TA-S04-TRACE-INSTALLED'),'TA-S04-COMPLETE'),'TA-S04-SCENE05-UNLOCKED'),{...p,traceInstalled:true,preview:false,traceInstallStartedAt:undefined})
   if((a.type==='defer'||a.type==='decline')&&p.opened&&['offered','deferred','declined'].includes(p.status))return put(s,{...p,status:a.type==='defer'?'deferred':'declined',preview:false})
   if(a.type==='reconsider'&&p.opened&&['deferred','declined'].includes(p.status)){
-    if(usesScene04Install(p))return put(event(s,'TA-S04-RECONSIDER-PLAYER'),{...p,status:'conversation',messages:[...p.messages,{id:'TA-S04-RECONSIDER-PLAYER',sender:'player',text:"I've thought about it. Send me TRACE.",at:now}],pending:{id:'TA-S04-RECONSIDER-UNKNOWN',text:p.revision==='v9'?unknownV9[4].replies[0][0]:p.revision==='v8'?scene04V8[9].replies[0].join(' '):p.revision==='v5'?scene04V5[9].replies[0][0]:'Okay.',dueAt:now+800,remaining:p.revision==='v8'||p.revision==='v9'?[]:p.revision==='v5'?scene04V5[9].replies[0].slice(1):["I'll make it available.",'One more thing.','If you find something that looks out of place...','Don’t ignore it just because the rest seems normal.','That’s what I did at first.'],finalStatus:'accepted'}})
+    if(usesScene04Install(p))return put(event(s,'TA-S04-RECONSIDER-PLAYER'),{...p,status:'conversation',messages:[...p.messages,{id:'TA-S04-RECONSIDER-PLAYER',sender:'player',text:"I've thought about it. Send me TRACE.",at:now}],pending:{id:'TA-S04-RECONSIDER-UNKNOWN',text:p.revision==='v10'?cipherV10[9].replies[0][0]:p.revision==='v9'?unknownV9[4].replies[0][0]:p.revision==='v8'?scene04V8[9].replies[0].join(' '):p.revision==='v5'?scene04V5[9].replies[0][0]:'Okay.',dueAt:now+800,remaining:p.revision==='v8'||p.revision==='v9'||p.revision==='v10'?[]:p.revision==='v5'?scene04V5[9].replies[0].slice(1):["I'll make it available.",'One more thing.','If you find something that looks out of place...','Don’t ignore it just because the rest seems normal.','That’s what I did at first.'],finalStatus:'accepted'}})
     return put(s,{...p,status:'offered'})
   }
   if(a.type==='accept'&&p.opened&&!p.complete&&(p.status==='offered'||p.status==='accepted')){

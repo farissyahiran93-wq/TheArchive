@@ -5,7 +5,7 @@ import { chapter2Access } from '../../src/game/chapter2Access'
 import { startReunion } from '../../src/game/chapter2Reunion'
 function reunionSave(){let s=expandedMirror();const now=sceneNow(s);s=chapter2Access(s,{type:'life-navigate',location:{app:'Mail',item:'LIFE-E4'}},now);s=chapter2Access(s,{type:'start-recovery'},now,true);return startReunion(s,now)}
 async function openInbox(page:Page){await page.getByRole('button',{name:'Open Messages',exact:true}).first().click()}
-async function choose(page:Page,index=0){const buttons=page.locator('.scene01-options .opening-choice');await expect(buttons.first()).toBeVisible();await buttons.nth(index).click();await page.getByRole('button',{name:'Send',exact:true}).click();await page.clock.runFor(180000)}
+async function choose(page:Page,index=0){const buttons=page.locator('.scene01-options .opening-choice');for(let step=0;step<30&&!await buttons.first().isVisible();step++)await page.clock.fastForward(6000);await expect(buttons.first()).toBeVisible();await buttons.nth(index).click();await page.getByRole('button',{name:'Send',exact:true}).click();await page.clock.runFor(180000)}
 
 test('reunion, privacy, optional humanizing SPY, quiet Mirror interlude and Maya/Lucas reflection',async({page})=>{
  test.setTimeout(240000)

@@ -1,16 +1,22 @@
-import { chapter3Screenplay, type Chapter3Actor, type Chapter3Thread } from '../content/chapter3Screenplay'
+import { cipherName } from './cipherIdentity'
+import { chapter5Screenplay, chapter5V11Finale } from '../content/chapter5Screenplay'
+import { chapter4Screenplay } from '../content/chapter4Screenplay'
+import { chapter3Screenplay, type CampaignActor, type CampaignScene, type Chapter3Thread } from '../content/chapter3Screenplay'
 import { npcDeliveryDelay } from './npcDelivery'
 import { playerDialogue } from './playerDialogue'
 import type { GameSave } from './types'
 
 export const chapter3Names:Record<Chapter3Thread,string> = {
   sophie:'Sophie Mercer',eli:'Eli Ward',unknown:'Unknown Sender','unknown-number':'Unknown Number',
-  maya:'Maya Chen',ana:'Ana Pierce',noah:'Noah Reed',lucas:'Lucas Grey',nora:'Nora Vance',hayes:'Detective Rachel Hayes',group:'Same Old Chaos',
+  maya:'Maya Chen',ana:'Ana Pierce',noah:'Noah Reed',lucas:'Lucas Grey',nora:'Nora Vance',hayes:'Detective Rachel Hayes',daniel:'Daniel Mercer',group:'Same Old Chaos',
 }
-type Line = { id:string; thread:Chapter3Thread; sender:Chapter3Actor|'player'; text:string; at:number }
+type Line = { id:string; thread:Chapter3Thread; sender:CampaignActor|'player'; text:string; at:number }
 type Pending = Omit<Line,'at'> & { dueAt:number }
-export type Chapter3State = { scene:number; turn:number; draft?:number; queue:Pending[]; lines:Line[]; complete:boolean }
-export type Chapter3Action = {type:'start'|'tick'}|{type:'draft';thread:Chapter3Thread;index:number}|{type:'send'|'read';thread:Chapter3Thread}
+export const cinematicCallOffers = ['TA-S46-C4-REPLY-1','TA-S48-C4-REPLY-1','TA-S49-C3-REPLY-1'] as const
+type CinematicCall = typeof cinematicCallOffers[number]
+type CallResponse = 'accepted'|'declined'
+export type Chapter3State = { scene:number; turn:number; draft?:number; queue:Pending[]; lines:Line[]; complete:boolean; endingSeen?:true; cinematicRescue?:true; cinematicCalls?:Partial<Record<CinematicCall,CallResponse>> }
+export type Chapter3Action = {type:'start'|'tick'|'dismiss-ending'}|{type:'draft';thread:Chapter3Thread;index:number}|{type:'send'|'read';thread:Chapter3Thread}|{type:'cinematic-call';id:string;response:CallResponse}
 
 export const chapter3Evidence:Record<number,readonly [string,string,string][]> = {
   21:[['work','Axiom Recovery','Sophie describes Daniel’s digital records recovery and integrity work and says he worked with Eli.']],
@@ -28,28 +34,86 @@ export const canStartChapter3 = (save:GameSave) => !save.chapter3 && save.delive
   && save.deliveredEvents.includes('TA-CH03-ELIGIBLE') && !!save.chapter2Finale?.revision
   && (save.traceCampaign ? save.traceCampaign.completed===8 : save.chapter2Finale.audioRead!==undefined)
 
-const script=(scene:number)=>chapter3Screenplay[scene-21]
-const current=(p:Chapter3State)=>script(p.scene)[1][p.turn]
-export const chapter3Due=(save:GameSave)=>save.chapter3?.queue[0]?.dueAt??Infinity
+export const chapter4Evidence:Record<number,readonly [string,string,string][]> = {
+ 32:[['axiom','Daniel’s revision checks','Eli recalls Daniel checking discrepancies in historical revisions connected to June. An operator and motive remain unverified.']],
+ 33:[['public-account','June Ellis · public account','Nora found differences between the earlier record and the public account. The missing context remains unverified.']],
+ 34:[['ana-account','Ana’s account','Ana describes differences between her recollection and the official account. She is willing to speak with Hayes.']],
+ 35:[['recovered-references','Recovered references','References link records Daniel was reviewing to the older material. Recovered Audio 003 remains degraded and its speakers unidentified.']],
+ 36:[['lucas-copy','Lucas’s recollection','Lucas remembers Daniel mentioning another copy and agrees to tell Hayes. The copy’s location is unknown.']],
+ 37:[['adrian-disclosure','Adrian’s disclosure','Adrian identifies themself as June’s younger sibling and says Daniel contacted them first.']],
+ 38:[['last-request','Daniel’s last request','A surviving exchange describes Daniel’s request to preserve the material. How the player’s number was originally entered remains unknown.']],
+ 39:[['linked-records','Linked records','More material supports a link between Daniel’s enquiries and June’s records. It does not authenticate the original or establish who was responsible.']],
+ 40:[['contact','Unknown Number · contact','The person on the call knew the Blue Boat memory. Hayes is following up urgently. The call’s provenance and Daniel’s location remain unverified.']],
+}
+
+export const canStartChapter4=(save:GameSave)=>!save.chapter4&&save.chapter3?.complete===true
+  &&save.deliveredEvents.includes('TA-CH03-COMPLETE')&&save.deliveredEvents.includes('TA-CH04-ELIGIBLE')
+export const canStartChapter5=(save:GameSave)=>!save.chapter5&&save.chapter4?.complete===true
+  &&save.deliveredEvents.includes('TA-CH04-COMPLETE')&&save.deliveredEvents.includes('TA-CH05-ELIGIBLE')
+export const rowanRevealed=(save:GameSave)=>save.deliveredEvents.includes('TA-S44-IDENTITY')
+export const chapter5Evidence:Record<number,readonly [string,string,string][]> = {
+ 42:[['planted-entry','The planted number','Earlier and altered exports establish a deliberately inserted, flagged entry. The independent warning card shows Daniel noticed it.']],
+ 43:[['june-record','June Ellis · the earlier account','The retained documents and Ana’s statement show warnings omitted from the public account.']],
+ 44:[['number-identification','Communications identification','Hayes links the threatening number to Rowan Bell through corroborating communications records.']],
+ 45:[['authorization','The authorization trail','The retained records distinguish authorization of the unsafe decision and subsequent concealment. The investigation remains ongoing.']],
+ 46:[['cctv-identification','Recorded identification','Hayes reviewed an authorized excerpt. Sophie recognized Daniel; the footage presents a specific point in time, not a live feed.']],
+ 48:[['rescue-confirmed','Daniel found alive','Hayes confirms Daniel was found alive and medically assessed. Both suspects have been detained. Legal proceedings are ongoing.']],
+}
+const chapter5Farewell='TA-S50-C10-FAREWELL'
+const chapter5CinematicEvidence:typeof chapter5Evidence = {
+  ...chapter5Evidence,
+  45:[...chapter5Evidence[45],['property','Former records-storage facility','The public inventory and card share GH-DSC-03-A. A retained storage record connects that descriptor to the facility, and separate property records establish Vivian’s association.']],
+  46:[],
+  47:chapter5Evidence[46],
+}
+export const chapter5EvidenceFor=(save:GameSave)=>save.chapter5?.cinematicRescue?chapter5CinematicEvidence:chapter5Evidence
+const chapter4Offline='TA-S40-C10-OFFLINE'
+const stages={chapter3:{first:21,last:30,evidence:chapter3Evidence},
+  chapter4:{first:31,last:40,evidence:chapter4Evidence},chapter5:{first:41,last:50,evidence:chapter5Evidence}} as const
+type Stage=keyof typeof stages
+function script(scene:number,cinematicRescue?:true):CampaignScene {
+  if(scene<=30)return chapter3Screenplay[scene-21]
+  if(scene<=40)return chapter4Screenplay[scene-31]
+  if(scene>=45&&scene<=49&&!cinematicRescue)return chapter5V11Finale[scene-45]
+  return chapter5Screenplay[scene-41]
+}
+const current=(p:Chapter3State)=>script(p.scene,p.cinematicRescue)[1][p.turn]
+export const chapter3Due=(save:GameSave)=>Math.min(save.chapter3?.queue[0]?.dueAt??Infinity,save.chapter4?.queue[0]?.dueAt??Infinity,save.chapter5?.queue[0]?.dueAt??Infinity)
 export const chapter3Recovery=(save:GameSave)=>!save.chapter3?undefined:save.chapter3.scene>=28?60:save.chapter3.scene>=23?50:40
+export const campaignChatRecovery=(save:GameSave)=>save.deliveredEvents.includes('TA-S48-RECOVERY')?100
+  :save.deliveredEvents.includes('TA-S45-RECOVERY')?90:save.deliveredEvents.includes('TA-S39-RECOVERY')?80
+  :save.deliveredEvents.includes('TA-S35-RECOVERY')?70:chapter3Recovery(save)
 export const chapter3Lines=(p:Chapter3State,thread:Chapter3Thread)=>p.lines.filter(line=>line.thread===thread)
+export const adrianRevealed=(save:GameSave)=>save.deliveredEvents.includes('TA-S37-IDENTITY')
+export function campaignContactName(save:GameSave,thread:Chapter3Thread) {
+  return thread==='unknown'?cipherName(save):thread==='unknown-number'&&rowanRevealed(save)?'Rowan Bell':chapter3Names[thread]
+}
+export const chapter4CallLine=(line:{id:string;thread:Chapter3Thread})=>line.thread==='unknown-number'
+  &&/^TA-S40-C(?:5-NEXT|[67]-|8-REPLY)/.test(line.id)
 
 function render(save:GameSave,text:string) {
   return playerDialogue(text.replace(', [PlayerName]',save.player?.name?', [PlayerName]':''),save.player??{name:''})
 }
-function enqueue(save:GameSave, id:string, thread:Chapter3Thread, bubbles:readonly [Chapter3Actor,string][], now:number) {
+function enqueue(save:GameSave,id:string,thread:Chapter3Thread,bubbles:CampaignScene[2],now:number):Pending[] {
   let dueAt=now
-  return bubbles.map(([sender,text],i):Pending=>({
-    id:id+'-'+i,thread,sender,text:render(save,text),
-    dueAt:dueAt+=npcDeliveryDelay(sender==='hayes'||sender==='unknown-number'?'unknown':sender,text,i),
-  }))
+  return bubbles.map(([sender,text,destination],i)=>{
+    const delayActor=sender==='hayes'||sender==='unknown-number'||sender==='daniel'||sender==='unidentified'||sender==='call-status'?'unknown':sender
+    const pause=(id==='TA-S37-C2-REPLY'&&i===1||id==='TA-S35-C7-REPLY'&&i===1||
+      id==='TA-S40-C10-REPLY'&&(i===1||i===5)||id==='TA-S40-C7-REPLY'&&i===0||
+      id==='TA-S48-OPEN'&&text==="He's alive."||id==='TA-S49-C9-REPLY'&&text==='Thank you.')?2200:0
+    return {id:id+'-'+i,thread:destination??thread,sender,text:render(save,text),
+      dueAt:dueAt+=npcDeliveryDelay(delayActor,text,i)+pause}
+  })
 }
-function enter(save:GameSave,scene:number,now:number):GameSave {
-  const [thread,bubbles]=script(scene)[1][0]
+function enter(save:GameSave,stage:Stage,scene:number,now:number):GameSave {
+  const cinematicRescue=stage==='chapter5'&&(scene===45||save.chapter5?.cinematicRescue)?true:undefined
+  const [thread,bubbles]=script(scene,cinematicRescue)[1][0]
+  const guarded=scene===38&&save.chapter4?.lines.find(line=>line.id==='TA-S37-C9-PLAYER')?.text===chapter4Screenplay[6][1][8][2][2][0]
+  const opening:CampaignScene[2]=guarded?[['unknown','I will stick to what I can account for.'],...bubbles]:bubbles
   const id='TA-S'+scene
   const notices=scene===23||scene===28?[{id:id+'-RECOVERY',text:'Recovery: '+(scene===23?'50%':'60% · Previous Revision recovered'),read:false}]:[]
-  return {...save,notifications:[...save.notifications,...notices],chapter3:{
-    scene,turn:0,complete:false,lines:save.chapter3?.lines??[],queue:enqueue(save,id+'-OPEN',thread,bubbles,now+1300),
+  return {...save,notifications:[...save.notifications,...notices],[stage]:{
+    scene,turn:0,complete:false,cinematicRescue,cinematicCalls:save[stage]?.cinematicCalls,lines:save[stage]?.lines??[],queue:enqueue(save,id+'-OPEN',thread,opening,now+1300),
   }}
 }
 
@@ -58,21 +122,47 @@ export function chapter3Options(p:Chapter3State|undefined,thread:Chapter3Thread)
   const decision=current(p)
   return decision?.[0]===thread?decision[2]:[]
 }
-function finishScene(save:GameSave,p:Chapter3State,now:number):GameSave {
+function registerEvidence(save:GameSave,stage:Stage,scene:number,now:number):GameSave {
   const evidence={...save.evidence}
-  for(const [key,,source] of chapter3Evidence[p.scene]??[]){
-    const id='TA-S'+p.scene+'-'+key
+  const catalog=stage==='chapter5'?chapter5EvidenceFor(save):stages[stage].evidence
+  for(const [key,,source] of catalog[scene]??[]){
+    const id='TA-S'+scene+'-'+key
     evidence[id]??={id,source,collectedAt:now,verified:false}
   }
-  const next={...save,evidence,deliveredEvents:[...save.deliveredEvents,'TA-S'+p.scene+'-COMPLETE']}
-  if(p.scene<30)return enter(next,p.scene+1,now)
-  return {...next,chapter3:{...p,complete:true},deliveredEvents:[...next.deliveredEvents,'TA-CH03-COMPLETE','TA-CH04-ELIGIBLE'],
-    unlockedEpisodes:[...new Set([...save.unlockedEpisodes,'chapter4'])]}
+  return {...save,evidence}
 }
-export function chapter3Action(save:GameSave,a:Chapter3Action,now=Date.now()):GameSave {
-  if(a.type==='start')return canStartChapter3(save)?enter(save,21,now):save
-  const p=save.chapter3
+function milestoneDelivery(save:GameSave,line:Line,now:number):GameSave {
+  if(line.id==='TA-S44-C3-REPLY-1')
+    return {...save,deliveredEvents:[...save.deliveredEvents,'TA-S44-IDENTITY']}
+  if(line.id==='TA-S37-C3-REPLY-2')
+    return {...save,deliveredEvents:[...save.deliveredEvents,'TA-S37-IDENTITY']}
+  const cinematic=save.chapter5?.cinematicRescue
+  const scene=line.id==='TA-S35-C5-REPLY-2'?35:line.id==='TA-S39-C5-REPLY-2'?39
+    :line.id===(cinematic?'TA-S45-C7-REPLY-2':'TA-S45-C5-REPLY-1')?45
+    :line.id===(cinematic?'TA-S48-C9-REPLY-2':'TA-S48-C9-REPLY-1')?48:undefined
+  if(!scene)return save
+  const id='TA-S'+scene+'-RECOVERY'
+  return {...registerEvidence(save,scene<=40?'chapter4':'chapter5',scene,now),deliveredEvents:[...save.deliveredEvents,id],
+    notifications:[...save.notifications,{id,text:'Recovery: '+({35:'70%',39:'80%',45:'90%',48:'100%'}[scene]),read:false}]}
+}
+function finishScene(save:GameSave,stage:Stage,p:Chapter3State,now:number):GameSave {
+  const next={...registerEvidence(save,stage,p.scene,now),deliveredEvents:[...save.deliveredEvents,'TA-S'+p.scene+'-COMPLETE']}
+  if(p.scene<stages[stage].last)return enter(next,stage,p.scene+1,now)
+  if(stage==='chapter5')return {...next,chapter5:{...p,complete:true},deliveredEvents:[...next.deliveredEvents,'TA-CH05-COMPLETE','TA-CAMPAIGN-COMPLETE']}
+  const chapter=stage==='chapter3'?3:4
+  return {...next,[stage]:{...p,complete:true},deliveredEvents:[...next.deliveredEvents,'TA-CH0'+chapter+'-COMPLETE','TA-CH0'+(chapter+1)+'-ELIGIBLE'],
+    unlockedEpisodes:[...new Set([...save.unlockedEpisodes,'chapter'+(chapter+1)])]}
+}
+function campaignAction(save:GameSave,stage:Stage,a:Chapter3Action,now:number):GameSave {
+  if(a.type==='start')return (stage==='chapter3'?canStartChapter3(save):stage==='chapter4'?canStartChapter4(save):canStartChapter5(save))?enter(save,stage,stages[stage].first,now):save
+  const p=save[stage]
   if(!p)return save
+  if(a.type==='cinematic-call'){
+    const id=cinematicCallOffers.find(id=>id===a.id)
+    if(stage!=='chapter5'||!p.cinematicRescue||!id||p.cinematicCalls?.[id]||!p.lines.some(line=>line.id===id))return save
+    return {...save,chapter5:{...p,cinematicCalls:{...p.cinematicCalls,[id]:a.response}}}
+  }
+  if(a.type==='dismiss-ending')return stage==='chapter5'&&p.complete&&!p.endingSeen?{...save,chapter5:{...p,endingSeen:true}}:save
   if(a.type==='read'){
     const ids=new Set(chapter3Lines(p,a.thread).map(line=>line.id))
     return save.notifications.some(n=>!n.read&&ids.has(n.id))?{...save,notifications:save.notifications.map(n=>ids.has(n.id)?{...n,read:true}:n)}:save
@@ -81,40 +171,62 @@ export function chapter3Action(save:GameSave,a:Chapter3Action,now=Date.now()):Ga
   if(a.type==='tick'){
     const [line,...rest]=p.queue
     if(!line||line.dueAt>now)return save
+    if(line.id===chapter4Offline||line.id===chapter5Farewell)return finishScene(save,stage,{...p,queue:[]},now)
     const {dueAt,...bubble}=line
-    const next={...p,lines:[...p.lines,{...bubble,at:now}],queue:rest.map(item=>({...item,dueAt:item.dueAt+now-dueAt}))}
-    const updated={...save,chapter3:next,deliveredEvents:[...save.deliveredEvents,line.id],
-      notifications:[...save.notifications,{id:line.id,text:line.text,read:false}]}
-    return next.turn===10&&!next.queue.length?finishScene(updated,next,now):updated
+    const delivered={...bubble,at:now}
+    const next={...p,lines:[...p.lines,delivered],queue:rest.map(item=>({...item,dueAt:item.dueAt+now-dueAt}))}
+    let updated={...save,[stage]:next,deliveredEvents:[...save.deliveredEvents,line.id],
+      notifications:chapter4CallLine(line)?save.notifications:[...save.notifications,{id:line.id,text:line.text,read:false}]}
+    if(stage!=='chapter3')updated=milestoneDelivery(updated,delivered,now)
+    return next.turn===10&&!next.queue.length?finishScene(updated,stage,next,now):updated
   }
   if(!('thread' in a))return save
   const options=chapter3Options(p,a.thread)
   if(a.type==='draft'){
-    return Number.isInteger(a.index)&&options[a.index]&&p.draft!==a.index?{...save,chapter3:{...p,draft:a.index}}:save
+    return Number.isInteger(a.index)&&options[a.index]&&p.draft!==a.index?{...save,[stage]:{...p,draft:a.index}}:save
   }
   const choice=p.draft===undefined?undefined:options[p.draft]
   if(!choice)return save
   const [, , ,after]=current(p)
-  const following=script(p.scene)[1][p.turn+1]
+  const screenplay=script(p.scene,p.cinematicRescue)
+  const following=screenplay[1][p.turn+1]
   const id='TA-S'+p.scene+'-C'+(p.turn+1)
-  const reply=enqueue(save,id+'-REPLY',a.thread,[...choice[1],...after,...(!following?script(p.scene)[2]:[])],now)
-  const intro=following?enqueue(save,id+'-NEXT',following[0],following[1],(reply.at(-1)?.dueAt??now)+(following[0]!==a.thread?2200:0)):[]
+  const reply=enqueue(save,id+'-REPLY',a.thread,[...choice[1],...after,...(!following?screenplay[2]:[])],now)
+  if(id==='TA-S40-C10')reply.push({id:chapter4Offline,sender:'unknown-number',thread:'unknown-number',text:'',
+    dueAt:(reply.at(-1)?.dueAt??now)+2200})
+  if(id==='TA-S50-C10')reply.push({id:chapter5Farewell,sender:'sophie',thread:'sophie',text:'',dueAt:(reply.at(-1)?.dueAt??now)+2600})
+  const followup=following?[...following[1]]:[]
+  if(id==='TA-S38-C8'&&p.lines.find(line=>line.id==='TA-S31-C9-PLAYER')?.text===chapter4Screenplay[0][1][8][2][0][0])
+    followup.unshift(['sophie','I am glad I can talk to you about this.'])
+  const intro=following?enqueue(save,id+'-NEXT',following[0],followup,(reply.at(-1)?.dueAt??now)+(following[0]!==a.thread?2200:0)):[]
   const text=render(save,choice[0])
   const profile=save.relationships[a.thread as keyof typeof save.relationships]
   const relationships=profile&&p.draft===0?{...save.relationships,[a.thread]:{...profile,affinity:Math.min(100,profile.affinity+1)}}:save.relationships
-  return {...save,relationships,deliveredEvents:[...save.deliveredEvents,id+'-PLAYER'],chapter3:{...p,turn:p.turn+1,draft:undefined,
+  return {...save,relationships,deliveredEvents:[...save.deliveredEvents,id+'-PLAYER'],[stage]:{...p,turn:p.turn+1,draft:undefined,
     lines:[...p.lines,{id:id+'-PLAYER',sender:'player',thread:a.thread,text,at:now}],queue:[...reply,...intro]}}
 }
+export const chapter3Action=(save:GameSave,a:Chapter3Action,now=Date.now())=>campaignAction(save,'chapter3',a,now)
+export const chapter4Action=(save:GameSave,a:Chapter3Action,now=Date.now())=>campaignAction(save,'chapter4',a,now)
 
-export function validateChapter3(value:unknown) {
+export const chapter5Action=(save:GameSave,a:Chapter3Action,now=Date.now())=>campaignAction(save,'chapter5',a,now)
+
+export function validateChapter3(value:unknown,stage:Stage='chapter3') {
   if(value===undefined)return
   const p=value as Chapter3State
+  const {first,last}=stages[stage]
   const valid=(line:Omit<Line,'at'>)=>line&&typeof line.id==='string'&&typeof line.text==='string'
-    &&Object.hasOwn(chapter3Names,line.thread)&&(line.sender==='player'||String(line.sender)!=='group'&&Object.hasOwn(chapter3Names,line.sender))
-  if(!p||!Number.isInteger(p.scene)||p.scene<21||p.scene>30||!Number.isInteger(p.turn)||p.turn<0||p.turn>10
+    &&Object.hasOwn(chapter3Names,line.thread)&&(line.sender==='player'||String(line.sender)!=='group'&&Object.hasOwn(chapter3Names,line.sender)
+      ||stage==='chapter4'&&['daniel','unidentified','call-status'].includes(line.sender)&&line.thread==='unknown-number'
+      ||stage==='chapter5'&&line.sender==='call-status'&&line.thread==='daniel')
+  if(!p||!Number.isInteger(p.scene)||p.scene<first||p.scene>last||!Number.isInteger(p.turn)||p.turn<0||p.turn>10
     ||p.draft!==undefined&&(![0,1,2].includes(p.draft)||p.turn===10)
+    ||p.endingSeen!==undefined&&(p.endingSeen!==true||stage!=='chapter5'||!p.complete)
+    ||p.cinematicRescue!==undefined&&(p.cinematicRescue!==true||stage!=='chapter5'||p.scene<45)
+    ||p.cinematicCalls!==undefined&&(!p.cinematicRescue||!p.cinematicCalls||Array.isArray(p.cinematicCalls)
+      ||typeof p.cinematicCalls!=='object'||Object.entries(p.cinematicCalls).some(([id,value])=>
+        !cinematicCallOffers.some(offer=>offer===id)||value!=='accepted'&&value!=='declined'))
     ||typeof p.complete!=='boolean'||!Array.isArray(p.lines)||!p.lines.every(l=>valid(l)&&Number.isFinite(l.at))
     ||!Array.isArray(p.queue)||!p.queue.every(l=>valid(l)&&l.sender!=='player'&&Number.isFinite(l.dueAt))
-    ||p.complete&&(p.scene!==30||p.turn!==10||p.queue.length)||!p.complete&&p.turn===10&&!p.queue.length)
-    throw new Error('Invalid Chapter 3 conversation save')
+    ||p.complete&&(p.scene!==last||p.turn!==10||p.queue.length)||!p.complete&&p.turn===10&&!p.queue.length)
+    throw new Error('Invalid '+stage+' conversation save')
 }

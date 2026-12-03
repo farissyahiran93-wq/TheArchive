@@ -1,9 +1,11 @@
-import { playTraceV9 } from './chapter1-trace-v9'
+import { playChapter5 } from './chapter5-playthrough'
+import { playTraceV10 } from './chapter1-trace-v9'
 import { playV8Opening } from './chapter1-v8-opening'
 import { expect,test,type Page } from '@playwright/test'
 import { openSophie,sceneReply } from './scene01-helper'
 import { playChapter2 } from './chapter2-playthrough'
 import { playChapter3 } from './chapter3-playthrough'
+import { playChapter4 } from './chapter4-playthrough'
 import { readFileSync } from 'node:fs'
 
 const cues: {start:number;end:number;text:string}[][]=JSON.parse(readFileSync('src/content/scene07SubtitleCues.json','utf8'))
@@ -28,12 +30,12 @@ async function resumeAfterReload(page:Page) {
 
 test.use({viewport:{width:390,height:844},reducedMotion:'reduce'})
 
-test('fresh game completes Chapters 1–3 in one mobile save', { tag: '@production' },async({page},info)=>{
+test('fresh game completes Chapters 1–5 in one mobile save', { tag: '@production' },async({page},info)=>{
 
  test.setTimeout(720000)
  page.setDefaultTimeout(15000)
  await playV8Opening(page)
- await playTraceV9(page)
+ await playTraceV10(page)
  await page.getByRole('button',{name:'Back to inbox'}).click()
  await page.getByRole('button',{name:'Open Sophie conversation'}).click()
  await expect(page.getByRole('button',{name:'Answer'})).toHaveCount(0)
@@ -124,6 +126,8 @@ test('fresh game completes Chapters 1–3 in one mobile save', { tag: '@producti
  await page.clock.runFor(35000)
  await openSophie(page)
  await expect(page.getByText("But I can't stop thinking about that card.",{exact:true})).toBeVisible()
- await playChapter2(page,0,{v9:true})
+ await playChapter2(page,0,{v9:true,automatic:true})
  await playChapter3(page,info,'phone-home')
+ await playChapter4(page,info,'ending')
+ await playChapter5(page,info,true)
 })

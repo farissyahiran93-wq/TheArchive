@@ -21,11 +21,13 @@ export const chapterLibrary = [{ id: 'chapter-1', number: 1, title: 'The Missing
   .map(scene => ({ number: scene.number, id: scene.id, title: ({7:'The Byline',8:'The Missing Issuer',9:'The Transfer Register',10:'The Inventory Sheet'} as Record<number,string>)[scene.number] ?? scene.title })) }]
 export const libraryScenes = chapterLibrary.flatMap(chapter => chapter.scenes)
 export type LibraryScene = typeof libraryScenes[number]
-export const chapterLibraryForSave=(save:GameSave)=>!compatibilityFixturesEnabled||save.masterOpening?campaign.slice(0,3):save.chapter1Edition==='ch01-v2-10'?[{id:'chapter-1-v2',number:1,title:save.masterOpening?'The First Trace':'The Missing Entry',scenes:chapter1V2.scenes.map(({number,id,title})=>({number,id,title:save.masterOpening?masterChapterMetadata[0].scenes.find(scene=>scene.number===number)?.title??title:title}))}]:chapterLibrary
+export const chapterLibraryForSave=(save:GameSave)=>!compatibilityFixturesEnabled||save.masterOpening?campaign.slice(0,5):save.chapter1Edition==='ch01-v2-10'?[{id:'chapter-1-v2',number:1,title:save.masterOpening?'The First Trace':'The Missing Entry',scenes:chapter1V2.scenes.map(({number,id,title})=>({number,id,title:save.masterOpening?masterChapterMetadata[0].scenes.find(scene=>scene.number===number)?.title??title:title}))}]:chapterLibrary
 export const libraryScenesForSave=(save:GameSave)=>chapterLibraryForSave(save).flatMap(chapter=>chapter.scenes)
 
 export function sceneVisited(save: GameSave, n: number): boolean {
   const s = save.prologue?.scene01, c = save.chapter1
+  if(n>=41&&n<=50)return (save.chapter5?.scene??0)>=n
+  if(n>=31&&n<=40)return (save.chapter4?.scene??0)>=n
   if(n>=21&&n<=30)return (save.chapter3?.scene??0)>=n
   if (n >= 11 && n <= 20) return !!s?.masterScene01 && (
     n === 11 ? !!save.chapter2Warning : n === 12 ? !!save.chapter2Discussion :
@@ -58,7 +60,7 @@ export function sceneVisited(save: GameSave, n: number): boolean {
 export function sceneComplete(save: GameSave, n: number): boolean {
   const s = save.prologue?.scene01, c = save.chapter1
   if (!sceneVisited(save, n)) return false
-  if (n >= 11 && n <= 30) return save.deliveredEvents.includes(`TA-S${n}-COMPLETE`)
+  if (n >= 11 && n <= 50) return save.deliveredEvents.includes(`TA-S${n}-COMPLETE`)
   if (s?.masterScene01 && n === 4) return !!save.masterScene04?.complete || save.masterScene04?.revision==='v8'&&save.deliveredEvents.includes('TA-S04-INTRO-COMPLETE')
   if (s?.masterScene01 && n === 5) return !!save.masterScene05?.complete
   if (s?.masterScene01 && n === 6) return !!save.masterScene06?.complete
@@ -88,10 +90,12 @@ export function captureSceneEntries(before: GameSave, next: GameSave, now = Date
 }
 export const hasInvestigation = (s: GameSave) => !!(s.prologue || s.player || s.chapter1 || s.chapter2Access || s.e01)
 export function resumeLabel(s: GameSave): string {
+  if(s.chapter5?.complete)return 'Story complete · The Final Connection'
+  if(s.chapter5)return 'Chapter 5 · The Final Connection'
   if (s.chapter2Access) return 'The People He Left Behind · historical route'
   if (s.prologue?.scene01?.scriptRevision !== 'final-2026-10-23') return 'Saved investigation'
   const scene = [...libraryScenesForSave(s)].reverse().find(scene => sceneVisited(s, scene.number))
-  return scene ? `Chapter ${scene.number>10?2:1} · Scene ${String(scene.number).padStart(2, '0')} · ${scene.title}` : 'Saved investigation'
+  return scene ? `Chapter ${Math.ceil(scene.number/10)} · Scene ${String(scene.number).padStart(2, '0')} · ${scene.title}` : 'Saved investigation'
 }
 
 /** Rebase deadlines, not history. Preserve relative timing without delivering an

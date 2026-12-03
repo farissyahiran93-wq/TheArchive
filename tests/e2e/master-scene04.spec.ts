@@ -1,4 +1,4 @@
-import { playTraceV9 } from './chapter1-trace-v9'
+import { playTraceV10 } from './chapter1-trace-v9'
 import { playV8Opening } from './chapter1-v8-opening'
 import { beginHistoricalMasterOpening } from '../../src/game/masterOpeningFixture'
 import { expect, test } from '@playwright/test'
@@ -20,10 +20,10 @@ function before():GameSave{
  return s
 }
 test.use({reducedMotion:'reduce',viewport:{width:390,height:844}})
-test('fresh game reaches Unknown after V8 and can install TRACE', { tag: '@production' },async({page})=>{
+test('fresh game adopts Cipher and continues after deferring TRACE', { tag: '@production' },async({page})=>{
  test.setTimeout(480000)
  await playV8Opening(page,true)
- await playTraceV9(page)
+ await playTraceV10(page)
 })
 test('cinematic conversation preserves typing and continues to Scene 5 after TRACE installation',async({page})=>{
  await page.setViewportSize({width:320,height:720})
@@ -32,7 +32,7 @@ test('cinematic conversation preserves typing and continues to Scene 5 after TRA
  await page.getByRole('button',{name:'Open Unknown conversation',exact:true}).click()
  const chat=page.getByRole('region',{name:'Unknown conversation'})
  const options=chat.locator('.scene01-options .opening-choice')
- const typing=chat.getByRole('status',{name:'Unknown is typing',exact:true})
+ const typing=chat.getByRole('status',{name:'Unknown Sender is typing',exact:true})
  await expect(typing).toBeVisible()
  await page.clock.runFor(3000)
  for(let i=0;i<cinematicBeats.length;i++){
