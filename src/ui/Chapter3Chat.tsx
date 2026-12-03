@@ -3,7 +3,8 @@ import { Chapter3Ending, Chapter4Ending, Chapter5Ending } from './Chapter3Trace'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ChevronRight } from 'lucide-react'
 import type { Chapter3Thread } from '../content/chapter3Screenplay'
-import { adrianRevealed, campaignContactName, canStartChapter4, canStartChapter5, chapter3Lines, chapter3Names, chapter3Options, chapter4CallLine } from '../game/chapter3'
+import { adrianRevealed, campaignContactName, canStartChapter4, canStartChapter5, chapter3Lines, chapter3Names, chapter3Options, chapter4CallLine, cinematicCallOffers } from '../game/chapter3'
+import { chapter5Screenplay } from '../content/chapter5Screenplay'
 import { useGameStore } from '../game/store'
 import { CharacterAvatar } from './CharacterAvatar'
 import { PrivateChatTimeline } from './PrivateChatTimeline'
@@ -11,6 +12,7 @@ import { PhoneCallScreen } from './PhoneCallScreen'
 import { NpcPhotoMessage } from './NpcPhotoMessage'
 import { RecoveredAudioPlayer } from './RecoveredAudioPlayer'
 import { anaMemoryPhoto } from '../content/storyPhotos'
+import { CinematicRescueMedia } from './CinematicRescueMedia'
 
 const anonymous=(thread:Chapter3Thread)=>thread==='hayes'
 
@@ -49,6 +51,7 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
   const revealed=thread==='unknown'&&adrianRevealed(save)
   const [endingClosed,setEndingClosed]=useState(false)
   const [profileOpen,setProfileOpen]=useState(false)
+  const [playing,setPlaying]=useState<{thread:Chapter3Thread;id:string}>()
   const options=chapter3Options(p,thread)
   const pending=p.queue[0]
   const scroll=useRef<HTMLDivElement>(null)
@@ -57,7 +60,7 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
   useLayoutEffect(()=>{const node=scroll.current;if(node&&follow.current)node.scrollTop=node.scrollHeight},[thread,lines.length,pending?.id])
   const offline=p.scene===30&&(thread==='unknown'&&p.turn>=4&&p.turn<9&&pending?.thread!=='unknown'||thread==='unknown-number'&&p.complete)
     ||p.scene===40&&p.complete&&thread==='unknown-number'||thread==='unknown-number'&&save.deliveredEvents.includes('TA-S48-C6-REPLY-1')
-  const reply=options.length>0&&<div className="opening-actions opening-v4-composer" aria-label="Choose a reply">
+  const reply=options.length>0&&playing?.thread!==thread&&<div className="opening-actions opening-v4-composer" aria-label="Choose a reply">
     <div className="scene01-options">{options.map(([text],index)=><button key={index} className="opening-choice" aria-pressed={p.draft===index}
       onClick={()=>act({type:'draft',thread,index})}>{text}</button>)}</div>
     <button className="opening-primary" disabled={p.draft===undefined} onClick={()=>act({type:'send',thread})}>Send</button>
@@ -73,7 +76,7 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
       <button className="opening-choice" onClick={onBack}>Back to inbox</button>
     </PhoneCallScreen>
   }
-  if(thread==='daniel'&&p.scene===49&&p.turn===2&&!pending)return <PhoneCallScreen phase="ringing" caller="Daniel Mercer" character="daniel">{reply}
+  if(!p.cinematicRescue&&thread==='daniel'&&p.scene===49&&p.turn===2&&!pending)return <PhoneCallScreen phase="ringing" caller="Daniel Mercer" character="daniel">{reply}
     <button className="opening-choice" onClick={onBack}>Back to inbox</button>
   </PhoneCallScreen>
   return <section className="opening-screen opening-v4 scene01-chat" aria-label={name+' conversation'}>
@@ -94,10 +97,23 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
         actorFor={thread==='group'?line=>line.sender==='player'?'sophie':line.sender as 'sophie'|'maya'|'ana'|'noah'|'eli':undefined}
         renderContent={line=>{
           if(line.sender==='player')return
-          const bubble=<div className="opening-bubble sophie">{(thread==='group'||chapter4CallLine(line))&&<small>{speakerName(line.sender)}</small>}<div>{line.text}</div></div>
+          const cinematic=p.cinematicRescue&&/^TA-S4[5-9]-/.test(line.id)
+          const labelled=thread==='group'||chapter4CallLine(line)||cinematic&&line.sender!==thread
+          const bubble=<div className="opening-bubble sophie">{labelled&&<small>{line.sender==='unknown'?'Adrian Ellis':speakerName(line.sender)}</small>}<div>{line.text}</div></div>
+          if(cinematic){
+            const call=cinematicCallOffers.find(id=>id===line.id)
+            const checkpoint=/^TA-S49-C([4-9]|10)-REPLY-0$/.exec(line.id)
+            const turn=checkpoint&&Number(checkpoint[1])
+            const response=turn?chapter5Screenplay[8][1][turn-1][2].findIndex(([text])=>
+              lines.some(item=>item.id==='TA-S49-C'+turn+'-PLAYER'&&item.text===text)):undefined
+            const hasMedia=call||checkpoint||['TA-S46-C3-REPLY-1','TA-S47-C2-REPLY-2','TA-S48-C1-REPLY-2'].includes(line.id)
+            if(hasMedia)return <>{bubble}<CinematicRescueMedia lineId={line.id} response={response} callResponse={call?p.cinematicCalls?.[call]:checkpoint?p.cinematicCalls?.['TA-S49-C3-REPLY-1']:undefined}
+              onCall={(id,response)=>act5({type:'cinematic-call',id,response})}
+              onPlayback={(id,active)=>setPlaying(current=>active?{thread,id}:current?.id===id?undefined:current)}/></>
+          }
           if(line.id==='TA-S34-C4-NEXT-1')return <>{bubble}<NpcPhotoMessage src={anaMemoryPhoto.src} alt={anaMemoryPhoto.alt} sender="Ana" unavailableText="It was from the campus festival. I remember how relaxed we were that day."/></>
           if(line.id==='TA-S35-OPEN-1')return <>{bubble}<details><summary>Recovered Audio 003</summary><RecoveredAudioPlayer/></details></>
-          return thread==='group'||chapter4CallLine(line)?bubble:undefined
+          return labelled?bubble:undefined
         }}
         typing={pending?.thread===thread}/>
     </div>

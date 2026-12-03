@@ -206,23 +206,23 @@ export const masterChapterMetadata = [
       },
       {
         "number": 5,
-        "title": "The Woman Behind It All"
+        "title": "Vivian's Secret"
       },
       {
         "number": 6,
-        "title": "Caught on Camera"
+        "title": "The Forgotten Building"
       },
       {
         "number": 7,
-        "title": "Don't Let Go"
+        "title": "He's Inside"
       },
       {
         "number": 8,
-        "title": "We Found Him"
+        "title": "Bring Him Home"
       },
       {
         "number": 9,
-        "title": "The Call We've Been Waiting For"
+        "title": "Finally, Daniel"
       },
       {
         "number": 10,

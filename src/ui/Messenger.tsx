@@ -174,7 +174,7 @@ export function Messenger({ onHome, initialThread = null, onThreadChange }: { on
   if(save.chapter3&&!older){
     if(!threadOpen)return <Chapter3Inbox open={setThreadOpen} older={()=>setOlder(true)} onHome={onHome}/>
     const thread=(threadOpen==='lucas-photo'?'lucas':threadOpen) as Chapter3Thread
-    if(Object.hasOwn(chapter3Names,thread))return <Chapter3Chat thread={thread}
+    if(Object.hasOwn(chapter3Names,thread))return <Chapter3Chat key={thread} thread={thread}
       onBack={()=>setThreadOpen(null)} earlier={thread==='hayes'||thread==='unknown-number'||thread==='daniel'?undefined:()=>setOlder(true)}/>
   }
   if(!threadOpen&&save.chapter3&&older)return <section className="opening-screen opening-v4">

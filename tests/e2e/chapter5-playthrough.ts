@@ -28,11 +28,32 @@ export async function playChapter5(page:Page,info:TestInfo,fromEnding=false){
    await reveal(choices.first())
    await expect(choices).toHaveCount(3)
    if(scene===44&&i===2)expect(campaignContactName(await readPrimarySave(page),'unknown-number')).toBe('Unknown Number')
-   if(scene===49&&i===2)await expect(page.getByRole('region',{name:'Incoming call from Daniel Mercer'})).toBeVisible()
    await dismiss()
    await choices.nth(i%3).click()
    await button('Send').click()
-   if(scene===44&&i===2||scene===45&&i===4||scene===48&&i===8){
+   if(scene===46&&i===3||scene===48&&i===3||scene===49&&i===2){
+    if(scene===49){
+     await dismiss()
+     await button('Back to inbox').click()
+     const daniel=button('Open Daniel Mercer conversation')
+     await reveal(daniel)
+     await dismiss()
+     await daniel.click()
+     contact='daniel'
+    }
+    const call=page.getByRole('region',{name:'Incoming video call from '+(scene===49?'Daniel Mercer':'Noah Reed')}).last()
+    await reveal(call)
+    await call.getByRole('button',{name:scene===46?'Decline video call':'Accept video call'}).click()
+    await expect(call).toHaveCount(0)
+    if(scene===46&&!fromEnding){
+     expect((await readPrimarySave(page)).chapter5?.cinematicCalls?.['TA-S46-C4-REPLY-1']).toBe('declined')
+     await reloadScene(page,true)
+     await button('Open Messages').first().click()
+     await button('Open Noah Reed conversation').click()
+     await expect(call).toHaveCount(0)
+    }
+   }
+   if(scene===44&&i===2||scene===45&&i===6||scene===48&&i===8){
     for(let step=0;step<18;step++){
      const save=await readPrimarySave(page)
      if(scene===44?campaignContactName(save,'unknown-number')==='Rowan Bell':campaignChatRecovery(save)===(scene===45?90:100))break
