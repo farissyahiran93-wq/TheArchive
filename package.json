@@ -11,7 +11,7 @@
     "test": "vitest run --configLoader native --pool threads",
     "test:e2e": "playwright test",
     "cap:sync": "npm run build && cap sync",
-    "preview": "vite preview"
+    "preview": "vite preview --configLoader native"
   },
   "dependencies": {
     "@capacitor/android": "^8.4.3",

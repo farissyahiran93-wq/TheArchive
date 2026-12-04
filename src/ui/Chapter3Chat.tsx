@@ -12,9 +12,11 @@ import { PhoneCallScreen } from './PhoneCallScreen'
 import { NpcPhotoMessage } from './NpcPhotoMessage'
 import { RecoveredAudioPlayer } from './RecoveredAudioPlayer'
 import { anaMemoryPhoto } from '../content/storyPhotos'
+import { Chapter3Voice } from './Chapter3Voice'
 import { CinematicRescueMedia } from './CinematicRescueMedia'
 
 const anonymous=(thread:Chapter3Thread)=>thread==='hayes'
+const chapter3VoiceOffers:Record<string,'sophie'|'eli'|'nora'|'hayes'|'daniel'>={'TA-S21-C9-NEXT-0':'sophie','TA-S22-C9-NEXT-0':'eli','TA-S25-C9-NEXT-0':'nora','TA-S29-C5-NEXT-0':'hayes','TA-S30-C5-NEXT-1':'daniel'}
 
 export function Chapter3Inbox({open,older,onHome}:{open:(thread:Chapter3Thread)=>void;older:()=>void;onHome:()=>void}) {
   const save=useGameStore(s=>s.save)
@@ -97,9 +99,11 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
         actorFor={thread==='group'?line=>line.sender==='player'?'sophie':line.sender as 'sophie'|'maya'|'ana'|'noah'|'eli':undefined}
         renderContent={line=>{
           if(line.sender==='player')return
+          const voice = save.chapter3?.voiceRevision && chapter3VoiceOffers[line.id]
           const cinematic=p.cinematicRescue&&/^TA-S4[5-9]-/.test(line.id)
           const labelled=thread==='group'||chapter4CallLine(line)||cinematic&&line.sender!==thread
           const bubble=<div className="opening-bubble sophie">{labelled&&<small>{line.sender==='unknown'?'Adrian Ellis':speakerName(line.sender)}</small>}<div>{line.text}</div></div>
+          if(voice)return <>{bubble}<Chapter3Voice who={voice} record={voice==='eli'||voice==='daniel'?undefined:save.chapter3?.voiceCalls?.[voice]} onCall={(id,response)=>act3({type:'voice-call',id,response})}/></>
           if(cinematic){
             const call=cinematicCallOffers.find(id=>id===line.id)
             const checkpoint=/^TA-S49-C([4-9]|10)-REPLY-0$/.exec(line.id)

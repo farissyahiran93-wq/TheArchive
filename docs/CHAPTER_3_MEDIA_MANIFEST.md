@@ -11,4 +11,4 @@ Chapter 3 documents are part of TRACE. Reading them and viewing optional media d
 | Previous Revision · Later Revision | 28 | Later available account | Readable text in TRACE after the recovery reaches 60%. |
 | TA-S28-revisions | 28 | Comparison summary | Investigation Board entry for the differences between the available accounts. |
 
-Scene 21 Sophie's call, Scene 22 Eli's voice message, Scene 25 Nora's call, Scene 29 Hayes's call and Scene 30 Daniel's old voicemail are future optional media. The playable chapter uses the supplied text for these conversations.
+The five owner-supplied voice recordings are integrated for new Chapter 3 sessions. See `CHAPTER_3_VOICE_INTEGRATION_2026-12-04.md` for placements, compatibility and audio verification limitations. Existing started Chapter 3 saves retain the previous dialogue.

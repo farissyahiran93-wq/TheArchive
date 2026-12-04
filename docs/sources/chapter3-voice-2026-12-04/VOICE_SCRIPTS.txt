@@ -1,0 +1,274 @@
+Chapter 3 — The Hidden Record
+ElevenLabs Voice Acting Scripts
+Untuk kelima-lima audio ini, saya cadangkan gaya lakonan realistic conversational thriller. Suara mesti kedengaran seperti manusia sebenar yang sedang bercakap melalui telefon, bukan narrator audiobook atau pelakon yang terlalu dramatik.
+
+Gunakan Eleven v4 atau Eleven v3 dalam ElevenLabs Text to Speech kerana kedua-duanya menyokong audio tags seperti [worried], [sighs] dan [whispers] untuk mengawal emosi. 
+ElevenLabs Documentation+1
+
+
+Nota: Skrip di bawah ialah draf baharu berdasarkan jalan cerita Greyhaven yang telah ditetapkan. Saya belum dapat mengesahkan dialog sebenar dalam fail Chapter 3 Codex. Sebelum integrasi, pastikan audio dan transkrip dalam game sepadan.
+
+01 — Sophie Mercer
+Scene 21 — What Daniel Never Told Us
+Incoming phone call · 40–50 saatConcerned · Intimate · Vulnerable
+
+
+Situasi: Sophie mula mendedahkan perubahan tingkah laku Daniel sebelum kehilangannya dan memperkenalkan Axiom Recovery.
+
+Voice direction — untuk rujukan pemilihan suara atau Voice Design:
+A young adult female voice with a soft, warm, intimate and natural conversational tone. Slightly breathy, emotionally vulnerable, with subtle hesitation and restrained anxiety. She is speaking privately to someone she is beginning to trust. Natural breathing, gentle pauses and realistic phone-call delivery. Avoid exaggerated crying or theatrical acting. Neutral English accent.
+
+
+
+
+Script — copy ke Text to Speech:
+[softly] Hey... Sorry for calling.
+
+I know we've already talked a lot about Daniel, but there's something I haven't told you.
+
+[sighs] Before he disappeared, he started acting differently.
+
+He'd come home late, barely sleep... and whenever I asked about work, he'd just change the subject.
+
+He works for a company called Axiom Recovery. Something to do with recovering and verifying digital records.
+
+[worried] I didn't think much of it back then.
+
+But now... I keep wondering if he was trying to protect me from something.
+
+Eli works with him. He probably knows more than I do.
+
+[softly] Could you talk to him?
+
+Please...
+
+
+
+
+Audio direction: Mulakan dengan suara perlahan dan sedikit kekok. Kebimbangan meningkat apabila menyebut Daniel. Ayat terakhir perlu kedengaran seperti permintaan peribadi, bukan arahan.
+
+ch03_s21_sophie_call.mp3
+
+02 — Eli Ward
+Scene 22 — Axiom Recovery
+Private voice message · 40–50 saatAnalytical · Cautious · Professional
+
+Situasi: Eli menjelaskan pekerjaan Daniel dan bagaimana rekod digital yang kelihatan sah masih boleh mempunyai percanggahan.
+
+Voice direction:
+An adult male voice with a medium-low pitch, intelligent, analytical and naturally conversational. Calm and professional with controlled emotions. He chooses his words carefully, occasionally hesitating before revealing sensitive information. Subtle tension beneath an otherwise confident delivery. Neutral English accent. Avoid sounding robotic, overly formal or like a documentary narrator.
+
+
+
+
+Script:
+[calmly] Hey. Sophie told me you wanted to know more about Daniel's work.
+
+It's probably easier if I explain this in a voice message.
+
+Daniel works in digital records integrity. His job is to recover damaged records and verify whether the information is authentic.
+
+Sometimes, we receive multiple versions of the same document.
+
+That's not unusual.
+
+[serious] What's unusual is when two versions appear to be valid... but contain different information.
+
+Daniel was particularly interested in discrepancies like that.
+
+[hesitant] I don't know exactly what he found before he disappeared.
+
+But knowing Daniel, he wouldn't have walked away from something he couldn't explain.
+
+If I find anything useful, I'll let you know.
+
+
+
+
+Audio direction: Nada seperti menghantar voice note kepada seseorang yang baru dikenali. Berhenti seketika sebelum menerangkan percanggahan dua dokumen.
+
+ch03_s22_eli_voice_message.mp3
+
+03 — Nora Vance
+Scene 25 — Nora's Call
+Incoming phone call · 35–45 saatInvestigative · Confident · Suspicious
+
+Situasi: Nora memberikan perspektif sebagai wartawan penyiasatan bebas dan menerangkan perbezaan antara rekod yang kelihatan sah dengan rekod yang benar-benar boleh disahkan.
+
+Voice direction:
+An intelligent adult female voice with a confident, articulate and slightly lower vocal register. Investigative, observant and professionally composed. She speaks with precision and deliberate emphasis, showing curiosity and restrained suspicion. Natural conversational rhythm with short thoughtful pauses. Neutral English accent. She should sound like an experienced investigative journalist, not a news presenter.
+
+
+
+
+Script:
+[serious] Hey. Can you hear me?
+
+I've been thinking about those records.
+
+There's something important you need to understand.
+
+A document can look completely authentic and still tell the wrong story.
+
+The timestamps, the signatures, even the verification details... none of those automatically tell us which version came first.
+
+[thoughtfully] Daniel understood that better than most people.
+
+And if he noticed something that everyone else overlooked, there must have been a reason he kept looking.
+
+But we need to be careful.
+
+We have inconsistencies. Not proof.
+
+[firmly] Until we know who changed the record, we shouldn't assume we know why.
+
+I'll keep looking into it. You do the same.
+
+And please... be careful.
+
+
+
+
+Audio direction: Nora perlu kedengaran lebih matang dan yakin daripada Sophie. Berikan penekanan pada “We have inconsistencies. Not proof.”
+
+ch03_s25_nora_call.mp3
+
+04 — Detective Rachel Hayes
+Scene 29 — Detective Hayes's Call
+Incoming phone call · 30–40 saatAuthoritative · Controlled · Protective
+
+Situasi: Detective Hayes mengingatkan pemain supaya berhati-hati dengan maklumat yang ditemui dan tidak mengambil tindakan berbahaya secara bersendirian.
+
+Voice direction:
+A mature adult female voice with a medium-low pitch, firm authority and a calm, controlled delivery. Experienced law enforcement detective. Emotionally disciplined, direct and professional, with subtle compassion beneath her seriousness. Clear pronunciation, measured pacing and realistic telephone conversation. Neutral English accent. Avoid aggression, shouting or exaggerated dramatic tension.
+
+
+
+
+Script:
+[firmly] This is Detective Hayes.
+
+I wanted to speak to you directly.
+
+I understand you've been looking into Daniel Mercer's disappearance.
+
+Some of the information that's come to light deserves further investigation.
+
+But I need you to understand something.
+
+Finding a connection doesn't necessarily mean you've found the person responsible.
+
+[serious] If anyone contacts you with new information, keep the original message.
+
+Don't confront anyone. And don't arrange to meet someone you don't know.
+
+Leave that part to us.
+
+[reassuringly] We're still investigating Daniel's disappearance.
+
+If there's a development I can share with you, I'll be in touch.
+
+Stay safe.
+
+
+
+
+Audio direction: Hayes tidak perlu kedengaran marah. Suara perlu tenang, tegas dan meyakinkan, seperti pegawai polis yang berpengalaman.
+
+ch03_s29_detective_hayes_call.mp3
+
+05 — Daniel Mercer
+Scene 30 — The Old Voicemail
+Archived voicemail · 35–45 saatExhausted · Anxious · Secretive
+
+Ini merupakan audio paling penting untuk penutup Chapter 3. Pemain mendengar sendiri suara Daniel sebelum kehilangannya. Rakaman ini perlu memberikan persoalan baharu tanpa mendedahkan antagonis sebenar.
+
+Voice direction:
+An adult male voice with a natural medium-low register, slightly rough and tired. Quiet, emotionally restrained and increasingly anxious. He sounds sleep-deprived and mentally exhausted, as though he has been investigating something disturbing for several days. Subtle nervous breathing, hesitation, unfinished thoughts and occasional lowered volume. He is leaving a private voicemail while trying not to sound frightened. Neutral English accent. Realistic human performance, not cinematic narration.
+
+
+
+
+Script:
+[quietly] Hey... it's Daniel.
+
+Sorry. I know it's late.
+
+[sighs] I've been going through the records again.
+
+I thought I'd made a mistake at first.
+
+But I checked everything.
+
+More than once.
+
+[uneasy] There's another version.
+
+And the differences aren't accidental.
+
+I can't explain everything over the phone. Not yet.
+
+I just need a little more time to understand what I'm looking at.
+
+[long pause]
+
+If you don't hear from me...
+
+[hesitates] No. Never mind.
+
+I'll explain when I see you.
+
+[quietly] Just... don't forget what I told you.
+
+
+
+
+Audio direction: Daniel bermula seperti meninggalkan voicemail biasa, tetapi semakin gelisah. Apabila menyebut “If you don't hear from me...”, dia berhenti seketika seolah-olah mempertimbangkan sesuatu yang tidak sanggup dikatakannya.
+
+ch03_s30_daniel_old_voicemail.mp3
+Sound effects — Daniel's voicemail
+Old voicemail — Audio timeline
+Cadangan susunan bunyi
+
+
+Opening
+Voicemail beep
+
+Background
+Low electrical hum
+
+Voice
+Telephone distortion
+
+Ending
+Abrupt disconnection
+
+
+Untuk ElevenLabs Sound Effects, gunakan prompt berasingan ini:
+Subtle old telephone voicemail recording ambience. Low electrical hum, faint analog static, mild telephone line interference and occasional soft crackle. Quiet and realistic. No music, no voices, no dramatic horror sounds. Suitable as a low-volume background layer underneath a spoken voicemail.
+
+
+
+
+Untuk hasil yang lebih autentik, generate suara Daniel secara bersih dahulu. Kemudian gunakan audio editor untuk menambah kesan berikut:
+Audio effect	Cadangan
+Channel	Mono
+High-pass filter	300 Hz
+Low-pass filter	3,400 Hz
+Background static	5–8% relatif kepada suara
+Distortion	Sangat ringan
+Reverb	Tiada
+Background music	Tiada
+Ending	Abrupt cutoff
+
+
+Recommended ElevenLabs settings
+Gunakan nilai berikut sebagai sasaran pacing dan emosi. Tetapan speed hanya digunakan jika model yang dipilih menyokongnya.
+NPC	Speed	Emosi	Pitch suara pilihan
+Sophie	0.92×	Vulnerable	Medium-high
+Eli	0.98×	Analytical	Medium-low
+Nora	1.00×	Confident	Medium
+Hayes	0.95×	Authoritative	Medium-low
+Daniel	0.90×	Anxious	Low
+
+Kekalkan voice ID yang sama dengan Chapter 1 dan Chapter 2 supaya pemain tidak merasakan watak bertukar pelakon. Voice direction di atas boleh digunakan sebagai panduan lakonan tanpa mencipta suara NPC baharu.
