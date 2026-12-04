@@ -28,3 +28,5 @@
 @media(prefers-reduced-motion:reduce){.cinematic-background video{display:none}.archive-menu *{transition:none!important;animation:none!important}}
 
 .native-exit-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:#101a24bb}.native-exit-backdrop>div{width:min(100%,370px);display:grid;gap:12px;padding:22px;border-radius:18px;background:#fff;color:#172a31}.native-exit-backdrop h2{font-size:20px;margin:0}.native-exit-backdrop p{font-size:14px;margin:0 0 4px}.native-exit-backdrop button{min-height:44px;border:1px solid #b7c6c8;border-radius:10px;background:#f3f7f7;color:#172a31;font-weight:600}.native-exit-backdrop button:last-child{background:#224e4e;color:#fff;border-color:#224e4e}
+
+.chapter-card-three{background:linear-gradient(90deg,rgba(5,19,25,.94),rgba(5,19,25,.65)),url("/media/chapter-03-cover.png") center 48% / cover}

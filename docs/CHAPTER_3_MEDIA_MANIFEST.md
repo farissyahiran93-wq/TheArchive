@@ -4,8 +4,8 @@ Chapter 3 documents are part of TRACE. Reading them and viewing optional media d
 
 | Reference | Scene | Asset | Availability |
 | --- | --- | --- | --- |
-| Chapter 3 cover | Chapter entry | The Hidden Record cover artwork | No approved artwork supplied. The menu shows the title and chapter information. |
-| Same Old Chaos waterfront photo | 24 | Group photograph from the waterfront | No approved asset found. The repository group photo depicts an indoor gathering. Scene 24 uses Ana's authored dialogue. |
+| Chapter 3 cover | Chapter entry | The Hidden Record cover artwork | Owner-supplied artwork is shown on the Chapter 3 menu card: `/media/chapter-03-cover.png`. |
+| Same Old Chaos waterfront photo | 24 | Group photograph from the waterfront | Owner-supplied photo is retained at `/media/chat/same-old-chaos-waterfront.png`. Scene 24 dialogue does not yet deliver the photo, so it remains unshown pending an authored delivery. |
 | TA-S23-verification | 23 | Axiom Recovery verification record | Readable text in TRACE and a source entry in the Investigation Board. |
 | Previous Revision · Earlier Revision | 28 | Earlier available account | Readable text in TRACE after the recovery reaches 60%. |
 | Previous Revision · Later Revision | 28 | Later available account | Readable text in TRACE after the recovery reaches 60%. |
