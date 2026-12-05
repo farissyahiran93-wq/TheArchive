@@ -14,7 +14,7 @@ it('keeps a missed call replayable and supports answering and ending it',()=>{
  render(<Call/>)
  fireEvent.click(screen.getByRole('button',{name:'Open call'}))
  fireEvent.click(screen.getByRole('button',{name:'Decline'}))
- expect(screen.getByText(/Missed call/)).toBeTruthy()
+ expect(screen.getByText(/Declined call/)).toBeTruthy()
  expect(screen.getByLabelText('Sophie Mercer recording')).toBeTruthy()
  expect(screen.getByText('View transcript')).toBeTruthy()
  cleanup()

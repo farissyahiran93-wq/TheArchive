@@ -1,7 +1,7 @@
 import { readMenuPreferences, writeMenuPreferences, type MenuPreferences } from '../game/menuPreferences'
 import { developmentToolsEnabled } from '../game/development'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, Bell, Check, ChevronRight, Download, FileText, LockKeyhole, Moon, Music2, Phone, Home, RotateCcw, Search, Sun, Volume2, type LucideIcon } from 'lucide-react'
+import { ArrowLeft, Bell, Check, ChevronRight, Download, FileText, LockKeyhole, Moon, Music2, Home, RotateCcw, Search, Sun, Volume2, type LucideIcon } from 'lucide-react'
 import { apps, searchResults, type AppId } from '../content/phone'
 import { downloadBackup } from '../game/save'
 import { useGameStore } from '../game/store'
@@ -22,6 +22,7 @@ import { followupAvailable } from '../game/characterFollowups'
 import type { FollowupContact } from '../content/characterFollowups'
 import { ChatPhotoViewer } from './ChatPhotoViewer'
 import { useCaseNavigation } from './CaseNavigation'
+import { PhoneHistory } from './PhoneHistory'
 import './opening.css'
 
 export function AppHeader({ title, detail, back }: { title: string; detail?: string; back: () => void }) {
@@ -186,7 +187,7 @@ export function UtilityApp({ app, back, appearance, setAppearance, audio, setAud
   if (app === 'archive' && save.prologue?.restored) return <section className="utility-screen"><DanielMirror onExit={back}/></section>
   return <section className="utility-screen"><AppHeader title={title}  back={back}/>
     {app === 'search' ? <SearchApp/> : app === 'board' ? <CaseBoardApp/> : app === 'calendar' ? <CalendarApp/> : app === 'notes' ? <NotesApp/> : app === 'contacts' ? <ContactsApp/> : app === 'photos' ? <PhotosApp/> : app === 'settings' ? <SettingsApp appearance={appearance} setAppearance={setAppearance} audio={audio} setAudio={setAudio} onMenu={onMenu} onRestart={onRestart}/> : <div className="utility-content">
-      {app === 'calls' && <><p className="section-caption">RECENT CALLS</p><EmptyCard Icon={Phone} title="No calls yet" text="Calls appear when a conversation actually becomes available."/></>}
+      {app === 'calls' && <PhoneHistory/>}
       {app === 'bulletin' && <><p className="section-caption">PUBLIC BULLETIN</p><article className="utility-card bulletin-card"><span>GREYHAVEN CIVIC DESK</span><h2>A city of records</h2><p>Public notices and historical documents are indexed for residents. Check back for new records.</p></article></>}
       {app === 'files' && <><p className="section-caption">LOCAL FILES</p><article className="utility-card file-row"><FileText size={21}/><div><strong>Welcome.txt</strong><small>Device setup · read only</small></div></article>{(usesScene04ToolPreview(save.masterScene04)?save.masterScene05?.archiveStatus==='accepted':save.masterScene04?.status==='accepted')&&<article className="utility-card file-row"><FileText size={21}/><div><strong>DNL_PHONE_ARCHIVE.arc</strong><small>Encrypted · source unverified · original retained</small></div></article>}<CaseFiles/></>}
       {app === 'archive' && (save.prologue?.restored ? <DanielMirror/> : <><p className="section-caption">TRACE</p><ArchiveCase/></>)}

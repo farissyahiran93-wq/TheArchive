@@ -17,9 +17,9 @@ export const cinematicCallOffers = ['TA-S46-C4-REPLY-1','TA-S48-C4-REPLY-1','TA-
 type CinematicCall = typeof cinematicCallOffers[number]
 type CallResponse = 'accepted'|'declined'
 export type Chapter3CallId = 'sophie'|'nora'|'hayes'
-export type Chapter3CallRecord = { outcome:'answered'|'missed'; at:number; endedAt?:number }
+export type Chapter3CallRecord = { outcome:'answered'|'missed'|'declined'; at:number; endedAt?:number }
 export type Chapter3State = { scene:number; turn:number; draft?:number; queue:Pending[]; lines:Line[]; complete:boolean; voiceRevision?:true; voicePolish?:true; voiceCalls?:Partial<Record<Chapter3CallId,Chapter3CallRecord>>; endingSeen?:true; cinematicRescue?:true; cinematicCalls?:Partial<Record<CinematicCall,CallResponse>> }
-export type Chapter3Action = {type:'start'|'tick'|'dismiss-ending'}|{type:'draft';thread:Chapter3Thread;index:number}|{type:'send'|'read';thread:Chapter3Thread}|{type:'cinematic-call';id:string;response:CallResponse}|{type:'voice-call';id:Chapter3CallId;response:'answered'|'missed'|'ended'}
+export type Chapter3Action = {type:'start'|'tick'|'dismiss-ending'}|{type:'draft';thread:Chapter3Thread;index:number}|{type:'send'|'read';thread:Chapter3Thread}|{type:'cinematic-call';id:string;response:CallResponse}|{type:'voice-call';id:Chapter3CallId;response:'answered'|'missed'|'declined'|'ended'}
 
 export const chapter3Evidence:Record<number,readonly [string,string,string][]> = {
   21:[['work','Axiom Recovery','Sophie describes Daniel’s digital records recovery and integrity work and says he worked with Eli.']],
@@ -236,7 +236,7 @@ export function validateChapter3(value:unknown,stage:Stage='chapter3') {
     &&Object.hasOwn(chapter3Names,line.thread)&&(line.sender==='player'||String(line.sender)!=='group'&&Object.hasOwn(chapter3Names,line.sender)
       ||stage==='chapter4'&&['daniel','unidentified','call-status'].includes(line.sender)&&line.thread==='unknown-number'
       ||stage==='chapter5'&&line.sender==='call-status'&&line.thread==='daniel')
-  if(!p||p.voicePolish!==undefined&&(p.voicePolish!==true||stage!=='chapter3'||!p.voiceRevision)||p.voiceCalls!==undefined&&(stage!=='chapter3'||!p.voiceCalls||Array.isArray(p.voiceCalls)||typeof p.voiceCalls!=='object'||Object.entries(p.voiceCalls).some(([id,v])=>!['sophie','nora','hayes'].includes(id)||!v||!['answered','missed'].includes(v.outcome)||!Number.isFinite(v.at)||v.endedAt!==undefined&&(!Number.isFinite(v.endedAt)||v.endedAt<v.at)))||p.voiceRevision!==undefined&&(p.voiceRevision!==true||stage!=='chapter3')||!Number.isInteger(p.scene)||p.scene<first||p.scene>last||!Number.isInteger(p.turn)||p.turn<0||p.turn>10
+  if(!p||p.voicePolish!==undefined&&(p.voicePolish!==true||stage!=='chapter3'||!p.voiceRevision)||p.voiceCalls!==undefined&&(stage!=='chapter3'||!p.voiceCalls||Array.isArray(p.voiceCalls)||typeof p.voiceCalls!=='object'||Object.entries(p.voiceCalls).some(([id,v])=>!['sophie','nora','hayes'].includes(id)||!v||!['answered','missed','declined'].includes(v.outcome)||!Number.isFinite(v.at)||v.endedAt!==undefined&&(!Number.isFinite(v.endedAt)||v.endedAt<v.at)))||p.voiceRevision!==undefined&&(p.voiceRevision!==true||stage!=='chapter3')||!Number.isInteger(p.scene)||p.scene<first||p.scene>last||!Number.isInteger(p.turn)||p.turn<0||p.turn>10
     ||p.draft!==undefined&&(![0,1,2].includes(p.draft)||p.turn===10)
     ||p.endingSeen!==undefined&&(p.endingSeen!==true||stage!=='chapter5'||!p.complete)
     ||p.cinematicRescue!==undefined&&(p.cinematicRescue!==true||stage!=='chapter5'||p.scene<45)

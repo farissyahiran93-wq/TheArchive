@@ -11,7 +11,7 @@ const filenames:Record<VoiceName,string>={sophie:'ch03_s21_sophie_call.mp3',eli:
 const isCall=(who:VoiceName):who is Chapter3CallId=>who==='sophie'||who==='nora'||who==='hayes'
 const pauseForeground=(except?:HTMLMediaElement|null,ambient?:HTMLMediaElement|null)=>document.querySelectorAll('audio,video').forEach(other=>{if(other!==except&&other!==ambient&&other instanceof HTMLMediaElement&&!other.paused)other.pause()})
 
-export function Chapter3Voice({who,record,onCall}:{who:VoiceName;record?:Chapter3CallRecord;onCall?:(id:Chapter3CallId,response:'answered'|'missed'|'ended')=>void}) {
+export function Chapter3Voice({who,record,onCall,showTimestamp=true}:{who:VoiceName;record?:Chapter3CallRecord;showTimestamp?:boolean;onCall?:(id:Chapter3CallId,response:'answered'|'missed'|'declined'|'ended')=>void}) {
   const call=isCall(who)
   const [phase,setPhase]=useState<'idle'|'ringing'|'connected'|'ending'>('idle')
   const [connectedAt,setConnectedAt]=useState<number>()
@@ -32,7 +32,7 @@ export function Chapter3Voice({who,record,onCall}:{who:VoiceName;record?:Chapter
   },[])
   useEffect(()=>{if(phase!=='ending')return;const timer=window.setTimeout(()=>setPhase('idle'),450);return()=>window.clearTimeout(timer)},[phase])
   const stop=()=>{audio.current?.pause();ambience.current?.pause()}
-  const recordCall=(response:'answered'|'missed'|'ended')=>{if(isCall(who))onCall?.(who,response)}
+  const recordCall=(response:'answered'|'missed'|'declined'|'ended')=>{if(isCall(who))onCall?.(who,response)}
   const player=<div className="chapter3-voice-player">
     <strong>{call?'Call recording':who==='eli'?'Voice message':'Daniel’s old voicemail'}</strong>
     <audio ref={setAudio} controls preload="metadata" src={'/media/audio/chapter3/'+filenames[who]} aria-label={names[who]+' recording'}
@@ -43,11 +43,11 @@ export function Chapter3Voice({who,record,onCall}:{who:VoiceName;record?:Chapter
     <details><summary>View transcript</summary><p style={{whiteSpace:'pre-line'}}>{chapter3VoiceScripts[who]}</p></details>
   </div>
   if(call&&phase!=='idle')return <div className="phone-call-overlay"><PhoneCallScreen phase={phase==='ringing'?'ringing':phase==='ending'?'ending':'call-first'} caller={names[who]} character={who} connectedAt={connectedAt}
-    onAnswer={()=>{recordCall('answered');setConnectedAt(Date.now());setPhase('connected')}} onDecline={()=>{recordCall('missed');stop();setPhase('idle')}}>
+    onAnswer={()=>{recordCall('answered');setConnectedAt(Date.now());setPhase('connected')}} onDecline={()=>{recordCall('declined');stop();setPhase('idle')}}>
     {phase==='connected'?<>{player}<button className="opening-choice" onClick={()=>{recordCall('ended');stop();setPhase('ending')}}>End call</button></>:undefined}
   </PhoneCallScreen></div>
   return <div className="opening-bubble sophie chapter3-voice-card">
-    {call?<><p>{record?.outcome==='missed'?'Missed call':record?.outcome==='answered'?'Call history · Answered':'Incoming call'} · {names[who]}</p>
-      {record?<><small>{new Date(record.at).toLocaleString()}{record.endedAt!==undefined?` · ${Math.floor((record.endedAt-record.at)/1000)}s`:''}</small>{player}</>:<button className="opening-choice" onClick={()=>{stop();pauseForeground();setPhase('ringing')}}>Open call</button>}</>:player}
+    {call?<><p>{record?.outcome==='declined'?'Declined call':record?.outcome==='missed'?'Missed call':record?.outcome==='answered'?'Call history · Answered':'Incoming call'} · {names[who]}</p>
+      {record?<>{showTimestamp&&<small>{new Date(record.at).toLocaleString()}{record.endedAt!==undefined?` · ${Math.floor((record.endedAt-record.at)/1000)}s`:''}</small>}{player}</>:<button className="opening-choice" onClick={()=>{stop();pauseForeground();setPhase('ringing')}}>Open call</button>}</>:player}
   </div>
 }
