@@ -342,7 +342,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     else if (!result.recoveryRequired && !result.save.prologue?.scene01 && result.save.prologue?.dialogueVersion === 4 && result.save.prologue.stage === 'complete' && !result.save.e01) commit(beginSlice(result.save))
   },
   register: (name, pronouns) => commit(registerPlayer(get().save, name, pronouns)),
-  startPhone: () => {const current=get().save;const fresh=!current.player&&!current.prologue&&!current.chapter1&&!current.chapter2Access&&current.deliveredEvents.length===0&&current.pendingEvents.length===0;const v11=developmentToolsEnabled&&typeof location!=='undefined'&&new URLSearchParams(location.search).has('v11-recovery');commit(startPhoneOpening(fresh?{...current,chapter1Edition:'ch01-v2-10',masterOpening:true,...(v11?{traceCampaign:{completed:0,flow:'v11' as const}}:{})}:current))},
+  startPhone: () => {const current=get().save;const fresh=!current.player&&!current.prologue&&!current.chapter1&&!current.chapter2Access&&current.deliveredEvents.length===0&&current.pendingEvents.length===0;commit(startPhoneOpening(fresh?{...current,chapter1Edition:'ch01-v2-10',masterOpening:true,traceCampaign:{completed:0,flow:'v11' as const}}:current))},
   sendOpeningName: name => commit(sendOpeningName(get().save, name)),
   decidePendingRecovery: decision => commit(decidePendingRecovery(get().save, decision)),
   openFixture: () => commit(enterFixture(get().save, Date.now())),
@@ -417,7 +417,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       if (get().recoveryRequired) return false
       const current = get().save
       const revision = current.saveRevision ?? 0
-      const fresh = { ...newGame(), storyDate: captureStoryDate(), traceCampaign: { completed: 0, ...(developmentToolsEnabled&&typeof location!=='undefined'&&new URLSearchParams(location.search).has('v11-recovery')?{flow:'v11' as const}:{}) }, chapter1Edition:'ch01-v2-10' as const, masterOpening:true as const, saveRevision: revision + 1, settings: { reduceMotion: current.settings.reduceMotion } }
+      const fresh = { ...newGame(), storyDate: captureStoryDate(), traceCampaign: { completed: 0, flow:'v11' as const }, chapter1Edition:'ch01-v2-10' as const, masterOpening:true as const, saveRevision: revision + 1, settings: { reduceMotion: current.settings.reduceMotion } }
       await archiveAndReplaceGame(current, fresh)
       discardPendingSave()
       set({ save: fresh, saveError: null })
