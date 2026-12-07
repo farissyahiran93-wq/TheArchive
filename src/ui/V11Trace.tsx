@@ -1,13 +1,52 @@
-import { useCaseNavigation } from './CaseNavigation'
+import { useState } from 'react'
+import { missionLimit, recoveryLevels } from '../game/campaignRecovery'
+import { playtestEnabled } from '../game/playtest'
+import { swapRecoveryBlocks } from '../game/recoveryPuzzle'
 import { useGameStore } from '../game/store'
-import { CampaignRecoveryMissions } from './CampaignRecoveryMissions'
+import { useCaseNavigation } from './CaseNavigation'
+import { RecoveryGrid } from './TraceRecoveryPreview'
+import { usePhoneBack } from './usePhoneBack'
 import './v11-trace.css'
 
 export function V11Trace({onHome}:{onHome:()=>void}) {
  const save=useGameStore(s=>s.save)
+ const act=useGameStore(s=>s.campaignRecoveryAction)
  const navigation=useCaseNavigation()
+ const campaign=save.traceCampaign
+ const active=campaign?.active
+ const [screen,setScreen]=useState<'dashboard'|'game'>(()=>active&&active.puzzle.recovered<active.puzzle.target?'game':'dashboard')
+ usePhoneBack(()=>setScreen('dashboard'),screen==='game')
  const unlocked=save.deliveredEvents.includes('TA-V11-RECOVERY-001')
  const progress=save.deliveredEvents.includes('TA-V11-RECOVERY-002')?20:unlocked?10:0
+ if(!campaign)return null
+ const won=!!active&&active.puzzle.recovered>=active.puzzle.target
+ const lost=!!active&&!won&&active.puzzle.moves===0
+ const status=active?.puzzle.technicalRecovery
+ const start=(level:number)=>{act({type:'open',level});setScreen('game')}
+ const block=String(active?.level??1).padStart(3,'0')
+ if(screen==='game'&&active) {
+  if(won)return <section className="v11-trace v11-result" aria-label="Recovery result">
+   <small>TRACE · DATA BLOCK {block}</small><h1>RECOVERY SUCCESSFUL</h1><p>Data block recovered · Archive fragment unlocked</p>
+   <div role="progressbar" aria-label="Archive recovery" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{width:progress+'%'}}/></div><strong>{progress}% archive recovered</strong>
+   <button onClick={()=>navigation.openCharacter('unknown')}>RETURN TO CONVERSATION</button><button onClick={()=>setScreen('dashboard')}>BACK TO TRACE</button>
+  </section>
+  return <section className="v11-trace v11-game" aria-label="TRACE recovery gameplay">
+   <div className="v11-game-header"><button aria-label="Pause recovery" onClick={()=>setScreen('dashboard')}>‹ TRACE</button><strong>TRACE RECOVERY</strong><span>BLOCK {block}</span></div>
+   <div className="v11-game-stats" aria-label="Recovery objectives"><div><small>MOVES</small><strong>{active.puzzle.moves}</strong></div><div><small>DATA RECOVERED</small><strong>{Math.min(active.puzzle.target,active.puzzle.recovered)} / {active.puzzle.target}</strong></div><div><small>LEVEL</small><strong>{active.level}</strong></div></div>
+   <p className="v11-game-announcement" aria-live="polite">Moves remaining {active.puzzle.moves} · Data blocks recovered {Math.min(active.puzzle.target,active.puzzle.recovered)}/{active.puzzle.target}</p>
+   <div className="v11-game-board"><RecoveryGrid reduceMotion={save.settings.reduceMotion} key={active.level+':'+(campaign.failures??0)} mission={active.puzzle} onSwap={(from,to)=>{
+    const valid=swapRecoveryBlocks(active.puzzle,from,to)!==active.puzzle
+    if(valid)act({type:'swap',from,to})
+    return valid
+   }}/></div>
+   <div className="v11-game-controls">
+    {status?<div role="alert"><span>Board unavailable. Restart without a penalty.</span><button onClick={()=>act({type:'technical-restart'})}>Restart level safely</button></div>
+     :lost?<div role="status"><span>Out of moves.</span><button onClick={()=>act({type:'retry',level:active.level})}>Retry</button>{campaign.failedLevel===active.level&&(campaign.failures??0)>=2&&<button onClick={()=>act({type:'assist',level:active.level})}>Retry with extra moves</button>}</div>
+     :<span>Match three or more data fragments.</span>}
+    {playtestEnabled&&!won&&!lost&&!status&&<button onClick={()=>act({type:'test-win'})}>Complete level · playtest</button>}
+   </div>
+  </section>
+ }
  return <section className="v11-trace" aria-label="TRACE Archive Recovery Terminal">
   <header><button onClick={onHome}>‹ Phone</button><div><strong>TRACE</strong><small>ARCHIVE RECOVERY TERMINAL</small></div></header>
   <div className="v11-trace-body">
@@ -16,13 +55,15 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
    <section className="v11-trace-progress"><small>ARCHIVE RECOVERED</small><strong>{progress}%</strong><div role="progressbar" aria-label="Archive recovery" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{width:progress+'%'}}/></div><p>{100-progress}% remains encrypted</p></section>
    <section className="v11-trace-log"><small>SYSTEM TERMINAL</small><p>› Secure archive connection established.</p><p>› {unlocked?'First archive block recovered.':'Encrypted block detected. Recovery available.'}</p></section>
    <section className="v11-trace-log" aria-label="Recovery block status"><small>RECOVERY BLOCKS</small>{[1,2,3].map(level=>{
-    const done=(save.traceCampaign?.completed??0)>=level
-    const available=level===1||level===2&&!!save.masterScene05?.complete
+    const done=campaign.completed>=level
+    const available=level<=missionLimit(save)
     return <p key={level}>DATA BLOCK {String(level).padStart(3,'0')} · {done?'COMPLETED':available?'AVAILABLE':'LOCKED'}</p>
    })}</section>
-   <CampaignRecoveryMissions/>
+   <section className="v11-trace-missions" aria-label="Campaign recovery missions"><h2>Recovery missions</h2><nav aria-label="Recovery missions">{recoveryLevels.slice(0,missionLimit(save)).map((_,i)=>{
+    const level=i+1,resume=active?.level===level&&!won
+    return <button key={level} disabled={i>campaign.completed} onClick={()=>start(level)}>{i<campaign.completed?'Replay level':resume?'RESUME RECOVERY · Level':'START RECOVERY · Level'} {level}</button>
+   })}</nav></section>
    {unlocked&&<section className="v11-trace-success" role="status"><strong>RECOVERY SUCCESSFUL</strong><p>Data block recovered · Archive fragment unlocked</p><button onClick={()=>navigation.openCharacter('unknown')}>RETURN TO CONVERSATION</button></section>}
   </div>
  </section>
 }
-
