@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { recoverySpecial, startRecoveryMission, swapRecoveryBlocks, type RecoveryMission } from '../game/recoveryPuzzle'
+import { recoverySpecial, restartRecoveryAfterTechnicalFailure, startRecoveryMission, swapRecoveryBlocks, type RecoveryMission } from '../game/recoveryPuzzle'
 import { recoveryLevels as missions } from '../game/campaignRecovery'
 import './trace-recovery-puzzle.css'
 
@@ -65,6 +65,7 @@ export function TraceRecoveryPreview() {
     <p aria-live="polite">Moves remaining {mission.moves} · Data blocks recovered {Math.min(mission.target, mission.recovered)}/{mission.target}</p>
     <RecoveryGrid key={level+":"+failures} mission={mission} onSwap={play}/>
     {won && <p role="status">Mission complete.</p>}
+    {mission.technicalRecovery && <div role="alert"><p>This board could not be recovered safely. Restart the level without a penalty.</p><button type="button" onClick={()=>setMission(current=>restartRecoveryAfterTechnicalFailure(current,missions[level-1].moves))}>Restart level safely</button></div>}
     {lost && <p role="status">No moves remaining. You can retry for free.</p>}
     {(lost || won) && <button type="button" onClick={() => openMission(level)}>{lost ? 'Retry' : 'Replay'}</button>}
     {lost && failures >= 2 && <button type="button" onClick={() => openMission(level, 6)}>Retry with 6 extra moves</button>}
@@ -150,7 +151,7 @@ export function RecoveryGrid({mission, onSwap, reduceMotion=false}:{mission:Reco
     <div className="trace-puzzle-grid" aria-label="Recovery blocks" aria-busy={animating} onPointerUp={finishGesture} onPointerCancel={() => { gesture.current = null }}>
       {mission.board.map((tile, cell) => { const kind=tile%5, special=recoverySpecial(tile); return <button type="button" key={cell} ref={element=>{buttons.current[cell]=element}} className={'trace-puzzle-block block-' + kind + (special?' special-'+special:'')}
         aria-label={(special?specialNames[special]+' · ':'') + blocks[kind][1] + ', row ' + (Math.floor(cell / 6) + 1) + ', column ' + (cell % 6 + 1)}
-        aria-pressed={selected === cell} disabled={won || lost || animating} onPointerDown={event => startGesture(event, cell)}
+        aria-pressed={selected === cell} disabled={won || lost || animating || !!mission.technicalRecovery} onPointerDown={event => startGesture(event, cell)}
         onClick={() => choose(cell)}>{special?specialIcons[special]:blocks[kind][0]}</button>})}
     </div>
     {invalid && <p role="status">Swap adjacent blocks to make a row or column of three.</p>}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { classifyRecoveryMatches } from './recoveryPatterns'
-import { recoveryMove, startRecoveryMission, swapRecoveryBlocks, type RecoveryMission } from './recoveryPuzzle'
+import { recoveryMove, repairRecoveryBoard, restartRecoveryAfterTechnicalFailure, startRecoveryMission, swapRecoveryBlocks, type RecoveryMission } from './recoveryPuzzle'
 
 const base=()=>Array.from({length:36},(_,i)=>(Math.floor(i/6)*2+i%6)%5)
 const fixture=(indices:number[])=>{const board=base();for(const i of indices)board[i]=4;return board}
@@ -39,6 +39,29 @@ describe('V11 recovery patterns',()=>{
     state=JSON.parse(JSON.stringify(next)) as RecoveryMission
    }
   }
+ })
+ it('reconstructs a playable board without deleting special tiles when shuffling is unavailable',()=>{
+  const board=base();board[0]=5;board[30]=21
+  const result=repairRecoveryBoard(board,123,{shuffleAttempts:0,rebuildAttempts:64})
+  expect(result.status).toBe('repaired')
+  expect(result.board[0]).toBe(5)
+  expect(result.board[30]).toBe(21)
+  expect(classifyRecoveryMatches(result.board)).toEqual([])
+  expect(recoveryMove(result.board,'special-v11')).toBeDefined()
+  expect(board[0]).toBe(5)
+ })
+ it('offers a technical restart without treating the broken board as a failed move',()=>{
+  const board=base(), result=repairRecoveryBoard(board,99,{shuffleAttempts:0,rebuildAttempts:0})
+  expect(result.status).toBe('restart-required')
+  expect(result.board).toEqual(board)
+  const broken:RecoveryMission={board,seed:result.seed,moves:7,recovered:8,target:30,rules:'special-v11',technicalRecovery:true}
+  expect(swapRecoveryBlocks(broken,0,1)).toBe(broken)
+  const reset=restartRecoveryAfterTechnicalFailure(broken,20)
+  expect(reset.moves).toBe(20)
+  expect(reset.recovered).toBe(0)
+  expect(reset.technicalRecovery).toBeUndefined()
+  expect(recoveryMove(reset.board,'special-v11')).toBeDefined()
+  expect(restartRecoveryAfterTechnicalFailure(reset,20)).toBe(reset)
  })
  it('keeps invalid swaps free and consumes one move on a valid move',()=>{
   const p=startRecoveryMission(2,1000,20,'special-v11')

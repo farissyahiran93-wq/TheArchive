@@ -3,6 +3,8 @@ const width = 6
 const cells = width * width
 const kinds = 5
 
+export type RecoveryResolutionStep = { before: number[]; cleared: number[]; activated: number[]; after: number[] }
+
 export type RecoveryMission = {
   board: number[]
   seed: number
@@ -10,6 +12,7 @@ export type RecoveryMission = {
   recovered: number
   target: number
   rules?: 'special-v11'
+  technicalRecovery?: true
 }
 
 function random(seed: number) {
@@ -49,7 +52,7 @@ export function recoveryMove(board: number[], rules?: RecoveryMission['rules']) 
 }
 
 function fill(seed: number, rules?: RecoveryMission['rules']) {
-  for (;;) {
+  for (let attempt=0;attempt<256;attempt++) {
     const board: number[] = []
     for (let cell = 0; cell < cells; cell++) {
       const choices = Array.from({ length: kinds }, (_, index) => index).filter(kind =>
@@ -61,17 +64,19 @@ function fill(seed: number, rules?: RecoveryMission['rules']) {
     }
     if (recoveryMove(board,rules)) return { board, seed }
   }
+  // A prevalidated board bounds generation even if the PRNG repeatedly fails.
+  return {board:[0,3,2,3,1,4,0,0,3,3,0,3,2,1,4,0,3,0,3,4,0,3,0,0,0,0,3,1,0,3,0,2,4,0,2,0],seed}
 }
 
 export function startRecoveryMission(seed: number, target: number, moves: number, rules?: RecoveryMission['rules']): RecoveryMission {
   return { ...fill(seed,rules), target, moves, recovered: 0, ...(rules ? {rules} : {}) }
 }
 
-export function swapRecoveryBlocks(mission: RecoveryMission, from: number, to: number): RecoveryMission {
-  if (mission.moves <= 0 || mission.recovered >= mission.target ||
+export function swapRecoveryBlocks(mission: RecoveryMission, from: number, to: number, trace?: RecoveryResolutionStep[]): RecoveryMission {
+  if (mission.technicalRecovery || mission.moves <= 0 || mission.recovered >= mission.target ||
     !Number.isInteger(from) || !Number.isInteger(to) || from < 0 || to < 0 || from >= cells || to >= cells ||
     Math.abs(Math.floor(from / width) - Math.floor(to / width)) + Math.abs(from % width - to % width) !== 1) return mission
-  if(mission.rules === 'special-v11') return swapSpecialRecovery(mission,from,to)
+  if(mission.rules === 'special-v11') return swapSpecialRecovery(mission,from,to,trace)
   let board = swap(mission.board, from, to)
   let matched = matches(board)
   if (!matched.size) return mission
@@ -129,7 +134,7 @@ function fishTarget(board:number[], excluded:Set<number>) {
  // Current V11 preview objective counts cleared fragments; any surviving tile contributes.
  return board.findIndex((_,index)=>!excluded.has(index))
 }
-function swapSpecialRecovery(mission:RecoveryMission,from:number,to:number):RecoveryMission {
+function swapSpecialRecovery(mission:RecoveryMission,from:number,to:number,trace?:RecoveryResolutionStep[]):RecoveryMission {
  if(!specialSwapValid(mission.board,from,to))return mission
  let board=swap(mission.board,from,to),seed=mission.seed,recovered=mission.recovered
  const initialA=recoverySpecial(board[from]),initialB=recoverySpecial(board[to])
@@ -150,7 +155,7 @@ function swapSpecialRecovery(mission:RecoveryMission,from:number,to:number):Reco
     const core=a==='core'?from:to, other=core===from?to:from, replacement=recoverySpecial(board[other])
     const selected=board[other]%5
     const targets=board.map((tile,i)=>tile%5===selected?i:-1).filter(i=>i>=0&&i!==core&&i!==other)
-    if(replacement){for(const cell of targets){board[cell]=encoded(selected,replacement);enqueue(cell)}}else enqueueMany(targets)
+    if(replacement){for(const cell of targets){if(!recoverySpecial(board[cell]))board[cell]=encoded(selected,replacement);enqueue(cell)}}else enqueueMany(targets)
    } else if((a==='horizontal'||a==='vertical')&&(b==='horizontal'||b==='vertical'))enqueueMany(lines(to))
    else if(a==='bomb'&&b==='bomb')enqueueMany(area(to,3))
    else if((a==='bomb'&&(b==='horizontal'||b==='vertical'))||(b==='bomb'&&(a==='horizontal'||a==='vertical')))enqueueMany(lines(to,1))
@@ -180,23 +185,50 @@ function swapSpecialRecovery(mission:RecoveryMission,from:number,to:number):Reco
   }
   for(const cell of protectedCells)clearing.delete(cell)
   if(!clearing.size)break
+  const before=trace?board.slice():undefined
   recovered+=clearing.size
   for(let col=0;col<width;col++){
    let destination=(width-1)*width+col
    for(let cell=destination;cell>=0;cell-=width)if(!clearing.has(cell)){board[destination]=board[cell];destination-=width}
    for(;destination>=0;destination-=width){seed=random(seed);board[destination]=(seed>>>8)%kinds}
   }
+  if(trace&&before)trace.push({before,cleared:[...clearing].sort((a,b)=>a-b),activated:[...activated].sort((a,b)=>a-b),after:board.slice()})
   first=false
  }
  const moves=mission.moves-1
+ let technicalRecovery: true | undefined
  if(moves>0&&recovered<mission.target&&!recoveryMove(board,'special-v11')){
-  // Refill rather than discard player-created specials: shuffle the current board deterministically.
-  for(let attempt=0;attempt<2000;attempt++){
-   const candidate=board.slice()
-   for(let i=candidate.length-1;i>0;i--){seed=random(seed);const j=seed%(i+1);[candidate[i],candidate[j]]=[candidate[j],candidate[i]]}
-   if(!classifyRecoveryMatches(candidate).length&&recoveryMove(candidate,'special-v11')){board=candidate;break}
-  }
-  // If no safe permutation was found, retain every tile rather than erase a special.
+  const result=repairRecoveryBoard(board,seed)
+  if(result.status==='repaired'){board=result.board;seed=result.seed}
+  else technicalRecovery=true
  }
- return {...mission,board,seed,recovered,moves}
+
+ return {...mission,board,seed,recovered,moves,...(technicalRecovery?{technicalRecovery}:{})}
+}
+
+
+/** Repair a V11 board without consuming a move or discarding a special tile. */
+export function repairRecoveryBoard(board:number[],seed:number, options:{shuffleAttempts?:number; rebuildAttempts?:number}={}) {
+ const valid=(candidate:number[])=>!classifyRecoveryMatches(candidate).length&&!!recoveryMove(candidate,'special-v11')
+ const original=board.slice()
+ for(let attempt=0;attempt<(options.shuffleAttempts??2000);attempt++){
+  const candidate=original.slice()
+  for(let i=candidate.length-1;i>0;i--){seed=random(seed);const j=seed%(i+1);[candidate[i],candidate[j]]=[candidate[j],candidate[i]]}
+  if(valid(candidate))return {status:'repaired' as const,board:candidate,seed}
+ }
+ // Reconstruct only ordinary tiles. Special tiles remain at their original positions.
+ const specials=original.map((tile,index)=>recoverySpecial(tile)?{tile,index}:undefined).filter((item):item is {tile:number;index:number}=>!!item)
+ for(let attempt=0;attempt<(options.rebuildAttempts??64);attempt++){
+  const generated=fill(seed,'special-v11');seed=generated.seed
+  const candidate=generated.board
+  for(const special of specials)candidate[special.index]=special.tile
+  if(valid(candidate))return {status:'repaired' as const,board:candidate,seed}
+ }
+ return {status:'restart-required' as const,board:original,seed}
+}
+
+/** A technical restart never counts as a failed attempt. */
+export function restartRecoveryAfterTechnicalFailure(mission:RecoveryMission,moves:number):RecoveryMission {
+ if(!mission.technicalRecovery||mission.rules!=='special-v11'||!Number.isInteger(moves)||moves<1)return mission
+ return startRecoveryMission(mission.seed,mission.target,moves,'special-v11')
 }
