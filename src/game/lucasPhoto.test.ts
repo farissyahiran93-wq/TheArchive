@@ -5,6 +5,7 @@ import { beginScene01 } from './scene01'
 import { lucasPhotoAction as act } from './lucasPhoto'
 import { validateLucasPhoto } from './lucasPhoto'
 import { newGame, type GameSave } from './types'
+import { markPhoneThreadRead } from './phonePresentation'
 
 function departed():GameSave{
  const s=beginScene01({...newGame(),masterOpening:true},1000)
@@ -39,6 +40,16 @@ describe('Lucas private photo conversation',()=>{
    expect(s.prologue!.scene01!.groupMembers!.lucas).toBe(false)
    expect(act(s,{type:'send'})).toEqual(s)
   }
+ })
+ it('persists unread incoming lines and reads only the Lucas thread',()=>{
+  let s=act(departed(),{type:'start'},2000)
+  const due=s.lucasPhoto!.pending!.dueAt
+  s=act(s,{type:'tick'},due)
+  const id=s.lucasPhoto!.messages[0].id
+  expect(s.notifications.find(n=>n.id===id)?.read).toBe(false)
+  s=markPhoneThreadRead(s,'lucas')
+  expect(s.notifications.find(n=>n.id===id)?.read).toBe(true)
+  expect(act(s,{type:'tick'},due)).toBe(s)
  })
  it('requires a departure and six explicit Sends, preserves the draft and delivers the photograph once',()=>{
   const empty=newGame()

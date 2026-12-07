@@ -1,3 +1,4 @@
+import { markPhoneThreadRead, type PhoneNotice } from './phonePresentation'
 import { chapter3Action, chapter4Action, chapter5Action, type Chapter3Action } from './chapter3'
 import { campaignRecoveryAction, migrateCampaignRecovery, type CampaignRecoveryAction } from './campaignRecovery'
 import { captureStoryDate } from './storyDate'
@@ -110,6 +111,7 @@ interface GameStore {
   openFixture: () => void
   replySophie: (choice: string) => void
   sendGroup: (choice: string) => void
+  readPhoneThread: (thread: PhoneNotice['thread']) => void
   readOpening: (thread: 'sophie' | 'group') => void
   readDanielNote: () => void
   inspectRecovery: () => void
@@ -346,6 +348,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   openFixture: () => commit(enterFixture(get().save, Date.now())),
   replySophie: choice => commit(replyToSophie(get().save, choice)),
   sendGroup: choice => commit(choice === 'public' || choice === 'wait' && get().save.prologue?.social?.reactivation ? answerGroupFollowup(get().save, choice, Date.now()) : sendGroupChoice(get().save, choice)),
+  readPhoneThread: thread => commit(markPhoneThreadRead(get().save, thread)),
   readOpening: thread => commit(get().save.prologue?.scene01 ? markScene01Read(get().save, thread) : markOpeningRead(get().save, thread)),
   readDanielNote: () => commit(readDanielNote(get().save)),
   inspectRecovery: () => commit(inspectRecoveryOffer(get().save)),

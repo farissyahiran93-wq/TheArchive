@@ -68,6 +68,13 @@ export function phoneNotices(save: GameSave): PhoneNotice[] {
   return [...new Map(notices.map(item => [item.id, item])).values()]
 }
 
+/** Mark only delivered notices belonging to the conversation currently being viewed. */
+export function markPhoneThreadRead(save: GameSave, thread: PhoneNotice['thread']): GameSave {
+  const ids = new Set(phoneNotices(save).filter(notice => notice.thread === thread).map(notice => notice.id))
+  if (!save.notifications.some(notice => ids.has(notice.id) && !notice.read)) return save
+  return { ...save, notifications: save.notifications.map(notice => ids.has(notice.id) && !notice.read ? { ...notice, read: true } : notice) }
+}
+
 export function openingPresence(save: GameSave, person: string): 'online' | 'offline' {
   if (person === 'sophie' && save.chapter2Warning) return save.deliveredEvents.includes('TA-S11-COMPLETE') ? 'offline' : 'online'
   const presence=save.chapter2Access?.story?.presence

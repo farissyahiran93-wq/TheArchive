@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { PrivateChatTimeline } from './PrivateChatTimeline'
 import { backupCapture } from '../content/chapter2Discussion'
 import { backupMessageId, discussionOptions } from '../game/chapter2Discussion'
+import { canStartLucasConversation } from '../game/lucasPhoto'
 import { lucasConversation, lucasPhotoBeats } from '../content/lucasPhoto'
 import { storyPhotos } from '../content/storyPhotos'
 import { useGameStore } from '../game/store'
@@ -21,6 +22,9 @@ export function LucasPhotoChat({onBack}:{onBack:()=>void}) {
  const separateApology=!!save.chapter2Discussion
  const followup=save.messages.filter(line=>line.id.startsWith('TA-S13-')&&(line.sender==='lucas'||line.sender==='player')).map(line=>({...line,sender:line.sender as 'lucas'|'player'}))
  const backupChoices=discussionOptions(save,'lucas')
+ useEffect(()=>{
+   if(!p&&!backup&&(!apology||apology.completed)&&canStartLucasConversation(save)) act({type:'start'})
+ },[p,backup,apology,save,act])
  const [sideOpen,setSideOpen]=useState(false)
  const [captureOpen,setCaptureOpen]=useState(false)
  const incoming=followup.filter(line=>line.sender==='lucas').at(-1)?.id
@@ -32,7 +36,7 @@ export function LucasPhotoChat({onBack}:{onBack:()=>void}) {
  const choices=p&&!p.complete&&!p.pending?(p.revision==='conversation-v3'?lucasConversation:lucasPhotoBeats)[p.beat]?.choices:undefined
  return <section className="opening-screen opening-v4 scene01-chat" aria-label="Lucas private conversation">
   <header className="opening-chat-header"><button className="icon-button bare" onClick={onBack} aria-label="Back to inbox"><ArrowLeft/></button><CharacterAvatar character="lucas" className="opening-avatar"/><div><strong>Lucas</strong><small>Private conversation</small></div></header>
-  <div className="opening-thread" ref={thread} onScroll={event=>{const el=event.currentTarget;following.current=el.scrollHeight-el.scrollTop-el.clientHeight<90}}><V8PrivateHistory contact="lucas"/>{!p&&!backup&&(!apology||apology.completed)?<><p>Open a private conversation with Lucas.</p><button className="opening-primary" onClick={()=>act({type:'start'})}>OPEN LUCAS CONVERSATION</button></>:p&&<PrivateChatTimeline character="lucas" lines={splitPhotoTranscript(p.messages)} typing={!!p.pending} renderContent={line=>line.photo?<NpcPhotoMessage src={line.photo} alt={storyPhotos.lucasFriends.alt} sender="Lucas"/>:undefined}/>}
+  <div className="opening-thread" ref={thread} onScroll={event=>{const el=event.currentTarget;following.current=el.scrollHeight-el.scrollTop-el.clientHeight<90}}><V8PrivateHistory contact="lucas"/>{p&&<PrivateChatTimeline character="lucas" lines={splitPhotoTranscript(p.messages)} typing={!!p.pending} renderContent={line=>line.photo?<NpcPhotoMessage src={line.photo} alt={storyPhotos.lucasFriends.alt} sender="Lucas"/>:undefined}/>}
    {backup&&<PrivateChatTimeline character="lucas" lines={followup} typing={!!backup.queue.length} renderContent={line=>line.id===backupMessageId?
      <button className="opening-choice" onClick={()=>{discussionAction({thread:'lucas',type:'open-backup'});setCaptureOpen(true)}}>Open Lucas and Daniel’s chat capture</button>:undefined}/>}
   </div>
