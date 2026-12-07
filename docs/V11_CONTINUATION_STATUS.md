@@ -106,3 +106,8 @@ Six focused fixtures completed the late missions using puzzle swaps and verified
 Two compatibility browser fixtures completed blocks 003 and 004 with actual swaps. Each checked that the clue was absent during play, then verified its evidence, one receipt, the 30% or 40% progress display and the corresponding Cipher message after returning from TRACE. The fixtures start at the recovery checkpoints.
 
 Return to Conversation now selects the active chapter's queued NPC thread when available, falling back to its latest delivered thread. This navigation change still needs focused late-chapter browser coverage. Chapter 1 canon lists 10% for The Digital Archive and 20% for The Missing Hour. The full Scene 1–50 audit and continuous V11 playthrough remain outstanding.
+
+## V11 default for New Game
+
+New Game and the fresh phone entry now write the V11 recovery marker in both development and release builds. The URL parameter is no longer required. Continue opens the saved route. Existing V10 saves retain the compatibility path, and final releases still hide playtest controls. Older browser scripts that start a fresh game and expect automatic V10 recovery now need an explicit V10 fixture.
+Production browser verification passed from New Game at the plain URL through the first TRACE victory and Cipher clue.

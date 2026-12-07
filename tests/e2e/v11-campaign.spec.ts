@@ -4,9 +4,9 @@ import { readPrimarySave } from './scene01-helper'
 import { recoveryMove } from '../../src/game/recoveryPuzzle'
 
 test.use({reducedMotion:'reduce',viewport:{width:390,height:844}})
-test('V11 new game gates the first archive fragment on a real recovery mission',async({page})=>{
+test('V11 new game gates the first archive fragment on a real recovery mission',{tag:'@production'},async({page})=>{
  test.setTimeout(480000)
- await playV8Opening(page,false,'/?v11-recovery')
+ await playV8Opening(page)
  const dismiss=async()=>{const notice=page.getByRole('button',{name:'Dismiss notification'});while(await notice.isVisible())await notice.click()}
  for(let i=0;i<10;i++){
   await page.locator('.scene01-options .opening-choice').first().click()
@@ -16,6 +16,7 @@ test('V11 new game gates the first archive fragment on a real recovery mission',
  await expect(page.getByLabel('TRACE access')).toBeVisible()
  let save=await readPrimarySave(page)
  expect(save.traceCampaign?.flow).toBe('v11')
+ await expect(page.getByRole('button',{name:'Complete level · playtest'})).toHaveCount(0)
  expect(save.traceCampaign?.completed).toBe(0)
  expect(save.masterScene05).toBeUndefined()
  expect(save.deliveredEvents).not.toContain('TA-V11-RECOVERY-001')
