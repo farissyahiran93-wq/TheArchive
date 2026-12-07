@@ -17,11 +17,11 @@ import { masterScene10Action } from './masterScene10'
 export function advanceMasterContinuations(save:GameSave, now=Date.now()):GameSave {
  if(!save.prologue?.scene01?.masterScene01)return save
  let next=save
- if(next.masterScene04?.revision==='v10'&&next.traceCampaign){
+ if(next.masterScene04?.revision==='v10'&&next.traceCampaign&&next.traceCampaign.flow!=='v11'){
    const completed=missionLimit(next)
    if(completed>next.traceCampaign.completed)next={...next,traceCampaign:{...next.traceCampaign,completed}}
  }
- if(!next.masterScene06&&!next.masterScene07&&!next.masterScene08&&!next.masterScene09&&!next.masterScene10)next=masterScene05Action(next,{type:'start'},now)
+ if(!next.masterScene06&&!next.masterScene07&&!next.masterScene08&&!next.masterScene09&&!next.masterScene10&&(next.traceCampaign?.flow!=='v11'||next.deliveredEvents.includes('TA-V11-RECOVERY-001')))next=masterScene05Action(next,{type:'start'},now)
  if(next.traceCampaign&&next.masterScene05&&!next.masterScene05.pending)next=masterScene05Action(next,{type:'tick'},now)
  if(!next.masterScene07&&!next.masterScene08&&!next.masterScene09&&!next.masterScene10)next=masterScene06Action(next,{type:'start'},now)
  if(next.traceCampaign&&next.masterScene06&&!next.masterScene06.pending){

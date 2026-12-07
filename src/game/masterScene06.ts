@@ -81,7 +81,7 @@ export function masterScene06Action(s:GameSave,a:MasterScene06Action,now=Date.no
    const recorded=recordMissingHour(next,{...updated,inspected:[...missingHourSources],comparison:[...missingHourSources]},now)
    return completeScene(recorded,recorded.masterScene06!,now)
   }
-  if(a.type==='tick'&&!p.recovered&&(s.traceCampaign?.completed??0)>=4)
+  if(a.type==='tick'&&!p.recovered&&(s.traceCampaign?.completed??0)>=(s.traceCampaign?.flow==='v11'?2:4))
     return put({...p,recovered:true,pending:queue('TA-S06-V9-RECOVERED',timelineRecovered)})
   const decision=p.campaignV10?timelineDecisionsV10[p.beat]:timelineDecision
   if(a.type==='draft'&&canReplyInMasterScene06(p)&&decision?.choices[a.index])return put({...p,draft:a.index})

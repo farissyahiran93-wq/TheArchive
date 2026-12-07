@@ -89,7 +89,7 @@ export function masterScene05Action(s:GameSave,a:MasterScene05Action,now=Date.no
         deliveredEvents:[...s.deliveredEvents,id,...(complete?['TA-S05-FINDINGS-SENT','TA-S05-COMPLETE','TA-S05-SCENE06-UNLOCKED']:[])],
         notifications:[...s.notifications,{id,text,read:false}]}
     }
-    if(a.type==='tick'&&!p.pending&&!p.recovered&&(s.traceCampaign?.completed??0)>=2)
+    if(a.type==='tick'&&!p.pending&&!p.recovered&&(s.traceCampaign?.completed??0)>=(s.traceCampaign?.flow==='v11'?1:2))
       return put({...p,recovered:true,pending:makeQueue('TA-S05-V9-RECOVERED',archiveRecovered)})
     if(a.type==='draft'&&canReplyInMasterScene05(p)&&campaignDecisions(p)[p.beat].choices[a.index]) return put({...p,draft:a.index})
     if(a.type==='send'&&canReplyInMasterScene05(p)&&p.draft!==undefined){

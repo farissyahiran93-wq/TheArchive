@@ -1,17 +1,18 @@
-import { startRecoveryMission, swapRecoveryBlocks, type RecoveryMission } from './recoveryPuzzle'
+import { restartRecoveryAfterTechnicalFailure, startRecoveryMission, swapRecoveryBlocks, type RecoveryMission } from './recoveryPuzzle'
 import type { GameSave } from './types'
 
 export const recoveryLevels = [
   {target:30,moves:20},{target:35,moves:20},{target:40,moves:20},{target:45,moves:20},
   {target:45,moves:19},{target:50,moves:19},{target:55,moves:19},{target:60,moves:18},
 ]
-export type CampaignRecovery = { completed: number; active?: { level:number; puzzle:RecoveryMission }; failures?:number; failedLevel?:number }
+export type CampaignRecovery = { flow?: 'v11'; completed: number; active?: { level:number; puzzle:RecoveryMission }; failures?:number; failedLevel?:number }
 export type CampaignRecoveryAction =
   | {type:'open'|'retry'|'assist';level:number}
   | {type:'swap';from:number;to:number}
-  | {type:'test-win'}
+  | {type:'test-win'|'technical-restart'}
 
 export function missionLimit(save:GameSave) {
+  if (save.traceCampaign?.flow==='v11') return save.masterScene04?.traceInstalled ? (save.masterScene05?.complete ? 2 : 1) : 0
   if (!save.masterScene04?.traceInstalled&&!(save.masterScene04?.revision==='v10'&&save.deliveredEvents.includes('TA-S04-SCENE05-UNLOCKED'))) return 0
   if (save.chapter2Finale?.sessions.audio && save.chapter2Finale.sessions.audio.turn >= 2) return 8
   if (save.chapter2Recovery?.scene === 15 && save.chapter2Recovery.turn >= 1) return 6
@@ -28,7 +29,7 @@ export function migrateCampaignRecovery(save:GameSave):GameSave {
     ...(save.chapter2Finale?.audioReadyAt!==undefined?{chapter2Finale:{...save.chapter2Finale,audioReadyAt:undefined}}:{}),
   }
 }
-export function campaignRecoveryAction(save:GameSave, action:CampaignRecoveryAction, allowShortcut=false):GameSave {
+export function campaignRecoveryAction(save:GameSave, action:CampaignRecoveryAction, allowShortcut=false, now=Date.now()):GameSave {
   const progress=save.traceCampaign
   if (!progress) return save
   const active=progress.active
@@ -42,15 +43,23 @@ export function campaignRecoveryAction(save:GameSave, action:CampaignRecoveryAct
     if(action.type!=='open'&&(!same||active.puzzle.moves!==0||active.puzzle.recovered>=active.puzzle.target)) return save
     const assists=progress.failedLevel===level?(progress.failures??0):0
     if(action.type==='assist'&&assists<2)return save
-    return put({...progress,active:{level,puzzle:startRecoveryMission(level,config.target,config.moves+(action.type==='assist'?6:0))}})
+    return put({...progress,active:{level,puzzle:startRecoveryMission(level,config.target,config.moves+(action.type==='assist'?6:0),progress.flow==='v11'?'special-v11':undefined)}})
+  }
+  if(action.type==='technical-restart'){
+    if(!active||progress.flow!=='v11'||!active.puzzle.technicalRecovery)return save
+    return put({...progress,active:{...active,puzzle:restartRecoveryAfterTechnicalFailure(active.puzzle,recoveryLevels[active.level-1].moves)}})
   }
   if (!active || active.level>missionLimit(save) || active.puzzle.recovered>=active.puzzle.target) return save
   const puzzle=action.type==='swap'?swapRecoveryBlocks(active.puzzle,action.from,action.to)
     :allowShortcut?{...active.puzzle,recovered:active.puzzle.target}:active.puzzle
   if (puzzle===active.puzzle)return save
   const won=puzzle.recovered>=puzzle.target
-  return put({...progress,active:{...active,puzzle},completed:won?Math.max(progress.completed,active.level):progress.completed,
+  const next=put({...progress,active:{...active,puzzle},completed:won?Math.max(progress.completed,active.level):progress.completed,
     ...(!won&&puzzle.moves===0?{failedLevel:active.level,failures:(progress.failedLevel===active.level?progress.failures??0:0)+1}:{})})
+  const receipt=active.level===1?'TA-V11-RECOVERY-001':'TA-V11-RECOVERY-002'
+  if(!won||progress.flow!=='v11'||active.level>2||save.deliveredEvents.includes(receipt))return next
+  return {...next,deliveredEvents:[...next.deliveredEvents,receipt],...(active.level===1?{evidence:{...next.evidence,'TA-PH-MESSAGE-JUNE-01':next.evidence['TA-PH-MESSAGE-JUNE-01']??{id:'TA-PH-MESSAGE-JUNE-01',source:'Partial recovered message · recipient and provenance unverified',collectedAt:now,verified:false}}}:{})}
+
 }
 
 export function validateCampaignRecovery(value:unknown) {
@@ -59,11 +68,13 @@ export function validateCampaignRecovery(value:unknown) {
   const integer=(value:number,min:number,max:number)=>Number.isInteger(value)&&value>=min&&value<=max
   const active=p?.active
   const puzzle=active?.puzzle
-  if(!p||!integer(p.completed,0,8)||p.failures!==undefined&&!integer(p.failures,1,Number.MAX_SAFE_INTEGER)
+  if(!p||p.flow!==undefined&&p.flow!=='v11'||!integer(p.completed,0,8)||p.failures!==undefined&&!integer(p.failures,1,Number.MAX_SAFE_INTEGER)
     ||p.failedLevel!==undefined&&!integer(p.failedLevel,1,8)
     ||active!==undefined&&(!active||!integer(active.level,1,Math.min(8,p.completed+1))||!puzzle
       ||!integer(puzzle.seed,0,0xffffffff)||!integer(puzzle.moves,0,26)||!integer(puzzle.recovered,0,Number.MAX_SAFE_INTEGER)
       ||puzzle.target!==recoveryLevels[active.level-1].target||!Array.isArray(puzzle.board)||puzzle.board.length!==36
-      ||!puzzle.board.every(block=>integer(block,0,4))))
+      ||puzzle.rules!==undefined&&puzzle.rules!=='special-v11'||puzzle.rules==='special-v11'&&p.flow!=='v11'
+      ||puzzle.technicalRecovery!==undefined&&(puzzle.technicalRecovery!==true||puzzle.rules!=='special-v11')
+      ||!puzzle.board.every(block=>integer(block,0,puzzle.rules==='special-v11'?29:4))))
     throw new Error('Invalid TRACE mission save')
 }

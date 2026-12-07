@@ -1,9 +1,9 @@
 import { expect,type Page } from '@playwright/test'
 import { sceneReply } from './scene01-helper'
 
-export async function playV8Opening(page:Page, readArticle = false) {
+export async function playV8Opening(page:Page, readArticle = false, route = '/') {
  await page.clock.install()
- await page.goto('/',{waitUntil:'domcontentloaded',timeout:60000})
+ await page.goto(route,{waitUntil:'domcontentloaded',timeout:60000})
  await page.getByRole('button',{name:'NEW GAME',exact:true}).click()
  await page.getByRole('button',{name:'Unlock phone',exact:true}).click()
  await page.clock.runFor(30000)
