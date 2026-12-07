@@ -6,7 +6,7 @@ The working branch is `codex/v11-gameplay`, based on `f6ab2e2692e4d5ed3ec9d2e9be
 
 ## Chapter 5
 
-`src/content/chapter5Screenplay.ts` and `src/game/chapter3.ts` implement Scenes 41–50, branch handling, a completion receipt and the Scene 48 recovery checkpoint. The focused `chapter5.test.ts` exercises all ten decisions per scene for each of three response positions, reloads and the final receipt. The production browser test `tests/e2e/chapter5.spec.ts` passed from a seeded completed Chapter 4 save, exercising 100 decisions and the ending. This does not establish that a fresh game can reach the chapter or validate all mixed branch combinations and media.
+`src/content/chapter5Screenplay.ts` and `src/game/chapter3.ts` implement Scenes 41–50, branch handling, a completion receipt and the Scene 48 recovery checkpoint. The focused `chapter5.test.ts` exercises all ten decisions per scene for each of three response positions, reloads and the final receipt. The production browser test `tests/e2e/chapter5.spec.ts` passed from a seeded completed Chapter 4 save, exercising 100 decisions and the ending. The continuous production browser test also reached and completed Chapter 5 from a fresh game. These checks do not validate every mixed branch combination or all media.
 
 ## Messaging work
 
@@ -19,7 +19,7 @@ The V8 private-session scheduler now schedules Lucas's existing optional apology
 - Focused messaging and Lucas unit tests passed after those changes: 3 files / 13 tests.
 - Production build passed after the messaging changes, with a bundle-size warning.
 - Production browser tests: Chapter 5 from seeded Chapter 4, and two focused Chapter 1/Scene 4 tests passed. These do not constitute the full New Game-to-ending acceptance.
-- Full browser regression was interrupted after two passing tests because subsequent messaging changes made its build stale. It did not produce a suite result. A separate continuous-game browser test is in progress.
+- Full browser regression was interrupted after two passing tests because subsequent messaging changes made its build stale; it produced no suite result. The separate production browser test `chapter1-release-continuity.spec.ts` passed from New Game through the five-chapter ending on one save (5.1 minutes). It uses V10 automatic recovery, not V11 puzzle completion.
 
 ## Remaining V11 work
 
