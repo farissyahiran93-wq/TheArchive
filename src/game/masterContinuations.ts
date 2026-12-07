@@ -1,3 +1,4 @@
+import { resumeV11RecoveryStory } from './chapter3'
 import type { GameSave } from './types'
 import { missionLimit } from './campaignRecovery'
 import { masterScene05Action } from './masterScene05'
@@ -16,7 +17,7 @@ import { masterScene10Action } from './masterScene10'
  * Initialisation never navigates, answers calls, sends player text or opens evidence. */
 export function advanceMasterContinuations(save:GameSave, now=Date.now()):GameSave {
  if(!save.prologue?.scene01?.masterScene01)return save
- let next=save
+ let next=resumeV11RecoveryStory(save,now)
  if(next.masterScene04?.revision==='v10'&&next.traceCampaign&&next.traceCampaign.flow!=='v11'){
    const completed=missionLimit(next)
    if(completed>next.traceCampaign.completed)next={...next,traceCampaign:{...next.traceCampaign,completed}}

@@ -1,6 +1,6 @@
 import { campaignChatRecovery } from '../game/chapter3'
 import { useEffect, useState } from 'react'
-import { missionLimit, recoveryLevels, recoveryLivesAt, starterBoosters, v11EarlyRecoveryPercent } from '../game/campaignRecovery'
+import { missionLimit, v11RecoveryLevels, recoveryLivesAt, starterBoosters, v11EarlyRecoveryPercent } from '../game/campaignRecovery'
 import { playtestEnabled } from '../game/playtest'
 import { boostRecovery, recoveryBoostFootprint, swapRecoveryBlocks, type RecoveryBoost } from '../game/recoveryPuzzle'
 import { useGameStore } from '../game/store'
@@ -45,7 +45,7 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
   if(won)return <section className="v11-trace v11-result" aria-label="Recovery result">
    <small>TRACE · DATA BLOCK {block}</small><h1>RECOVERY SUCCESSFUL</h1><p>Data block recovered · Archive fragment unlocked</p>
    <div role="progressbar" aria-label="Archive recovery" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{width:progress+'%'}}/></div><strong>{progress}% archive recovered</strong>
-   <button onClick={()=>navigation.openCharacter('unknown')}>RETURN TO CONVERSATION</button><button onClick={()=>setScreen('dashboard')}>BACK TO TRACE</button>
+   <button onClick={()=>save.chapter3?navigation.openCallThread('unknown'):navigation.openCharacter('unknown')}>RETURN TO CONVERSATION</button><button onClick={()=>setScreen('dashboard')}>BACK TO TRACE</button>
   </section>
   return <section className="v11-trace v11-game" aria-label="TRACE recovery gameplay">
    <div className="v11-game-header"><button aria-label="Pause recovery" onClick={()=>setScreen('dashboard')}>‹ TRACE</button><strong>TRACE RECOVERY</strong><span>BLOCK {block}</span></div>
@@ -84,16 +84,16 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
    <p className="v11-trace-connected">● Secure connection established · {lives.count} / 5 lives{lives.count<5?` · next in ${lifeWait}`:''}</p>
    <section className="v11-trace-progress"><small>ARCHIVE RECOVERED</small><strong>{progress}%</strong><div role="progressbar" aria-label="Archive recovery" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{width:progress+'%'}}/></div><p>{100-progress}% remains encrypted</p></section>
    <section className="v11-trace-log"><small>SYSTEM TERMINAL</small><p>› Secure archive connection established.</p><p>› {unlocked?'First archive block recovered.':'Encrypted block detected. Recovery available.'}</p></section>
-   <section className="v11-trace-log" aria-label="Recovery block status"><small>RECOVERY BLOCKS</small>{[1,2,3,4].map(level=>{
+   <section className="v11-trace-log" aria-label="Recovery block status"><small>RECOVERY BLOCKS</small>{v11RecoveryLevels.map((_,i)=>i+1).map(level=>{
     const done=campaign.completed>=level
     const available=level<=missionLimit(save)
     return <p key={level}>DATA BLOCK {String(level).padStart(3,'0')} · {done?'COMPLETED':available?'AVAILABLE':'LOCKED'}</p>
    })}</section>
-   <section className="v11-trace-missions" aria-label="Campaign recovery missions"><h2>Recovery missions</h2><nav aria-label="Recovery missions">{recoveryLevels.slice(0,missionLimit(save)).map((_,i)=>{
+   <section className="v11-trace-missions" aria-label="Campaign recovery missions"><h2>Recovery missions</h2><nav aria-label="Recovery missions">{v11RecoveryLevels.slice(0,missionLimit(save)).map((_,i)=>{
     const level=i+1,resume=active?.level===level&&!won
     return <button key={level} disabled={i>campaign.completed||lives.count===0&&!resume} onClick={()=>start(level)}>{i<campaign.completed?'Replay level':resume?'RESUME RECOVERY · Level':'START RECOVERY · Level'} {level}</button>
    })}</nav></section>
-   {unlocked&&<section className="v11-trace-success" role="status"><strong>RECOVERY SUCCESSFUL</strong><p>Data block recovered · Archive fragment unlocked</p><button onClick={()=>navigation.openCharacter('unknown')}>RETURN TO CONVERSATION</button></section>}
+   {unlocked&&<section className="v11-trace-success" role="status"><strong>RECOVERY SUCCESSFUL</strong><p>Data block recovered · Archive fragment unlocked</p><button onClick={()=>save.chapter3?navigation.openCallThread('unknown'):navigation.openCharacter('unknown')}>RETURN TO CONVERSATION</button></section>}
   </div>
  </section>
 }

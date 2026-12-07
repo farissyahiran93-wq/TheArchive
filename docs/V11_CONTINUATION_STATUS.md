@@ -94,3 +94,9 @@ A seeded browser playthrough used actual swaps to complete Missing Hour. It veri
 V11 levels 3 and 4 now gate the existing Chapter 2 contact export and audio recovery at 30% and 40%. The Chapter 3 entry check accepts the V11 completion count. The later chapters still use their existing narrative milestones and have no dedicated V11 puzzle gates.
 
 Typecheck, lint, 1,786 unit tests and the Playwright production build passed. Chapter 2 end-to-end play, interrupted-animation coverage, migration, VFX, audio and the full V11 playthrough remain outstanding.
+
+## V11 conversation recovery gates for Chapters 3–5
+
+The development route pauses before Scenes 23, 28, 35, 39, 45 and 48 until the corresponding TRACE mission receipt exists. Finishing the puzzle resumes the existing authored scene. Previous Revision and the later recovery revelations retain their original dialogue and evidence identifiers. The existing 50%, 60%, 70%, 80%, 90% and 100% displays follow the authored milestones. The V10 catalog retains eight levels. V11 adds two level configurations for its ten canonical checkpoints.
+
+Six focused fixtures completed the late missions using puzzle swaps and verified that each next scene opens once. These fixtures do not verify every scene, manual dependency, optional media, or a continuous browser playthrough. Contact Export and Recovered Audio still need browser playthrough coverage.
