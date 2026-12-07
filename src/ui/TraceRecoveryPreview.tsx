@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
-import { recoverySpecial, restartRecoveryAfterTechnicalFailure, startRecoveryMission, swapRecoveryBlocks, type RecoveryMission } from '../game/recoveryPuzzle'
+import { recoverySpecial, restartRecoveryAfterTechnicalFailure, startRecoveryMission, swapRecoveryBlocks, type RecoveryMission, type RecoveryResolutionStep } from '../game/recoveryPuzzle'
 import { recoveryLevels as missions } from '../game/campaignRecovery'
 import './trace-recovery-puzzle.css'
 
@@ -77,6 +77,7 @@ export function RecoveryGrid({mission, onSwap, reduceMotion=false}:{mission:Reco
   const [selected, setSelected] = useState<number>()
   const [invalid, setInvalid] = useState(false)
   const [animating, setAnimating] = useState(false)
+  const [visualBoard, setVisualBoard] = useState<number[]>()
   const locked = useRef(false)
   const alive = useRef(true)
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
@@ -90,7 +91,9 @@ export function RecoveryGrid({mission, onSwap, reduceMotion=false}:{mission:Reco
     setSelected(undefined)
     const a=buttons.current[from],b=buttons.current[to]
     const adjacent=Number.isInteger(from)&&Number.isInteger(to)&&from>=0&&to>=0&&from<36&&to<36&&Math.abs(Math.floor(from/6)-Math.floor(to/6))+Math.abs(from%6-to%6)===1
-    const valid=adjacent&&swapRecoveryBlocks(mission,from,to)!==mission
+    const trace:RecoveryResolutionStep[]=[]
+    const result=adjacent?swapRecoveryBlocks(mission,from,to,trace):mission
+    const valid=result!==mission
     if(!adjacent||!a||!b){setInvalid(true);return}
     if(reduceMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches||typeof a.animate!=='function'){
       setInvalid(!onSwap(from,to));return
@@ -104,13 +107,41 @@ export function RecoveryGrid({mission, onSwap, reduceMotion=false}:{mission:Reco
       : [{transform:'translate(0,0)'},{transform:`translate(${x}px,${y}px)`,offset:.5},{transform:'translate(0,0)'}]
     const options={duration:valid?140:240,easing:'ease-in-out'}
     const animations=[a.animate(frames(dx,dy),options),b.animate(frames(-dx,-dy),options)]
-    void Promise.allSettled(animations.map(animation=>animation.finished)).then(()=>{
+    const nextFrame=()=>new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())))
+    const run=async()=>{
+      await Promise.allSettled(animations.map(animation=>animation.finished))
       if(!alive.current)return
-      if(valid)onSwap(from,to)
-      else setInvalid(true)
+      if(valid){
+        for(const step of trace){
+          setVisualBoard(step.before)
+          await nextFrame()
+          if(!alive.current)return
+          const disappearing=step.cleared.map(cell=>buttons.current[cell]?.animate([
+            {opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.45)'}
+          ],{duration:140,easing:'ease-in',fill:'forwards'})).filter(animation=>animation!==undefined)
+          await Promise.allSettled(disappearing.map(animation=>animation.finished))
+          if(!alive.current)return
+          for(const animation of disappearing)animation.cancel()
+          setVisualBoard(step.after)
+          await nextFrame()
+          if(!alive.current)return
+          const falling=[...step.falling.map(move=>({to:move.to,distance:move.to-move.from})),...step.spawned.map(item=>({to:item.to,distance:item.to+6}))]
+            .map(move=>{const destination=buttons.current[move.to],source=buttons.current[Math.max(0,move.to-6)]
+              if(!destination||!source)return undefined
+              const gap=destination.getBoundingClientRect().top-source.getBoundingClientRect().top || destination.getBoundingClientRect().height
+              const rows=Math.max(1,Math.floor(move.distance/6))
+              return destination.animate([{transform:`translateY(${-gap*rows}px)`,opacity:.6},{transform:'translateY(0)',opacity:1}],{duration:Math.min(350,140+rows*35),easing:'cubic-bezier(.2,.7,.3,1)'})
+            }).filter(animation=>animation!==undefined)
+          await Promise.allSettled(falling.map(animation=>animation.finished))
+          if(!alive.current)return
+        }
+        onSwap(from,to)
+        setVisualBoard(undefined)
+      } else setInvalid(true)
       locked.current=false
       setAnimating(false)
-    })
+    }
+    void run()
   }
   function choose(cell: number) {
     if (locked.current) return
@@ -149,7 +180,7 @@ export function RecoveryGrid({mission, onSwap, reduceMotion=false}:{mission:Reco
   const specialNames = { horizontal:'Horizontal rocket', vertical:'Vertical rocket', fish:'Data fish', bomb:'Pulse bomb', core:'Color core' } as const
   return <>
     <div className="trace-puzzle-grid" aria-label="Recovery blocks" aria-busy={animating} onPointerUp={finishGesture} onPointerCancel={() => { gesture.current = null }}>
-      {mission.board.map((tile, cell) => { const kind=tile%5, special=recoverySpecial(tile); return <button type="button" key={cell} ref={element=>{buttons.current[cell]=element}} className={'trace-puzzle-block block-' + kind + (special?' special-'+special:'')}
+      {(visualBoard??mission.board).map((tile, cell) => { const kind=tile%5, special=recoverySpecial(tile); return <button type="button" key={cell} ref={element=>{buttons.current[cell]=element}} className={'trace-puzzle-block block-' + kind + (special?' special-'+special:'')}
         aria-label={(special?specialNames[special]+' · ':'') + blocks[kind][1] + ', row ' + (Math.floor(cell / 6) + 1) + ', column ' + (cell % 6 + 1)}
         aria-pressed={selected === cell} disabled={won || lost || animating || !!mission.technicalRecovery} onPointerDown={event => startGesture(event, cell)}
         onClick={() => choose(cell)}>{special?specialIcons[special]:blocks[kind][0]}</button>})}

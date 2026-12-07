@@ -3,7 +3,7 @@ const width = 6
 const cells = width * width
 const kinds = 5
 
-export type RecoveryResolutionStep = { before: number[]; cleared: number[]; activated: number[]; after: number[] }
+export type RecoveryResolutionStep = { before: number[]; cleared: number[]; activated: number[]; after: number[]; falling: { from: number; to: number; tile: number }[]; spawned: { to: number; tile: number }[] }
 
 export type RecoveryMission = {
   board: number[]
@@ -186,13 +186,14 @@ function swapSpecialRecovery(mission:RecoveryMission,from:number,to:number,trace
   for(const cell of protectedCells)clearing.delete(cell)
   if(!clearing.size)break
   const before=trace?board.slice():undefined
+  const falling:RecoveryResolutionStep['falling']=[],spawned:RecoveryResolutionStep['spawned']=[]
   recovered+=clearing.size
   for(let col=0;col<width;col++){
    let destination=(width-1)*width+col
-   for(let cell=destination;cell>=0;cell-=width)if(!clearing.has(cell)){board[destination]=board[cell];destination-=width}
-   for(;destination>=0;destination-=width){seed=random(seed);board[destination]=(seed>>>8)%kinds}
+   for(let cell=destination;cell>=0;cell-=width)if(!clearing.has(cell)){if(trace&&cell!==destination)falling.push({from:cell,to:destination,tile:board[cell]});board[destination]=board[cell];destination-=width}
+   for(;destination>=0;destination-=width){seed=random(seed);board[destination]=(seed>>>8)%kinds;if(trace)spawned.push({to:destination,tile:board[destination]})}
   }
-  if(trace&&before)trace.push({before,cleared:[...clearing].sort((a,b)=>a-b),activated:[...activated].sort((a,b)=>a-b),after:board.slice()})
+  if(trace&&before)trace.push({before,cleared:[...clearing].sort((a,b)=>a-b),activated:[...activated].sort((a,b)=>a-b),after:board.slice(),falling,spawned})
   first=false
  }
  const moves=mission.moves-1

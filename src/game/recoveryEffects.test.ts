@@ -14,6 +14,21 @@ function resolve(a:number,b:number,from=14,to=15){
  return {trace,result,tiles}
 }
 describe('V11 exact combination footprint',()=>{
+ it('records gravity sources and spawned tiles matching each authoritative board',()=>{
+  const {trace}=resolve(25,26)
+  for(const step of trace){
+   for(const move of step.falling){
+    expect(step.cleared).not.toContain(move.from)
+    expect(step.before[move.from]).toBe(move.tile)
+    expect(step.after[move.to]).toBe(move.tile)
+    expect(move.to%6).toBe(move.from%6)
+    expect(move.to).toBeGreaterThan(move.from)
+   }
+   for(const spawn of step.spawned)expect(step.after[spawn.to]).toBe(spawn.tile)
+   expect(step.spawned).toHaveLength(step.cleared.length)
+  }
+ })
+
  it.each([[5,10],[10,5],[5,5],[10,10]])('rocket + rocket %i/%i clears the destination row and column once',(a,b)=>{
   const {trace,result}=resolve(a,b)
   expect(trace[0].cleared).toEqual(ordered([...row(15),...column(15),14,15]))
