@@ -134,9 +134,32 @@ function fishTarget(board:number[], excluded:Set<number>) {
  // Current V11 preview objective counts cleared fragments; any surviving tile contributes.
  return board.findIndex((_,index)=>!excluded.has(index))
 }
-function swapSpecialRecovery(mission:RecoveryMission,from:number,to:number,trace?:RecoveryResolutionStep[]):RecoveryMission {
- if(!specialSwapValid(mission.board,from,to))return mission
- let board=swap(mission.board,from,to),seed=mission.seed,recovered=mission.recovered
+export type RecoveryBoost =
+ | { kind: 'hammer' | 'charge'; cell: number }
+ | { kind: 'freeSwap'; from: number; to: number }
+ | { kind: 'shuffle' | 'moves' }
+
+export function boostRecovery(mission: RecoveryMission, boost: RecoveryBoost): RecoveryMission {
+ if(mission.rules!=='special-v11'||mission.technicalRecovery||mission.recovered>=mission.target||mission.moves<=0)return mission
+ if(boost.kind==='moves')return mission.moves<=21?{...mission,moves:mission.moves+5}:mission
+ if(boost.kind==='shuffle'){
+  const repaired=repairRecoveryBoard(mission.board,mission.seed,{shuffleAttempts:128,rebuildAttempts:0})
+  return repaired.status==='repaired'&&repaired.board.some((tile,i)=>tile!==mission.board[i])?{...mission,board:repaired.board,seed:repaired.seed}:mission
+ }
+ if(boost.kind==='freeSwap'){
+  const {from,to}=boost
+  if(![from,to].every(validCell)||Math.abs(Math.floor(from/6)-Math.floor(to/6))+Math.abs(from%6-to%6)!==1||mission.board[from]===mission.board[to])return mission
+  return swapSpecialRecovery(mission,from,to,undefined,{free:true})
+ }
+ if('cell' in boost&&validCell(boost.cell))return swapSpecialRecovery(mission,0,0,undefined,{clear:recoveryBoostFootprint(boost.kind,boost.cell)})
+ return mission
+}
+
+const validCell=(cell:number)=>Number.isInteger(cell)&&cell>=0&&cell<cells
+
+function swapSpecialRecovery(mission:RecoveryMission,from:number,to:number,trace?:RecoveryResolutionStep[],boost?:{free?:true;clear?:number[]}):RecoveryMission {
+ if(!boost&&!specialSwapValid(mission.board,from,to))return mission
+ let board=boost?.clear?mission.board.slice():swap(mission.board,from,to),seed=mission.seed,recovered=mission.recovered
  const initialA=recoverySpecial(board[from]),initialB=recoverySpecial(board[to])
  let first=true
  for(;;) {
@@ -145,7 +168,8 @@ function swapSpecialRecovery(mission:RecoveryMission,from:number,to:number,trace
   const queued:number[]=[],activated=new Set<number>()
   const enqueue=(cell:number)=>{if(cell>=0&&cell<cells){clearing.add(cell);if(recoverySpecial(board[cell])&&!activated.has(cell))queued.push(cell)}}
   const enqueueMany=(items:number[])=>items.forEach(enqueue)
-  if(first&&(initialA&&initialB||initialA==='core'||initialB==='core')) {
+  if(first&&boost?.clear)enqueueMany(boost.clear)
+  else if(first&&(initialA&&initialB||initialA==='core'||initialB==='core')) {
    const a=initialA,b=initialB
    // Combination consumes both specials once and enqueues all affected specials.
    if(a)activated.add(from);if(b)activated.add(to)
@@ -196,7 +220,7 @@ function swapSpecialRecovery(mission:RecoveryMission,from:number,to:number,trace
   if(trace&&before)trace.push({before,cleared:[...clearing].sort((a,b)=>a-b),activated:[...activated].sort((a,b)=>a-b),after:board.slice(),falling,spawned})
   first=false
  }
- const moves=mission.moves-1
+ const moves=mission.moves-(boost?0:1)
  let technicalRecovery: true | undefined
  if(moves>0&&recovered<mission.target&&!recoveryMove(board,'special-v11')){
   const result=repairRecoveryBoard(board,seed)
@@ -232,4 +256,8 @@ export function repairRecoveryBoard(board:number[],seed:number, options:{shuffle
 export function restartRecoveryAfterTechnicalFailure(mission:RecoveryMission,moves:number):RecoveryMission {
  if(!mission.technicalRecovery||mission.rules!=='special-v11'||!Number.isInteger(moves)||moves<1)return mission
  return startRecoveryMission(mission.seed,mission.target,moves,'special-v11')
+}
+
+export function recoveryBoostFootprint(kind:'hammer'|'charge',cell:number) {
+ return validCell(cell)?kind==='hammer'?[cell]:area(cell,1):[]
 }

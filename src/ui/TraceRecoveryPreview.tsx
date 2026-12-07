@@ -73,7 +73,7 @@ export function TraceRecoveryPreview() {
   </main>
 }
 
-export function RecoveryGrid({mission, onSwap, reduceMotion=false}:{mission:RecoveryMission;onSwap:(from:number,to:number)=>boolean;reduceMotion?:boolean}) {
+export function RecoveryGrid({mission, onSwap, onTarget, targets, freeSwap=false, reduceMotion=false}:{mission:RecoveryMission;onSwap:(from:number,to:number)=>boolean;reduceMotion?:boolean;onTarget?:(cell:number)=>void;targets?:number[];freeSwap?:boolean}) {
   const [selected, setSelected] = useState<number>()
   const [invalid, setInvalid] = useState(false)
   const [animating, setAnimating] = useState(false)
@@ -89,6 +89,7 @@ export function RecoveryGrid({mission, onSwap, reduceMotion=false}:{mission:Reco
   function play(from:number,to:number) {
     if(locked.current)return
     setSelected(undefined)
+    if(freeSwap){setInvalid(!onSwap(from,to));return}
     const a=buttons.current[from],b=buttons.current[to]
     const adjacent=Number.isInteger(from)&&Number.isInteger(to)&&from>=0&&to>=0&&from<36&&to<36&&Math.abs(Math.floor(from/6)-Math.floor(to/6))+Math.abs(from%6-to%6)===1
     const trace:RecoveryResolutionStep[]=[]
@@ -149,6 +150,7 @@ export function RecoveryGrid({mission, onSwap, reduceMotion=false}:{mission:Reco
       suppressClick.current = false
       return
     }
+    if(onTarget){onTarget(cell);return}
     if (selected === undefined || selected === cell) {
       setInvalid(false)
       setSelected(selected === cell ? undefined : cell)
@@ -160,7 +162,7 @@ export function RecoveryGrid({mission, onSwap, reduceMotion=false}:{mission:Reco
   function startGesture(event: PointerEvent<HTMLButtonElement>, cell: number) {
     if (locked.current) return
     suppressClick.current = false
-    if (event.pointerType === 'touch') gesture.current = { cell, x: event.clientX, y: event.clientY }
+    if (!onTarget && event.pointerType === 'touch') gesture.current = { cell, x: event.clientX, y: event.clientY }
   }
 
   function finishGesture(event: PointerEvent<HTMLDivElement>) {
@@ -182,7 +184,7 @@ export function RecoveryGrid({mission, onSwap, reduceMotion=false}:{mission:Reco
     <div className="trace-puzzle-grid" aria-label="Recovery blocks" aria-busy={animating} onPointerUp={finishGesture} onPointerCancel={() => { gesture.current = null }}>
       {(visualBoard??mission.board).map((tile, cell) => { const kind=tile%5, special=recoverySpecial(tile); return <button type="button" key={cell} ref={element=>{buttons.current[cell]=element}} className={'trace-puzzle-block block-' + kind + (special?' special-'+special:'')}
         aria-label={(special?specialNames[special]+' · ':'') + blocks[kind][1] + ', row ' + (Math.floor(cell / 6) + 1) + ', column ' + (cell % 6 + 1)}
-        aria-pressed={selected === cell} disabled={won || lost || animating || !!mission.technicalRecovery} onPointerDown={event => startGesture(event, cell)}
+        data-boost-target={targets?.includes(cell)||undefined} aria-pressed={selected === cell} disabled={won || lost || animating || !!mission.technicalRecovery} onPointerDown={event => startGesture(event, cell)}
         onClick={() => choose(cell)}>{special?specialIcons[special]:blocks[kind][0]}</button>})}
     </div>
     {invalid && <p role="status">Swap adjacent blocks to make a row or column of three.</p>}

@@ -1,3 +1,4 @@
+import { boostRecovery, type RecoveryBoost } from './recoveryPuzzle'
 import { restartRecoveryAfterTechnicalFailure, startRecoveryMission, swapRecoveryBlocks, type RecoveryMission } from './recoveryPuzzle'
 import type { GameSave } from './types'
 
@@ -15,9 +16,12 @@ export function recoveryLivesAt(lives:RecoveryLives|undefined, now:number):Recov
   const count=lives.count+restored
   return count===recoveryMaxLives?{count}:{count,nextAt:lives.nextAt+restored*recoveryLifeInterval}
 }
-export type CampaignRecovery = { flow?: 'v11'; lives?: RecoveryLives; completed: number; active?: { level:number; puzzle:RecoveryMission }; failures?:number; failedLevel?:number }
+export const starterBoosters = { hammer:3, freeSwap:3, shuffle:2, charge:2, moves:2 }
+export type CampaignRecovery = { flow?: 'v11'; lives?: RecoveryLives; boosters?: typeof starterBoosters; completed: number; active?: { level:number; puzzle:RecoveryMission }; failures?:number; failedLevel?:number }
 export type CampaignRecoveryAction =
   | {type:'open'|'retry'|'assist';level:number}
+  | {type:'boost'; boost:RecoveryBoost; expected:RecoveryMission}
+  | {type:'restore-boosters'}
   | {type:'swap';from:number;to:number}
   | {type:'test-win'|'technical-restart'|'restore-lives'|'refresh-lives'}
 
@@ -47,6 +51,7 @@ export function campaignRecoveryAction(save:GameSave, action:CampaignRecoveryAct
   const put=(next:CampaignRecovery)=>({...save,traceCampaign:next})
   if(action.type==='refresh-lives')return progress.flow==='v11'&&progress.lives&&lives!==progress.lives?put({...progress,lives}):save
   if(action.type==='restore-lives')return progress.flow==='v11'&&allowShortcut&&lives?.count!==recoveryMaxLives?put({...progress,lives:{count:recoveryMaxLives}}):save
+  if(action.type==='restore-boosters')return progress.flow==='v11'&&allowShortcut?put({...progress,boosters:{...starterBoosters}}):save
   if ('level' in action) {
     const level=action.level
     const config=recoveryLevels[level-1]
@@ -64,13 +69,15 @@ export function campaignRecoveryAction(save:GameSave, action:CampaignRecoveryAct
     return put({...progress,active:{...active,puzzle:restartRecoveryAfterTechnicalFailure(active.puzzle,recoveryLevels[active.level-1].moves)}})
   }
   if (!active || active.level>missionLimit(save) || active.puzzle.recovered>=active.puzzle.target) return save
-  const puzzle=action.type==='swap'?swapRecoveryBlocks(active.puzzle,action.from,action.to)
+  const inventory=progress.boosters??starterBoosters
+  if(action.type==='boost'&&(progress.flow!=='v11'||action.expected!==active.puzzle||!(inventory[action.boost.kind]>0)))return save
+  const puzzle=action.type==='boost'?boostRecovery(active.puzzle,action.boost):action.type==='swap'?swapRecoveryBlocks(active.puzzle,action.from,action.to)
     :allowShortcut?{...active.puzzle,recovered:active.puzzle.target}:active.puzzle
   if (puzzle===active.puzzle)return save
   const won=puzzle.recovered>=puzzle.target
   const failed=!won&&puzzle.moves===0&&!puzzle.technicalRecovery
   const nextLives=failed&&lives?{count:Math.max(0,lives.count-1),nextAt:lives.nextAt??now+recoveryLifeInterval}:lives
-  const next=put({...progress,...(nextLives?{lives:nextLives}:{}),active:{...active,puzzle},completed:won?Math.max(progress.completed,active.level):progress.completed,
+  const next=put({...progress,...(action.type==='boost'?{boosters:{...inventory,[action.boost.kind]:inventory[action.boost.kind]-1}}:{}),...(nextLives?{lives:nextLives}:{}),active:{...active,puzzle},completed:won?Math.max(progress.completed,active.level):progress.completed,
     ...(failed?{failedLevel:active.level,failures:(progress.failedLevel===active.level?progress.failures??0:0)+1}:{})})
   const receipt=active.level===1?'TA-V11-RECOVERY-001':'TA-V11-RECOVERY-002'
   if(!won||progress.flow!=='v11'||active.level>2||save.deliveredEvents.includes(receipt))return next
@@ -84,7 +91,7 @@ export function validateCampaignRecovery(value:unknown) {
   const integer=(value:number,min:number,max:number)=>Number.isInteger(value)&&value>=min&&value<=max
   const active=p?.active
   const puzzle=active?.puzzle
-  if(!p||p.flow!==undefined&&p.flow!=='v11'||p.lives!==undefined&&(p.flow!=='v11'||!p.lives||!integer(p.lives.count,0,recoveryMaxLives)||p.lives.count<recoveryMaxLives&&(!Number.isFinite(p.lives.nextAt)||p.lives.nextAt!<0)||p.lives.count===recoveryMaxLives&&p.lives.nextAt!==undefined)||!integer(p.completed,0,8)||p.failures!==undefined&&!integer(p.failures,1,Number.MAX_SAFE_INTEGER)
+  if(!p||p.boosters!==undefined&&(p.flow!=='v11'||!p.boosters||Object.entries(starterBoosters).some(([key,max])=>!integer(p.boosters![key as keyof typeof starterBoosters],0,max)))||p.flow!==undefined&&p.flow!=='v11'||p.lives!==undefined&&(p.flow!=='v11'||!p.lives||!integer(p.lives.count,0,recoveryMaxLives)||p.lives.count<recoveryMaxLives&&(!Number.isFinite(p.lives.nextAt)||p.lives.nextAt!<0)||p.lives.count===recoveryMaxLives&&p.lives.nextAt!==undefined)||!integer(p.completed,0,8)||p.failures!==undefined&&!integer(p.failures,1,Number.MAX_SAFE_INTEGER)
     ||p.failedLevel!==undefined&&!integer(p.failedLevel,1,8)
     ||active!==undefined&&(!active||!integer(active.level,1,Math.min(8,p.completed+1))||!puzzle
       ||!integer(puzzle.seed,0,0xffffffff)||!integer(puzzle.moves,0,26)||!integer(puzzle.recovered,0,Number.MAX_SAFE_INTEGER)
