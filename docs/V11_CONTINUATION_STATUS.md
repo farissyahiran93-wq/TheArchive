@@ -100,3 +100,9 @@ Typecheck, lint, 1,786 unit tests and the Playwright production build passed. Ch
 The development route pauses before Scenes 23, 28, 35, 39, 45 and 48 until the corresponding TRACE mission receipt exists. Finishing the puzzle resumes the existing authored scene. Previous Revision and the later recovery revelations retain their original dialogue and evidence identifiers. The existing 50%, 60%, 70%, 80%, 90% and 100% displays follow the authored milestones. The V10 catalog retains eight levels. V11 adds two level configurations for its ten canonical checkpoints.
 
 Six focused fixtures completed the late missions using puzzle swaps and verified that each next scene opens once. These fixtures do not verify every scene, manual dependency, optional media, or a continuous browser playthrough. Contact Export and Recovered Audio still need browser playthrough coverage.
+
+## Chapter 2 browser checkpoint verification
+
+Two compatibility browser fixtures completed blocks 003 and 004 with actual swaps. Each checked that the clue was absent during play, then verified its evidence, one receipt, the 30% or 40% progress display and the corresponding Cipher message after returning from TRACE. The fixtures start at the recovery checkpoints.
+
+Return to Conversation now selects the active chapter's queued NPC thread when available, falling back to its latest delivered thread. This navigation change still needs focused late-chapter browser coverage. Chapter 1 canon lists 10% for The Digital Archive and 20% for The Missing Hour. The full Scene 1–50 audit and continuous V11 playthrough remain outstanding.

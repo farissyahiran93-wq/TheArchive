@@ -40,12 +40,18 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
   return true
  }
  const boostLabels={hammer:'Hammer',freeSwap:'Swap',shuffle:'Shuffle',charge:'Charge',moves:'+5 Moves'} as const
+ const returnToConversation=()=>{
+  const chapter=save.chapter5??save.chapter4??save.chapter3
+  if(!chapter){navigation.openCharacter('unknown');return}
+  const destination=chapter.queue[0]?.thread??chapter.lines.at(-1)?.thread??'unknown'
+  navigation.openCallThread(destination)
+ }
  const block=String(active?.level??1).padStart(3,'0')
  if(screen==='game'&&active) {
   if(won)return <section className="v11-trace v11-result" aria-label="Recovery result">
    <small>TRACE · DATA BLOCK {block}</small><h1>RECOVERY SUCCESSFUL</h1><p>Data block recovered · Archive fragment unlocked</p>
    <div role="progressbar" aria-label="Archive recovery" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{width:progress+'%'}}/></div><strong>{progress}% archive recovered</strong>
-   <button onClick={()=>save.chapter3?navigation.openCallThread('unknown'):navigation.openCharacter('unknown')}>RETURN TO CONVERSATION</button><button onClick={()=>setScreen('dashboard')}>BACK TO TRACE</button>
+   <button onClick={returnToConversation}>RETURN TO CONVERSATION</button><button onClick={()=>setScreen('dashboard')}>BACK TO TRACE</button>
   </section>
   return <section className="v11-trace v11-game" aria-label="TRACE recovery gameplay">
    <div className="v11-game-header"><button aria-label="Pause recovery" onClick={()=>setScreen('dashboard')}>‹ TRACE</button><strong>TRACE RECOVERY</strong><span>BLOCK {block}</span></div>
@@ -93,7 +99,7 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
     const level=i+1,resume=active?.level===level&&!won
     return <button key={level} disabled={i>campaign.completed||lives.count===0&&!resume} onClick={()=>start(level)}>{i<campaign.completed?'Replay level':resume?'RESUME RECOVERY · Level':'START RECOVERY · Level'} {level}</button>
    })}</nav></section>
-   {unlocked&&<section className="v11-trace-success" role="status"><strong>RECOVERY SUCCESSFUL</strong><p>Data block recovered · Archive fragment unlocked</p><button onClick={()=>save.chapter3?navigation.openCallThread('unknown'):navigation.openCharacter('unknown')}>RETURN TO CONVERSATION</button></section>}
+   {unlocked&&<section className="v11-trace-success" role="status"><strong>RECOVERY SUCCESSFUL</strong><p>Data block recovered · Archive fragment unlocked</p><button onClick={returnToConversation}>RETURN TO CONVERSATION</button></section>}
   </div>
  </section>
 }
