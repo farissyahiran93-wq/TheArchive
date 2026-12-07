@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { missionLimit, recoveryLevels } from '../game/campaignRecovery'
+import { useEffect, useState } from 'react'
+import { missionLimit, recoveryLevels, recoveryLivesAt } from '../game/campaignRecovery'
 import { playtestEnabled } from '../game/playtest'
 import { swapRecoveryBlocks } from '../game/recoveryPuzzle'
 import { useGameStore } from '../game/store'
@@ -13,6 +13,9 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
  const act=useGameStore(s=>s.campaignRecoveryAction)
  const navigation=useCaseNavigation()
  const campaign=save.traceCampaign
+ const [clock,setClock]=useState(Date.now)
+ useEffect(()=>{const timer=window.setInterval(()=>setClock(Date.now()),1000);return()=>window.clearInterval(timer)},[])
+ useEffect(()=>{if(campaign?.flow==='v11'&&campaign.lives?.nextAt!==undefined&&clock>=campaign.lives.nextAt)act({type:'refresh-lives'})},[act,campaign?.flow,campaign?.lives?.nextAt,clock])
  const active=campaign?.active
  const [screen,setScreen]=useState<'dashboard'|'game'>(()=>active&&active.puzzle.recovered<active.puzzle.target?'game':'dashboard')
  usePhoneBack(()=>setScreen('dashboard'),screen==='game')
@@ -22,6 +25,9 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
  const won=!!active&&active.puzzle.recovered>=active.puzzle.target
  const lost=!!active&&!won&&active.puzzle.moves===0
  const status=active?.puzzle.technicalRecovery
+ const lives=recoveryLivesAt(campaign.lives,clock)
+ const remaining=lives.nextAt===undefined?0:Math.max(0,Math.ceil((lives.nextAt-clock)/1000))
+ const lifeWait=`${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`
  const start=(level:number)=>{act({type:'open',level});setScreen('game')}
  const block=String(active?.level??1).padStart(3,'0')
  if(screen==='game'&&active) {
@@ -32,7 +38,7 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
   </section>
   return <section className="v11-trace v11-game" aria-label="TRACE recovery gameplay">
    <div className="v11-game-header"><button aria-label="Pause recovery" onClick={()=>setScreen('dashboard')}>‹ TRACE</button><strong>TRACE RECOVERY</strong><span>BLOCK {block}</span></div>
-   <div className="v11-game-stats" aria-label="Recovery objectives"><div><small>MOVES</small><strong>{active.puzzle.moves}</strong></div><div><small>DATA RECOVERED</small><strong>{Math.min(active.puzzle.target,active.puzzle.recovered)} / {active.puzzle.target}</strong></div><div><small>LEVEL</small><strong>{active.level}</strong></div></div>
+   <div className="v11-game-stats" aria-label="Recovery objectives"><div><small>MOVES</small><strong>{active.puzzle.moves}</strong></div><div><small>DATA RECOVERED</small><strong>{Math.min(active.puzzle.target,active.puzzle.recovered)} / {active.puzzle.target}</strong></div><div><small>LIVES</small><strong>{lives.count} / 5</strong></div></div>
    <p className="v11-game-announcement" aria-live="polite">Moves remaining {active.puzzle.moves} · Data blocks recovered {Math.min(active.puzzle.target,active.puzzle.recovered)}/{active.puzzle.target}</p>
    <div className="v11-game-board"><RecoveryGrid reduceMotion={save.settings.reduceMotion} key={active.level+':'+(campaign.failures??0)} mission={active.puzzle} onSwap={(from,to)=>{
     const valid=swapRecoveryBlocks(active.puzzle,from,to)!==active.puzzle
@@ -41,8 +47,9 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
    }}/></div>
    <div className="v11-game-controls">
     {status?<div role="alert"><span>Board unavailable. Restart without a penalty.</span><button onClick={()=>act({type:'technical-restart'})}>Restart level safely</button></div>
-     :lost?<div role="status"><span>Out of moves.</span><button onClick={()=>act({type:'retry',level:active.level})}>Retry</button>{campaign.failedLevel===active.level&&(campaign.failures??0)>=2&&<button onClick={()=>act({type:'assist',level:active.level})}>Retry with extra moves</button>}</div>
+     :lost?<div role="status"><span>{lives.count===0?`No lives · next in ${lifeWait}`:'Out of moves.'}</span><button disabled={lives.count===0} onClick={()=>act({type:'retry',level:active.level})}>Retry</button>{campaign.failedLevel===active.level&&(campaign.failures??0)>=2&&<button onClick={()=>act({type:'assist',level:active.level})}>Retry with extra moves</button>}</div>
      :<span>Match three or more data fragments.</span>}
+    {playtestEnabled&&lives.count<5&&<button onClick={()=>act({type:'restore-lives'})}>Restore lives · playtest</button>}
     {playtestEnabled&&!won&&!lost&&!status&&<button onClick={()=>act({type:'test-win'})}>Complete level · playtest</button>}
    </div>
   </section>
@@ -51,7 +58,7 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
   <header><button onClick={onHome}>‹ Phone</button><div><strong>TRACE</strong><small>ARCHIVE RECOVERY TERMINAL</small></div></header>
   <div className="v11-trace-body">
    <p className="v11-trace-label">TARGET ARCHIVE</p><h1>Daniel Mercer’s Phone Archive</h1>
-   <p className="v11-trace-connected">● Secure connection established</p>
+   <p className="v11-trace-connected">● Secure connection established · {lives.count} / 5 lives{lives.count<5?` · next in ${lifeWait}`:''}</p>
    <section className="v11-trace-progress"><small>ARCHIVE RECOVERED</small><strong>{progress}%</strong><div role="progressbar" aria-label="Archive recovery" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{width:progress+'%'}}/></div><p>{100-progress}% remains encrypted</p></section>
    <section className="v11-trace-log"><small>SYSTEM TERMINAL</small><p>› Secure archive connection established.</p><p>› {unlocked?'First archive block recovered.':'Encrypted block detected. Recovery available.'}</p></section>
    <section className="v11-trace-log" aria-label="Recovery block status"><small>RECOVERY BLOCKS</small>{[1,2,3].map(level=>{
@@ -61,7 +68,7 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
    })}</section>
    <section className="v11-trace-missions" aria-label="Campaign recovery missions"><h2>Recovery missions</h2><nav aria-label="Recovery missions">{recoveryLevels.slice(0,missionLimit(save)).map((_,i)=>{
     const level=i+1,resume=active?.level===level&&!won
-    return <button key={level} disabled={i>campaign.completed} onClick={()=>start(level)}>{i<campaign.completed?'Replay level':resume?'RESUME RECOVERY · Level':'START RECOVERY · Level'} {level}</button>
+    return <button key={level} disabled={i>campaign.completed||lives.count===0&&!resume} onClick={()=>start(level)}>{i<campaign.completed?'Replay level':resume?'RESUME RECOVERY · Level':'START RECOVERY · Level'} {level}</button>
    })}</nav></section>
    {unlocked&&<section className="v11-trace-success" role="status"><strong>RECOVERY SUCCESSFUL</strong><p>Data block recovered · Archive fragment unlocked</p><button onClick={()=>navigation.openCharacter('unknown')}>RETURN TO CONVERSATION</button></section>}
   </div>
