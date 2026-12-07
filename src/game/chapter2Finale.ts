@@ -91,7 +91,7 @@ export function advanceChapter2Finale(save:GameSave,now:number):GameSave {
       ['eli','The modification came after verification. The identifier matches the starred entry in the later export.'],
       ['eli','That tells us which record changed. It doesn’t tell us who changed it or why.'],
     ],now)}}})
-    if(p.scene===19&&audio?.turn===2&&!audio.queue.length&&p.audioRead!==true&&save.traceCampaign.completed>=8)
+    if(p.scene===19&&audio?.turn===2&&!audio.queue.length&&p.audioRead!==true&&save.traceCampaign.completed>=(save.traceCampaign.flow==='v11'?4:8))
       return patch({...save,evidence:source(save,audioId,'TRACE · partial recording, speakers unidentified',now)},{
         ...p,audioRead:true,audioReadyAt:undefined,sessions:{...p.sessions,audio:{...audio,queue:enqueue([
           ['unknown','TRACE recovered part of the recording. I can’t identify the speakers.'],

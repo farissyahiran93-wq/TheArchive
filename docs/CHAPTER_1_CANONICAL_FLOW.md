@@ -1,6 +1,6 @@
 # Chapter 1 — The First Trace
 
-GREYHAVEN is the game, TheArchive is its repository, TRACE is its recovery application, and Same Old Chaos is its group chat. The campaign registry is `src/game/campaign.ts`, which consumes the official titles from `src/content/masterChapterMetadata.ts`. Chapter 2 continues through the saved Scene 10 completion receipt. Chapters 3–4 continue from persisted completion receipts. Chapter 5 remains in planning. The recovery milestones are 20%, 40%, 60%, 80% and 100%.
+GREYHAVEN is the game, TheArchive is its repository, TRACE is its recovery application, and Same Old Chaos is its group chat. The campaign registry is `src/game/campaign.ts`, which consumes the official titles from `src/content/masterChapterMetadata.ts`. Chapter 2 continues through the saved Scene 10 completion receipt. Chapters 3–4 continue from persisted completion receipts. Chapter 5 has an executable Scene 41–50 route and ending. Production browser tests have completed it from a seeded Chapter 4 save and as part of a continuous New Game playthrough using V10 automatic recovery. The recovery milestones are 20%, 40%, 60%, 80% and 100%.
 
 | Scene | Official title | Playable transition |
 | --- | --- | --- |

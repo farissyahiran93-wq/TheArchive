@@ -4,6 +4,7 @@ import { Chapter2ActComposer, Chapter2ActLines } from './Chapter2ActChat'
 import { recoveryOptions } from '../game/chapter2Recovery'
 import { MasterCardDisclosure } from './MasterScene09Conversation'
 import { PrivateChatTimeline } from './PrivateChatTimeline'
+import { useCaseNavigation } from './CaseNavigation'
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { ArrowLeft, Send } from 'lucide-react'
 import { masterArchiveIdentifier } from '../content/masterScene04'
@@ -17,6 +18,7 @@ import './opening.css'
 import './opening-v4.css'
 
 export function MasterUnknownConversation({onBack}:{onBack:()=>void}) {
+  const navigation=useCaseNavigation()
   const name=useGameStore(s=>cipherName(s.save))
   const avatar=useGameStore(s=>cipherAvatar(s.save))
   const scene05=useGameStore(s=>s.save.masterScene05), scene06=useGameStore(s=>s.save.masterScene06)
@@ -35,7 +37,7 @@ export function MasterUnknownConversation({onBack}:{onBack:()=>void}) {
   useEffect(()=>{act({type:'open'});return()=>act({type:'close'})},[act])
   useLayoutEffect(()=>{if(scroll.current&&nearEnd.current)scroll.current.scrollTo({top:scroll.current.scrollHeight,behavior:useGameStore.getState().save.settings.reduceMotion||readMenuPreferences().reduceMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},[p?.messages.length,scene05?.messages.length,scene06?.messages.length,scene06?.pending?.id,disclosure?.messages.length,disclosure?.pending?.length,disclosure?.recipient,recovery?.lines.length,recovery?.queue.length,finaleCount])
   if(!p)return null
-  const beat=masterScene04Dialogue(p.revision)[p.beat]
+  const beat=masterScene04Dialogue(p.revision,recoveryChoices.traceCampaign?.flow)[p.beat]
   const toolPreview=usesScene04ToolPreview(p)
   const canProceed=!p.complete&&(p.status==='offered'||p.status==='accepted')
   return <section className="opening-screen opening-v4 scene01-chat" aria-label={p.revision==='v10'?name+' conversation':'Unknown conversation'} data-scene-node={`TA-S04-C${String(p.beat+1).padStart(2,'0')}`}>
@@ -44,7 +46,8 @@ export function MasterUnknownConversation({onBack}:{onBack:()=>void}) {
       <PrivateChatTimeline character="unknown" avatarCharacter={avatar} actorName={name} lines={p.messages}/>
 
       {p.pending&&<PrivateChatTimeline character="unknown" avatarCharacter={avatar} actorName={name} lines={[]} typing/>}
-      {(p.status!=='conversation'||usesScene04Install(p)&&p.revision!=='v8'&&p.beat===9&&!p.pending)&&<article className="scene01-invitation" aria-label={toolPreview?'TRACE information':'Encrypted archive offer'}>
+      {recoveryChoices.traceCampaign?.flow==='v11'&&p.traceInstalled&&<article className="scene01-invitation" aria-label="TRACE access"><strong>TRACE · ARCHIVE RECOVERY TERMINAL</strong><p>Daniel Mercer’s Phone Archive · Access granted</p><button className="opening-primary" onClick={navigation.openArchive}>OPEN TRACE</button>{!recoveryChoices.deliveredEvents.includes('TA-V11-RECOVERY-001')&&<p>Cipher is waiting for the recovery to complete.</p>}</article>}
+      {recoveryChoices.traceCampaign?.flow!=='v11'&&(p.status!=='conversation'||usesScene04Install(p)&&p.revision!=='v8'&&p.beat===9&&!p.pending)&&<article className="scene01-invitation" aria-label={toolPreview?'TRACE information':'Encrypted archive offer'}>
         <strong>{toolPreview?(usesScene04Install(p)?'TRACE · DATA RECOVERY INTERFACE':'TRACE · tool information'):masterArchiveIdentifier}</strong>
         <p>{toolPreview?(usesScene04Install(p)?'Status: Not connected · Recovery: 0% · Source: Not loaded':'A viewer for incomplete recovered data. Its developer and safety claims are unverified. Proceeding does not install it.'):'Encrypted archive · Source claimed by Unknown · Authenticity unverified'}</p>
         <p>{p.status==='accepted'?'Ready to continue':p.status==='deferred'?'Deferred':p.status==='declined'?'Declined for now':'Continue when you’re ready.'}</p>

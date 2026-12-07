@@ -27,7 +27,7 @@ function advanceLucasConversation(s:GameSave,p:LucasPhotoState,a:LucasPhotoActio
   const line:Line={id,sender:'lucas',text:photo?'':content,at:now,...(photo?{photo:photo.src}:{})}
   let next:LucasPhotoState={...p,messages:[...p.messages,line],pending:undefined,complete:index===batch.length-1&&p.beat===lucasConversation.length}
   if(index+1<batch.length)next=scheduleLucasLine(next,index+1,now)
-  return {...s,lucasPhoto:next,deliveredEvents:[...s.deliveredEvents,id],messages:[...s.messages,{id,sender:'lucas',channel:'messages',delivery:'delivered',text:photo?'Photo':content,at:now,...(photo?{attachmentIds:[id]}:{})}]}
+  return {...s,lucasPhoto:next,deliveredEvents:[...s.deliveredEvents,id],notifications:[...s.notifications,{id,text:photo?'Photo':content,read:false}],messages:[...s.messages,{id,sender:'lucas',channel:'messages',delivery:'delivered',text:photo?'Photo':content,at:now,...(photo?{attachmentIds:[id]}:{})}]}
  }
  const choices:readonly string[]|undefined=lucasConversation[p.beat]?.choices
  if(p.pending||!choices)return s

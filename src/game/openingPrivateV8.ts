@@ -48,7 +48,9 @@ export function startPrivateV8(save:GameSave, now:number):GameSave {
   if(!scene?.openingV8||!scene.groupComplete||scene.privateV8||scene.privateScene03)return save
   return put({...save,deliveredEvents:[...save.deliveredEvents,'TA-S02-SCENE03-UNLOCKED']},{
     startedAt:now,articleEdition:2,articleRead:!!save.chapter1?.publicStory?.flags.includes('article-inspected'),
-    sessions:{sophie:session('sophie',0,now+3500)},
+    sessions:{sophie:session('sophie',0,now+3500),
+      ...(scene.lucasLeftGroup&&!save.lucasPhoto?{lucas:session('lucas',10,now+2800)}:{}),
+    },
   })
 }
 export function v8PrivateNextDue(save:GameSave) {
@@ -105,7 +107,7 @@ export function tickPrivateV8(save:GameSave, now:number):GameSave {
     return masterScene04Action(put(save,{...p,scene4Due:undefined}),{type:'start'},now)
   if(['v8','v9'].includes(save.masterScene04?.revision??'')&&!p.sessions.ana){
     return put(save,{...p,sessions:{...p.sessions,
-      ...(save.prologue?.scene01?.lucasLeftGroup&&!save.lucasPhoto?{lucas:session('lucas',10,now+2800)}:{}),
+      ...(save.prologue?.scene01?.lucasLeftGroup&&!save.lucasPhoto&&!p.sessions.lucas?{lucas:session('lucas',10,now+2800)}:{}),
       ana:session('ana',12,now+5700),
     }})
   }

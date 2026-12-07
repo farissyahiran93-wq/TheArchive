@@ -1,3 +1,4 @@
+import { archiveRecovered } from '../content/campaignRecoveryDialogue'
 import { Fragment, useEffect, useState } from 'react'
 import { archiveDiscussions } from '../content/digitalArchiveDiscussion'
 import type { ArchiveTopic } from '../game/digitalArchiveFlow'
@@ -9,6 +10,7 @@ import { UnknownTypingBubble } from './UnknownTypingBubble'
 
 export function MasterScene05Conversation() {
   const p=useGameStore(s=>s.save.masterScene05), act=useGameStore(s=>s.masterScene05Action)
+  const v11=useGameStore(s=>s.save.traceCampaign?.flow==='v11')
   const {openArchive}=useCaseNavigation()
   const [clock,setClock]=useState(0)
   const discussion=p?.discussion
@@ -41,7 +43,7 @@ export function MasterScene05Conversation() {
   const firstPostOffer=newConversation?p.messages.findIndex(m=>m.id.startsWith('TA-S05-ARCHIVE-C4-P-')):-1
   const archiveAfter=newConversation?(firstPostOffer<0?p.messages.length-1:firstPostOffer-1):0
   return <>
-    {p.messages.map((m,i)=><Fragment key={m.id}><div className={`conversation-line ${m.sender==='player'?'outgoing':'incoming'}`}><div className="conversation-body"><div className={`opening-bubble ${m.sender==='player'?'player':'sophie'}`}>{m.text}</div></div></div>{i===archiveAfter&&archive}</Fragment>)}
+    {p.messages.map((m,i)=><Fragment key={m.id}><div className={`conversation-line ${m.sender==='player'?'outgoing':'incoming'}`}><div className="conversation-body">{v11&&m.sender==='unknown'&&m.text===archiveRecovered[3]?<article className="scene01-invitation" aria-label="Recovered archive fragment"><strong>RECOVERED ARCHIVE FRAGMENT</strong><p>{m.text}</p><small>Incomplete · source unverified</small></article>:<div className={`opening-bubble ${m.sender==='player'?'player':'sophie'}`}>{m.text}</div>}</div></div>{i===archiveAfter&&archive}</Fragment>)}
     {discussion?.messages.map(m=><div key={m.id} className={`conversation-line ${m.sender==='player'?'outgoing':'incoming'}`}><div className="conversation-body"><div className={`opening-bubble ${m.sender==='player'?'player':'sophie'}`}>{m.text}</div></div></div>)}
     {!!discussion?.pending.length&&<UnknownTypingBubble/>}
     {discussion&&!p.campaignV9&&!v8&&p.conversationRevision!=='archive-v3'&&p.recovered&&!discussion.finished&&!discussion.pending.length&&!p.pending&&<div className="opening-actions">

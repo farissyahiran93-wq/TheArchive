@@ -1,3 +1,4 @@
+import { v11LateMissions, v11RecoveryReceipt } from './campaignRecovery'
 import { cipherName } from './cipherIdentity'
 import { chapter5Screenplay, chapter5V11Finale } from '../content/chapter5Screenplay'
 import { chapter4Screenplay } from '../content/chapter4Screenplay'
@@ -35,7 +36,7 @@ export const chapter3Evidence:Record<number,readonly [string,string,string][]> =
 
 export const canStartChapter3 = (save:GameSave) => !save.chapter3 && save.deliveredEvents.includes('TA-CH02-COMPLETE')
   && save.deliveredEvents.includes('TA-CH03-ELIGIBLE') && !!save.chapter2Finale?.revision
-  && (save.traceCampaign ? save.traceCampaign.completed===8 : save.chapter2Finale.audioRead!==undefined)
+  && (save.traceCampaign ? save.traceCampaign.completed===(save.traceCampaign.flow==='v11'?4:8) : save.chapter2Finale.audioRead!==undefined)
 
 export const chapter4Evidence:Record<number,readonly [string,string,string][]> = {
  32:[['axiom','Daniel’s revision checks','Eli recalls Daniel checking discrepancies in historical revisions connected to June. An operator and motive remain unverified.']],
@@ -153,7 +154,10 @@ function milestoneDelivery(save:GameSave,line:Line,now:number):GameSave {
     notifications:[...save.notifications,{id,text:'Recovery: '+({35:'70%',39:'80%',45:'90%',48:'100%'}[scene]),read:false}]}
 }
 function finishScene(save:GameSave,stage:Stage,p:Chapter3State,now:number):GameSave {
-  const next={...registerEvidence(save,stage,p.scene,now),deliveredEvents:[...save.deliveredEvents,'TA-S'+p.scene+'-COMPLETE']}
+  const mission=v11LateMissions.find(item=>item.stage===stage&&item.scene===p.scene+1)
+  const event='TA-S'+p.scene+'-COMPLETE'
+  const next=save.deliveredEvents.includes(event)?save:{...registerEvidence(save,stage,p.scene,now),deliveredEvents:[...save.deliveredEvents,event]}
+  if(save.traceCampaign?.flow==='v11'&&mission&&!save.deliveredEvents.includes(v11RecoveryReceipt(mission.level)))return next
   if(p.scene<stages[stage].last)return enter(next,stage,p.scene+1,now)
   if(stage==='chapter5')return {...next,chapter5:{...p,complete:true},deliveredEvents:[...next.deliveredEvents,'TA-CH05-COMPLETE','TA-CAMPAIGN-COMPLETE']}
   const chapter=stage==='chapter3'?3:4
@@ -247,4 +251,16 @@ export function validateChapter3(value:unknown,stage:Stage='chapter3') {
     ||!Array.isArray(p.queue)||!p.queue.every(l=>valid(l)&&l.sender!=='player'&&Number.isFinite(l.dueAt))
     ||p.complete&&(p.scene!==last||p.turn!==10||p.queue.length)||!p.complete&&p.turn===10&&!p.queue.length)
     throw new Error('Invalid '+stage+' conversation save')
+}
+
+
+/** Resume the authored scene after its encrypted block has been recovered. */
+export function resumeV11RecoveryStory(save:GameSave,now:number):GameSave {
+ if(save.traceCampaign?.flow!=='v11')return save
+ for(const mission of v11LateMissions){
+  const previous=save[mission.stage]
+  if(previous?.scene!==mission.scene-1||previous.turn!==10||previous.queue.length)continue
+  if(save.deliveredEvents.includes(v11RecoveryReceipt(mission.level)))return finishScene(save,mission.stage,previous,now)
+ }
+ return save
 }

@@ -51,6 +51,9 @@ it.each([0,1,2])('plays all ten group decisions and ten private decisions on bra
  expect(s.prologue!.scene01!.groupMessages.filter(m=>m.text==='Lucas Grey left the group.')).toHaveLength(1)
  expect(Object.values(s.prologue!.scene01!.groupMembers!).filter(Boolean)).toHaveLength(6)
  expect(s.prologue!.scene01!.messages.filter(m=>m.text==='Can we talk for a bit?')).toHaveLength(1)
+ const lucasIntro=s.prologue!.scene01!.privateV8!.sessions.lucas!.messages
+ expect(lucasIntro.map(line=>line.text)).toEqual(['Hey.', 'Got a minute?'])
+ expect(s.notifications.filter(n=>!n.read&&lucasIntro.some(line=>line.id===n.id))).toHaveLength(2)
  expect(s.notifications.some(n=>!n.read&&n.id.includes('TA-S03-V8-sophie'))).toBe(true)
  s=markScene01Read(s,'sophie')
  expect(s.notifications.some(n=>!n.read&&n.id.includes('TA-S03-V8-sophie'))).toBe(false)
@@ -74,5 +77,6 @@ it.each([0,1,2])('plays all ten group decisions and ten private decisions on bra
  expect(s.prologue?.scene01?.messages.filter(m=>m.text==='Goodnight, Alex.')).toHaveLength(1)
  expect(s.masterScene04?.revision).toBe('v8')
  expect(s.deliveredEvents.filter(id=>id==='TA-S04-FIRST')).toHaveLength(1)
+ expect(s.prologue!.scene01!.privateV8!.sessions.lucas!.messages).toEqual(lucasIntro)
  expect(drain(snapshot(s)).deliveredEvents).toEqual(s.deliveredEvents)
 },15_000)

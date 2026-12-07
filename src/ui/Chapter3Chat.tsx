@@ -1,3 +1,5 @@
+import { missionLimit } from '../game/campaignRecovery'
+import { useCaseNavigation } from './CaseNavigation'
 import { cipherAvatar } from '../game/cipherIdentity'
 import { Chapter3Ending, Chapter4Ending, Chapter5Ending } from './Chapter3Trace'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -42,6 +44,7 @@ export function Chapter3Inbox({open,older,onHome}:{open:(thread:Chapter3Thread)=
   </section>
 }
 export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBack:()=>void;earlier?:()=>void}) {
+  const { openArchive } = useCaseNavigation()
   const save=useGameStore(s=>s.save)
   const p=save.chapter5??save.chapter4??save.chapter3!
   const act3=useGameStore(s=>s.chapter3Action)
@@ -90,6 +93,7 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
       {earlier&&<button className="opening-choice" onClick={earlier}>Earlier messages</button>}
     </header>
     {revealed&&profileOpen&&<section aria-label="Adrian Ellis profile"><p>June Ellis’s younger sibling.</p></section>}
+    {save.traceCampaign?.flow==='v11'&&missionLimit(save)>save.traceCampaign.completed&&<button className="opening-choice" onClick={openArchive}>Open TRACE · Encrypted block ready</button>}
     <div className="opening-thread" ref={scroll} onScroll={event=>{
       const node=event.currentTarget
       follow.current=node.scrollHeight-node.scrollTop-node.clientHeight<80
