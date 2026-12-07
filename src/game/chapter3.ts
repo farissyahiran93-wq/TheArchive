@@ -35,7 +35,7 @@ export const chapter3Evidence:Record<number,readonly [string,string,string][]> =
 
 export const canStartChapter3 = (save:GameSave) => !save.chapter3 && save.deliveredEvents.includes('TA-CH02-COMPLETE')
   && save.deliveredEvents.includes('TA-CH03-ELIGIBLE') && !!save.chapter2Finale?.revision
-  && (save.traceCampaign ? save.traceCampaign.completed===8 : save.chapter2Finale.audioRead!==undefined)
+  && (save.traceCampaign ? save.traceCampaign.completed===(save.traceCampaign.flow==='v11'?4:8) : save.chapter2Finale.audioRead!==undefined)
 
 export const chapter4Evidence:Record<number,readonly [string,string,string][]> = {
  32:[['axiom','Daniel’s revision checks','Eli recalls Daniel checking discrepancies in historical revisions connected to June. An operator and motive remain unverified.']],

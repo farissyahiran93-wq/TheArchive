@@ -86,3 +86,11 @@ The V11 board exposes Hammer, Free Swap, Shuffle, Pulse Charge and Extra Moves w
 
 The reducer applies a successful booster and its inventory deduction in one update through the existing mission reward path. Stale actions targeting the previous board are rejected. Booster activation currently resolves immediately. Full animation interruption coverage, booster-specific audio and VFX, later campaign checkpoints and V10 migration remain pending.
 Verification: typecheck, lint, 1,786 unit tests, Playwright production build and five no-scroll viewport checks passed.
+
+## Missing Hour and Chapter 2 recovery gates
+
+A seeded browser playthrough used actual swaps to complete Missing Hour. It verified the locked discussion before completion, one recovery receipt, 20% progress and delivery of the existing Cipher dialogue. The fixture starts after Scene 5.
+
+V11 levels 3 and 4 now gate the existing Chapter 2 contact export and audio recovery at 30% and 40%. The Chapter 3 entry check accepts the V11 completion count. The later chapters still use their existing narrative milestones and have no dedicated V11 puzzle gates.
+
+Typecheck, lint, 1,786 unit tests and the Playwright production build passed. Chapter 2 end-to-end play, interrupted-animation coverage, migration, VFX, audio and the full V11 playthrough remain outstanding.

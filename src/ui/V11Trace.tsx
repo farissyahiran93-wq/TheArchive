@@ -1,5 +1,6 @@
+import { campaignChatRecovery } from '../game/chapter3'
 import { useEffect, useState } from 'react'
-import { missionLimit, recoveryLevels, recoveryLivesAt, starterBoosters } from '../game/campaignRecovery'
+import { missionLimit, recoveryLevels, recoveryLivesAt, starterBoosters, v11EarlyRecoveryPercent } from '../game/campaignRecovery'
 import { playtestEnabled } from '../game/playtest'
 import { boostRecovery, recoveryBoostFootprint, swapRecoveryBlocks, type RecoveryBoost } from '../game/recoveryPuzzle'
 import { useGameStore } from '../game/store'
@@ -22,7 +23,7 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
  const [screen,setScreen]=useState<'dashboard'|'game'>(()=>active&&active.puzzle.recovered<active.puzzle.target?'game':'dashboard')
  usePhoneBack(()=>setScreen('dashboard'),screen==='game')
  const unlocked=save.deliveredEvents.includes('TA-V11-RECOVERY-001')
- const progress=save.deliveredEvents.includes('TA-V11-RECOVERY-002')?20:unlocked?10:0
+ const progress=campaignChatRecovery(save)??v11EarlyRecoveryPercent(save)
  if(!campaign)return null
  const won=!!active&&active.puzzle.recovered>=active.puzzle.target
  const lost=!!active&&!won&&active.puzzle.moves===0
@@ -83,7 +84,7 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
    <p className="v11-trace-connected">● Secure connection established · {lives.count} / 5 lives{lives.count<5?` · next in ${lifeWait}`:''}</p>
    <section className="v11-trace-progress"><small>ARCHIVE RECOVERED</small><strong>{progress}%</strong><div role="progressbar" aria-label="Archive recovery" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{width:progress+'%'}}/></div><p>{100-progress}% remains encrypted</p></section>
    <section className="v11-trace-log"><small>SYSTEM TERMINAL</small><p>› Secure archive connection established.</p><p>› {unlocked?'First archive block recovered.':'Encrypted block detected. Recovery available.'}</p></section>
-   <section className="v11-trace-log" aria-label="Recovery block status"><small>RECOVERY BLOCKS</small>{[1,2,3].map(level=>{
+   <section className="v11-trace-log" aria-label="Recovery block status"><small>RECOVERY BLOCKS</small>{[1,2,3,4].map(level=>{
     const done=campaign.completed>=level
     const available=level<=missionLimit(save)
     return <p key={level}>DATA BLOCK {String(level).padStart(3,'0')} · {done?'COMPLETED':available?'AVAILABLE':'LOCKED'}</p>

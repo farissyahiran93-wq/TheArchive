@@ -1,3 +1,4 @@
+import { v11EarlyRecoveryPercent } from './campaignRecovery'
 import { addedEntry, otherCopy } from '../content/chapter2Recovery'
 import { npcDeliveryDelay } from './npcDelivery'
 import type { GameSave } from './types'
@@ -58,7 +59,7 @@ function evidence(save: GameSave, id: string, source: string, now: number) {
 export function recoveryPercent(save: GameSave, now = Date.now()) {
   const progress = save.chapter2Recovery
   if (!progress) return undefined
-  if(save.traceCampaign)return save.traceCampaign.completed*5
+  if(save.traceCampaign)return save.traceCampaign.flow==='v11'?v11EarlyRecoveryPercent(save):save.traceCampaign.completed*5
   if (save.chapter2Finale?.audioRead !== undefined) return 40
   if (progress.recovered) return 30
   return progress.readyAt === undefined ? 20 : Math.min(29, Math.max(20, 30 - Math.ceil((progress.readyAt - now) / 550)))
@@ -79,7 +80,7 @@ export function advanceChapter2Recovery(save: GameSave, now: number): GameSave {
         "The damaged area still leaves us with a gap. I can't say what the full earlier copy contained or who changed it.",
       ],now)},
       evidence:evidence(save,discrepancyId,'TRACE · compared readable matching region; later starred entry has no match in the earlier fragment',now)}
-    if(p.scene===15&&p.turn>=1&&!p.recovered&&save.traceCampaign.completed>=6)return {
+    if(p.scene===15&&p.turn>=1&&!p.recovered&&save.traceCampaign.completed>=(save.traceCampaign.flow==='v11'?3:6))return {
       ...save,chapter2Recovery:{...p,recovered:true,readyAt:undefined,
         queue:schedule(["The missions finished. TRACE has recovered partial messages, notes and record events."],now)},
       evidence:evidence(save,reconstructionId,'TRACE · partial messages, notes and record events from additional local reference',now),

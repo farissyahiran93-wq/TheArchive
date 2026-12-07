@@ -26,7 +26,12 @@ export type CampaignRecoveryAction =
   | {type:'test-win'|'technical-restart'|'restore-lives'|'refresh-lives'}
 
 export function missionLimit(save:GameSave) {
-  if (save.traceCampaign?.flow==='v11') return save.masterScene04?.traceInstalled ? (save.masterScene05?.complete ? 2 : 1) : 0
+  if (save.traceCampaign?.flow==='v11') {
+    if (!save.masterScene04?.traceInstalled) return 0
+    if ((save.chapter2Finale?.sessions.audio?.turn??0)>=2) return 4
+    if (save.chapter2Recovery?.scene===15&&save.chapter2Recovery.turn>=1) return 3
+    return Math.max(Math.min(save.traceCampaign.completed,4),save.masterScene05?.complete?2:1)
+  }
   if (!save.masterScene04?.traceInstalled&&!(save.masterScene04?.revision==='v10'&&save.deliveredEvents.includes('TA-S04-SCENE05-UNLOCKED'))) return 0
   if (save.chapter2Finale?.sessions.audio && save.chapter2Finale.sessions.audio.turn >= 2) return 8
   if (save.chapter2Recovery?.scene === 15 && save.chapter2Recovery.turn >= 1) return 6
@@ -79,8 +84,8 @@ export function campaignRecoveryAction(save:GameSave, action:CampaignRecoveryAct
   const nextLives=failed&&lives?{count:Math.max(0,lives.count-1),nextAt:lives.nextAt??now+recoveryLifeInterval}:lives
   const next=put({...progress,...(action.type==='boost'?{boosters:{...inventory,[action.boost.kind]:inventory[action.boost.kind]-1}}:{}),...(nextLives?{lives:nextLives}:{}),active:{...active,puzzle},completed:won?Math.max(progress.completed,active.level):progress.completed,
     ...(failed?{failedLevel:active.level,failures:(progress.failedLevel===active.level?progress.failures??0:0)+1}:{})})
-  const receipt=active.level===1?'TA-V11-RECOVERY-001':'TA-V11-RECOVERY-002'
-  if(!won||progress.flow!=='v11'||active.level>2||save.deliveredEvents.includes(receipt))return next
+  const receipt=v11RecoveryReceipt(active.level)
+  if(!won||progress.flow!=='v11'||active.level>4||save.deliveredEvents.includes(receipt))return next
   return {...next,deliveredEvents:[...next.deliveredEvents,receipt],...(active.level===1?{evidence:{...next.evidence,'TA-PH-MESSAGE-JUNE-01':next.evidence['TA-PH-MESSAGE-JUNE-01']??{id:'TA-PH-MESSAGE-JUNE-01',source:'Partial recovered message · recipient and provenance unverified',collectedAt:now,verified:false}}}:{})}
 
 }
@@ -100,4 +105,10 @@ export function validateCampaignRecovery(value:unknown) {
       ||puzzle.technicalRecovery!==undefined&&(puzzle.technicalRecovery!==true||puzzle.rules!=='special-v11')
       ||!puzzle.board.every(block=>integer(block,0,puzzle.rules==='special-v11'?29:4))))
     throw new Error('Invalid TRACE mission save')
+}
+
+export const v11RecoveryReceipt=(level:number)=>'TA-V11-RECOVERY-'+String(level).padStart(3,'0')
+export function v11EarlyRecoveryPercent(save:GameSave) {
+  for(let level=4;level>=1;level--)if(save.deliveredEvents.includes(v11RecoveryReceipt(level)))return level*10
+  return 0
 }
