@@ -23,7 +23,7 @@ export function CampaignRecoveryMissions() {
     {active&&visible&&<div>
       <h3>Level {active.level}</h3>
       <p aria-live="polite">Moves remaining {active.puzzle.moves} · Data blocks recovered {Math.min(active.puzzle.target,active.puzzle.recovered)}/{active.puzzle.target}</p>
-      <RecoveryGrid key={active.level+':'+(campaign.failures??0)} mission={active.puzzle} onSwap={(from,to)=>{
+      <RecoveryGrid reduceMotion={save.settings.reduceMotion} key={active.level+':'+(campaign.failures??0)} mission={active.puzzle} onSwap={(from,to)=>{
         const valid=swapRecoveryBlocks(active.puzzle,from,to)!==active.puzzle
         if(valid)act({type:'swap',from,to})
         return valid

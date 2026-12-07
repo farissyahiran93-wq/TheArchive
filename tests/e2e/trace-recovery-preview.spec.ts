@@ -18,9 +18,9 @@ test('TRACE Recovery preview plays real missions in compatibility QA', async ({ 
   await expect(page.getByText(/Moves remaining 20/)).toBeVisible()
 
   async function playLevel(seed: number, target: number, swipe: boolean) {
-    let mission = startRecoveryMission(seed, target, 20)
+    let mission = startRecoveryMission(seed, target, 20, 'special-v11')
     while (mission.recovered < mission.target) {
-      const move = recoveryMove(mission.board)!
+      const move = recoveryMove(mission.board,'special-v11')!
       const next = swapRecoveryBlocks(mission, ...move)
       if (swipe && mission.moves === 20) {
         const [from, to] = move

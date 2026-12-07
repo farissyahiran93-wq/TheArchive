@@ -1,5 +1,5 @@
-import { useRef, useState, type PointerEvent } from 'react'
-import { startRecoveryMission, swapRecoveryBlocks, type RecoveryMission } from '../game/recoveryPuzzle'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { recoverySpecial, startRecoveryMission, swapRecoveryBlocks, type RecoveryMission } from '../game/recoveryPuzzle'
 import { recoveryLevels as missions } from '../game/campaignRecovery'
 import './trace-recovery-puzzle.css'
 
@@ -14,7 +14,7 @@ const blocks = [
 
 function createMission(level: number, extraMoves = 0) {
   const mission = missions[level - 1]
-  return startRecoveryMission(level, mission.target, mission.moves + extraMoves)
+  return startRecoveryMission(level, mission.target, mission.moves + extraMoves, 'special-v11')
 }
 
 export function TraceRecoveryPreview() {
@@ -72,18 +72,47 @@ export function TraceRecoveryPreview() {
   </main>
 }
 
-export function RecoveryGrid({mission, onSwap}:{mission:RecoveryMission;onSwap:(from:number,to:number)=>boolean}) {
+export function RecoveryGrid({mission, onSwap, reduceMotion=false}:{mission:RecoveryMission;onSwap:(from:number,to:number)=>boolean;reduceMotion?:boolean}) {
   const [selected, setSelected] = useState<number>()
   const [invalid, setInvalid] = useState(false)
+  const [animating, setAnimating] = useState(false)
+  const locked = useRef(false)
+  const alive = useRef(true)
+  const buttons = useRef<(HTMLButtonElement | null)[]>([])
+  useEffect(()=>{ alive.current=true; return ()=>{alive.current=false} },[])
   const gesture = useRef<{ cell: number; x: number; y: number } | null>(null)
   const suppressClick = useRef(false)
   const won=mission.recovered>=mission.target
   const lost=!won&&mission.moves===0
   function play(from:number,to:number) {
+    if(locked.current)return
     setSelected(undefined)
-    setInvalid(!onSwap(from,to))
+    const a=buttons.current[from],b=buttons.current[to]
+    const adjacent=Number.isInteger(from)&&Number.isInteger(to)&&from>=0&&to>=0&&from<36&&to<36&&Math.abs(Math.floor(from/6)-Math.floor(to/6))+Math.abs(from%6-to%6)===1
+    const valid=adjacent&&swapRecoveryBlocks(mission,from,to)!==mission
+    if(!adjacent||!a||!b){setInvalid(true);return}
+    if(reduceMotion||window.matchMedia('(prefers-reduced-motion: reduce)').matches||typeof a.animate!=='function'){
+      setInvalid(!onSwap(from,to));return
+    }
+    locked.current=true
+    setAnimating(true)
+    setInvalid(false)
+    const ar=a.getBoundingClientRect(),br=b.getBoundingClientRect(),dx=br.left-ar.left,dy=br.top-ar.top
+    const frames=(x:number,y:number)=>valid
+      ? [{transform:'translate(0,0)'},{transform:`translate(${x}px,${y}px)`}]
+      : [{transform:'translate(0,0)'},{transform:`translate(${x}px,${y}px)`,offset:.5},{transform:'translate(0,0)'}]
+    const options={duration:valid?140:240,easing:'ease-in-out'}
+    const animations=[a.animate(frames(dx,dy),options),b.animate(frames(-dx,-dy),options)]
+    void Promise.allSettled(animations.map(animation=>animation.finished)).then(()=>{
+      if(!alive.current)return
+      if(valid)onSwap(from,to)
+      else setInvalid(true)
+      locked.current=false
+      setAnimating(false)
+    })
   }
   function choose(cell: number) {
+    if (locked.current) return
     if (suppressClick.current) {
       suppressClick.current = false
       return
@@ -97,6 +126,7 @@ export function RecoveryGrid({mission, onSwap}:{mission:RecoveryMission;onSwap:(
   }
 
   function startGesture(event: PointerEvent<HTMLButtonElement>, cell: number) {
+    if (locked.current) return
     suppressClick.current = false
     if (event.pointerType === 'touch') gesture.current = { cell, x: event.clientX, y: event.clientY }
   }
@@ -114,12 +144,14 @@ export function RecoveryGrid({mission, onSwap}:{mission:RecoveryMission;onSwap:(
     play(start.cell, start.cell + direction)
   }
 
+  const specialIcons = { horizontal:'↔', vertical:'↕', fish:'◈', bomb:'✹', core:'✺' } as const
+  const specialNames = { horizontal:'Horizontal rocket', vertical:'Vertical rocket', fish:'Data fish', bomb:'Pulse bomb', core:'Color core' } as const
   return <>
-    <div className="trace-puzzle-grid" aria-label="Recovery blocks" onPointerUp={finishGesture} onPointerCancel={() => { gesture.current = null }}>
-      {mission.board.map((kind, cell) => <button type="button" key={cell} className={'trace-puzzle-block block-' + kind}
-        aria-label={blocks[kind][1] + ', row ' + (Math.floor(cell / 6) + 1) + ', column ' + (cell % 6 + 1)}
-        aria-pressed={selected === cell} disabled={won || lost} onPointerDown={event => startGesture(event, cell)}
-        onClick={() => choose(cell)}>{blocks[kind][0]}</button>)}
+    <div className="trace-puzzle-grid" aria-label="Recovery blocks" aria-busy={animating} onPointerUp={finishGesture} onPointerCancel={() => { gesture.current = null }}>
+      {mission.board.map((tile, cell) => { const kind=tile%5, special=recoverySpecial(tile); return <button type="button" key={cell} ref={element=>{buttons.current[cell]=element}} className={'trace-puzzle-block block-' + kind + (special?' special-'+special:'')}
+        aria-label={(special?specialNames[special]+' · ':'') + blocks[kind][1] + ', row ' + (Math.floor(cell / 6) + 1) + ', column ' + (cell % 6 + 1)}
+        aria-pressed={selected === cell} disabled={won || lost || animating} onPointerDown={event => startGesture(event, cell)}
+        onClick={() => choose(cell)}>{special?specialIcons[special]:blocks[kind][0]}</button>})}
     </div>
     {invalid && <p role="status">Swap adjacent blocks to make a row or column of three.</p>}
   </>
