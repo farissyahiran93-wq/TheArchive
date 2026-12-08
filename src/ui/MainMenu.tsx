@@ -1,3 +1,4 @@
+import { cloudRegistrationEnabled } from '../backend/cloudRegistration'
 import { canStartChapter3, canStartChapter4, canStartChapter5 } from '../game/chapter3'
 import { campaign, canContinueCampaign, compatibilityFixturesEnabled } from '../game/campaign'
 import { developmentToolsEnabled } from '../game/development'
@@ -95,7 +96,7 @@ export function MainMenu({ save, page, onPage, onContinue, onBeginChapter2, onNe
           <button className="menu-action" disabled={busy} onClick={()=>visited?setConfirming(true):void start()}><Plus size={20}/><span><strong>NEW GAME</strong></span><ChevronRight size={16}/></button>
           {developmentToolsEnabled && <button className="menu-action" onClick={()=>onPage('chapters')}><FolderOpen size={19}/><span><strong>CHAPTERS &amp; SCENES</strong></span><ChevronRight size={16}/></button>}
           <button className="menu-action" onClick={()=>onPage('settings')}><Settings size={19}/><span><strong>SETTINGS</strong></span><ChevronRight size={16}/></button>
-          <footer className="menu-footer"><span>GREYHAVEN</span><span>LOCAL SAVE · PRIVATE DEVICE</span></footer>
+          <footer className="menu-footer"><span>GREYHAVEN</span><span>{cloudRegistrationEnabled && !save.cloudSyncSuspended?'LOCAL + CLOUD SAVE':'LOCAL SAVE · PRIVATE DEVICE'}</span>{cloudRegistrationEnabled && <span>{save.cloudSyncSuspended?'This restored playthrough stays on this device to protect its cloud save.':'Your anonymous player ID, name, save and gameplay progress sync online.'}</span>}</footer>
         </div>
       </div> : <div className="menu-page-content">
         <header className="menu-page-header"><button onClick={back} aria-label={page==='scenes'?'Back to chapters':'Back to main menu'}><ArrowLeft size={20}/></button><span>GREYHAVEN</span></header>
@@ -138,3 +139,6 @@ export function MainMenu({ save, page, onPage, onContinue, onBeginChapter2, onNe
     </main>
   </PhoneShell>
 }
+
+
+

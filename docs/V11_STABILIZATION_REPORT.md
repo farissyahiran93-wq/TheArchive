@@ -46,4 +46,9 @@ Fallback teks bagi panggilan dan petunjuk yang berkaitan kekal tersedia. Rujuk m
 
 ## Keputusan keluaran
 
-Skor kesiapan keluaran dianggarkan 76/100. Regresi penuh, cabang dialog yang belum disahkan, media yang belum tersedia, semakan audio dan playtest manusia masih terbuka. Deploy preview, deploy produksi dan monetization berada di luar kerja ini. Perubahan audit tersedia dalam working tree. Auto-review menyekat commit pada main.
+Skor kesiapan keluaran dianggarkan 76/100. Regresi penuh, cabang dialog yang belum disahkan, media yang belum tersedia, semakan audio dan playtest manusia masih terbuka. Deploy preview, deploy produksi dan monetization berada di luar kerja ini. Audit terdahulu sudah berada dalam main pada b2858776. Pembaikan selepas checkpoint itu masih dalam working tree.
+## Susulan 8 Disember 2026
+
+Booster dinyahaktifkan semasa swap dan cascade berjalan. Pause ketika swap membatalkan langkah yang belum dikomit. Resume membuka papan asal dan inventori yang sama, kemudian pemain boleh membuat swap semula. Empat ujian browser fokus lulus, termasuk pause dalam swap, komit swap biasa, reload selepas langkah dikomit dan technical restart. Dua percubaan awal gagal pada pencarian butang semasa animasi. Ujian akhir menjeda animasi swap secara deterministik dan menyemak atribut disabled pada butang.
+
+Typecheck, lint dan build lulus. Ujian unit pada working tree semasa lulus 1,815/1,815 dalam 116 fail. Amaran saiz bundle kekal. Angka ini termasuk kerja sedia ada dalam repo. Audit ini belum mengulang playthrough penuh 50 scene atau suite Playwright penuh selepas pembaikan. Gangguan di fasa lain, VFX, booster animation, audio, migrasi dan audit setiap cabang masih belum selesai. Skor 76/100 kekal sebagai anggaran sementara.

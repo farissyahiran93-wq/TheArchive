@@ -28,7 +28,7 @@ declare v_player uuid; v_actual bigint; v_receipt public.save_write_receipts%row
 begin
   if auth.uid() is null or p_playthrough is null or p_request is null or p_expected_revision is null
     or p_expected_revision < 0 or p_save_version is null or p_save_version < 1 or p_save_data is null
-    or jsonb_typeof(p_save_data) <> 'object' or pg_column_size(p_save_data) > 5242880 then
+    or jsonb_typeof(p_save_data) <> 'object' or octet_length(p_save_data::text) > 5242880 then
     raise exception 'invalid request' using errcode = '22023';
   end if;
   select p.id into v_player from public.players p join public.playthroughs t on t.player_id = p.id

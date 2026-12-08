@@ -73,7 +73,7 @@ export function TraceRecoveryPreview() {
   </main>
 }
 
-export function RecoveryGrid({mission, onSwap, onTarget, targets, freeSwap=false, reduceMotion=false}:{mission:RecoveryMission;onSwap:(from:number,to:number)=>boolean;reduceMotion?:boolean;onTarget?:(cell:number)=>void;targets?:number[];freeSwap?:boolean}) {
+export function RecoveryGrid({mission, onSwap, onTarget, targets, onAnimatingChange, freeSwap=false, reduceMotion=false}:{mission:RecoveryMission;onSwap:(from:number,to:number)=>boolean;reduceMotion?:boolean;onTarget?:(cell:number)=>void;targets?:number[];onAnimatingChange?:(busy:boolean)=>void;freeSwap?:boolean}) {
   const [selected, setSelected] = useState<number>()
   const [invalid, setInvalid] = useState(false)
   const [animating, setAnimating] = useState(false)
@@ -81,7 +81,7 @@ export function RecoveryGrid({mission, onSwap, onTarget, targets, freeSwap=false
   const locked = useRef(false)
   const alive = useRef(true)
   const buttons = useRef<(HTMLButtonElement | null)[]>([])
-  useEffect(()=>{ alive.current=true; return ()=>{alive.current=false} },[])
+  useEffect(()=>{ alive.current=true; return ()=>{alive.current=false; onAnimatingChange?.(false)} },[onAnimatingChange])
   const gesture = useRef<{ cell: number; x: number; y: number } | null>(null)
   const suppressClick = useRef(false)
   const won=mission.recovered>=mission.target
@@ -101,6 +101,7 @@ export function RecoveryGrid({mission, onSwap, onTarget, targets, freeSwap=false
     }
     locked.current=true
     setAnimating(true)
+    onAnimatingChange?.(true)
     setInvalid(false)
     const ar=a.getBoundingClientRect(),br=b.getBoundingClientRect(),dx=br.left-ar.left,dy=br.top-ar.top
     const frames=(x:number,y:number)=>valid
@@ -141,6 +142,7 @@ export function RecoveryGrid({mission, onSwap, onTarget, targets, freeSwap=false
       } else setInvalid(true)
       locked.current=false
       setAnimating(false)
+      onAnimatingChange?.(false)
     }
     void run()
   }

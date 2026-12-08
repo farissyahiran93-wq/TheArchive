@@ -29,7 +29,7 @@ test('Lucas shares the photo after four Sends and remembers it on the private bo
     version:1,revision:'v5',opened:true,beat:10,messages:[],status:'accepted',inspected:true,complete:true,preview:false,traceInstalled:true,
   }},{type:'start'},2500000))
   await openLucas(page)
-  await page.getByRole('button',{name:'OPEN LUCAS CONVERSATION'}).click()
+  await expect(page.getByRole('button',{name:'OPEN LUCAS CONVERSATION'})).toHaveCount(0)
   const chat=page.getByLabel('Lucas private conversation')
   await expect(chat.getByRole('status',{name:'Lucas is typing'})).toBeVisible()
   const photo=chat.getByRole('button',{name:/Open Lucas's photo/})
@@ -66,3 +66,4 @@ test('Lucas shares the photo after four Sends and remembers it on the private bo
   await index.selectOption({label:'Lucas’s account'})
   await expect(page.getByText('Since we were kids.',{exact:true})).toBeVisible()
 })
+

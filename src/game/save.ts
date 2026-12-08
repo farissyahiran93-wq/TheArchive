@@ -152,6 +152,9 @@ export async function restoreHistoricalSave(key:string, current:GameSave):Promis
   const archived=await tx.store.get(key)
   if(archived===undefined){tx.abort();await tx.done.catch(()=>undefined);throw Error('Historical save unavailable')}
   const restored={...normalizeSave(archived),saveRevision:(current.saveRevision??0)+1}
+  // An archived snapshot must never silently overwrite the current cloud revision.
+  if (current.cloudRegistrationRequest || current.cloudSyncSuspended || restored.cloudRegistrationRequest) restored.cloudSyncSuspended = true
+  delete restored.cloudRegistrationRequest
   if(!compatibilityFixturesEnabled&&!canContinueCampaign(restored)){tx.abort();await tx.done.catch(()=>undefined);throw Error('This archived save is available as a download.') }
   if(stored)await tx.store.put(stored,`${ARCHIVE_PREFIX}${Date.now()}:${crypto.randomUUID()}`)
   await tx.store.put(restored,KEY)
@@ -188,3 +191,4 @@ export async function downloadBackup(save: unknown): Promise<void> {
   link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
+

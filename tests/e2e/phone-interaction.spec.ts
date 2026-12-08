@@ -50,7 +50,7 @@ test('old Sophie note stays hidden and ordinary player photos retain the full-si
   expect(await page.locator('.opening-thread').evaluate(node => getComputedStyle(node).scrollbarWidth)).toBe('none')
 })
 
-test('typing uses an avatar and dots and received messages notify above the active chat', async ({ page }) => {
+test('typing uses an avatar and active chat receives the message without a duplicate banner', async ({ page }) => {
   const base = sceneAt('02')
   const save = sendScene01Choice(base, 'a', '', true, sceneNow(base))
   save.prologue!.scene01!.queue[0].dueAt = sceneNow(save) + 6000
@@ -63,7 +63,9 @@ test('typing uses an avatar and dots and received messages notify above the acti
   const remaining=save.prologue!.scene01!.queue[0].dueAt-await page.evaluate(() => Date.now())
   expect(remaining).toBeGreaterThan(0)
   await page.clock.runFor(remaining)
-  await expect(page.getByLabel('Incoming notification', { exact: true })).toContainText('Thanks.')
-  await page.getByRole('button', { name: 'Dismiss notification', exact: true }).click()
+  await expect(page.getByText('Thanks.', { exact: true })).toBeVisible()
+  await expect(page.getByLabel('Incoming notification', { exact: true })).toHaveCount(0)
   await expect(page.getByText('Waiting for a reply…', { exact: true })).toHaveCount(0)
 })
+
+

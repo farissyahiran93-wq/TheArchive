@@ -119,6 +119,14 @@ export function canUnlockEpisode(state: GameSave, episodeId: string): boolean {
 export function normalizeSave(input: unknown): GameSave {
   const record = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
   if (!record(input) || input.schemaVersion !== 1) throw new Error('Unsupported save schema')
+  if (input.cloudRegistrationRequest !== undefined && (typeof input.cloudRegistrationRequest !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(input.cloudRegistrationRequest))) throw new Error('Invalid cloud registration request')
+  if (input.cloudSyncSuspended !== undefined && input.cloudSyncSuspended !== true) throw new Error('Invalid cloud sync state')
+  if (input.cloudTraceEvents !== undefined && (!Array.isArray(input.cloudTraceEvents) || !input.cloudTraceEvents.every(event => record(event)
+    && typeof event.id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(event.id)
+    && ['trace_started','trace_failed','trace_completed'].includes(String(event.type))
+    && Number.isInteger(event.chapter) && Number(event.chapter) >= 1 && Number(event.chapter) <= 5
+    && (event.scene === null || Number.isInteger(event.scene) && Number(event.scene) >= 1 && Number(event.scene) <= 50)
+    && Number.isInteger(event.level) && Number(event.level) >= 1 && Number(event.level) <= 10))) throw new Error('Invalid cloud trace events')
   if (input.storyDate !== undefined) {
     if (!record(input.storyDate) || typeof input.storyDate.start !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(input.storyDate.start) ||
       typeof input.storyDate.timeZone !== 'string' || !input.storyDate.timeZone) throw new Error('Invalid story date')
@@ -318,3 +326,5 @@ export function removeObsoleteContactBlocking(input:GameSave,now=Date.now()):Gam
   }
   return s
 }
+
+

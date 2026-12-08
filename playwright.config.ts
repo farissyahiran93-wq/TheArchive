@@ -21,13 +21,14 @@ export default defineConfig({
   webServer: [
     {
       command: suppliedBuild ? preview : `npm run build -- --outDir ${JSON.stringify(productionBuild)} && ${preview}`,
-      env: { VITE_FINAL_RELEASE: 'true' },
+      env: { VITE_FINAL_RELEASE: 'true', VITE_CLOUD_REGISTRATION_ENABLED: process.env.V12_LIVE_TEST === '1' ? 'true' : 'false' },
       url: productionUrl,
       reuseExistingServer: false,
       timeout: 120_000,
     },
     {
       command: `npm run dev -- --mode compatibility-qa --host 127.0.0.1 --port ${compatibilityPort} --strictPort`,
+      env: { VITE_CLOUD_REGISTRATION_ENABLED: 'false' },
       url: compatibilityUrl,
       reuseExistingServer: false,
       timeout: 30_000,

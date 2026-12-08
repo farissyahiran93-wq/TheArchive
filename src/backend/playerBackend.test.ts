@@ -20,6 +20,12 @@ describe('player backend adapter', () => {
     await expect(backend.startGame('request')).rejects.toThrow('recovery is required')
     expect(signInAnonymously).not.toHaveBeenCalled()
   })
+  it('rejects a different restored identity before starting a remote playthrough', async () => {
+    const rpc = vi.fn()
+    const backend = new PlayerBackend({ auth: { getSession: vi.fn().mockResolvedValue({ data: { session: { user: { id: 'other' } } }, error: null }) }, rpc } as unknown as SupabaseClient)
+    await expect(backend.startGame('request', false, 'expected')).rejects.toThrow('identity changed')
+    expect(rpc).not.toHaveBeenCalled()
+  })
   it('does not replace an existing session and surfaces a failed save', async () => {
     const signInAnonymously = vi.fn()
     const failure = new Error('revision conflict')
@@ -28,6 +34,14 @@ describe('player backend adapter', () => {
     await expect(backend.writeSave('play', 'request', 4, 1, { example: true })).rejects.toBe(failure)
     expect(signInAnonymously).not.toHaveBeenCalled()
   })
+
+  it('uses the level-aware TRACE endpoint', async () => {
+    const rpc=vi.fn().mockResolvedValue({data:null,error:null})
+    const backend=new PlayerBackend({auth:{getSession:vi.fn().mockResolvedValue({data:{session:{}},error:null})},rpc} as unknown as SupabaseClient)
+    await backend.logProgress('play','event','trace_completed',1,5,1)
+    expect(rpc).toHaveBeenCalledWith('v12_log_trace',expect.objectContaining({p_level:1,p_event_id:'event'}))
+  })
 })
+
 
 

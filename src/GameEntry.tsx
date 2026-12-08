@@ -1,4 +1,5 @@
 import { TraceRecoveryPreview } from './ui/TraceRecoveryPreview'
+import { cloudRegistrationEnabled, queueCloudRegistration, syncCloudName, syncCloudSave, syncCloudProgress, syncArchivedCloudSaves } from './backend/cloudRegistration'
 import { developmentToolsEnabled } from './game/development'
 import { canContinueCampaign, compatibilityFixturesEnabled, isLegacyOpeningFixture } from './game/campaign'
 import { useEffect, useState } from 'react'
@@ -17,9 +18,52 @@ export default function GameEntry() {
   const [page,setPage]=useState<MenuPage>('main')
   const [session,setSession]=useState(0)
   const [error,setError]=useState('')
+  const [cloudNameWarning,setCloudNameWarning]=useState('')
+  const [cloudSaveWarning,setCloudSaveWarning]=useState('')
+  const [cloudArchiveWarning,setCloudArchiveWarning]=useState('')
+  const cloudWarning=cloudNameWarning||cloudSaveWarning||cloudArchiveWarning
   const [startScene,setStartScene]=useState<number | undefined>()
   const [exitPrompt,setExitPrompt]=useState(false)
   useEffect(()=>{void hydrate()},[hydrate])
+  useEffect(()=>{
+    if (!cloudRegistrationEnabled || !ready || recoveryRequired || !save.cloudRegistrationRequest) return
+    const requestId=save.cloudRegistrationRequest
+    const retry=()=>{void (async()=>{
+      await flushGameWrites()
+      const current=useGameStore.getState()
+      if (!current.recoveryRequired && current.save.cloudRegistrationRequest===requestId) await queueCloudRegistration(requestId)
+    })().catch(()=>undefined)}
+    retry(); window.addEventListener('online', retry); const timer=window.setInterval(retry,30000)
+    return()=>{window.removeEventListener('online', retry);window.clearInterval(timer)}
+  },[ready,recoveryRequired,save.cloudRegistrationRequest])
+  useEffect(()=>{
+    if (!cloudRegistrationEnabled || !ready || recoveryRequired || !save.cloudRegistrationRequest || !save.player?.name) return
+    const requestId=save.cloudRegistrationRequest, name=save.player.name
+    const retry=()=>{void (async()=>{
+      await flushGameWrites()
+      const current=useGameStore.getState()
+      if (!current.recoveryRequired && current.save.cloudRegistrationRequest===requestId && current.save.player?.name===name) { await syncCloudName(requestId,name); setCloudNameWarning('') }
+    })().catch(()=>setCloudNameWarning('Cloud sync needs attention. Progress remains saved on this device.'))}
+    retry(); window.addEventListener('online', retry); const timer=window.setInterval(retry,30000)
+    return()=>{window.removeEventListener('online', retry);window.clearInterval(timer)}
+  },[ready,recoveryRequired,save.cloudRegistrationRequest,save.player?.name])
+  useEffect(()=>{
+    if (!cloudRegistrationEnabled || !ready || recoveryRequired || !save.cloudRegistrationRequest) return
+    const requestId=save.cloudRegistrationRequest
+    const retry=()=>{void (async()=>{
+      await flushGameWrites()
+      const current=useGameStore.getState()
+      if (!current.recoveryRequired && current.save.cloudRegistrationRequest===requestId) { await syncCloudSave(requestId,current.save); await syncCloudProgress(requestId,current.save); setCloudSaveWarning('') }
+    })().catch(()=>setCloudSaveWarning('Cloud sync needs attention. Progress remains saved on this device.'))}
+    retry(); window.addEventListener('online', retry); const timer=window.setInterval(retry,30000)
+    return()=>{window.removeEventListener('online', retry);window.clearInterval(timer)}
+  },[ready,recoveryRequired,save.saveRevision,save.cloudRegistrationRequest])
+  useEffect(()=>{
+    if (!cloudRegistrationEnabled || !ready || recoveryRequired) return
+    const retry=()=>{void syncArchivedCloudSaves().then(()=>setCloudArchiveWarning('')).catch(()=>setCloudArchiveWarning('An earlier playthrough could not sync. It remains saved on this device.'))}
+    retry(); window.addEventListener('online', retry)
+    return()=>window.removeEventListener('online', retry)
+  },[ready,recoveryRequired,save.cloudRegistrationRequest])
   // Keep one native listener mounted across the menu and gameplay, so Android
   // never falls back to closing the activity during a React screen change.
   useEffect(()=>{
@@ -35,17 +79,29 @@ export default function GameEntry() {
     window.addEventListener('keydown',key);window.addEventListener('popstate',back)
     return()=>{window.removeEventListener('keydown',key);window.removeEventListener('popstate',back)}
   },[playing])
-  const enter=()=>{if(!compatibilityFixturesEnabled&&!canContinueCampaign(useGameStore.getState().save))return;setStartScene(undefined);resumeRuntime();setSession(s=>s+1);setPlaying(true)}
+  const enter=()=>{if(!compatibilityFixturesEnabled&&!canContinueCampaign(useGameStore.getState().save))return;setStartScene(undefined);resumeRuntime();const current=useGameStore.getState().save;if(cloudRegistrationEnabled&&!current.cloudRegistrationRequest&&!current.cloudSyncSuspended)useGameStore.getState().attachCloudRegistration(crypto.randomUUID());setSession(s=>s+1);setPlaying(true)}
   const leave=()=>{suspendRuntime();setPage('main');setPlaying(false)}
   const exitDialog=exitPrompt&&<div className="native-exit-backdrop" role="dialog" aria-modal="true" aria-labelledby="native-exit-title"><div><h2 id="native-exit-title">Do you want to leave the game?</h2><p>Your progress is saved on this device.</p><button onClick={()=>setExitPrompt(false)}>CANCEL</button><button onClick={()=>{void flushGameWrites().finally(()=>NativeApp.exitApp())}}>LEAVE GAME</button></div></div>
   // Reuse the existing recoverable-save screen, preserving its backup controls.
   if(recoveryRequired)return <><App/>{exitDialog}</>
   if(!ready)return <><div className="boot-message">Opening GREYHAVEN…</div>{exitDialog}</>
   if(developmentToolsEnabled&&!playing&&new URLSearchParams(location.search).has('trace-recovery-preview'))return <TraceRecoveryPreview/>
-  if(playing)return <><App key={session} onMenu={leave} onChapterSelect={developmentToolsEnabled ? ()=>{suspendRuntime();setPage('chapters');setPlaying(false)} : undefined} startScene={startScene}/>{exitDialog}</>
-  return <><MainMenu save={save} page={page} onPage={setPage} error={error||saveError||undefined} onContinue={enter} onBeginChapter2={()=>{if(!compatibilityFixturesEnabled)return;if(!useGameStore.getState().save.chapter2Access)useGameStore.getState().continueChapter2();enter()}} onRestore={async key=>useGameStore.getState().restoreHistorical(key)} onNewGame={async()=>{
-    setError('');const ok=await useGameStore.getState().restartStory()
+  const cloudNotice=cloudRegistrationEnabled && cloudWarning ? <div className="cloud-sync-notice" role="status">{cloudWarning}<button aria-label="Dismiss cloud notice" onClick={()=>{setCloudNameWarning('');setCloudSaveWarning('');setCloudArchiveWarning('')}}>×</button></div> : null
+  if(playing)return <><App key={session} onMenu={leave} onChapterSelect={developmentToolsEnabled ? ()=>{suspendRuntime();setPage('chapters');setPlaying(false)} : undefined} startScene={startScene}/>{cloudNotice}{exitDialog}</>
+  return <><MainMenu save={save} page={page} onPage={setPage} error={error||saveError||cloudWarning||undefined} onContinue={enter} onBeginChapter2={()=>{if(!compatibilityFixturesEnabled)return;if(!useGameStore.getState().save.chapter2Access)useGameStore.getState().continueChapter2();enter()}} onRestore={async key=>useGameStore.getState().restoreHistorical(key)} onNewGame={async()=>{
+    setError('')
+    const previous = useGameStore.getState().save.cloudRegistrationRequest
+    if (previous) await queueCloudRegistration(previous).catch(()=>undefined)
+    const requestId = cloudRegistrationEnabled ? crypto.randomUUID() : undefined
+    const ok=await useGameStore.getState().restartStory(requestId)
+    if (ok && requestId) void queueCloudRegistration(requestId).catch(()=>undefined)
     if(ok){enter()}else setError(useGameStore.getState().saveError??'Could not start a new investigation.')
     return ok
   }} onReplay={async number=>{setError('');await startSceneReplay(number);setStartScene(number);setSession(s=>s+1);setPlaying(true)}}/>{exitDialog}</>
 }
+
+
+
+
+
+

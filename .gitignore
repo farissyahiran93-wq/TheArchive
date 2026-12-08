@@ -28,3 +28,8 @@ playwright-report
 
 # Project-scoped Gradle cache (Phase 06F.1)
 .gradle-user-home/
+
+# Local environment secrets (tracked playtest config remains tracked).
+.env
+.env.*
+!.env.example

@@ -217,6 +217,11 @@ export interface GameSave {
   /** Absent in historical saves; never inferred from editorial scene numbers. */
   narrativePlan?: 'ch01-master-18' | 'legacy-access'
   chapter2Access?: import('./chapter2Access').Chapter2Access
+  /** Pending cloud registration ID, created only when the optional integration is enabled. */
+  cloudRegistrationRequest?: string
+  /** Replayed/restored archives remain local until explicitly re-linked. */
+  cloudSyncSuspended?: true
+  cloudTraceEvents?: { id: string; type: 'trace_started' | 'trace_failed' | 'trace_completed'; chapter: number; scene: number | null; level: number }[]
   schemaVersion: 1
   saveRevision?: number
   player: { name: string; pronouns?: Pronouns } | null
@@ -248,3 +253,6 @@ export function newGame(): GameSave {
     evidence: {}, notifications: [], settings: { reduceMotion: false },
   }
 }
+
+
+

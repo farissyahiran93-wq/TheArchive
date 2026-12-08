@@ -6,7 +6,7 @@ import { draftPhase03b, sendPhase03b } from './phase03b'
 import { linkBoardPair } from './board'
 import { discardPendingSave, listHistoricalSaves, loadGame, SaveConflictError, stagePendingSave, writeGame } from './save'
 import { newGame, type GameSave } from './types'
-import { useGameStore } from './store'
+import { flushGameWrites, resumeRuntime, useGameStore } from './store'
 
 describe('IndexedDB save', () => {
   beforeEach(() => discardPendingSave())
@@ -168,13 +168,36 @@ describe('IndexedDB save', () => {
     expect((await db.get('saves','primary') as GameSave).choices).toEqual(stored.choices)
   })
 
+  it('persists the cloud registration request with the new local game', async () => {
+    const db = await openDB('the-archive-reboot', 1)
+    await db.clear('saves')
+    useGameStore.setState({ save: newGame(), ready: true, recoveryRequired: false, saveError: null })
+    const request = '11111111-1111-4111-8111-111111111111'
+    expect(await useGameStore.getState().restartStory(request)).toBe(true)
+    expect((await loadGame()).save.cloudRegistrationRequest).toBe(request)
+  })
+
+  it('links an existing local investigation without replacing its progress', async () => {
+    const db=await openDB('the-archive-reboot',1)
+    await db.clear('saves')
+    const initial={...registerPlayer(newGame(),'Rae'),saveRevision:1}
+    await writeGame(initial)
+    useGameStore.setState({save:initial,ready:true,recoveryRequired:false,saveError:null})
+    resumeRuntime()
+    useGameStore.getState().attachCloudRegistration('22222222-2222-4222-8222-222222222222')
+    await flushGameWrites()
+    const loaded=(await loadGame()).save
+    expect(loaded.player).toEqual(initial.player)
+    expect(loaded.cloudRegistrationRequest).toBe('22222222-2222-4222-8222-222222222222')
+    expect(loaded.saveRevision).toBe(2)
+  })
   it('restarts only the reboot save and preserves Reduce Motion and unrelated storage', async () => {
     const db = await openDB('the-archive-reboot', 1)
     await db.clear('saves')
     localStorage.setItem('the-archive:game-save:v1', 'legacy-save-sentinel')
     localStorage.setItem('the-archive-reboot:appearance:v1', 'dark')
     localStorage.setItem('the-archive-reboot:audio:v1', '{"effects":false,"music":true}')
-    const initial = { ...registerPlayer(newGame(), 'Rae'), saveRevision: 4, settings: { reduceMotion: true }, relationships: { ...newGame().relationships, sophie: { trust: 2, affinity: 3, suspicion: 1, romance: 0 } } }
+    const initial = { ...registerPlayer(newGame(), 'Rae'), cloudRegistrationRequest: '11111111-1111-4111-8111-111111111111', saveRevision: 4, settings: { reduceMotion: true }, relationships: { ...newGame().relationships, sophie: { trust: 2, affinity: 3, suspicion: 1, romance: 0 } } }
     await writeGame(initial)
     useGameStore.setState({ save: initial, ready: true, recoveryRequired: false, saveError: null })
     expect(await useGameStore.getState().restartStory()).toBe(true)
@@ -196,6 +219,8 @@ describe('IndexedDB save', () => {
     expect(await useGameStore.getState().restoreHistorical(archives[0].key)).toBe(true)
     const restored=(await loadGame()).save
     expect(restored.player?.name).toBe('Rae')
+    expect(restored.cloudRegistrationRequest).toBeUndefined()
+    expect(restored.cloudSyncSuspended).toBe(true)
     expect(restored.relationships.sophie).toEqual(initial.relationships.sophie)
     expect(restored.chapter1Edition).toBeUndefined()
     expect((await listHistoricalSaves()).some(item=>item.save.chapter1Edition==='ch01-v2-10')).toBe(true)
@@ -204,3 +229,5 @@ describe('IndexedDB save', () => {
     expect(localStorage.getItem('the-archive-reboot:audio:v1')).toBe('{"effects":false,"music":true}')
   })
 })
+
+

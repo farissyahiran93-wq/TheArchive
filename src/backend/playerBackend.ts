@@ -1,11 +1,17 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { publicBackendConfig } from './config'
+import { resilientAuthFetch } from './resilientAuthFetch'
 
 export type PlayerStart = { player_id: string; public_player_id: string; playthrough_id: string }
+export type PlayerProfile = { player_id: string; public_player_id: string; display_name: string | null }
+export type Playthrough = { playthrough_id: string; started_at: string; last_active_at: string; current_chapter: number | null; current_scene: number | null; status: string }
 export type RemoteSave = { save_version: number; revision: number; save_data: unknown; updated_at: string }
 
 /** Explicitly opt in with public project settings; callers must never pass a service key. */
 export function createPlayerBackend(url: string, anonKey: string) {
-  const client = createClient(url, anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } })
+  const config = publicBackendConfig(url, anonKey)
+  if (!config) throw new Error('Supabase configuration is missing')
+  const client = createClient(config.url, config.publishableKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }, global: { fetch: resilientAuthFetch(config.url) } })
   return new PlayerBackend(client)
 }
 
@@ -31,8 +37,13 @@ export class PlayerBackend {
     if (!result.data.session) throw new Error('Anonymous session unavailable')
   }
 
-  async startGame(requestId: string, allowCreateIdentity = false): Promise<PlayerStart> {
+  async startGame(requestId: string, allowCreateIdentity = false, expectedPlayerId?: string): Promise<PlayerStart> {
     await this.session(allowCreateIdentity)
+    if (expectedPlayerId) {
+      const { data: sessionData, error: sessionError } = await this.client.auth.getSession()
+      if (sessionError) throw sessionError
+      if (sessionData.session?.user.id !== expectedPlayerId) throw new Error('Cloud identity changed; recovery is required')
+    }
     const { data, error } = await this.client.rpc('v12_start_game', { p_request_id: requestId })
     if (error) throw error
     if (!Array.isArray(data) || data.length !== 1) throw new Error('Unexpected registration response')
@@ -41,6 +52,21 @@ export class PlayerBackend {
     return player as PlayerStart
   }
 
+  async profile(): Promise<PlayerProfile | null> {
+    await this.session()
+    const { data, error } = await this.client.rpc('v12_current_profile')
+    if (error) throw error
+    if (!Array.isArray(data) || data.length > 1) throw new Error('Unexpected profile response')
+    return data.length ? data[0] as PlayerProfile : null
+  }
+
+  async playthroughs(): Promise<Playthrough[]> {
+    await this.session()
+    const { data, error } = await this.client.rpc('v12_list_playthroughs')
+    if (error) throw error
+    if (!Array.isArray(data)) throw new Error('Unexpected playthrough response')
+    return data as Playthrough[]
+  }
   async setName(playthrough: string, eventId: string, name: string): Promise<void> {
     await this.session()
     const { error } = await this.client.rpc('v12_update_name', { p_playthrough: playthrough, p_event_id: eventId, p_name: name })
@@ -66,14 +92,20 @@ export class PlayerBackend {
     return data.length ? data[0] as RemoteSave : null
   }
 
-  async logProgress(playthrough: string, eventId: string, eventType: string, chapter: number, scene: number | null): Promise<void> {
+  async logProgress(playthrough: string, eventId: string, eventType: string, chapter: number, scene: number | null, level?: number): Promise<void> {
     await this.session()
-    const { error } = await this.client.rpc('v12_log_progress', {
-      p_playthrough: playthrough, p_event_id: eventId, p_event_type: eventType, p_chapter: chapter, p_scene: scene,
-    })
+    const args = { p_playthrough: playthrough, p_event_id: eventId, p_event_type: eventType, p_chapter: chapter, p_scene: scene }
+    if (eventType.startsWith('trace_') && level === undefined) throw new Error('TRACE level is required')
+    const { error } = eventType.startsWith('trace_')
+      ? await this.client.rpc('v12_log_trace', { ...args, p_level: level })
+      : await this.client.rpc('v12_log_progress', args)
     if (error) throw error
   }
 }
+
+
+
+
 
 
 

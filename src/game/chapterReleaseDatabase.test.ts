@@ -1,0 +1,37 @@
+// @vitest-environment node
+import { PGlite } from '@electric-sql/pglite'
+import { readFile } from 'node:fs/promises'
+import { expect,it } from 'vitest'
+it('separates release, full-game and chapter-specific tester access',async()=>{
+ const db=new PGlite()
+ const id='11111111-1111-4111-8111-111111111111'
+ try {
+  await db.exec(`create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);create function auth.jwt() returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb$$;create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;insert into auth.users values ('${id}');create table public.players(id uuid primary key references auth.users(id));insert into public.players values ('${id}');`)
+  await db.exec(await readFile('supabase/migrations/202612080026_chapter_access_foundation.sql','utf8'))
+  await db.exec(await readFile('supabase/migrations/202612080027_chapter_admin_draft.sql','utf8'))
+  await db.exec(`select set_config('request.jwt.claim.sub','${id}',false);set role authenticated`)
+  const allowed=async(n:number)=>(await db.query<{allowed:boolean}>('select public.v12_chapter_access($1::smallint) as allowed',[n])).rows[0].allowed
+  expect(await allowed(1)).toBe(true);expect(await allowed(2)).toBe(false)
+  await expect(db.query('select * from public.chapter_releases')).rejects.toThrow()
+  await db.exec(`reset role;insert into public.player_entitlements(player_id,kind) values ('${id}','FULL_GAME');set role authenticated`)
+  expect(await allowed(2)).toBe(false)
+  await db.exec(`reset role;insert into public.player_entitlements(player_id,kind,chapter_id) values ('${id}','TESTER',2);set role authenticated`)
+  expect(await allowed(2)).toBe(true);expect(await allowed(3)).toBe(false)
+  await db.exec(`reset role;update public.chapter_releases set release_status='PUBLIC' where chapter_id=3;set role authenticated`)
+  expect(await allowed(3)).toBe(true)
+  const update='select public.v12_set_chapter_release($1::smallint,$2,$3,$4)'
+  await expect(db.query(update,[4,'PUBLIC',true,'Test release'])).rejects.toThrow()
+  await db.exec(`reset role;insert into public.admin_users(user_id,role) values ('${id}','ADMIN');select set_config('request.jwt.claims','{"is_anonymous":true,"aal":"aal2"}',false);set role authenticated`)
+  await expect(db.query(update,[4,'PUBLIC',true,'Test release'])).rejects.toThrow()
+  await db.exec(`reset role;select set_config('request.jwt.claims','{"is_anonymous":false,"aal":"aal1"}',false);set role authenticated`)
+  await expect(db.query(update,[4,'PUBLIC',true,'Test release'])).rejects.toThrow()
+  await db.exec(`reset role;select set_config('request.jwt.claims','{"is_anonymous":false,"aal":"aal2"}',false);set role authenticated`)
+  await db.query(update,[4,'PUBLIC',true,'Test release'])
+  expect(await allowed(4)).toBe(true)
+  await db.exec('reset role')
+  const logs=await db.query<{count:number}>('select count(*)::int as count from public.admin_audit_logs')
+  expect(logs.rows[0].count).toBe(1)
+ } finally {await db.close()}
+},30000)
+
+

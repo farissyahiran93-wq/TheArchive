@@ -1,3 +1,4 @@
+import { recordTraceTelemetry } from './cloudTelemetry'
 import { markPhoneThreadRead, type PhoneNotice } from './phonePresentation'
 import { chapter3Action, chapter4Action, chapter5Action, type Chapter3Action } from './chapter3'
 import { campaignRecoveryAction, migrateCampaignRecovery, type CampaignRecoveryAction } from './campaignRecovery'
@@ -136,7 +137,8 @@ interface GameStore {
   send: (choiceId: string) => void
   readMessages: () => void
   setReduceMotion: (value: boolean) => void
-  restartStory: () => Promise<boolean>
+  restartStory: (cloudRegistrationRequest?: string) => Promise<boolean>
+  attachCloudRegistration: (requestId: string) => void
   restoreHistorical: (key:string) => Promise<boolean>
   beginEpisodeSlice: () => void
   nextSliceScene: () => void
@@ -242,6 +244,9 @@ export async function startSceneReplay(number: number): Promise<void> {
     for(const item of libraryScenesForSave(save).filter(item=>item.number<=number)){const key=snapshotKey(save,item),checkpoint=save.replayEntries?.[key];if(checkpoint)checkpoints[key]=checkpoint}
     const revision=save.saveRevision??0
     const selected=normalizeSave({...prepareReplay({...entry,save:snapshot},Date.now(),number),settings:save.settings,replayEntries:checkpoints,saveRevision:revision+1})
+    // Replay rewinds local state and must not replace an existing cloud playthrough.
+    if (save.cloudRegistrationRequest || save.cloudSyncSuspended || selected.cloudRegistrationRequest) selected.cloudSyncSuspended = true
+    delete selected.cloudRegistrationRequest
     await writeGame(selected,revision)
     discardPendingSave()
     useGameStore.setState({save:selected,saveError:null})
@@ -374,7 +379,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   campaignRecoveryAction: action => {
     const current=get().save,now=Date.now()
     const next=campaignRecoveryAction(current,action,playtestEnabled,now)
-    if(next!==current) commit(masterScene06Action(masterScene05Action(next,{type:'tick'},now),{type:'tick'},now))
+    if(next!==current) { const updated=masterScene06Action(masterScene05Action(next,{type:'tick'},now),{type:'tick'},now); commit(recordTraceTelemetry(current,updated,action,()=>crypto.randomUUID())) }
   },
   privateV8Action: action => commit(privateV8Action(get().save,action,Date.now())),
   tick: () => {
@@ -409,7 +414,11 @@ export const useGameStore = create<GameStore>((set, get) => ({
   send: choiceId => commit(sendFixtureChoice(get().save, choiceId, Date.now())),
   readMessages: () => commit(markMessagesRead(get().save)),
   setReduceMotion: value => commit({ ...get().save, settings: { reduceMotion: value } }),
-  restartStory: async () => {
+  attachCloudRegistration: requestId => {
+    const current=get().save
+    if (!current.cloudRegistrationRequest && !current.cloudSyncSuspended) commit({...current,cloudRegistrationRequest:requestId})
+  },
+  restartStory: async (cloudRegistrationRequest) => {
     if (restarting || get().recoveryRequired) return false
     restarting = true
     try {
@@ -417,7 +426,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       if (get().recoveryRequired) return false
       const current = get().save
       const revision = current.saveRevision ?? 0
-      const fresh = { ...newGame(), storyDate: captureStoryDate(), traceCampaign: { completed: 0, flow:'v11' as const }, chapter1Edition:'ch01-v2-10' as const, masterOpening:true as const, saveRevision: revision + 1, settings: { reduceMotion: current.settings.reduceMotion } }
+      const fresh = { ...newGame(), ...(cloudRegistrationRequest ? { cloudRegistrationRequest } : {}), storyDate: captureStoryDate(), traceCampaign: { completed: 0, flow:'v11' as const }, chapter1Edition:'ch01-v2-10' as const, masterOpening:true as const, saveRevision: revision + 1, settings: { reduceMotion: current.settings.reduceMotion } }
       await archiveAndReplaceGame(current, fresh)
       discardPendingSave()
       set({ save: fresh, saveError: null })
@@ -513,3 +522,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   linkBoardPair: (a,b) => commit(linkBoardPair(get().save,a,b)),
   unlinkBoardPair: key => commit(unlinkBoardPair(get().save,key)),
 }))
+
+
+
+

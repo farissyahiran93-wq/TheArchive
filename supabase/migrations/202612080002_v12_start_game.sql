@@ -15,7 +15,7 @@ begin
   if v_auth is null or p_request_id is null then
     raise exception 'authentication and request id required' using errcode = '42501';
   end if;
-  insert into public.players(auth_user_id) values (v_auth)
+  insert into public.players(id, auth_user_id) values (v_auth, v_auth)
     on conflict (auth_user_id) do nothing returning * into v_player;
   if found then v_created := true;
   else select * into strict v_player from public.players where auth_user_id = v_auth;
@@ -42,4 +42,5 @@ end;
 $$;
 revoke all on function public.v12_start_game(uuid) from public, anon;
 grant execute on function public.v12_start_game(uuid) to authenticated;
+
 

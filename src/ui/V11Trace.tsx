@@ -15,6 +15,7 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
  const navigation=useCaseNavigation()
  const [selected,setSelected]=useState<RecoveryBoost['kind']>()
  const [target,setTarget]=useState<number>()
+ const [animating,setAnimating]=useState(false)
  const campaign=save.traceCampaign
  const [clock,setClock]=useState(Date.now)
  useEffect(()=>{const timer=window.setInterval(()=>setClock(Date.now()),1000);return()=>window.clearInterval(timer)},[])
@@ -58,20 +59,20 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
    <div className="v11-game-header"><button aria-label="Pause recovery" onClick={()=>setScreen('dashboard')}>‹ TRACE</button><strong>TRACE RECOVERY</strong><span>BLOCK {block}</span></div>
    <div className="v11-game-stats" aria-label="Recovery objectives"><div><small>MOVES</small><strong>{active.puzzle.moves}</strong></div><div><small>DATA RECOVERED</small><strong>{Math.min(active.puzzle.target,active.puzzle.recovered)} / {active.puzzle.target}</strong></div><div><small>LIVES</small><strong>{lives.count} / 5</strong></div></div>
    <p className="v11-game-announcement" aria-live="polite">Moves remaining {active.puzzle.moves} · Data blocks recovered {Math.min(active.puzzle.target,active.puzzle.recovered)}/{active.puzzle.target}</p>
-   <div className="v11-game-board"><RecoveryGrid reduceMotion={save.settings.reduceMotion} key={active.level+':'+(campaign.failures??0)} mission={active.puzzle} targets={target!==undefined&&(selected==='hammer'||selected==='charge')?recoveryBoostFootprint(selected,target):undefined} freeSwap={selected==='freeSwap'} onTarget={selected==='hammer'||selected==='charge'?setTarget:undefined} onSwap={(from,to)=>{
+   <div className="v11-game-board"><RecoveryGrid onAnimatingChange={setAnimating} reduceMotion={save.settings.reduceMotion} key={active.level+':'+(campaign.failures??0)} mission={active.puzzle} targets={target!==undefined&&(selected==='hammer'||selected==='charge')?recoveryBoostFootprint(selected,target):undefined} freeSwap={selected==='freeSwap'} onTarget={selected==='hammer'||selected==='charge'?setTarget:undefined} onSwap={(from,to)=>{
     if(selected==='freeSwap')return applyBoost({kind:'freeSwap',from,to})
     const valid=swapRecoveryBlocks(active.puzzle,from,to)!==active.puzzle
     if(valid)act({type:'swap',from,to})
     return valid
    }}/></div>
    {!lost&&!status&&<div className="v11-boosters" aria-label="Recovery boosters">
-    {(Object.keys(boostLabels) as (keyof typeof boostLabels)[]).map(kind=><button key={kind} aria-pressed={selected===kind} disabled={!inventory[kind]||kind==='moves'&&active.puzzle.moves>21} onClick={()=>{
+    {(Object.keys(boostLabels) as (keyof typeof boostLabels)[]).map(kind=><button key={kind} aria-pressed={selected===kind} disabled={animating||!inventory[kind]||kind==='moves'&&active.puzzle.moves>21} onClick={()=>{
      if(kind==='shuffle'||kind==='moves'){applyBoost({kind});return}
      setSelected(selected===kind?undefined:kind);setTarget(undefined)
     }}>{boostLabels[kind]} ×{inventory[kind]}</button>)}
     {selected&&<div className="v11-boost-target">
      <span>{target!==undefined?`Row ${Math.floor(target/6)+1}, column ${target%6+1}`:selected==='freeSwap'?'Select adjacent tiles':'Select a target'}</span>
-     {target!==undefined&&(selected==='hammer'||selected==='charge')&&<button onClick={()=>applyBoost({kind:selected,cell:target})}>Confirm</button>}
+     {target!==undefined&&(selected==='hammer'||selected==='charge')&&<button disabled={animating} onClick={()=>applyBoost({kind:selected,cell:target})}>Confirm</button>}
      <button onClick={()=>{setSelected(undefined);setTarget(undefined)}}>Cancel</button>
     </div>}
    </div>}
