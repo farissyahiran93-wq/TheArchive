@@ -4,7 +4,7 @@ import { newGame,type GameSave } from '../../src/game/types'
 import { seedScene } from './scene01-helper'
 
 test.use({reducedMotion:'reduce'})
-for(const [width,height] of [[320,568],[360,800],[390,844],[412,915],[430,932]]){
+for(const [width,height] of [[320,568],[360,800],[390,844],[412,915],[430,932],[768,1024],[1440,900]]){
  test(`V11 campaign board remains accessible at ${width}x${height}`,async({page})=>{
   await page.setViewportSize({width,height})
   const save={...beginScene01({...newGame(),masterOpening:true},1000),traceCampaign:{completed:0,flow:'v11'},

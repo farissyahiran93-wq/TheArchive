@@ -7,7 +7,7 @@ const compatibilityPort = Number(process.env.PLAYWRIGHT_COMPAT_PORT ?? productio
 const productionUrl = `http://127.0.0.1:${productionPort}`
 const compatibilityUrl = `http://127.0.0.1:${compatibilityPort}`
 const suppliedBuild = process.env.PLAYWRIGHT_RELEASE_DIR
-const productionBuild = suppliedBuild ?? 'dist/e2e-production'
+const productionBuild = suppliedBuild ?? `dist-ssr/playwright-${productionPort}`
 const preview = `npm run preview -- --outDir ${JSON.stringify(productionBuild)} --host 127.0.0.1 --port ${productionPort} --strictPort`
 
 export default defineConfig({

@@ -1,16 +1,21 @@
 import { beginHistoricalMasterOpening } from '../../src/game/masterOpeningFixture'
 import { test, expect } from '@playwright/test'
 import { newGame } from '../../src/game/types'
-import { seedScene, openSophie, settleScene } from './scene01-helper'
+import { seedScene, openSophie, readPrimarySave, reloadScene, settleScene } from './scene01-helper'
 
 test.use({ reducedMotion: 'reduce' })
 
-test('new game delivers the first message on Home without opening the chat', { tag: '@production' }, async ({ page }) => {
+test('new game resumes before Sophie’s first message and delivers it once on Home', { tag: '@production' }, async ({ page }) => {
   await page.clock.install()
   await page.goto('/')
   await page.getByRole('button', { name: 'NEW GAME', exact: true }).click()
   await page.getByRole('button', { name: 'Unlock phone', exact: true }).click()
+  const initialSave = await readPrimarySave(page)
+  expect(initialSave.pendingEvents.filter(event => event.id === 'OPEN-V4-FIRST-CONTACT')).toHaveLength(1)
+  await reloadScene(page, true)
   await page.clock.runFor(30000)
+  const resumedSave = await readPrimarySave(page)
+  expect(resumedSave.deliveredEvents.filter(id => id === 'OPEN-V4-FIRST-CONTACT')).toHaveLength(1)
   await expect(page.locator('.scene01-chat')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Open Messages', exact: true }).first()).toBeVisible()
   await openSophie(page)

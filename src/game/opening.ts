@@ -12,7 +12,7 @@ import { beginSlice } from './slice'
 import type { GameSave, OpeningState } from './types'
 
 const initialMessages: OpeningState['messages'] = sophieOpening.map((text, index) => ({ id: `OPEN-SOPHIE-${index + 1}`, sender: 'sophie', text }))
-const firstContactId = 'OPEN-V4-FIRST-CONTACT'
+export const firstContactId = 'OPEN-V4-FIRST-CONTACT'
 const pendingRecoveryId = 'OPEN-V4-PENDING-RECOVERY'
 const groupCreationId = 'OPEN-V4-GROUP-CREATE'
 

@@ -1,4 +1,5 @@
 import { Chapter3TraceRecords } from './Chapter3Trace'
+import { v11RecoveryPercent } from '../game/campaignRecovery'
 import { campaignChatRecovery } from '../game/chapter3'
 import { earlierExportId, discrepancyId, reconstructionId } from '../game/chapter2Recovery'
 import { CampaignRecoveryMissions } from './CampaignRecoveryMissions'
@@ -79,8 +80,9 @@ function RecoveredLibrary({view,recovered,onOpen}:{view:'messages'|'notes';recov
   </>:<div className="trace-empty"><LockKeyhole/><strong>Locked</strong><p>Run the first recovery pass to make fragments available.</p></div>}
  </section>
 }
-export function MasterTrace({onHome}:{onHome:()=>void}) {
+export function MasterTrace({onHome,onBackToRecovery}:{onHome:()=>void;onBackToRecovery?:()=>void}) {
  const campaign=useGameStore(s=>s.save.traceCampaign)
+ const v11Recovery=useGameStore(s=>s.save.traceCampaign?.flow==='v11'?v11RecoveryPercent(s.save):undefined)
  const nextRecovery=useGameStore(s=>campaignChatRecovery(s.save))
  const evidence=useGameStore(s=>s.save.evidence)
  const audioAvailable=useGameStore(s=>s.save.traceCampaign?s.save.chapter2Finale?.audioRead!==undefined:(s.save.chapter2Finale?.sessions.audio?.turn??0)>=2)
@@ -106,7 +108,7 @@ export function MasterTrace({onHome}:{onHome:()=>void}) {
  const open=(id:string)=>{act({type:'read',id});act({type:'view',id})}
  const navigate=(id:string)=>act({type:'view',id})
  const back=()=>{if(personal)navigate(view.startsWith('TA-PH-CHAT-')?'messages':'notes');else if(fragment)navigate(p.traceReturn??(fragment.category==='Messages'?'messages':'notes'));else navigate('home')}
- const recovery=nextRecovery??(campaign?campaign.completed*5:audioReconstructed?40:chapter2Milestone??(p.discussion ? (p.recovered ? 20 : p.recoveryAnimation?.percent ?? 0) : (masterRecoveryUnits(p)+scene06Units(six))/10))
+ const recovery=v11Recovery??nextRecovery??(campaign?campaign.completed*5:audioReconstructed?40:chapter2Milestone??(p.discussion ? (p.recovered ? 20 : p.recoveryAnimation?.percent ?? 0) : (masterRecoveryUnits(p)+scene06Units(six))/10))
  const sourceReady=(!p.earlySetup||p.archiveStatus==='accepted'&&canStartArchiveRecovery(p))&&(!p.directImport||!!p.importComplete)&&!(p.conversationRevision==='archive-v3'&&p.pending)
  const modules=[
   {id:'messages',label:'Messages',icon:Mail,status:p.recovered?'PARTIAL':'LOCKED'},
@@ -122,7 +124,8 @@ export function MasterTrace({onHome}:{onHome:()=>void}) {
   <header className="trace-top"><button onClick={view==='home'?onHome:back} aria-label={view==='home'?'Home':fragment&&p.traceReturn==='timeline'?'RETURN TO TIMELINE':'BACK TO TRACE'}><ChevronLeft size={19}/><span>{view==='home'?'Phone':'Back'}</span></button><div><small>GREYHAVEN · LOCAL WORKSPACE</small><strong>TRACE<span> / </span>FORENSIC VIEWER</strong><small>Recovery: {recovery}%</small></div>{view!=='home'&&<button onClick={onHome} aria-label="Home">Phone</button>}<ScanLine size={20}/></header>
   <div className="trace-body">
    {view==='home'&&<><div className="trace-hero"><div><small>RECOVERY OPERATION</small><h1>Daniel’s phone archive</h1><p>Source unverified · results remain on this device</p></div><div className="trace-meter"><strong>{recovery}%</strong><small>RECOVERED</small></div><div className="trace-meter-bar" role="progressbar" aria-label="Dashboard archive recovery" aria-valuemin={0} aria-valuemax={100} aria-valuenow={recovery}><span style={{width:`${recovery}%`}}/></div></div>
-    {campaign?(nextRecovery===undefined?<CampaignRecoveryMissions/>:null):<section className="trace-recovery"><div><small>RECOVERY MODULE · {p.recovered?'FIRST PASS INTERRUPTED':p.recoveryAnimation?'RECOVERING':'READY'}</small><h2>Protected archive</h2><p>{sourceReady?`${masterArchiveIdentifier} · local copy · source and contents unverified`:'No source ready. Continue the conversation with Unknown.'}</p></div><button disabled={p.recovered||!!p.recoveryAnimation||!sourceReady} onClick={()=>act({type:'recover'})}>{p.recovered?'FIRST PASS INTERRUPTED':p.recoveryAnimation?'RECOVERING':'START RECOVERY'}</button><details><summary>Source metadata</summary><p>The first pass recovers partial Messages and Notes.</p></details></section>}
+    {onBackToRecovery&&<button className="trace-action" onClick={onBackToRecovery}>BACK TO RECOVERY</button>}
+    {campaign?(campaign.flow!=='v11'&&nextRecovery===undefined?<CampaignRecoveryMissions/>:null):<section className="trace-recovery"><div><small>RECOVERY MODULE · {p.recovered?'FIRST PASS INTERRUPTED':p.recoveryAnimation?'RECOVERING':'READY'}</small><h2>Protected archive</h2><p>{sourceReady?`${masterArchiveIdentifier} · local copy · source and contents unverified`:'No source ready. Continue the conversation with Unknown.'}</p></div><button disabled={p.recovered||!!p.recoveryAnimation||!sourceReady} onClick={()=>act({type:'recover'})}>{p.recovered?'FIRST PASS INTERRUPTED':p.recoveryAnimation?'RECOVERING':'START RECOVERY'}</button><details><summary>Source metadata</summary><p>The first pass recovers partial Messages and Notes.</p></details></section>}
     {!campaign&&<Chapter2TraceRecovery/>}<div className="trace-section-title"><h2>Modules</h2><span>FIRST PASS / {recovery}%</span></div><div className="trace-grid">{modules.filter(module=>campaign||module.id!=='documents').map(({id,label,icon:Icon,status})=><button className="trace-tile" key={id} onClick={()=>{if(id==='activity'&&p.discussion&&p.recovered)act({type:'read',id:'TA-PH-ACTIVITY-FIRST'});navigate(id)}} disabled={['calls','gallery','contacts'].includes(id)||id==='audio'&&!audioAvailable||!!campaign&&status==='LOCKED'} aria-label={`Open ${label} module`}><span className="trace-tile-icon"><Icon size={23}/></span><strong>{label}</strong><small className={status==='LOCKED'?'locked':''}>{status}</small></button>)}<button className="trace-tile" onClick={()=>setBoardOpen(true)} aria-label="Open Investigation Board"><span className="trace-tile-icon"><ScanLine size={23}/></span><strong>Investigation Board</strong><small>LOCAL</small></button></div>
    </>}
    {view==='documents'&&campaign&&<section className="trace-module"><h2>Documents</h2>
@@ -131,8 +134,8 @@ export function MasterTrace({onHome}:{onHome:()=>void}) {
       .map(([id,title])=>evidence[id]&&<article key={id}><h3>{title}</h3><p>{evidence[id].source}</p></article>)}
    </section>}
    {(view==='documents'||view==='home')&&<Chapter3TraceRecords/>}
-   <Chapter2TraceFinale view={view} onHome={onHome}/><Chapter2RecoveredContent view={view}/>{(view==='messages'||view==='notes')&&(p.discussion&&p.recovered&&!archiveV8(p)?<PersonalLibrary key={view} view={view} onOpen={open}/>:<RecoveredLibrary key={view} view={view} recovered={p.recovered} onOpen={open}/>)}
-   {view==='messages'&&archiveV8(p)&&p.recovered&&<details className="trace-module">
+   <Chapter2TraceFinale view={view} onHome={onHome}/><Chapter2RecoveredContent view={view}/>{(view==='messages'||view==='notes')&&(p.discussion&&p.recovered&&!archiveV8(p)&&campaign?.flow!=='v11'?<PersonalLibrary key={view} view={view} onOpen={open}/>:<RecoveredLibrary key={view} view={view} recovered={p.recovered} onOpen={open}/>)}
+   {view==='messages'&&(archiveV8(p)||campaign?.flow==='v11')&&p.recovered&&<details className="trace-module">
      <summary>Other recovered conversations</summary>
      <PersonalLibrary view="messages" onOpen={open}/>
    </details>}

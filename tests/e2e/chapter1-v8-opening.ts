@@ -1,11 +1,18 @@
 import { expect,type Page } from '@playwright/test'
-import { sceneReply } from './scene01-helper'
+import { beginScene01 } from '../../src/game/scene01'
+import { newGame } from '../../src/game/types'
+import { sceneNow, sceneReply, seedScene } from './scene01-helper'
 
-export async function playV8Opening(page:Page, readArticle = false, route = '/') {
- await page.clock.install()
- await page.goto(route,{waitUntil:'domcontentloaded',timeout:60000})
- await page.getByRole('button',{name:'NEW GAME',exact:true}).click()
- await page.getByRole('button',{name:'Unlock phone',exact:true}).click()
+export async function playV8Opening(page:Page, readArticle = false, flow: 'v10' | 'v11' = 'v11') {
+ if (flow === 'v10') {
+  const save = {...newGame(), chapter1Edition:'ch01-v2-10' as const, masterOpening:true as const}
+  await seedScene(page,beginScene01(save,sceneNow(save)),{release:true})
+ } else {
+  await page.clock.install()
+  await page.goto('/',{waitUntil:'domcontentloaded',timeout:60000})
+  await page.getByRole('button',{name:'NEW GAME',exact:true}).click()
+  await page.getByRole('button',{name:'Unlock phone',exact:true}).click()
+ }
  await page.clock.runFor(30000)
  await page.getByRole('button',{name:'Open Messages',exact:true}).first().click()
  await page.getByRole('button',{name:'Open Sophie conversation',exact:true}).click()

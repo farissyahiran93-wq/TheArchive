@@ -124,7 +124,7 @@ export function validateCampaignRecovery(value:unknown) {
 }
 
 export const v11RecoveryReceipt=(level:number)=>'TA-V11-RECOVERY-'+String(level).padStart(3,'0')
-export function v11EarlyRecoveryPercent(save:GameSave) {
-  for(let level=4;level>=1;level--)if(save.deliveredEvents.includes(v11RecoveryReceipt(level)))return level*10
+export function v11RecoveryPercent(save:GameSave) {
+  for(let level=v11RecoveryLevels.length;level>=1;level--)if(save.deliveredEvents.includes(v11RecoveryReceipt(level)))return level*10
   return 0
 }

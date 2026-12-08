@@ -1,3 +1,4 @@
+import { firstContactId } from './opening'
 import { campaign, compatibilityFixturesEnabled } from './campaign'
 import { masterChapterMetadata } from '../content/masterChapterMetadata'
 import { masterScene07Action } from './masterScene07'
@@ -89,6 +90,7 @@ export function captureSceneEntries(before: GameSave, next: GameSave, now = Date
   return { ...next, replayEntries: entries }
 }
 export const hasInvestigation = (s: GameSave) => !!(s.prologue || s.player || s.chapter1 || s.chapter2Access || s.e01)
+  || s.pendingEvents.some(event => event.id === firstContactId)
 export function resumeLabel(s: GameSave): string {
   if(s.chapter5?.complete)return 'Story complete · The Final Connection'
   if(s.chapter5)return 'Chapter 5 · The Final Connection'

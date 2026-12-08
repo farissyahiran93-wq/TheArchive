@@ -1,4 +1,4 @@
-import { playTraceV10 } from './chapter1-trace-v9'
+import { playCipherRecovery } from './chapter1-trace-v9'
 import { playV8Opening } from './chapter1-v8-opening'
 import { beginHistoricalMasterOpening } from '../../src/game/masterOpeningFixture'
 import { expect, test } from '@playwright/test'
@@ -20,10 +20,10 @@ function before():GameSave{
  return s
 }
 test.use({reducedMotion:'reduce',viewport:{width:390,height:844}})
-test('fresh game adopts Cipher and continues after deferring TRACE', { tag: '@production' },async({page})=>{
+test('V10 compatibility save adopts Cipher and continues after deferring TRACE', { tag: '@production' },async({page})=>{
  test.setTimeout(480000)
- await playV8Opening(page,true)
- await playTraceV10(page)
+ await playV8Opening(page,true,'v10')
+ await playCipherRecovery(page)
 })
 test('cinematic conversation preserves typing and continues to Scene 5 after TRACE installation',async({page})=>{
  await page.setViewportSize({width:320,height:720})

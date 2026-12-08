@@ -1,7 +1,7 @@
 import { expect,it } from 'vitest'
 import { beginScene01 } from './scene01'
 import { newGame,type GameSave } from './types'
-import { masterScene04Action } from './masterScene04'
+import { masterScene04Action,masterScene04Dialogue } from './masterScene04'
 import { advanceMasterContinuations } from './masterContinuations'
 import { campaignRecoveryAction } from './campaignRecovery'
 import { normalizeSave } from './engine'
@@ -13,9 +13,12 @@ const reload=(s:GameSave)=>normalizeSave(JSON.parse(JSON.stringify(s)))
 it.each([0,1,2])('gates V11 clue until actual mission completion on choice %i',choice=>{
  let s:GameSave={...beginScene01({...newGame(),masterOpening:true},100),traceCampaign:{completed:0,flow:'v11'},
   masterScene04:{version:1,revision:'v10',opened:true,beat:0,status:'conversation',messages:[],inspected:false,complete:false,preview:false}}
- for(let i=0;i<10;i++){
+ for(const [i,beat] of masterScene04Dialogue('v10','v11').entries()){
+  const start=s.masterScene04!.messages.length
   s=masterScene04Action(masterScene04Action(s,{type:'draft',index:choice}),{type:'send'},1000+i*100000)
   while(s.masterScene04?.pending)s=masterScene04Action(s,{type:'tick'},s.masterScene04.pending.dueAt)
+  const sent=s.masterScene04!.messages.slice(start)
+  expect(sent.slice(0,1+beat.replies[choice].length).map(message=>message.text)).toEqual([beat.choices[choice],...beat.replies[choice]])
  }
  expect(s.masterScene04?.traceInstalled).toBe(true)
  s=advanceMasterContinuations(reload(s),2000000)

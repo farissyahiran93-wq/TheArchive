@@ -1,4 +1,4 @@
-import { v11EarlyRecoveryPercent } from './campaignRecovery'
+import { v11RecoveryPercent } from './campaignRecovery'
 import { addedEntry, otherCopy } from '../content/chapter2Recovery'
 import { npcDeliveryDelay } from './npcDelivery'
 import type { GameSave } from './types'
@@ -59,7 +59,7 @@ function evidence(save: GameSave, id: string, source: string, now: number) {
 export function recoveryPercent(save: GameSave, now = Date.now()) {
   const progress = save.chapter2Recovery
   if (!progress) return undefined
-  if(save.traceCampaign)return save.traceCampaign.flow==='v11'?v11EarlyRecoveryPercent(save):save.traceCampaign.completed*5
+  if(save.traceCampaign)return save.traceCampaign.flow==='v11'?v11RecoveryPercent(save):save.traceCampaign.completed*5
   if (save.chapter2Finale?.audioRead !== undefined) return 40
   if (progress.recovered) return 30
   return progress.readyAt === undefined ? 20 : Math.min(29, Math.max(20, 30 - Math.ceil((progress.readyAt - now) / 550)))

@@ -1,9 +1,10 @@
 import { expect,type Locator,type Page,type TestInfo } from '@playwright/test'
+import { recoverBeforeScene } from './v11-recovery-playthrough'
 import { chapter5Screenplay } from '../../src/content/chapter5Screenplay'
 import { campaignChatRecovery, campaignContactName, chapter3Names } from '../../src/game/chapter3'
 import { readPrimarySave,reloadScene } from './scene01-helper'
 
-export async function playChapter5(page:Page,info:TestInfo,fromEnding=false){
+export async function playChapter5(page:Page,info:TestInfo,fromEnding=false,v11=false){
  const button=(name:string)=>page.getByRole('button',{name,exact:true})
  const reveal=async(target:Locator)=>{
   for(let i=0;i<45&&!await target.isVisible();i++)await page.clock.fastForward(12000)
@@ -14,6 +15,10 @@ export async function playChapter5(page:Page,info:TestInfo,fromEnding=false){
  await start.getByRole('button',{name:'Continue to Chapter 5',exact:true}).click()
  let contact=''
  for(const [scene,turns] of chapter5Screenplay){
+  if(v11&&(scene===45||scene===48)){
+   await recoverBeforeScene(page,scene===45?9:10,dismiss)
+   contact=''
+  }
   for(const [i,[thread]] of turns.entries()){
    if(contact!==thread){
     if(contact){await dismiss();await button('Back to inbox').click()}

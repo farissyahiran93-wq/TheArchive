@@ -140,7 +140,8 @@ export function completeSophieConversation(save:GameSave):GameSave {
 }
 
 export async function readPrimarySave(page: Page): Promise<GameSave> {
-  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('the-archive-reboot:pending-save:v1'))).toBeNull()
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('the-archive-reboot:pending-save:v1') === null),
+    { message: 'Wait for the primary save to finish writing' }).toBe(true)
   return page.evaluate(async () => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open('the-archive-reboot', 1)

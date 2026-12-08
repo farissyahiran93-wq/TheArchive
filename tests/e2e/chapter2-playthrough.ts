@@ -1,8 +1,9 @@
+import { playV11Mission } from './v11-recovery-playthrough'
 import { playMission } from './chapter1-trace-v9'
 import { readPrimarySave } from './scene01-helper'
 import { expect, test, type Page } from '@playwright/test'
 
-export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,interrupt=false,v9=false,automatic=false}={}){
+export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,interrupt=false,v9=false,automatic=false,v11=false}={}){
 
   const button=(name:string|RegExp)=>page.getByRole('button',{name,exact:typeof name==='string'})
   const reveal=async(target:ReturnType<typeof button>)=>{
@@ -75,7 +76,8 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
     await page.screenshot({path:test.info().outputPath('document-comparison-chat.png')})
     await reply(8)
     await traceHome()
-    if(!automatic){await playMission(page,5);await playMission(page,6)}
+    if(v11)await playV11Mission(page,3)
+    else if(!automatic){await playMission(page,5);await playMission(page,6)}
     await page.screenshot({path:test.info().outputPath('recovery-30.png')})
   }
   if(!v9){
@@ -113,7 +115,8 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
   }
   await page.clock.fastForward(10_000)
   }
-  await expect(page.getByText('Recovery: 30%')).toBeVisible()
+  if(v11)await expect(page.getByRole('progressbar',{name:'Archive recovery'})).toHaveAttribute('aria-valuenow','30')
+  else await expect(page.getByText('Recovery: 30%')).toBeVisible()
   await chat('Open Unknown conversation')
   await reply(9)
   for(const [name,count] of [
@@ -162,7 +165,8 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
   await reply(2)
   await traceHome()
   if(v9){
-    if(!automatic){await playMission(page,7);await playMission(page,8)}
+    if(v11)await playV11Mission(page,4)
+    else if(!automatic){await playMission(page,7);await playMission(page,8)}
     await page.screenshot({path:test.info().outputPath('recovery-40.png')})
   }
   if(!v9){
@@ -201,6 +205,7 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
   await reveal(button('Open revision reference'))
   await button('Open revision reference').click()
   }
+  if(v11)await button('OPEN RECOVERED ARCHIVE').click()
   const ending=page.getByRole('dialog',{name:'Chapter 2 complete'})
   if(v9)await reveal(ending)
   await expect(ending).toBeVisible()
@@ -210,7 +215,7 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
     await expect(page.getByRole('button',{name:'Open TRACE',exact:true})).toBeVisible()
     await reload()
     const save=await readPrimarySave(page)
-    expect(save.traceCampaign?.completed).toBe(8)
+    expect(save.traceCampaign?.completed).toBe(v11?4:8)
     expect(save.deliveredEvents).toContain('TA-CH03-ELIGIBLE')
     expect(save.unlockedEpisodes).toContain('chapter3')
     expect(save.chapter2Finale?.revision).toBe(true)

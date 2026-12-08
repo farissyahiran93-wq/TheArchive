@@ -1,9 +1,10 @@
 import { expect, type Page, type TestInfo } from '@playwright/test'
+import { recoverBeforeScene } from './v11-recovery-playthrough'
 import { chapter3Screenplay } from '../../src/content/chapter3Screenplay'
 import { chapter3Names } from '../../src/game/chapter3'
 import { readPrimarySave, reloadScene } from './scene01-helper'
 
-export async function playChapter3(page:Page,info:TestInfo,entry:'chapter2-ending'|'phone-home'='chapter2-ending') {
+export async function playChapter3(page:Page,info:TestInfo,entry:'chapter2-ending'|'phone-home'='chapter2-ending',v11=false) {
  const button=(name:string)=>page.getByRole('button',{name,exact:true})
  const dismiss=async()=>{for(let i=0;i<12&&await button('Dismiss notification').isVisible();i++)await button('Dismiss notification').click()}
  const reveal=async(target:ReturnType<typeof button>)=>{
@@ -11,13 +12,18 @@ export async function playChapter3(page:Page,info:TestInfo,entry:'chapter2-endin
   await expect(target).toBeVisible()
  }
  await button('Open TRACE').click()
- await expect(page.getByText('Recovery: 40%')).toBeVisible()
+ if(v11)await expect(page.getByRole('progressbar',{name:'Archive recovery'})).toHaveAttribute('aria-valuenow','40')
+ else await expect(page.getByText('Recovery: 40%')).toBeVisible()
  if(entry==='phone-home')await button('Go home').click()
  await button('Continue to Chapter 3').click()
  const openMessages=button('Open Messages').first()
  if(entry==='chapter2-ending')await openMessages.click()
  let contact=''
  for(const [scene,turns] of chapter3Screenplay){
+  if(v11&&(scene===23||scene===28)){
+   await recoverBeforeScene(page,scene===23?5:6,dismiss)
+   contact=''
+  }
   for(const [index,[thread,,,]] of turns.entries()){
    if(contact!==thread){
     if(contact){await dismiss();await button('Back to inbox').click()}
@@ -41,6 +47,7 @@ export async function playChapter3(page:Page,info:TestInfo,entry:'chapter2-endin
    await button('Send').click()
    if(scene===23&&index===1||scene===28&&index===1){
     await dismiss();await button('Go home').click();await button('Open TRACE').click()
+    if(v11)await button('OPEN RECOVERED ARCHIVE').click()
     await expect(page.getByText('Recovery: '+(scene===23?'50%':'60%'))).toBeVisible()
     const traceBack=button('BACK TO TRACE')
     if(await traceBack.isVisible())await traceBack.click()

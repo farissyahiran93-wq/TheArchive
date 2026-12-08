@@ -1,10 +1,10 @@
-import { campaignChatRecovery } from '../game/chapter3'
 import { useEffect, useState } from 'react'
-import { missionLimit, v11RecoveryLevels, recoveryLivesAt, starterBoosters, v11EarlyRecoveryPercent } from '../game/campaignRecovery'
+import { missionLimit, v11RecoveryLevels, recoveryLivesAt, starterBoosters, v11RecoveryPercent } from '../game/campaignRecovery'
 import { playtestEnabled } from '../game/playtest'
 import { boostRecovery, recoveryBoostFootprint, swapRecoveryBlocks, type RecoveryBoost } from '../game/recoveryPuzzle'
 import { useGameStore } from '../game/store'
 import { useCaseNavigation } from './CaseNavigation'
+import { MasterTrace } from './MasterTrace'
 import { RecoveryGrid } from './TraceRecoveryPreview'
 import { usePhoneBack } from './usePhoneBack'
 import './v11-trace.css'
@@ -20,10 +20,10 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
  useEffect(()=>{const timer=window.setInterval(()=>setClock(Date.now()),1000);return()=>window.clearInterval(timer)},[])
  useEffect(()=>{if(campaign?.flow==='v11'&&campaign.lives?.nextAt!==undefined&&clock>=campaign.lives.nextAt)act({type:'refresh-lives'})},[act,campaign?.flow,campaign?.lives?.nextAt,clock])
  const active=campaign?.active
- const [screen,setScreen]=useState<'dashboard'|'game'>(()=>active&&active.puzzle.recovered<active.puzzle.target?'game':'dashboard')
+ const [screen,setScreen]=useState<'dashboard'|'game'|'archive'>(()=>active&&active.puzzle.recovered<active.puzzle.target?'game':'dashboard')
  usePhoneBack(()=>setScreen('dashboard'),screen==='game')
  const unlocked=save.deliveredEvents.includes('TA-V11-RECOVERY-001')
- const progress=campaignChatRecovery(save)??v11EarlyRecoveryPercent(save)
+ const progress=v11RecoveryPercent(save)
  if(!campaign)return null
  const won=!!active&&active.puzzle.recovered>=active.puzzle.target
  const lost=!!active&&!won&&active.puzzle.moves===0
@@ -46,6 +46,7 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
   const destination=chapter.queue[0]?.thread??chapter.lines.at(-1)?.thread??'unknown'
   navigation.openCallThread(destination)
  }
+ if(screen==='archive')return <MasterTrace onHome={onHome} onBackToRecovery={()=>setScreen('dashboard')}/>
  const block=String(active?.level??1).padStart(3,'0')
  if(screen==='game'&&active) {
   if(won)return <section className="v11-trace v11-result" aria-label="Recovery result">
@@ -86,6 +87,7 @@ export function V11Trace({onHome}:{onHome:()=>void}) {
  return <section className="v11-trace" aria-label="TRACE Archive Recovery Terminal">
   <header><button onClick={onHome}>‹ Phone</button><div><strong>TRACE</strong><small>ARCHIVE RECOVERY TERMINAL</small></div></header>
   <div className="v11-trace-body">
+   {unlocked&&save.masterScene05?.packageStatus==='installed'&&<button onClick={()=>setScreen('archive')}>OPEN RECOVERED ARCHIVE</button>}
    <p className="v11-trace-label">TARGET ARCHIVE</p><h1>Daniel Mercer’s Phone Archive</h1>
    <p className="v11-trace-connected">● Secure connection established · {lives.count} / 5 lives{lives.count<5?` · next in ${lifeWait}`:''}</p>
    <section className="v11-trace-progress"><small>ARCHIVE RECOVERED</small><strong>{progress}%</strong><div role="progressbar" aria-label="Archive recovery" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{width:progress+'%'}}/></div><p>{100-progress}% remains encrypted</p></section>

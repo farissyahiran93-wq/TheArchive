@@ -232,10 +232,11 @@ export const chapter4Action=(save:GameSave,a:Chapter3Action,now=Date.now())=>cam
 
 export const chapter5Action=(save:GameSave,a:Chapter3Action,now=Date.now())=>campaignAction(save,'chapter5',a,now)
 
-export function validateChapter3(value:unknown,stage:Stage='chapter3') {
+export function validateChapter3(value:unknown,stage:Stage='chapter3',v11Recovery=false) {
   if(value===undefined)return
   const p=value as Chapter3State
   const {first,last}=stages[stage]
+  const waitingForRecovery=v11Recovery&&v11LateMissions.some(mission=>mission.stage===stage&&mission.scene===p?.scene+1)
   const valid=(line:Omit<Line,'at'>)=>line&&typeof line.id==='string'&&typeof line.text==='string'
     &&Object.hasOwn(chapter3Names,line.thread)&&(line.sender==='player'||String(line.sender)!=='group'&&Object.hasOwn(chapter3Names,line.sender)
       ||stage==='chapter4'&&['daniel','unidentified','call-status'].includes(line.sender)&&line.thread==='unknown-number'
@@ -249,7 +250,7 @@ export function validateChapter3(value:unknown,stage:Stage='chapter3') {
         !cinematicCallOffers.some(offer=>offer===id)||value!=='accepted'&&value!=='declined'))
     ||typeof p.complete!=='boolean'||!Array.isArray(p.lines)||!p.lines.every(l=>valid(l)&&Number.isFinite(l.at))
     ||!Array.isArray(p.queue)||!p.queue.every(l=>valid(l)&&l.sender!=='player'&&Number.isFinite(l.dueAt))
-    ||p.complete&&(p.scene!==last||p.turn!==10||p.queue.length)||!p.complete&&p.turn===10&&!p.queue.length)
+    ||p.complete&&(p.scene!==last||p.turn!==10||p.queue.length)||!p.complete&&p.turn===10&&!p.queue.length&&!waitingForRecovery)
     throw new Error('Invalid '+stage+' conversation save')
 }
 

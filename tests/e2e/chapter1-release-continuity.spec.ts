@@ -1,5 +1,5 @@
 import { playChapter5 } from './chapter5-playthrough'
-import { playTraceV10 } from './chapter1-trace-v9'
+import { playCipherRecovery } from './chapter1-trace-v9'
 import { playV8Opening } from './chapter1-v8-opening'
 import { expect,test,type Page } from '@playwright/test'
 import { openSophie,sceneReply } from './scene01-helper'
@@ -30,12 +30,13 @@ async function resumeAfterReload(page:Page) {
 
 test.use({viewport:{width:390,height:844},reducedMotion:'reduce'})
 
-test('fresh game completes Chapters 1–5 in one mobile save', { tag: '@production' },async({page},info)=>{
+for(const flow of ['v10','v11'] as const) test(flow==='v11'?'V11 New Game completes Scenes 1–50 with ten actual TRACE missions':'V10 compatibility save completes Chapters 1–5 on mobile', { tag: '@production' },async({page},info)=>{
 
- test.setTimeout(720000)
+ test.setTimeout(900000)
  page.setDefaultTimeout(15000)
- await playV8Opening(page)
- await playTraceV10(page)
+ const v11=flow==='v11'
+ await playV8Opening(page,false,flow)
+ await playCipherRecovery(page,flow)
  await page.getByRole('button',{name:'Back to inbox'}).click()
  await page.getByRole('button',{name:'Open Sophie conversation'}).click()
  await expect(page.getByRole('button',{name:'Answer'})).toHaveCount(0)
@@ -96,7 +97,8 @@ test('fresh game completes Chapters 1–5 in one mobile save', { tag: '@producti
  await expect(page.getByText('Sophie is offline.',{exact:true})).toHaveCount(0)
  expect(await persistedScene07(page)).toMatchObject({phase:'complete',saved:false,shareSent:false})
  await page.getByRole('button',{name:'Go home'}).click();await page.getByRole('button',{name:'Open TRACE'}).click()
- await expect(page.getByText('Recovery: 20%')).toBeVisible()
+ if(v11)await expect(page.getByRole('progressbar',{name:'Archive recovery'})).toHaveAttribute('aria-valuenow','20')
+ else await expect(page.getByText('Recovery: 20%')).toBeVisible()
  await expect(page.getByText('Daniel_Contacts_Export',{exact:true})).toHaveCount(0)
  for(let i=1;i<=11;i++){const res=await page.request.get(`/media/audio/scene07-ver1/call-${String(i).padStart(2,'0')}.wav`);expect(res.status()).toBe(200)}
  await page.getByRole('button',{name:'Go home'}).click()
@@ -126,8 +128,8 @@ test('fresh game completes Chapters 1–5 in one mobile save', { tag: '@producti
  await page.clock.runFor(35000)
  await openSophie(page)
  await expect(page.getByText("But I can't stop thinking about that card.",{exact:true})).toBeVisible()
- await playChapter2(page,0,{v9:true,automatic:true})
- await playChapter3(page,info,'phone-home')
- await playChapter4(page,info,'ending')
- await playChapter5(page,info,true)
+ await playChapter2(page,0,{v9:true,automatic:true,v11})
+ await playChapter3(page,info,'phone-home',v11)
+ await playChapter4(page,info,'ending',false,v11)
+ await playChapter5(page,info,true,v11)
 })
