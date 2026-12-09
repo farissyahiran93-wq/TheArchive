@@ -1,8 +1,8 @@
 import { TraceRecoveryPreview } from './ui/TraceRecoveryPreview'
-import { cloudRegistrationEnabled, queueCloudRegistration, syncCloudName, syncCloudSave, syncCloudProgress, syncArchivedCloudSaves } from './backend/cloudRegistration'
+import { cloudRegistrationEnabled, queueCloudRegistration, syncCloudName, syncCloudSave, syncCloudProgress, syncArchivedCloudSaves, loadTesterScene11 } from './backend/cloudRegistration'
 import { developmentToolsEnabled } from './game/development'
 import { canContinueCampaign, compatibilityFixturesEnabled, isLegacyOpeningFixture } from './game/campaign'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { App as NativeApp } from '@capacitor/app'
 import { Capacitor } from '@capacitor/core'
 import App from './App'
@@ -21,10 +21,20 @@ export default function GameEntry() {
   const [cloudNameWarning,setCloudNameWarning]=useState('')
   const [cloudSaveWarning,setCloudSaveWarning]=useState('')
   const [cloudArchiveWarning,setCloudArchiveWarning]=useState('')
+  const [chapterLoadWarning,setChapterLoadWarning]=useState('')
+  const scene11Loaded=useRef(false)
+  const chapter1Complete=save.deliveredEvents?.includes('TA-CH01-COMPLETE') ?? false
   const cloudWarning=cloudNameWarning||cloudSaveWarning||cloudArchiveWarning
   const [startScene,setStartScene]=useState<number | undefined>()
   const [exitPrompt,setExitPrompt]=useState(false)
   useEffect(()=>{void hydrate()},[hydrate])
+  useEffect(()=>{
+    if (import.meta.env.MODE === 'public-soft-launch' || import.meta.env.VITE_PROTECTED_CHAPTER2_PILOT !== 'true' || !ready || recoveryRequired || save.masterScene10?.phase!=='complete' || !chapter1Complete || scene11Loaded.current) return
+    let active=true
+    const load=()=>{void loadTesterScene11().then(()=>{if(active){scene11Loaded.current=true;setChapterLoadWarning('');useGameStore.getState().tick()}}).catch(()=>{if(active)setChapterLoadWarning('Chapter 2 content is unavailable. Your progress remains saved.')})}
+    load();window.addEventListener('online',load)
+    return()=>{active=false;window.removeEventListener('online',load)}
+  },[ready,recoveryRequired,save.masterScene10?.phase,chapter1Complete])
   useEffect(()=>{
     if (!cloudRegistrationEnabled || !ready || recoveryRequired || !save.cloudRegistrationRequest) return
     const requestId=save.cloudRegistrationRequest
@@ -86,7 +96,7 @@ export default function GameEntry() {
   if(recoveryRequired)return <><App/>{exitDialog}</>
   if(!ready)return <><div className="boot-message">Opening GREYHAVEN…</div>{exitDialog}</>
   if(developmentToolsEnabled&&!playing&&new URLSearchParams(location.search).has('trace-recovery-preview'))return <TraceRecoveryPreview/>
-  const cloudNotice=cloudRegistrationEnabled && cloudWarning ? <div className="cloud-sync-notice" role="status">{cloudWarning}<button aria-label="Dismiss cloud notice" onClick={()=>{setCloudNameWarning('');setCloudSaveWarning('');setCloudArchiveWarning('')}}>×</button></div> : null
+  const cloudNotice=(cloudRegistrationEnabled && cloudWarning || chapterLoadWarning) ? <div className="cloud-sync-notice" role="status">{cloudWarning||chapterLoadWarning}<button aria-label="Dismiss cloud notice" onClick={()=>{setCloudNameWarning('');setCloudSaveWarning('');setCloudArchiveWarning('');setChapterLoadWarning('')}}>×</button></div> : null
   if(playing)return <><App key={session} onMenu={leave} onChapterSelect={developmentToolsEnabled ? ()=>{suspendRuntime();setPage('chapters');setPlaying(false)} : undefined} startScene={startScene}/>{cloudNotice}{exitDialog}</>
   return <><MainMenu save={save} page={page} onPage={setPage} error={error||saveError||cloudWarning||undefined} onContinue={enter} onBeginChapter2={()=>{if(!compatibilityFixturesEnabled)return;if(!useGameStore.getState().save.chapter2Access)useGameStore.getState().continueChapter2();enter()}} onRestore={async key=>useGameStore.getState().restoreHistorical(key)} onNewGame={async()=>{
     setError('')

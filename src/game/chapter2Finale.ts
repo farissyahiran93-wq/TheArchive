@@ -1,5 +1,5 @@
-import { recoveredAudio } from '../content/recoveredAudio'
-import { finalActs, type FinalActor, type FinalLine } from '../content/chapter2FinalActs'
+import { recoveredAudio, finalActs } from './chapter2ContentRegistry'
+import type { FinalActor, FinalLine } from '../content/chapter2FinalActs'
 import { npcDeliveryDelay } from './npcDelivery'
 import type { GameSave, GroupSpeaker } from './types'
 

@@ -43,7 +43,7 @@ for(const width of [320,375,390,430])test(`Damaged external fragment stays reada
  await page.setViewportSize({width,height:844});await seedScene(page,sophieAttachmentReady(afterSix()))
  await openSophie(page);await page.getByRole('button',{name:'OPEN ATTACHMENT'}).click()
  const doc=page.getByRole('dialog',{name:'Daniel contacts export document'})
- await expect(doc.getByText('••• ••• ••41',{exact:true})).toBeVisible()
+ await expect(doc.getByText('••• ••• ••09',{exact:true})).toBeVisible()
  const dimensions=await doc.evaluate(el=>({client:el.clientWidth,scroll:el.scrollWidth}))
  expect(dimensions.scroll).toBeLessThanOrEqual(dimensions.client+1)
  await doc.getByRole('button',{name:'Inspect damaged remarks'}).click()

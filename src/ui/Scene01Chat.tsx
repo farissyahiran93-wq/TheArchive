@@ -33,7 +33,7 @@ import './opening-v4.css'
 
 import { Chapter2ActComposer } from './Chapter2ActChat'
 import { discussionOptions } from '../game/chapter2Discussion'
-import { chapter2Warning } from '../content/chapter2Warning'
+import { chapter2WarningContent } from '../game/chapter2WarningContent'
 
 export function Scene01Chat({ thread, onBack }: { thread: 'sophie' | 'group'; onBack: () => void }) {
   const save = useGameStore(state => state.save)
@@ -135,7 +135,7 @@ export function Scene01Chat({ thread, onBack }: { thread: 'sophie' | 'group'; on
   const online = !!privacy && privacy.stage !== 'complete' || openingPresence(save, 'sophie') === 'online'
   const insertedPrivacy = !group && !!privacy && lines.some(line => line.id === 'TA-S07-SCENE08-LEAD')
   const warning = !group ? save.chapter2Warning : undefined
-  const warningOptions = warning && !warning.queue.length ? chapter2Warning.turns[warning.turn]?.options : undefined
+  const warningOptions = warning && !warning.queue.length ? chapter2WarningContent()?.turns[warning.turn]?.options : undefined
   const chapter2Options = group ? discussionOptions(save, 'group') : (warningOptions ?? [])
   const chapter2Draft = group ? discussion?.draft : warning?.draft
   const canSend = !!choice
@@ -205,3 +205,4 @@ export function Scene01Chat({ thread, onBack }: { thread: 'sophie' | 'group'; on
     {photo&&<ChatPhotoViewer src={photo} alt={photo.includes('sophie-birthday-owner') ? "Sophie and Daniel at a birthday celebration" : photo.includes('sticky') ? "WANTING IT TO BE CLEARER. DOESN'T MAKE IT CLEARER." : "Sophie's chicken mushroom pasta dinner"} onClose={()=>setPhoto(null)}/>}
   </section>
 }
+

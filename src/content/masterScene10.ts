@@ -10,5 +10,8 @@ export const finaleTurns=[
  {sophie:"There's a warning. I don't know who wrote it or when. I've been staring at it, hoping there was another way to read it.",choices:["It's all right. You can read it to me.","What does it say, exactly?","Tell me only what's actually written."],replies:["Okay. I'll read it exactly as it is.","I'll read the words on the card.","I will. I won't guess what it means."]},
  {sophie:"I need you to understand... this isn't the reference card Maya showed you. This was with Daniel's papers. It has your number, and the star.",choices:["I understand. What does the warning say?","I'm listening. Read it exactly.","I understand they're separate. Go on."],replies:["Okay.","Okay.","Okay."]},
 ] as const
+// Sophie's spoken paraphrase is retained for existing transcripts.
 export const finaleWarning='DO NOT CONTACT THE STARRED NUMBER.'
+// Owner-authorized 2026-12-09 revision: visible inscription in the supplied clip.
+export const warningCardInscription='DO NOT CONTACT THIS NUMBER!!'
 export const finaleLast='But… I already did.'

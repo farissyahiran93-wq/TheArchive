@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
-import { finaleTurns, finaleWarning, inventoryCode, inventoryConclusions } from '../content/masterScene10'
+import { finaleTurns, warningCardInscription, inventoryCode, inventoryConclusions } from '../content/masterScene10'
 import { referenceCardImage } from '../content/masterScene09'
 import { selectMasterCaseFile } from '../game/masterCaseFile'
 import { emptyInventoryTheory, inventoryTheoryReady, inventoryTheoryTextLimit, type MasterScene10 as InventoryProgress, type MasterScene10Action } from '../game/masterScene10'
 import { useGameStore } from '../game/store'
 import { PhoneCallScreen } from './PhoneCallScreen'
+import { SoftLaunchComplete } from './SoftLaunchComplete'
 import { MasterScene10Media } from './MasterScene10Media'
 import { MasterCaseFile, MasterInvestigationBoard } from './MasterCaseFile'
 import './master-scene10-inventory.css'
@@ -53,8 +54,9 @@ function MasterScene10Investigation({ progress, onAction }: { progress: Inventor
  </section>
 }
 
-export function MasterScene10({onClose}:{onClose:()=>void}){
+export function MasterScene10({onClose,onMenu}:{onClose:()=>void;onMenu?:()=>void}){
  const p=useGameStore(s=>s.save.masterScene10),act=useGameStore(s=>s.masterScene10Action)
+ const registrationRequest=useGameStore(s=>s.save.cloudRegistrationRequest)
  const [pauseOver,setPauseOver]=useState(false)
  useEffect(()=>{if(p?.phase!=='ending')return;const timer=window.setTimeout(()=>setPauseOver(true),3000);return()=>window.clearTimeout(timer)},[p?.phase])
  if(!p)return null
@@ -63,9 +65,10 @@ export function MasterScene10({onClose}:{onClose:()=>void}){
  if(p.phase==='call'&&p.media)return <MasterScene10Media/>
  if(['call','warning','ending'].includes(p.phase))return <PhoneCallScreen phase="call-first" lines={p.lines}>
   {p.phase==='call'&&<><p>Choose a reply</p>{finaleTurns[p.beat].choices.map((c,i)=><button key={c} className="opening-choice" aria-pressed={p.draft===i} onClick={()=>act({type:'draft',index:i})}>{c}</button>)}<button className="opening-primary" disabled={p.draft===undefined} onClick={()=>act({type:'send'})}>Send</button></>}
-  {p.phase==='warning'&&<><article className="utility-card" aria-label="Description of Sophie's separate warning card"><strong>Handwritten card · Sophie’s paper folder</strong><p>★ ••• ••• ••41</p><blockquote>{finaleWarning}</blockquote><small>Sophie describes the card. The number is masked; handwriting and authorship are unverified.</small></article><button className="opening-primary" onClick={()=>act({type:'reveal-final'})}>CONTINUE</button></>}
+  {p.phase==='warning'&&<><article className="utility-card" aria-label="Description of Sophie's separate warning card"><strong>Handwritten card · Sophie’s paper folder</strong><p>★ ••• ••• ••09</p><blockquote>{warningCardInscription}</blockquote><small>Sophie describes the card. The number is masked; handwriting and authorship are unverified.</small></article><button className="opening-primary" onClick={()=>act({type:'reveal-final'})}>CONTINUE</button></>}
   {p.phase==='ending'&&<button className="opening-primary" disabled={!pauseOver} onClick={()=>act({type:'finish'})}>END CHAPTER</button>}
  </PhoneCallScreen>
+ if(p.phase==='complete' && import.meta.env.MODE==='public-soft-launch')return <SoftLaunchComplete requestId={registrationRequest} onReturn={()=>{if(p.media)act({type:'media-dismiss'});onClose()}} onMenu={onMenu?()=>{if(p.media)act({type:'media-dismiss'});onMenu()}:undefined}/>
  if(p.phase==='complete')return <section className="opening-screen opening-v4"><div className="opening-thread" style={{padding:'2rem'}}><p>CHAPTER 1 COMPLETE</p><h1>The First Trace</h1><p>Chapter 2 — The Other Copy unlocked</p><p>TRACE recovery: 20%</p><p>Sophie will message you after the call.</p><button className="opening-primary" onClick={()=>{if(p.media)act({type:'media-dismiss'});onClose()}}>RETURN HOME</button></div></section>
  if(p.investigationRevision==='public-index')return <section className="opening-screen opening-v4" aria-label="Greyhaven Public Inventory">
   <header className="opening-chat-header"><button className="icon-button bare" onClick={onClose}>Back</button><strong>Greyhaven Public Inventory</strong></header>

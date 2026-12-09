@@ -69,7 +69,7 @@ test('delayed issue stays pending with a recorded review and no R04', async ({ p
   await page.getByRole('button',{ name: 'Request recorded review' }).click()
   await expect(page.getByText('Review request recorded. Status remains pending')).toBeVisible()
   expect(await savedField(page,'s28Issue')).toBeUndefined()
-  await page.screenshot({ path: 'qa/phase-03c/gcro-delayed-390x844.png', animations: 'disabled', scale: 'css' })
+  await page.screenshot({ path: test.info().outputPath('gcro-delayed-390x844.png'), animations: 'disabled', scale: 'css' })
 })
 
 test('refused issue offers a narrow review without inventing an export', async ({ page }) => {
@@ -81,7 +81,7 @@ test('refused issue offers a narrow review without inventing an export', async (
   await page.getByRole('button',{ name: 'Request recorded review' }).click()
   await expect(page.getByText('Status remains pending')).toBeVisible()
   expect(await savedField(page,'s28Issue')).toBeUndefined()
-  await page.screenshot({ path: 'qa/phase-03c/gcro-refused-390x844.png', animations: 'disabled', scale: 'css' })
+  await page.screenshot({ path: test.info().outputPath('gcro-refused-390x844.png'), animations: 'disabled', scale: 'css' })
 })
 
 test('corrupted delivery exposes its actual status, quarantines the file and records correction request', async ({ page }) => {
@@ -95,13 +95,13 @@ test('corrupted delivery exposes its actual status, quarantines the file and rec
   const invalidStatus = page.getByRole('status').filter({ hasText: 'source package is incomplete' })
   await expect(invalidStatus).toBeVisible()
   await invalidStatus.scrollIntoViewIfNeeded()
-  await page.screenshot({ path: 'qa/phase-03c/gcro-invalid-390x844.png', animations: 'disabled', scale: 'css' })
+  await page.screenshot({ path: test.info().outputPath('gcro-invalid-390x844.png'), animations: 'disabled', scale: 'css' })
   await page.getByRole('button',{ name: 'Request corrected release' }).click()
   const correctionStatus = page.getByRole('status')
   await expect(correctionStatus).toContainText('Correction request recorded')
   await correctionStatus.scrollIntoViewIfNeeded()
   expect(await savedField(page,'s28CorrectionRequested')).toBe(true)
-  await page.screenshot({ path: 'qa/phase-03c/gcro-correction-pending-390x844.png', animations: 'disabled', scale: 'css' })
+  await page.screenshot({ path: test.info().outputPath('gcro-correction-pending-390x844.png'), animations: 'disabled', scale: 'css' })
 })
 
 test('valid K02 with unavailable role card reaches the narrower unknown-status ending', async ({ page }) => {
@@ -123,7 +123,7 @@ test('valid K02 with unavailable role card reaches the narrower unknown-status e
   await page.getByRole('button',{ name: 'End episode' }).click()
   await expect(page.getByText('A verified record was changed. The public process still accepts corrections.')).toBeVisible()
   expect(await savedField(page,'s30Hook')).toBe('fallback')
-  await page.screenshot({ path: 'qa/phase-03c/s30-role-unknown-390x844.png', animations: 'disabled', scale: 'css' })
+  await page.screenshot({ path: test.info().outputPath('s30-role-unknown-390x844.png'), animations: 'disabled', scale: 'css' })
 })
 
 test('Archive can be accepted while Messages is declined and public research remains reachable', async ({ page }) => {
@@ -177,7 +177,7 @@ test('second tab is stopped on a stale save and can download before an explicit 
   await other.getByRole('button',{ name: 'Read public brief' }).click()
   await expect(other.getByRole('heading',{ name: 'Save needs attention' })).toBeVisible()
   await expect(other.getByText('changed in another tab')).toBeVisible()
-  await other.screenshot({ path: 'qa/phase-03c/save-conflict-390x844.png', animations: 'disabled', scale: 'css' })
+  await other.screenshot({ path: test.info().outputPath('save-conflict-390x844.png'), animations: 'disabled', scale: 'css' })
   await other.setViewportSize({ width: 320, height: 568 })
   await other.evaluate(() => { document.documentElement.style.zoom = '2' })
   const backup = other.getByRole('button',{ name: 'Download local backup' })

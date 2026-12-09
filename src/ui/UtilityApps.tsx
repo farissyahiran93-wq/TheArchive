@@ -23,6 +23,7 @@ import type { FollowupContact } from '../content/characterFollowups'
 import { ChatPhotoViewer } from './ChatPhotoViewer'
 import { useCaseNavigation } from './CaseNavigation'
 import { PhoneHistory } from './PhoneHistory'
+import { SupportSettings } from './SupportSettings'
 import './opening.css'
 
 export function AppHeader({ title, detail, back }: { title: string; detail?: string; back: () => void }) {
@@ -147,6 +148,7 @@ function SettingsApp({ appearance, setAppearance, audio, setAudio, onMenu, onRes
       <label className="settings-row"><span className="setting-icon"><Volume2 size={18}/></span><span className="setting-copy"><strong>Sound Effects</strong><small>Message and notification sounds</small></span><input aria-label="Sound Effects" type="checkbox" checked={audio.effects} onChange={event => setAudio({ ...audio, effects: event.target.checked })}/></label>
       <label className="settings-row"><span className="setting-icon"><Music2 size={18}/></span><span className="setting-copy"><strong>Background Music</strong><small>Quiet atmospheric sound</small></span><input aria-label="Background Music" type="checkbox" checked={audio.music} onChange={event => setAudio({ ...audio, music: event.target.checked })}/></label>
     </div>
+    <SupportSettings save={save}/>
     <p className="section-caption">GAME DATA</p>
     <div className="settings-group">
       <div className="settings-row"><span className="setting-icon"><LockKeyhole size={18}/></span><span className="setting-copy"><strong>Saved Progress</strong><small>Automatically saved on this device</small></span><Check size={18}/></div>
@@ -196,3 +198,4 @@ export function UtilityApp({ app, back, appearance, setAppearance, audio, setAud
     </div>}
   </section>
 }
+

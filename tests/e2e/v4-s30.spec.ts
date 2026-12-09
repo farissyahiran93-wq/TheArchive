@@ -36,7 +36,7 @@ test('declining the group persists and voluntary acceptance plays the warning be
   await expect(page.locator('.opening-bubble.sophie').filter({ hasText: 'I saw you accepted.' })).toBeVisible()
   await sceneReply(page, 'I can handle it.')
   await expect(page.getByRole('button', { name: 'JOIN GROUP', exact: true })).toBeVisible()
-  await page.screenshot({ path: 'qa/scene01/invitation.png', animations: 'disabled' })
+  await page.screenshot({ path: test.info().outputPath('invitation.png'), animations: 'disabled' })
   await page.getByRole('button', { name: 'JOIN GROUP', exact: true }).click()
   await page.clock.runFor(180_000)
   await expect(page.getByRole('region', { name: 'FIND DANIEL group conversation' })).toBeVisible()

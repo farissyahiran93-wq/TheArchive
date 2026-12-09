@@ -6,17 +6,25 @@ it('separates release, full-game and chapter-specific tester access',async()=>{
  const db=new PGlite()
  const id='11111111-1111-4111-8111-111111111111'
  try {
-  await db.exec(`create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);create function auth.jwt() returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb$$;create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;insert into auth.users values ('${id}');create table public.players(id uuid primary key references auth.users(id));insert into public.players values ('${id}');`)
+  await db.exec(`create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);create function auth.jwt() returns jsonb language sql stable as $$select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb$$;create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;insert into auth.users values ('${id}');create table public.players(id uuid primary key references auth.users(id),status text not null default 'active');insert into public.players values ('${id}');`)
   await db.exec(await readFile('supabase/migrations/202612080026_chapter_access_foundation.sql','utf8'))
   await db.exec(await readFile('supabase/migrations/202612080027_chapter_admin_draft.sql','utf8'))
+  await db.exec(await readFile('supabase/migrations/202612080030_active_player_chapter_access.sql','utf8'))
+  await db.exec(await readFile('supabase/migrations/202612090001_private_tester_delivery.sql','utf8'))
   await db.exec(`select set_config('request.jwt.claim.sub','${id}',false);set role authenticated`)
   const allowed=async(n:number)=>(await db.query<{allowed:boolean}>('select public.v12_chapter_access($1::smallint) as allowed',[n])).rows[0].allowed
   expect(await allowed(1)).toBe(true);expect(await allowed(2)).toBe(false)
   await expect(db.query('select * from public.chapter_releases')).rejects.toThrow()
   await db.exec(`reset role;insert into public.player_entitlements(player_id,kind) values ('${id}','FULL_GAME');set role authenticated`)
   expect(await allowed(2)).toBe(false)
+  expect((await db.query<{ok:boolean}>('select public.v12_private_tester_access(2::smallint) as ok')).rows[0].ok).toBe(false)
   await db.exec(`reset role;insert into public.player_entitlements(player_id,kind,chapter_id) values ('${id}','TESTER',2);set role authenticated`)
   expect(await allowed(2)).toBe(true);expect(await allowed(3)).toBe(false)
+  expect((await db.query<{ok:boolean}>('select public.v12_private_tester_access(2::smallint) as ok')).rows[0].ok).toBe(true)
+  expect((await db.query<{ok:boolean}>('select public.v12_private_tester_access(3::smallint) as ok')).rows[0].ok).toBe(false)
+  await db.exec(`reset role;update public.players set status='suspended' where id='${id}';set role authenticated`)
+  expect(await allowed(2)).toBe(false)
+  await db.exec(`reset role;update public.players set status='active' where id='${id}';set role authenticated`)
   await db.exec(`reset role;update public.chapter_releases set release_status='PUBLIC' where chapter_id=3;set role authenticated`)
   expect(await allowed(3)).toBe(true)
   const update='select public.v12_set_chapter_release($1::smallint,$2,$3,$4)'
@@ -31,7 +39,14 @@ it('separates release, full-game and chapter-specific tester access',async()=>{
   await db.exec('reset role')
   const logs=await db.query<{count:number}>('select count(*)::int as count from public.admin_audit_logs')
   expect(logs.rows[0].count).toBe(1)
+  await db.exec(await readFile('supabase/migrations/202612090004_soft_launch_release_guard.sql','utf8'))
+  await db.exec('set role authenticated')
+  await expect(db.query(update,[5,'PUBLIC',true,'Undeployed content'])).rejects.toThrow('chapter content is not deployed')
+  await db.query(update,[5,'PRIVATE_ACCESS',true,'Private tester access'])
+  await db.exec('reset role')
  } finally {await db.close()}
 },30000)
+
+
 
 

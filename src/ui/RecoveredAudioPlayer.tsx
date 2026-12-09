@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { recoveredAudio } from '../content/recoveredAudio'
+import { recoveredAudio } from '../game/chapter2ContentRegistry'
 import { useGameStore } from '../game/store'
 import './recovered-audio.css'
 

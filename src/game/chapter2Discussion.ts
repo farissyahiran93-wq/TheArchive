@@ -1,4 +1,5 @@
-import { groupDiscussion, lucasBackup, type DiscussionLine } from '../content/chapter2Discussion'
+import { groupDiscussion, lucasBackup } from './chapter2ContentRegistry'
+import type { DiscussionLine } from '../content/chapter2Discussion'
 import { groupTitle } from './groupTitle'
 import { npcDeliveryDelay } from './npcDelivery'
 import type { GameSave, GroupSpeaker } from './types'

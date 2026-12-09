@@ -70,7 +70,7 @@ export function masterScene10Action(s:GameSave,a:MasterScene10Action,now=Date.no
   if(a.type==='media-connect'&&media.stage==='connecting'&&media.videoConsent)return saveMedia({...media,stage:'playing'})
   if(a.type==='media-ended'&&media.stage==='playing'){
    const n=media.clip,id=`TA-S10-MEDIA-S${n+1}`,line={id,sender:'sophie' as const,text:scene10Clips[n].sophie,at:now},lines=p.lines.some(x=>x.id===id)?p.lines:[...p.lines,line]
-   if(n===10)return {...s,evidence:{...s.evidence,'TA-S10-WARNING-CARD':{id:'TA-S10-WARNING-CARD',source:'Sophie describes a physical card in the Mercer family folder; handwriting and authorship unverified; related to starred contact export; DO NOT CONTACT THE STARRED NUMBER.',collectedAt:now,verified:false}},deliveredEvents:[...new Set([...s.deliveredEvents,'TA-S10-WARNING'])],masterScene10:{...p,lines,warning:true,media:{...media,clip:11,stage:'playing'}}}
+   if(n===10)return {...s,evidence:{...s.evidence,'TA-S10-WARNING-CARD':{id:'TA-S10-WARNING-CARD',source:'Sophie describes a physical card in the Mercer family folder; handwriting and authorship unverified; related to starred contact export; visible inscription: DO NOT CONTACT THIS NUMBER!!',collectedAt:now,verified:false}},deliveredEvents:[...new Set([...s.deliveredEvents,'TA-S10-WARNING'])],masterScene10:{...p,lines,warning:true,media:{...media,clip:11,stage:'playing'}}}
    if(n===11)return {...s,deliveredEvents:[...new Set([...s.deliveredEvents,'TA-S10-FINAL'])],masterScene10:{...p,lines,media:{...media,stage:'hold'}}}
    return put({...p,lines,media:{...media,stage:'waiting'}})
   }

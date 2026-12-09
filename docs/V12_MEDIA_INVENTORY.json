@@ -1,0 +1,1644 @@
+{
+  "version": 1,
+  "status": "partial-review-required",
+  "notes": [
+    "Private classifications cite actual runtime references.",
+    "REVIEW_REQUIRED entries are not approved for public distribution.",
+    "Lexical reference lists may omit dynamically constructed paths."
+  ],
+  "entries": [
+    {
+      "path": "public/archive-mark.svg",
+      "bytes": 332,
+      "sha256": "e20f9e963242393029d8eff3d3646a1d7098ddf45b86cd393e138fe665f7878d",
+      "classification": "COMMON_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/mirror.ts"
+      ],
+      "reason": "Archive app identity vector, geometric mark only; no narrative text or external links.",
+      "sourceReferences": [
+        "src/content/mirror.ts:60"
+      ]
+    },
+    {
+      "path": "public/daniel-first-page.svg",
+      "bytes": 951,
+      "sha256": "6b8081fb07e81beb989549259930fe952bb5a1d044ca04a2fdbf536bdaa95526",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": []
+    },
+    {
+      "path": "public/daniel-note.svg",
+      "bytes": 1457,
+      "sha256": "d8f03ac6bd0a6dd99822ea947615808e27c6cb9565000f5a4f98cd1559926d9c",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/mirror.ts",
+        "src/game/phonePresentation.test.tsx",
+        "src/ui/DanielNoteContent.tsx",
+        "src/ui/OpeningV4Chat.tsx",
+        "src/ui/SophieConversation.tsx",
+        "src/ui/UtilityApps.tsx"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/mirror.ts",
+        "src/game/phonePresentation.test.tsx",
+        "src/ui/DanielNoteContent.tsx",
+        "src/ui/OpeningV4Chat.tsx",
+        "src/ui/SophieConversation.tsx",
+        "src/ui/UtilityApps.tsx"
+      ]
+    },
+    {
+      "path": "public/e001-public-escort-row.svg",
+      "bytes": 958,
+      "sha256": "b4610f9b29753ea5cd21e0388dc7810a8b21dad6927f6eddda2415597d4ab1db",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/mirror.ts",
+        "src/ui/Phase03bScenes.tsx"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/mirror.ts",
+        "src/ui/Phase03bScenes.tsx"
+      ]
+    },
+    {
+      "path": "public/greyhaven-mark.svg",
+      "bytes": 287,
+      "sha256": "5e151840fff1d2589a74b42684b4c16582839a6242f65e7696f1a7e80c123e0c",
+      "classification": "COMMON_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Game favicon, geometric mark only; no narrative text or external links.",
+      "sourceReferences": [
+        "index.html:5"
+      ]
+    },
+    {
+      "path": "public/greyhaven-phone-wallpaper.png",
+      "bytes": 2387977,
+      "sha256": "891d14e7010765817d424a3b482e05b36b2bd1e20638936a0cc3f2a470bf1397",
+      "classification": "COMMON_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/mirror.ts",
+        "src/ui/maps-bulletin.css",
+        "src/ui/mirror.css",
+        "src/ui/phone-polish.css",
+        "src/ui/UtilityApps.tsx"
+      ],
+      "reason": "Generic town canal wallpaper used by the phone shell; visual inspection found no narrative revelation; image properties are colour/gamma metadata.",
+      "sourceReferences": [
+        "src/ui/phone-polish.css:19",
+        "src/ui/phone-polish.css:61",
+        "src/ui/mirror.css:111",
+        "src/ui/maps-bulletin.css:84"
+      ]
+    },
+    {
+      "path": "public/greyhaven-wallpaper.svg",
+      "bytes": 2879,
+      "sha256": "992fe5ca3fa7c604850ff5c8478d9b2b3e56ad08bf65fd45ac2c3e7440237a61",
+      "classification": "COMMON_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/App.css",
+        "src/content/mirror.ts"
+      ],
+      "reason": "Decorative town wallpaper, vector shapes only; no script, external links, story text or metadata.",
+      "sourceReferences": [
+        "src/App.css:12",
+        "src/content/mirror.ts:59"
+      ]
+    },
+    {
+      "path": "public/images/investigation-room-poster.jpg",
+      "bytes": 157691,
+      "sha256": "b124effc1077fa4211d1571aad22894516d03e59db8a3b55857c31fa0ee93afe",
+      "classification": "COMMON_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/ui/MainMenu.tsx"
+      ],
+      "reason": "Generic investigation-room menu poster; visual inspection found no narrative or character revelation; image properties are quantization tables and colour profile.",
+      "sourceReferences": [
+        "src/ui/MainMenu.tsx:34",
+        "src/ui/MainMenu.tsx:35"
+      ]
+    },
+    {
+      "path": "public/media/audio/ch02_s19_recovered_audio_003_final_v2.mp3",
+      "bytes": 361834,
+      "sha256": "aa08139af69f2d64c637ada43212f25d4f014a32b55358b3edc383cab6cffc2a",
+      "classification": "CHAPTER_02_PRIVATE",
+      "nameHint": "chapter-2",
+      "lexicalReferences": [
+        "src/content/recoveredAudio.ts"
+      ],
+      "reason": "Chapter 2 recovered recording and transcript; retain privately.",
+      "sourceReferences": [
+        "src/content/recoveredAudio.ts:4",
+        "src/game/chapter2Finale.ts:195",
+        "src/ui/RecoveredAudioPlayer.tsx:60"
+      ]
+    },
+    {
+      "path": "public/media/audio/chapter3/ch03_s21_sophie_call.mp3",
+      "bytes": 629247,
+      "sha256": "3c772bbfbbee85a3922f9ee6a571262b23024254854d485b7607b45a14a737bc",
+      "classification": "CHAPTER_03_PRIVATE",
+      "nameHint": "chapter-3",
+      "lexicalReferences": [
+        "src/ui/Chapter3Voice.tsx"
+      ],
+      "reason": "Chapter 3 voice/call content selected by Chapter3Voice.",
+      "sourceReferences": [
+        "src/ui/Chapter3Voice.tsx:10",
+        "src/ui/Chapter3Voice.tsx:34",
+        "src/content/chapter3Voice.ts:1"
+      ]
+    },
+    {
+      "path": "public/media/audio/chapter3/ch03_s22_eli_voice_message.mp3",
+      "bytes": 696120,
+      "sha256": "7eb2418e090281cfe229f1acab6b0969fa5c7e222fdccbcf058267457bcebd1d",
+      "classification": "CHAPTER_03_PRIVATE",
+      "nameHint": "chapter-3",
+      "lexicalReferences": [
+        "src/ui/Chapter3Voice.tsx"
+      ],
+      "reason": "Chapter 3 voice/call content selected by Chapter3Voice.",
+      "sourceReferences": [
+        "src/ui/Chapter3Voice.tsx:10",
+        "src/ui/Chapter3Voice.tsx:34",
+        "src/content/chapter3Voice.ts:1"
+      ]
+    },
+    {
+      "path": "public/media/audio/chapter3/ch03_s25_nora_call.mp3",
+      "bytes": 689433,
+      "sha256": "3b7f301b21966ae9a165a7bb96c9501ce9d8fae015c7ed8a00602b93e4d83619",
+      "classification": "CHAPTER_03_PRIVATE",
+      "nameHint": "chapter-3",
+      "lexicalReferences": [
+        "src/ui/Chapter3Voice.tsx"
+      ],
+      "reason": "Chapter 3 voice/call content selected by Chapter3Voice.",
+      "sourceReferences": [
+        "src/ui/Chapter3Voice.tsx:10",
+        "src/ui/Chapter3Voice.tsx:34",
+        "src/content/chapter3Voice.ts:1"
+      ]
+    },
+    {
+      "path": "public/media/audio/chapter3/ch03_s29_detective_hayes_call.mp3",
+      "bytes": 562791,
+      "sha256": "9741925ca5f5022c20cc36ab7b261dd08afd84dcd76a016ce2762305d4686cc8",
+      "classification": "CHAPTER_03_PRIVATE",
+      "nameHint": "chapter-3",
+      "lexicalReferences": [
+        "src/ui/Chapter3Voice.tsx"
+      ],
+      "reason": "Chapter 3 voice/call content selected by Chapter3Voice.",
+      "sourceReferences": [
+        "src/ui/Chapter3Voice.tsx:10",
+        "src/ui/Chapter3Voice.tsx:34",
+        "src/content/chapter3Voice.ts:1"
+      ]
+    },
+    {
+      "path": "public/media/audio/chapter3/ch03_s30_daniel_old_voicemail.mp3",
+      "bytes": 559030,
+      "sha256": "1bb01d7c51f42ec3dfcecc0f9ca883daefca0e2c3ed8aa8221ac889e16a8f4b7",
+      "classification": "CHAPTER_03_PRIVATE",
+      "nameHint": "chapter-3",
+      "lexicalReferences": [
+        "src/ui/Chapter3Voice.tsx"
+      ],
+      "reason": "Chapter 3 voice/call content selected by Chapter3Voice.",
+      "sourceReferences": [
+        "src/ui/Chapter3Voice.tsx:10",
+        "src/ui/Chapter3Voice.tsx:34",
+        "src/content/chapter3Voice.ts:1"
+      ]
+    },
+    {
+      "path": "public/media/audio/chapter3/telephone-ambience.mp3",
+      "bytes": 481581,
+      "sha256": "08c83ad433083cbbcbc904c540f8508f96acc573d77b0111d4641c2debdf00f0",
+      "classification": "CHAPTER_03_PRIVATE",
+      "nameHint": "chapter-3",
+      "lexicalReferences": [
+        "src/ui/Chapter3Voice.tsx"
+      ],
+      "reason": "Ambient audio attached to Chapter 3 Daniel voicemail; content and mixing review remains pending.",
+      "sourceReferences": [
+        "src/ui/Chapter3Voice.tsx:41",
+        "docs/CHAPTER_3_VOICE_FINAL_QA_REPORT.md:29"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-sophie-call/call-01.mp3",
+      "bytes": 121679,
+      "sha256": "0470900ecbaf585129cf7147a02e15f259f6167e27d30af1bdaafb3965cc6ee7",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Historic Scene 7 call audio revision explicitly selected by the existing playback component; ID3 contains encoder frame only. Full human listening remains unverified.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/ui/MasterScene07Call.tsx:47"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-sophie-call/call-02.mp3",
+      "bytes": 136082,
+      "sha256": "815485fe6c2ee3522a4c0c76f0a1888de02a764322f6796adbbb37f6acfa6362",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Historic Scene 7 call audio revision explicitly selected by the existing playback component; ID3 contains encoder frame only. Full human listening remains unverified.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/ui/MasterScene07Call.tsx:47"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-sophie-call/call-03.mp3",
+      "bytes": 151883,
+      "sha256": "080ededa74514822de58b8f27facb93cdfc8b746eb8a736e5e6bfacd597f46f5",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Historic Scene 7 call audio revision explicitly selected by the existing playback component; ID3 contains encoder frame only. Full human listening remains unverified.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/ui/MasterScene07Call.tsx:47"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-sophie-call/call-04.mp3",
+      "bytes": 345274,
+      "sha256": "1dcfdff600bf050252c53c75fd9b7839ea40f76e9a1cbb6bd715dbc6e9740cb1",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Historic Scene 7 call audio revision explicitly selected by the existing playback component; ID3 contains encoder frame only. Full human listening remains unverified.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/ui/MasterScene07Call.tsx:47"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-sophie-call/call-05.mp3",
+      "bytes": 451314,
+      "sha256": "a602c0dbde37aee05ac353957bfa4fb5ae8172db6c94abcb8a939831bf166228",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Historic Scene 7 call audio revision explicitly selected by the existing playback component; ID3 contains encoder frame only. Full human listening remains unverified.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/ui/MasterScene07Call.tsx:47"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-sophie-call/call-06.mp3",
+      "bytes": 181295,
+      "sha256": "7813ce0b9465a547622516d8a06b9d5aa8c66651c4ba8a9b6590612e6e2b760b",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Historic Scene 7 call audio revision explicitly selected by the existing playback component; ID3 contains encoder frame only. Full human listening remains unverified.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/ui/MasterScene07Call.tsx:47"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-sophie-call/call-07.mp3",
+      "bytes": 373389,
+      "sha256": "9fc654412676a4d7fd55add5b923380e6e6d887b71f04f2f3d75289ff0153d57",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Historic Scene 7 call audio revision explicitly selected by the existing playback component; ID3 contains encoder frame only. Full human listening remains unverified.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/ui/MasterScene07Call.tsx:47"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-sophie-call/call-08.mp3",
+      "bytes": 256313,
+      "sha256": "20254ddc823dfcf7d1215cea61ae9e33a721ba3e0b43c0542de36ff02c646497",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Historic Scene 7 call audio revision explicitly selected by the existing playback component; ID3 contains encoder frame only. Full human listening remains unverified.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/ui/MasterScene07Call.tsx:47"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-sophie-call/call-09.mp3",
+      "bytes": 373526,
+      "sha256": "52336bfe86e75c47133b0b621fc69eacb3959d165f42e4be38c272def1550f97",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Historic Scene 7 call audio revision explicitly selected by the existing playback component; ID3 contains encoder frame only. Full human listening remains unverified.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/ui/MasterScene07Call.tsx:47"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-sophie-call/call-10.mp3",
+      "bytes": 483676,
+      "sha256": "b8efbfd07a830f75d4133b8568d637db959e4af2ec65a1f69c093b5dfccfced8",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Historic Scene 7 call audio revision explicitly selected by the existing playback component; ID3 contains encoder frame only. Full human listening remains unverified.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/ui/MasterScene07Call.tsx:47"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-sophie-call/call-11.mp3",
+      "bytes": 109678,
+      "sha256": "68018f89f158e828ad5778a4e83ed384c4307b73efc762a60df47f3d70e4b808",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Historic Scene 7 call audio revision explicitly selected by the existing playback component; ID3 contains encoder frame only. Full human listening remains unverified.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/ui/MasterScene07Call.tsx:47"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-ver1/call-01.wav",
+      "bytes": 1261304,
+      "sha256": "4004eba1ddbf59c89b548c4e3d8976c8908d15f95b8a6aefb992efba0ebae3b7",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Scene 7 call audio selected dynamically; prior local transcription compared with authored subtitles, manual listening remains pending. RIFF contains only fmt and data chunks.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/content/scene07SubtitleCues.json:1",
+        "docs/SCENE_07_SUBTITLE_QA_2026-11-17.md:5"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-ver1/call-02.wav",
+      "bytes": 1609692,
+      "sha256": "43d121c603df6e35bbb6e537913c7097753925620e96903c4ba9b80aa97c7ae0",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Scene 7 call audio selected dynamically; prior local transcription compared with authored subtitles, manual listening remains pending. RIFF contains only fmt and data chunks.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/content/scene07SubtitleCues.json:1",
+        "docs/SCENE_07_SUBTITLE_QA_2026-11-17.md:5"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-ver1/call-03.wav",
+      "bytes": 1177516,
+      "sha256": "f95ab36643e54298371c17d215e7ceb77bb7e2f95999e25c28d7e03e33a93ef3",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Scene 7 call audio selected dynamically; prior local transcription compared with authored subtitles, manual listening remains pending. RIFF contains only fmt and data chunks.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/content/scene07SubtitleCues.json:1",
+        "docs/SCENE_07_SUBTITLE_QA_2026-11-17.md:5"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-ver1/call-04.wav",
+      "bytes": 1481804,
+      "sha256": "f4faa267a3ec52f968df40e509f89cde105dfb103bbae6fe9f500cb8623fd4eb",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Scene 7 call audio selected dynamically; prior local transcription compared with authored subtitles, manual listening remains pending. RIFF contains only fmt and data chunks.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/content/scene07SubtitleCues.json:1",
+        "docs/SCENE_07_SUBTITLE_QA_2026-11-17.md:5"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-ver1/call-05.wav",
+      "bytes": 1420064,
+      "sha256": "2049f1e9277b784cf2575aff15d261fd7a13c278907b7617c7893e6617ac88f5",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Scene 7 call audio selected dynamically; prior local transcription compared with authored subtitles, manual listening remains pending. RIFF contains only fmt and data chunks.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/content/scene07SubtitleCues.json:1",
+        "docs/SCENE_07_SUBTITLE_QA_2026-11-17.md:5"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-ver1/call-06.wav",
+      "bytes": 1534724,
+      "sha256": "5aa874b343ecbd19afb1c4aea7bac071a9205a950244cbb0e1b60421ee48b96c",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Scene 7 call audio selected dynamically; prior local transcription compared with authored subtitles, manual listening remains pending. RIFF contains only fmt and data chunks.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/content/scene07SubtitleCues.json:1",
+        "docs/SCENE_07_SUBTITLE_QA_2026-11-17.md:5"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-ver1/call-07.wav",
+      "bytes": 1702304,
+      "sha256": "7c4a5a498ebbe2e252b48121d2de863216b611e013c370831866e75247c11292",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Scene 7 call audio selected dynamically; prior local transcription compared with authored subtitles, manual listening remains pending. RIFF contains only fmt and data chunks.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/content/scene07SubtitleCues.json:1",
+        "docs/SCENE_07_SUBTITLE_QA_2026-11-17.md:5"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-ver1/call-08.wav",
+      "bytes": 1508264,
+      "sha256": "95f2dd9e2dae0f96723d75ecd6a6961522d364a1fd757760e691d23cbb2734bc",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Scene 7 call audio selected dynamically; prior local transcription compared with authored subtitles, manual listening remains pending. RIFF contains only fmt and data chunks.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/content/scene07SubtitleCues.json:1",
+        "docs/SCENE_07_SUBTITLE_QA_2026-11-17.md:5"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-ver1/call-09.wav",
+      "bytes": 1402424,
+      "sha256": "faf38ebb431e633c9e6eeeec5d2e2285909f7040aeb2784cf353127b1b815460",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Scene 7 call audio selected dynamically; prior local transcription compared with authored subtitles, manual listening remains pending. RIFF contains only fmt and data chunks.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/content/scene07SubtitleCues.json:1",
+        "docs/SCENE_07_SUBTITLE_QA_2026-11-17.md:5"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-ver1/call-10.wav",
+      "bytes": 1384782,
+      "sha256": "a3dad897aee2f905c6d8286269169ea81b75dda35a751cf2bdf3cceee8c0761d",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Scene 7 call audio selected dynamically; prior local transcription compared with authored subtitles, manual listening remains pending. RIFF contains only fmt and data chunks.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/content/scene07SubtitleCues.json:1",
+        "docs/SCENE_07_SUBTITLE_QA_2026-11-17.md:5"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-ver1/call-11.wav",
+      "bytes": 2187046,
+      "sha256": "d027251f75e7724e30665ee37445703c97b019c9730fb3f3ec1afc6354f74c53",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Scene 7 call audio selected dynamically; prior local transcription compared with authored subtitles, manual listening remains pending. RIFF contains only fmt and data chunks.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:46",
+        "src/content/scene07SubtitleCues.json:1",
+        "docs/SCENE_07_SUBTITLE_QA_2026-11-17.md:5"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene10-owner/SOP10_VC_01.mp3",
+      "bytes": 269626,
+      "sha256": "874dc3bcbaf097e8e95b3cbe7735f595cf1f986d516fbe0d90938ac6cd55e0d7",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/masterScene10Media.ts"
+      ],
+      "reason": "Scene 10 owner call audio selected by authored media manifest; automatic transcript review is documented but human listening remains pending. ID3 contains encoder frame only.",
+      "sourceReferences": [
+        "src/content/masterScene10Media.ts:1",
+        "src/ui/MasterScene10Media.tsx:25",
+        "docs/THEARCHIVE_CH1_SCENE10_MEDIA_REBUILD.md:7"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene10-owner/SOP10_VC_02.mp3",
+      "bytes": 311004,
+      "sha256": "a295144a21330a4e9174fe11b01dff7ebbf4ed99b07b21f6debb545645ffddb2",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/masterScene10Media.ts"
+      ],
+      "reason": "Scene 10 owner call audio selected by authored media manifest; automatic transcript review is documented but human listening remains pending. ID3 contains encoder frame only.",
+      "sourceReferences": [
+        "src/content/masterScene10Media.ts:1",
+        "src/ui/MasterScene10Media.tsx:25",
+        "docs/THEARCHIVE_CH1_SCENE10_MEDIA_REBUILD.md:7"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene10-owner/SOP10_VC_03.mp3",
+      "bytes": 248937,
+      "sha256": "c9252817716ca75a51ab6fa6f043c477968cd81ee8e799b18be401664e46e496",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/masterScene10Media.ts"
+      ],
+      "reason": "Scene 10 owner call audio selected by authored media manifest; automatic transcript review is documented but human listening remains pending. ID3 contains encoder frame only.",
+      "sourceReferences": [
+        "src/content/masterScene10Media.ts:1",
+        "src/ui/MasterScene10Media.tsx:25",
+        "docs/THEARCHIVE_CH1_SCENE10_MEDIA_REBUILD.md:7"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene10-owner/SOP10_VC_04.mp3",
+      "bytes": 263984,
+      "sha256": "fa04b516fd0d060cc996aa85d51d2ea3e1b1a46aab378c85add97217e2d9ee0a",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/masterScene10Media.ts"
+      ],
+      "reason": "Scene 10 owner call audio selected by authored media manifest; automatic transcript review is documented but human listening remains pending. ID3 contains encoder frame only.",
+      "sourceReferences": [
+        "src/content/masterScene10Media.ts:1",
+        "src/ui/MasterScene10Media.tsx:25",
+        "docs/THEARCHIVE_CH1_SCENE10_MEDIA_REBUILD.md:7"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene10-owner/SOP10_VC_05.mp3",
+      "bytes": 298465,
+      "sha256": "1ef3df6e5dddd6dade4f86a284c0fe7bf174a6728a4cf937e3a42cb92770d02c",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/masterScene10Media.ts"
+      ],
+      "reason": "Scene 10 owner call audio selected by authored media manifest; automatic transcript review is documented but human listening remains pending. ID3 contains encoder frame only.",
+      "sourceReferences": [
+        "src/content/masterScene10Media.ts:1",
+        "src/ui/MasterScene10Media.tsx:25",
+        "docs/THEARCHIVE_CH1_SCENE10_MEDIA_REBUILD.md:7"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene10-owner/SOP10_VC_06.mp3",
+      "bytes": 327932,
+      "sha256": "d7b94b0b7c7519194cd6e8258ecdb76138ae0053ce1e1dac921f449b9c248a80",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/masterScene10Media.ts"
+      ],
+      "reason": "Scene 10 owner call audio selected by authored media manifest; automatic transcript review is documented but human listening remains pending. ID3 contains encoder frame only.",
+      "sourceReferences": [
+        "src/content/masterScene10Media.ts:1",
+        "src/ui/MasterScene10Media.tsx:25",
+        "docs/THEARCHIVE_CH1_SCENE10_MEDIA_REBUILD.md:7"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene10-owner/SOP10_VD_01.mp3",
+      "bytes": 211321,
+      "sha256": "8a1df7206a1d3a198f414a5308be1aa1020f570fdd34d0f6456e58454bd176c4",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/masterScene10Media.ts"
+      ],
+      "reason": "Scene 10 owner call audio selected by authored media manifest; automatic transcript review is documented but human listening remains pending. ID3 contains encoder frame only.",
+      "sourceReferences": [
+        "src/content/masterScene10Media.ts:1",
+        "src/ui/MasterScene10Media.tsx:25",
+        "docs/THEARCHIVE_CH1_SCENE10_MEDIA_REBUILD.md:7"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene10-owner/SOP10_VD_02.mp3",
+      "bytes": 264611,
+      "sha256": "c6a1a2bee7c6adc40723c6a203b5bf44eee896e11ad1b5cb10ba5768b29ff45b",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/masterScene10Media.ts"
+      ],
+      "reason": "Scene 10 owner call audio selected by authored media manifest; automatic transcript review is documented but human listening remains pending. ID3 contains encoder frame only.",
+      "sourceReferences": [
+        "src/content/masterScene10Media.ts:1",
+        "src/ui/MasterScene10Media.tsx:25",
+        "docs/THEARCHIVE_CH1_SCENE10_MEDIA_REBUILD.md:7"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene10-owner/SOP10_VD_03.mp3",
+      "bytes": 361159,
+      "sha256": "85e929be8ef528eaf3f0bb7a96a94a4d1fffe35675676a553deb0b056f70ff51",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/masterScene10Media.ts"
+      ],
+      "reason": "Scene 10 owner call audio selected by authored media manifest; automatic transcript review is documented but human listening remains pending. ID3 contains encoder frame only.",
+      "sourceReferences": [
+        "src/content/masterScene10Media.ts:1",
+        "src/ui/MasterScene10Media.tsx:25",
+        "docs/THEARCHIVE_CH1_SCENE10_MEDIA_REBUILD.md:7"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene10-owner/SOP10_VD_04.mp3",
+      "bytes": 257088,
+      "sha256": "3113b755e1b5cafcc656ed3dbb727cb31b0113528d2f39679fb95dd3778d45d3",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/masterScene10Media.ts"
+      ],
+      "reason": "Scene 10 owner call audio selected by authored media manifest; automatic transcript review is documented but human listening remains pending. ID3 contains encoder frame only.",
+      "sourceReferences": [
+        "src/content/masterScene10Media.ts:1",
+        "src/ui/MasterScene10Media.tsx:25",
+        "docs/THEARCHIVE_CH1_SCENE10_MEDIA_REBUILD.md:7"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene10-owner/SOP10_VD_05.mp3",
+      "bytes": 173705,
+      "sha256": "28453d7be18acdde40085621eaa84ff70387c8c64e93865cb3ba1904a359b897",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/masterScene10Media.ts"
+      ],
+      "reason": "Scene 10 owner call audio selected by authored media manifest; automatic transcript review is documented but human listening remains pending. ID3 contains encoder frame only.",
+      "sourceReferences": [
+        "src/content/masterScene10Media.ts:1",
+        "src/ui/MasterScene10Media.tsx:25",
+        "docs/THEARCHIVE_CH1_SCENE10_MEDIA_REBUILD.md:7"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene10-owner/SOP10_VD_06.mp3",
+      "bytes": 370563,
+      "sha256": "0dd58f0a1188c10ca3094670a33231dbcb06eac44c4fb65b9a9f9079343b0d99",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/masterScene10Media.ts"
+      ],
+      "reason": "Scene 10 owner call audio selected by authored media manifest; automatic transcript review is documented but human listening remains pending. ID3 contains encoder frame only.",
+      "sourceReferences": [
+        "src/content/masterScene10Media.ts:1",
+        "src/ui/MasterScene10Media.tsx:25",
+        "docs/THEARCHIVE_CH1_SCENE10_MEDIA_REBUILD.md:7"
+      ]
+    },
+    {
+      "path": "public/media/audio/sophie-call-ver1-owner.mp3",
+      "bytes": 3040871,
+      "sha256": "55491e25c168453ba8d22e6cf3110140b2bfcf5d871b1fdcb9b5c24105a0eced",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": []
+    },
+    {
+      "path": "public/media/chapter-03-cover.png",
+      "bytes": 2619843,
+      "sha256": "074e40b18c42f62ba4e625eb42f7f35775f6319b850ed4ca5e45c8b09a15bc80",
+      "classification": "CHAPTER_03_PRIVATE",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/ui/main-menu.css"
+      ],
+      "reason": "Chapter 3 menu cover, no Chapter 1 use identified.",
+      "sourceReferences": [
+        "src/ui/main-menu.css:1",
+        "docs/CHAPTER_3_MEDIA_MANIFEST.md:7"
+      ]
+    },
+    {
+      "path": "public/media/chat/ch02_s12_noah_failed_coffee.png",
+      "bytes": 2725787,
+      "sha256": "a23514ddf35aa6554e5cf1f9939f79e02d261254288d8c52d2a945aa1e6e5d92",
+      "classification": "CHAPTER_02_PRIVATE",
+      "nameHint": "chapter-2",
+      "lexicalReferences": [
+        "src/content/storyPhotos.ts"
+      ],
+      "reason": "Chapter 2 Scene 12 image delivered in Noah group message.",
+      "sourceReferences": [
+        "src/content/storyPhotos.ts:20",
+        "src/ui/Scene01Chat.tsx:160",
+        "docs/CHAPTER_2_MEDIA_ASSET_MANIFEST.md:7"
+      ]
+    },
+    {
+      "path": "public/media/chat/ch02_s16_ana_old_memory.png",
+      "bytes": 2644732,
+      "sha256": "09d70e45eb8b958031f9bd926242a3d8655f9304a0c5d16e79fd1632c7700281",
+      "classification": "SHARED_PRIVATE",
+      "nameHint": "chapter-2",
+      "lexicalReferences": [
+        "src/content/storyPhotos.ts"
+      ],
+      "reason": "Shared by Chapter 2 Scene 16 and Chapter 4 Scene 34.",
+      "sourceReferences": [
+        "src/content/storyPhotos.ts:15",
+        "src/ui/Chapter2ActChat.tsx:21",
+        "src/ui/Chapter3Chat.tsx:122",
+        "docs/CHAPTER_4_MEDIA_MANIFEST.md:7"
+      ]
+    },
+    {
+      "path": "public/media/chat/ch02_s16_noah_takeaway.png",
+      "bytes": 2690101,
+      "sha256": "ef438d3ce3b3a0e78d6455399f60a5898a7afddd9860dbfe4106f7ed330970ff",
+      "classification": "CHAPTER_02_PRIVATE",
+      "nameHint": "chapter-2",
+      "lexicalReferences": [
+        "src/content/storyPhotos.ts"
+      ],
+      "reason": "Chapter 2 Scene 16 image delivered in Noah private chat.",
+      "sourceReferences": [
+        "src/content/storyPhotos.ts:21",
+        "src/ui/Chapter2ActChat.tsx:21",
+        "docs/CHAPTER_2_MEDIA_ASSET_MANIFEST.md:8"
+      ]
+    },
+    {
+      "path": "public/media/chat/lucas-cafe-owner.png",
+      "bytes": 2793653,
+      "sha256": "cedb640d64ac9514a5e92f4df6ab912996112780b27c5eabf4fbe5d528f0368b",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/storyPhotos.ts"
+      ],
+      "reason": "Lucas and Daniel cafe photograph used in Chapter 1; visual and PNG metadata inspection found no later plot text.",
+      "sourceReferences": [
+        "src/content/storyPhotos.ts:6",
+        "src/game/masterScene08.ts:1"
+      ]
+    },
+    {
+      "path": "public/media/chat/lucas-daniel-friends.png",
+      "bytes": 2393248,
+      "sha256": "3e440a7a9cff0729f10e1701e941a822962431c0171d42876640cdf59c9941fd",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/game/masterCaseFile.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/game/masterCaseFile.ts"
+      ]
+    },
+    {
+      "path": "public/media/chat/maya-mugs.png",
+      "bytes": 2828369,
+      "sha256": "f969d930f60d417935fc455ed829626b1aef358c4edf4715f5a6f6edebb91925",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/storyPhotos.ts"
+      ],
+      "reason": "Scene 8 mugs snapshot; visual and PNG metadata inspection revealed no later-chapter content.",
+      "sourceReferences": [
+        "src/content/storyPhotos.ts:4",
+        "docs/CHAPTER_1_CANONICAL_FLOW.md:16"
+      ]
+    },
+    {
+      "path": "public/media/chat/recovered-maya-dinner.png",
+      "bytes": 2843459,
+      "sha256": "a8d340c2d3e2fdba3189c8fea49d04b1124c569f69852455896602bb8d8a83cd",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/digitalArchive.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/digitalArchive.ts"
+      ]
+    },
+    {
+      "path": "public/media/chat/recovered-sophie-selfie.png",
+      "bytes": 2430952,
+      "sha256": "625c8fd0cc2e07ce7bfc46911f9082acd0f4c66432487f1cf1dddcb308752943",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/digitalArchive.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/digitalArchive.ts"
+      ]
+    },
+    {
+      "path": "public/media/chat/same-old-chaos-waterfront.png",
+      "bytes": 2789355,
+      "sha256": "41e8ba8562f6f9f857f4ad7ca4479338124d3e0751af55040ca1614e59f9b0a3",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": []
+    },
+    {
+      "path": "public/media/chat/sophie-birthday-owner.png",
+      "bytes": 2952800,
+      "sha256": "9b980123d685ed8998599c0b75615f3adc6885c97d3067f8b90c63f6cb3dae4b",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/masterScene01V2.ts",
+        "src/content/masterScene01V3.ts",
+        "src/content/masterScene01V4.ts",
+        "src/content/masterSceneV7.ts",
+        "src/content/storyPhotos.ts"
+      ],
+      "reason": "Birthday photograph used in Chapter 1; visual and PNG metadata inspection found no later plot text.",
+      "sourceReferences": [
+        "src/content/storyPhotos.ts:5",
+        "src/content/masterScene01V4.ts:1"
+      ]
+    },
+    {
+      "path": "public/media/chat/sophie-biscuits.png",
+      "bytes": 2557713,
+      "sha256": "9beaa02d894e6bf8888010ffdf1bcd5fceb81c4bbc77da01b883b4810977cce0",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/storyPhotos.ts"
+      ],
+      "reason": "Scene 3 ordinary biscuit snapshot; visual and PNG metadata inspection revealed no later-chapter content.",
+      "sourceReferences": [
+        "src/content/storyPhotos.ts:3",
+        "src/ui/Scene01Chat.tsx:160"
+      ]
+    },
+    {
+      "path": "public/media/chat/sophie-daniel-family.png",
+      "bytes": 2561519,
+      "sha256": "6fc7098b28988dfdf487515ac8206b71796636662e2526bd6c134d8fbebe88a0",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/game/masterCaseFile.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/game/masterCaseFile.ts"
+      ]
+    },
+    {
+      "path": "public/media/chat/v6/ana-waterfront.webp",
+      "bytes": 254698,
+      "sha256": "41e6c2864428f2a7be57924e0c9a6579e2258b67ba160b9c79cbadd59147da12",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/scene04SideBeats.ts"
+      ],
+      "reason": "Scene 4 optional Ana photo; visual and WebP chunk inspection found no later plot disclosure.",
+      "sourceReferences": [
+        "src/content/scene04SideBeats.ts:42"
+      ]
+    },
+    {
+      "path": "public/media/chat/v6/eli-cafe.webp",
+      "bytes": 238744,
+      "sha256": "4a059dd1e90c9a79e66c5bda2ea39278d3d832b481f6991326dcd5834856d1a9",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": []
+    },
+    {
+      "path": "public/media/chat/v6/eli-cooking.webp",
+      "bytes": 225322,
+      "sha256": "ab085c8d1ecae7eadcddded5bdaa5584b6f4cb6765381955279ba2d91ce2698b",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": []
+    },
+    {
+      "path": "public/media/chat/v6/eli-office.webp",
+      "bytes": 216320,
+      "sha256": "2b1662ca21fba1bcd02daca3cde9b788c0674ee46347020dfaf60d69cabf9448",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": []
+    },
+    {
+      "path": "public/media/chat/v6/maya-dinner.webp",
+      "bytes": 279898,
+      "sha256": "8d094bab2fb13e4c75e857d7beec91cbeb0ab3f18ec710b2599027ffebc53454",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/openingV8Script.ts"
+      ],
+      "reason": "Scene 3 Maya dinner photo; visual and WebP chunk inspection found no later plot disclosure.",
+      "sourceReferences": [
+        "src/content/openingV8Script.ts:143",
+        "docs/CHAPTER_1_CANONICAL_FLOW.md:11"
+      ]
+    },
+    {
+      "path": "public/media/chat/v6/noah-coffee-selfie.webp",
+      "bytes": 199554,
+      "sha256": "132646add37acb73866e7242543011c8ec77628d6ae72dd8b7c49547af288d91",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": []
+    },
+    {
+      "path": "public/media/chat/v6/noah-coffee.webp",
+      "bytes": 189472,
+      "sha256": "04daad0d38099cd241709f771b6f6faa4e0c0107f5c49e5f71447e27d13604bb",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": []
+    },
+    {
+      "path": "public/media/chat/v6/noah-takeaway.webp",
+      "bytes": 289398,
+      "sha256": "100912538435dc7352da93250ae41da044101000b2ba9862e08f9c54bc8ac140",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": []
+    },
+    {
+      "path": "public/media/chat/v6/same-old-chaos.webp",
+      "bytes": 287354,
+      "sha256": "9341cd891c590381a73f7ff8f4a602c2f807082afaee9fbb02f7274bf8bbf47a",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/openingV8Script.ts"
+      ],
+      "reason": "Scene 2 group image; visual and WebP chunk inspection found no later plot disclosure.",
+      "sourceReferences": [
+        "src/content/openingV8Script.ts:53",
+        "docs/CHAPTER_1_CANONICAL_FLOW.md:10"
+      ]
+    },
+    {
+      "path": "public/media/evidence/secondary-reference-card.png",
+      "bytes": 3190084,
+      "sha256": "1e5f2c14ed215a37a8eec28c33d74d37b5b9523648b51112e05cdb05f40fe978",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/masterScene09.ts"
+      ],
+      "reason": "Scene 9/10 reference-only card: visible text does not disclose later findings; PNG properties contain only colour/gamma information.",
+      "sourceReferences": [
+        "src/content/masterScene09.ts:2",
+        "src/ui/MasterScene10.tsx:100",
+        "src/ui/MasterScene10.tsx:114"
+      ]
+    },
+    {
+      "path": "public/media/gallery/01-shelf-photo-thumb.webp",
+      "bytes": 13344,
+      "sha256": "1a78800f4d590f3ce62843d0e11c3604b59825c745c927f76d8b7ad39fdda726",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/galleryMedia.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/galleryMedia.ts"
+      ]
+    },
+    {
+      "path": "public/media/gallery/01-shelf-photo.png",
+      "bytes": 2044318,
+      "sha256": "23b4a6953151a14f6dc96535d9c94f4722411279cdd370abc5282ac1ef684cf1",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/galleryMedia.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/galleryMedia.ts"
+      ]
+    },
+    {
+      "path": "public/media/gallery/02-message-crop-thumb.webp",
+      "bytes": 1782,
+      "sha256": "5e7cf2508d0aa14417ebe49d83b0d716ae31bfdd759a2b0ef70554d6c2ab7c20",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/galleryMedia.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/galleryMedia.ts"
+      ]
+    },
+    {
+      "path": "public/media/gallery/02-message-crop.png",
+      "bytes": 963183,
+      "sha256": "6f9c74e362e0de8103f175fa44a1fbb76bf9b4cbb5c68d0d9b38c2e0eee64e07",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/galleryMedia.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/galleryMedia.ts"
+      ]
+    },
+    {
+      "path": "public/media/gallery/03-index-crop-1-thumb.webp",
+      "bytes": 7264,
+      "sha256": "0854abf93fb0eb5bdabd37b8746445e868913ea73b771a6555b69555d07dfe2d",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/galleryMedia.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/galleryMedia.ts"
+      ]
+    },
+    {
+      "path": "public/media/gallery/03-index-crop-1.png",
+      "bytes": 1343823,
+      "sha256": "4bd59aba4902ece0f98e2d4481db0b946b9c9b9c08a71fd45794522ee1e69b4c",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/galleryMedia.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/galleryMedia.ts"
+      ]
+    },
+    {
+      "path": "public/media/gallery/04-index-crop-2-thumb.webp",
+      "bytes": 3930,
+      "sha256": "2ff9f4dee0a3d28b7e91bbafbbf152ceff1dbfbdc4136d0a38f878170f9dd590",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/galleryMedia.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/galleryMedia.ts"
+      ]
+    },
+    {
+      "path": "public/media/gallery/04-index-crop-2.png",
+      "bytes": 1358052,
+      "sha256": "d7e3e49e6323e0b3411906fe596c7cdb45025e36402802d208a0f1bae2450696",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/galleryMedia.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/galleryMedia.ts"
+      ]
+    },
+    {
+      "path": "public/media/gallery/05-notice-board-photo-thumb.webp",
+      "bytes": 19262,
+      "sha256": "b128756a2983bc7561627a3255f3890163c4ac3d833e2149f96dff201d68761c",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/galleryMedia.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/galleryMedia.ts"
+      ]
+    },
+    {
+      "path": "public/media/gallery/05-notice-board-photo.png",
+      "bytes": 2159483,
+      "sha256": "8aa571afc0d8e246b9f40111ea06d059361e1e58726008615e5009dce936ff66",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/galleryMedia.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/galleryMedia.ts"
+      ]
+    },
+    {
+      "path": "public/media/gallery/06-map-screenshot-thumb.webp",
+      "bytes": 6382,
+      "sha256": "14f2765cbaaefda61e04e1077883269b2416e9ff8d275c104b7ee27cd1537677",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/galleryMedia.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/galleryMedia.ts"
+      ]
+    },
+    {
+      "path": "public/media/gallery/06-map-screenshot.png",
+      "bytes": 1158188,
+      "sha256": "db89341304af318e3de426be08ce032328e57a6af612247ab2829d06c56251cf",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/galleryMedia.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/galleryMedia.ts"
+      ]
+    },
+    {
+      "path": "public/media/portraits/ana-avatar.webp",
+      "bytes": 6084,
+      "sha256": "94194ca4622efc04fe7aa1d646e3558f3b0c16772aeccdd38c6b2e90791531c0",
+      "classification": "COMMON_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/characters.ts"
+      ],
+      "reason": "Existing character avatar used in the Chapter 1 phone interface; visual inspection shows a standalone portrait without later-story revelation and WebP contains only image data.",
+      "sourceReferences": [
+        "src/content/characters.ts:2",
+        "src/ui/CharacterAvatar.tsx:7",
+        "docs/CHAPTER_1_CANONICAL_FLOW.md:10"
+      ]
+    },
+    {
+      "path": "public/media/portraits/ana.webp",
+      "bytes": 52852,
+      "sha256": "202d1478a1998d3cf66ddb54ec7a3372abdadeefffd905c0892d4d089daf64ef",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/characters.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/characters.ts"
+      ]
+    },
+    {
+      "path": "public/media/portraits/daniel-avatar.webp",
+      "bytes": 6876,
+      "sha256": "993e7e2f02b3447ec53ef856b5d4198992243bdab788baee4add84ecd9d529f5",
+      "classification": "COMMON_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/characters.ts"
+      ],
+      "reason": "Existing character avatar used in the Chapter 1 phone interface; visual inspection shows a standalone portrait without later-story revelation and WebP contains only image data.",
+      "sourceReferences": [
+        "src/content/characters.ts:2",
+        "src/ui/CharacterAvatar.tsx:7",
+        "docs/CHAPTER_1_CANONICAL_FLOW.md:10"
+      ]
+    },
+    {
+      "path": "public/media/portraits/daniel.webp",
+      "bytes": 48708,
+      "sha256": "2fe323886724d3cbd327182fa237e7121a3269badf2eceaf36b9bc5df8d40318",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/bulletin.ts",
+        "src/content/characters.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/bulletin.ts",
+        "src/content/characters.ts"
+      ]
+    },
+    {
+      "path": "public/media/portraits/eli-avatar.webp",
+      "bytes": 6042,
+      "sha256": "8ab15bb9d418397795787360deffdc5d7a11c78f9fff66e78cdf74b387040ecc",
+      "classification": "COMMON_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/characters.ts"
+      ],
+      "reason": "Existing character avatar used in the Chapter 1 phone interface; visual inspection shows a standalone portrait without later-story revelation and WebP contains only image data.",
+      "sourceReferences": [
+        "src/content/characters.ts:2",
+        "src/ui/CharacterAvatar.tsx:7",
+        "docs/CHAPTER_1_CANONICAL_FLOW.md:10"
+      ]
+    },
+    {
+      "path": "public/media/portraits/eli.webp",
+      "bytes": 41856,
+      "sha256": "589ab6d6efa24156a9343ea2292bc20bd783822db3f15768452cda2118c84d32",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/characters.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/characters.ts"
+      ]
+    },
+    {
+      "path": "public/media/portraits/june-avatar.webp",
+      "bytes": 11516,
+      "sha256": "09bb8408c8063aba829c25a55e09e37d053973858dbc411538e968b98988bee2",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": []
+    },
+    {
+      "path": "public/media/portraits/june.webp",
+      "bytes": 166646,
+      "sha256": "a760ffbb8585c08be87bdeffda32271115b84d2576e992473188688b0dbc6786",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": []
+    },
+    {
+      "path": "public/media/portraits/lucas-avatar.webp",
+      "bytes": 8050,
+      "sha256": "34ff22b09bb06a6e3d813d8abaf937428e870b66876c82a6ac4c1088136ac517",
+      "classification": "COMMON_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/characters.ts"
+      ],
+      "reason": "Existing character avatar used in the Chapter 1 phone interface; visual inspection shows a standalone portrait without later-story revelation and WebP contains only image data.",
+      "sourceReferences": [
+        "src/content/characters.ts:2",
+        "src/ui/CharacterAvatar.tsx:7",
+        "docs/CHAPTER_1_CANONICAL_FLOW.md:10"
+      ]
+    },
+    {
+      "path": "public/media/portraits/lucas.webp",
+      "bytes": 57940,
+      "sha256": "c00db87230f167aa6ae1a9c18882639c1cf8f527d3876226829d6308c83e1bdd",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/characters.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/characters.ts"
+      ]
+    },
+    {
+      "path": "public/media/portraits/maya-avatar.webp",
+      "bytes": 9692,
+      "sha256": "645f68de2f2c46f0345d4c1019fe7704af4ab6efa15d0be715f9947758ad0d00",
+      "classification": "COMMON_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/characters.ts"
+      ],
+      "reason": "Existing character avatar used in the Chapter 1 phone interface; visual inspection shows a standalone portrait without later-story revelation and WebP contains only image data.",
+      "sourceReferences": [
+        "src/content/characters.ts:2",
+        "src/ui/CharacterAvatar.tsx:7",
+        "docs/CHAPTER_1_CANONICAL_FLOW.md:10"
+      ]
+    },
+    {
+      "path": "public/media/portraits/maya.webp",
+      "bytes": 92244,
+      "sha256": "8f8d38c81c8f02e05d695be19f9a8b5ea329e81e634b4408879b590bb63fc702",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/characters.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/characters.ts"
+      ]
+    },
+    {
+      "path": "public/media/portraits/noah-avatar.webp",
+      "bytes": 9362,
+      "sha256": "a486bf1e4b7658ab0a107524335971da6c7fd6ad45b24375a708efd7f02483a7",
+      "classification": "COMMON_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/characters.ts"
+      ],
+      "reason": "Existing character avatar used in the Chapter 1 phone interface; visual inspection shows a standalone portrait without later-story revelation and WebP contains only image data.",
+      "sourceReferences": [
+        "src/content/characters.ts:2",
+        "src/ui/CharacterAvatar.tsx:7",
+        "docs/CHAPTER_1_CANONICAL_FLOW.md:10"
+      ]
+    },
+    {
+      "path": "public/media/portraits/noah.webp",
+      "bytes": 152040,
+      "sha256": "d3c5ae72644e4aa4e7da617f651cdd86d20936274e4b1f5f07d00620ca863b50",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/characters.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/characters.ts"
+      ]
+    },
+    {
+      "path": "public/media/portraits/nora-avatar.webp",
+      "bytes": 9946,
+      "sha256": "d4202e8ac7eb593ed45154915c5547908a2ad553b7ed0785f604f591c3b590b7",
+      "classification": "COMMON_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/characters.ts"
+      ],
+      "reason": "Existing character avatar used in the Chapter 1 phone interface; visual inspection shows a standalone portrait without later-story revelation and WebP contains only image data.",
+      "sourceReferences": [
+        "src/content/characters.ts:2",
+        "src/ui/CharacterAvatar.tsx:7",
+        "docs/CHAPTER_1_CANONICAL_FLOW.md:10"
+      ]
+    },
+    {
+      "path": "public/media/portraits/nora.webp",
+      "bytes": 95060,
+      "sha256": "fa150b16419eae73be8b0f515a6f576df6ae905d1834b29cf5e6189f821c3170",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/characters.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/characters.ts"
+      ]
+    },
+    {
+      "path": "public/media/portraits/rowan-avatar.webp",
+      "bytes": 7526,
+      "sha256": "5ccd355d9aa9db281642d1ccda1d59ee51f844cba2833d7344ab7fc38bd8bc23",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": []
+    },
+    {
+      "path": "public/media/portraits/rowan.webp",
+      "bytes": 69836,
+      "sha256": "9958804ace97dc81212545605b7ff71762d118bc8787b39ca62e0a0108a1ad4c",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": []
+    },
+    {
+      "path": "public/media/portraits/sophie-avatar.webp",
+      "bytes": 4534,
+      "sha256": "bef8919169e1f50ed85ca8914b34afc9efdeb1da25c9a3e1e6845f0ccceda3ca",
+      "classification": "COMMON_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/characters.ts"
+      ],
+      "reason": "Existing character avatar used in the Chapter 1 phone interface; visual inspection shows a standalone portrait without later-story revelation and WebP contains only image data.",
+      "sourceReferences": [
+        "src/content/characters.ts:2",
+        "src/ui/CharacterAvatar.tsx:7",
+        "docs/CHAPTER_1_CANONICAL_FLOW.md:10"
+      ]
+    },
+    {
+      "path": "public/media/portraits/sophie.webp",
+      "bytes": 43092,
+      "sha256": "aa0218c60030412e3e3f30846f1a5689353ba97ca6de1be79700d2ce19fb2171",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/characters.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/characters.ts"
+      ]
+    },
+    {
+      "path": "public/media/portraits/vivian-avatar.webp",
+      "bytes": 6372,
+      "sha256": "c1041e4d46ffd108fcf6d16623d43d98e2cf7071313cc63db0b91c7a2efe5c9a",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": []
+    },
+    {
+      "path": "public/media/portraits/vivian.webp",
+      "bytes": 42974,
+      "sha256": "309f99e45fe8ddc39bef0aa7d1bdd1ae78db9b64d34a7692cdabc9fbfdf4fed2",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": []
+    },
+    {
+      "path": "public/media/video/scene10-owner/1.mp4",
+      "bytes": 2929901,
+      "sha256": "8c39b0162d79bca0073c8a6b020a14f5ba77ea06135157adf77bef4e6ffff160",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/ui/CinematicRescueMedia.tsx",
+        "src/ui/MasterScene10Media.tsx"
+      ],
+      "reason": "Frame samples show Sophie on a call without an obvious later-chapter reveal. The MP4 contains embedded AAC audio which has not been transcribed or listened to; shared use and full stream review remain required.",
+      "sourceReferences": [
+        "src/ui/MasterScene10Media.tsx:17",
+        "src/ui/CinematicRescueMedia.tsx:1",
+        "docs/THEARCHIVE_CH1_SCENE10_MEDIA_REBUILD.md:11"
+      ]
+    },
+    {
+      "path": "public/media/video/scene10-owner/2.mp4",
+      "bytes": 1925473,
+      "sha256": "90541676569e59b0e1a8adb836fee9e787721f201cd0012a2feb5412dcbd9413",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/ui/MasterScene10Media.tsx"
+      ],
+      "reason": "Frame samples at one-second intervals show a different reference card (GH-DSC-03-A), not the separate Scene 10 warning card. Embedded audio remains unreviewed; exclude pending corrected footage and review.",
+      "sourceReferences": [
+        "src/ui/MasterScene10Media.tsx:17",
+        "src/ui/CinematicRescueMedia.tsx:1",
+        "docs/THEARCHIVE_CH1_SCENE10_MEDIA_REBUILD.md:11"
+      ]
+    },
+    {
+      "path": "public/media/video/scene10-owner/6.mp4",
+      "bytes": 1810923,
+      "sha256": "cbac68a20b9208059741aba8c32aedfaad2148fe72e406d499329b58f964f90d",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/ui/MasterScene10Media.tsx"
+      ],
+      "reason": "Frame samples at one-second intervals show a starred number ending 09, conflicting with canonical masked ending 41. Embedded audio remains unreviewed; exclude pending corrected footage and review.",
+      "sourceReferences": [
+        "src/ui/MasterScene10Media.tsx:17",
+        "src/ui/CinematicRescueMedia.tsx:1",
+        "docs/THEARCHIVE_CH1_SCENE10_MEDIA_REBUILD.md:11"
+      ]
+    },
+    {
+      "path": "public/sophie-dinner.png",
+      "bytes": 2841183,
+      "sha256": "68791dd5c7621665bb86f4780b063a98ca26b437cc79f02ab5554ae12a3d605d",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/scene02DinnerRevision.ts",
+        "src/game/phoneContinuity.test.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/scene02DinnerRevision.ts",
+        "src/game/phoneContinuity.test.ts"
+      ]
+    },
+    {
+      "path": "public/sophie-sticky-note.png",
+      "bytes": 2214515,
+      "sha256": "25ff386cf777bf4533ffa0ebd3afcf7306b5c8d0ce13df7c5e9a4ec1c732639d",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/content/chatMedia.ts",
+        "src/content/versionHistoryConversation.ts"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/content/chatMedia.ts",
+        "src/content/versionHistoryConversation.ts"
+      ]
+    },
+    {
+      "path": "public/videos/investigation-room.mp4",
+      "bytes": 1370907,
+      "sha256": "b1d1a03dfe72e65d7d084a9c357ac45cf5c3a419dc7975a5ecd2e991c7a421e4",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/ui/MainMenu.tsx"
+      ],
+      "reason": "Ownership and spoiler review not yet established; lexical references alone are insufficient.",
+      "sourceReferences": [
+        "src/ui/MainMenu.tsx"
+      ]
+    },
+    {
+      "path": "src/content/scene07SubtitleCues.json",
+      "bytes": 10564,
+      "sha256": "277d75e5ffd16e9d556d69a2dbe2b0abce74bcf94574a8a60ef1dd69e62e04c5",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [
+        "src/game/masterScene07Cues.test.ts",
+        "src/ui/MasterScene07Call.tsx"
+      ],
+      "reason": "Subtitle timing data for Scene 7 call; timing derived from local automatic alignment, manual listening remains pending.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx:4",
+        "docs/SCENE_07_SUBTITLE_QA_2026-11-17.md:5"
+      ]
+    }
+  ]
+}

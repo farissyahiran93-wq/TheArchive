@@ -1,4 +1,4 @@
-import { chapter2Warning } from '../content/chapter2Warning'
+import { chapter2WarningContent } from './chapter2WarningContent'
 import { npcDeliveryDelay } from './npcDelivery'
 import type { GameSave } from './types'
 
@@ -10,6 +10,8 @@ export interface Chapter2WarningState {
 }
 
 export function advanceChapter2Warning(save: GameSave, now: number): GameSave {
+  const chapter2Warning=chapter2WarningContent()
+  if(!chapter2Warning)return save
   const opening = save.prologue?.scene01
   if (!opening?.masterScene01 || save.chapter2Access || save.masterScene10?.phase !== 'complete' ||
       !save.deliveredEvents.includes('TA-CH01-COMPLETE')) return save
@@ -42,6 +44,8 @@ function schedule(node: string, texts: string[], now: number) {
 }
 
 export function chapter2WarningAction(save: GameSave, action: { type: 'draft'; option: number } | { type: 'send' }, now = Date.now()): GameSave {
+  const chapter2Warning=chapter2WarningContent()
+  if(!chapter2Warning)return save
   const progress = save.chapter2Warning
   const opening = save.prologue?.scene01
   if (!progress || progress.queue.length || !opening || save.masterScene10?.phase !== 'complete') return save
@@ -78,12 +82,14 @@ export function validateChapter2Warning(value: unknown) {
   if (value === undefined) return
   const progress = value as Chapter2WarningState
   const validOption = (option: number) => Number.isInteger(option) && option >= 0 && option < 3
-  if (!progress || !Number.isInteger(progress.turn) || progress.turn < 0 || progress.turn > chapter2Warning.turns.length ||
+  if (!progress || !Number.isInteger(progress.turn) || progress.turn < 0 || progress.turn > 10 ||
       !Array.isArray(progress.sent) || progress.sent.length !== progress.turn || !progress.sent.every(validOption) ||
       !Array.isArray(progress.queue) || !progress.queue.every(line => line && typeof line.id === 'string' &&
         line.id.startsWith('TA-S11-') && typeof line.text === 'string' && Number.isFinite(line.dueAt)) ||
-      (progress.draft !== undefined && (!validOption(progress.draft) || progress.queue.length || progress.turn === chapter2Warning.turns.length))) {
+      (progress.draft !== undefined && (!validOption(progress.draft) || progress.queue.length || progress.turn === 10))) {
     throw new Error('Invalid Chapter 2 warning conversation')
   }
 }
+
+
 

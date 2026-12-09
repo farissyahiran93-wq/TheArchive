@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "status": "incomplete-review-required",
+  "note": "Candidates only; shared and dynamically referenced assets require review before upload or public removal.",
+  "entries": [
+    {
+      "path": "src/content/chapter2Warning.ts",
+      "classification": "source-review",
+      "bytes": 7518,
+      "sha256": "3983c7f831c7d6ce60a47177b4921308f1e93f702e662edf2a0352055637a451"
+    },
+    {
+      "path": "src/content/chapter2Discussion.ts",
+      "classification": "source-review",
+      "bytes": 21600,
+      "sha256": "e087740956c764414eb798f9ea2a6a3c0173cc1dafc61c890813a592040c1b6c"
+    },
+    {
+      "path": "src/content/chapter2Recovery.ts",
+      "classification": "source-review",
+      "bytes": 13922,
+      "sha256": "1f3e72f3d5d59e1eb719a006ba495812db23420eb6637dd8d33f372189e53b4f"
+    },
+    {
+      "path": "src/content/chapter2FinalActs.ts",
+      "classification": "source-review",
+      "bytes": 58273,
+      "sha256": "7f1c45b6be602b8eb2d03b4489730d80b56eab46015f1d0b28678e7aa767a823"
+    },
+    {
+      "path": "src/content/campaignRecoveryDialogue.ts",
+      "classification": "source-review",
+      "bytes": 8053,
+      "sha256": "8805144da8833c2dfb3487a2e70ae774519f79ea5d280179670234133028169e"
+    },
+    {
+      "path": "src/content/recoveredAudio.ts",
+      "classification": "source-review",
+      "bytes": 1070,
+      "sha256": "53ffa53b26f43c94a393c84eb8f4e5cb7a37a174629d3d5c62e30a4aa56633a9"
+    },
+    {
+      "path": "src/game/chapter2Warning.ts",
+      "classification": "source-review",
+      "bytes": 4597,
+      "sha256": "fc8ace881e9516f062bdfbe5f6ba41ec295f02b15b09980da8b88de8c6c318d0"
+    },
+    {
+      "path": "src/game/chapter2Discussion.ts",
+      "classification": "source-review",
+      "bytes": 10524,
+      "sha256": "1bdd261e667504914931eed2dedcc34ddd04c8102b068b75f20fec28ebf4cc63"
+    },
+    {
+      "path": "src/game/chapter2Recovery.ts",
+      "classification": "source-review",
+      "bytes": 10752,
+      "sha256": "2d2bb674db7688c77f38e11b825dc70c3336c7944c5f98a0b14401ba6f3c9594"
+    },
+    {
+      "path": "src/game/chapter2Finale.ts",
+      "classification": "source-review",
+      "bytes": 17929,
+      "sha256": "2936884c027af9f96852c58791cbd6181a71158a199bd6bf1fe4170f44484bb8"
+    },
+    {
+      "path": "src/ui/Chapter2ActChat.tsx",
+      "classification": "source-review",
+      "bytes": 5853,
+      "sha256": "a61142e86f102c351a811bb44bc56fa261b51c7bdcac599165c185e58dab842c"
+    },
+    {
+      "path": "src/ui/RecoveredAudioPlayer.tsx",
+      "classification": "source-review",
+      "bytes": 5162,
+      "sha256": "28c20f3fd25fa7ba5882d11cf015143d445f75413e55a7adfacc0ea64225d532"
+    },
+    {
+      "path": "src/content/storyPhotos.ts",
+      "classification": "source-review",
+      "bytes": 2027,
+      "sha256": "004e09ffe0139f96ede4d3be119f5536c72541d03de8eb688db386e0e120f3ec"
+    },
+    {
+      "path": "src/game/campaignRecovery.ts",
+      "classification": "source-review",
+      "bytes": 9734,
+      "sha256": "3a4f949d69dbc0a260811f78d71387094bd7a64bba2c8e03d888985bbb445082"
+    },
+    {
+      "path": "src/game/chapter3.ts",
+      "classification": "source-review",
+      "bytes": 22231,
+      "sha256": "5b0caea5b5b432b031c916c9d84295a7987e33113fb2429d1676b461d0e5b97c"
+    },
+    {
+      "path": "src/game/store.ts",
+      "classification": "source-review",
+      "bytes": 36593,
+      "sha256": "477145437b153a7026a34541f1f79f27b7ebd666290b0eb33c469ec9e960e837"
+    },
+    {
+      "path": "src/App.tsx",
+      "classification": "source-review",
+      "bytes": 27963,
+      "sha256": "6d8a184b07ed32497f359dcc032f61a38386726e0238251c309f8ec9b7b13e5b"
+    },
+    {
+      "path": "public/media/audio/ch02_s19_recovered_audio_003_final_v2.mp3",
+      "classification": "chapter2-candidate",
+      "bytes": 361834,
+      "sha256": "aa08139af69f2d64c637ada43212f25d4f014a32b55358b3edc383cab6cffc2a"
+    },
+    {
+      "path": "public/media/chat/ch02_s12_noah_failed_coffee.png",
+      "classification": "chapter2-candidate",
+      "bytes": 2725787,
+      "sha256": "a23514ddf35aa6554e5cf1f9939f79e02d261254288d8c52d2a945aa1e6e5d92"
+    },
+    {
+      "path": "public/media/chat/ch02_s16_ana_old_memory.png",
+      "classification": "shared-chapter2-chapter4",
+      "bytes": 2644732,
+      "sha256": "09d70e45eb8b958031f9bd926242a3d8655f9304a0c5d16e79fd1632c7700281"
+    },
+    {
+      "path": "public/media/chat/ch02_s16_noah_takeaway.png",
+      "classification": "chapter2-candidate",
+      "bytes": 2690101,
+      "sha256": "ef438d3ce3b3a0e78d6455399f60a5898a7afddd9860dbfe4106f7ed330970ff"
+    }
+  ]
+}

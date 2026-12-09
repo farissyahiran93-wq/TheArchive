@@ -46,4 +46,16 @@ describe('cloud registration integration', () => {
     await syncArchivedCloudSaves()
     expect(fake.writeSave).toHaveBeenCalledWith(previousId,expect.any(String),0,1,previous)
   })
+  it('keeps valid V10 Chapter 1 TRACE events and excludes later events in the public build', async () => {
+    vi.stubEnv('MODE','public-soft-launch')
+    fake.logProgress.mockClear()
+    const requestId=crypto.randomUUID()
+    const { queueCloudRegistration, syncCloudProgress }=await import('./cloudRegistration')
+    await queueCloudRegistration(requestId)
+    const events=[{id:crypto.randomUUID(),type:'trace_completed' as const,chapter:1,scene:6,level:4},{id:crypto.randomUUID(),type:'trace_completed' as const,chapter:2,scene:15,level:5}]
+    await syncCloudProgress(requestId,{...newGame(),cloudTraceEvents:events})
+    expect(fake.logProgress).toHaveBeenCalledWith(expect.any(String),events[0].id,'trace_completed',1,6,4)
+    expect(fake.logProgress).not.toHaveBeenCalledWith(expect.any(String),events[1].id,expect.anything(),expect.anything(),expect.anything(),expect.anything())
+  })
+
 })

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Chapter3CallId, Chapter3CallRecord } from '../game/chapter3'
-import { chapter3VoiceScripts } from '../content/chapter3Voice'
+import { chapter3VoiceScripts } from '../game/chapterContentRegistry'
 import { PhoneCallScreen } from './PhoneCallScreen'
 import { useAudioPreferences } from './usePhoneAudio'
 import './chapter3-voice.css'

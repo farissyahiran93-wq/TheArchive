@@ -1,0 +1,3113 @@
+{
+  "status": "review-aid-not-complete-security-proof",
+  "entry": "src/main.tsx",
+  "moduleCount": 309,
+  "laterChapterNameMatches": [
+    "src/content/chapter2Access.ts",
+    "src/content/chapter2AccessMirror.ts",
+    "src/content/chapter2Continuation.ts",
+    "src/content/chapter2Discussion.ts",
+    "src/content/chapter2FinalActs.ts",
+    "src/content/chapter2Recovery.ts",
+    "src/content/chapter2Reunion.ts",
+    "src/content/chapter2Warning.ts",
+    "src/content/chapter3Screenplay.ts",
+    "src/content/chapter3Voice.ts",
+    "src/content/chapter3VoiceScreenplay.ts",
+    "src/content/chapter4Screenplay.ts",
+    "src/content/chapter5Screenplay.ts",
+    "src/game/chapter2Access.ts",
+    "src/game/chapter2Continuation.ts",
+    "src/game/chapter2Discussion.ts",
+    "src/game/chapter2Finale.ts",
+    "src/game/chapter2Recovery.ts",
+    "src/game/chapter2Reunion.ts",
+    "src/game/chapter2Warning.ts",
+    "src/game/chapter2WarningContent.ts",
+    "src/game/chapter3.ts",
+    "src/ui/Chapter2Access.tsx",
+    "src/ui/Chapter2ActChat.tsx",
+    "src/ui/Chapter2Continuation.tsx",
+    "src/ui/Chapter2Reunion.tsx",
+    "src/ui/Chapter2TraceFinale.tsx",
+    "src/ui/Chapter2TraceRecovery.tsx",
+    "src/ui/Chapter3Chat.tsx",
+    "src/ui/Chapter3Trace.tsx",
+    "src/ui/Chapter3Voice.tsx"
+  ],
+  "modules": [
+    {
+      "path": "src/App.tsx",
+      "imports": [
+        "src/App.css",
+        "src/content/characterFollowups.ts",
+        "src/content/e01Slice.ts",
+        "src/content/phone.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/campaign.ts",
+        "src/game/chapter1.ts",
+        "src/game/chapter2Access.ts",
+        "src/game/chapter2Finale.ts",
+        "src/game/chapter3.ts",
+        "src/game/devTelemetry.ts",
+        "src/game/guidance.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/masterCaseFile.ts",
+        "src/game/menuPreferences.ts",
+        "src/game/openingPrivateV8.ts",
+        "src/game/phonePresentation.ts",
+        "src/game/playtest.ts",
+        "src/game/save.ts",
+        "src/game/store.ts",
+        "src/game/storyTimer.ts",
+        "src/game/trace.ts",
+        "src/game/types.ts",
+        "src/ui/BulletinBrowser.tsx",
+        "src/ui/BulletinSlice.tsx",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/Chapter1Investigation.tsx",
+        "src/ui/Chapter2Access.tsx",
+        "src/ui/FinaleCallOverlay.tsx",
+        "src/ui/GuidanceDot.tsx",
+        "src/ui/HomeScreen.tsx",
+        "src/ui/LockScreen.tsx",
+        "src/ui/MasterCaseFile.tsx",
+        "src/ui/MasterTrace.tsx",
+        "src/ui/Messenger.tsx",
+        "src/ui/OpeningPrologue.tsx",
+        "src/ui/PhoneNotifications.tsx",
+        "src/ui/PhoneShell.tsx",
+        "src/ui/PublicStory.tsx",
+        "src/ui/PublicationReference.tsx",
+        "src/ui/UtilityApps.tsx",
+        "src/ui/V11Trace.tsx",
+        "src/ui/VersionHistoryConversation.tsx",
+        "src/ui/ios-overhaul.css",
+        "src/ui/maps-bulletin.css",
+        "src/ui/mirror.css",
+        "src/ui/phone-interaction.css",
+        "src/ui/phone-polish.css",
+        "src/ui/settings-polish.css",
+        "src/ui/useAppearance.ts",
+        "src/ui/usePhoneAudio.ts",
+        "src/ui/usePhoneBack.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/backend/cloudRegistration.ts",
+      "imports": [
+        "src/backend/loadProtectedScene11.ts",
+        "src/backend/playerBackend.ts",
+        "src/backend/registrationQueue.ts",
+        "src/backend/sameJson.ts",
+        "src/backend/syncJournal.ts",
+        "src/game/save.ts",
+        "src/game/sceneLibrary.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/backend/config.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/backend/loadProtectedScene11.ts",
+      "imports": [
+        "src/game/chapter2WarningContent.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/backend/playerBackend.ts",
+      "imports": [
+        "src/backend/config.ts",
+        "src/backend/resilientAuthFetch.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/backend/registrationQueue.ts",
+      "imports": [
+        "src/backend/playerBackend.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/backend/resilientAuthFetch.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/backend/sameJson.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/backend/syncJournal.ts",
+      "imports": [
+        "src/backend/playerBackend.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/actIFinal.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/actIRegistry.ts",
+      "imports": [
+        "src/content/actIFinal.ts",
+        "src/content/masterScene01.ts",
+        "src/content/masterScene01V2.ts",
+        "src/content/masterScene01V3.ts",
+        "src/content/masterScene01V4.ts",
+        "src/content/masterScene02.ts",
+        "src/content/masterScene02Eli.ts",
+        "src/content/masterScene02Friends.ts",
+        "src/content/masterScene02V2.ts",
+        "src/content/masterScene02V3.ts",
+        "src/content/masterScene03.ts",
+        "src/content/masterSceneV7.ts",
+        "src/content/masterSceneV8.ts",
+        "src/content/naturalConversation.ts",
+        "src/content/scene01.ts",
+        "src/content/scene02DinnerRevision.ts",
+        "src/content/scene04Final.ts",
+        "src/content/scene05Final.ts",
+        "src/content/scene0607Revision.ts",
+        "src/content/scene06Final.ts",
+        "src/content/sourceInvestigations.ts",
+        "src/content/traceBridgeV3.ts",
+        "src/content/versionHistoryConversation.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/articleReplyTones.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/bulletin.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/bulletinConversation.ts",
+      "imports": [
+        "src/content/openingV8Script.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/campaignRecoveryDialogue.ts",
+      "imports": [
+        "src/content/masterScene05.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter1Investigation.ts",
+      "imports": [
+        "src/content/e01Slice.ts",
+        "src/content/opening.ts",
+        "src/content/scene04Final.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter1Plan.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter1V2.ts",
+      "imports": [
+        "src/content/chapter1Plan.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter2Access.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter2AccessMirror.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter2Continuation.ts",
+      "imports": [
+        "src/content/chapter2Reunion.ts",
+        "src/content/continuationSource.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter2Discussion.ts",
+      "imports": [
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter2FinalActs.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter2Recovery.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter2Reunion.ts",
+      "imports": [
+        "src/content/reunionSource.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter2Warning.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter3Screenplay.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter3Voice.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter3VoiceScreenplay.ts",
+      "imports": [
+        "src/content/chapter3Screenplay.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter4Screenplay.ts",
+      "imports": [
+        "src/content/chapter3Screenplay.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chapter5Screenplay.ts",
+      "imports": [
+        "src/content/chapter3Screenplay.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/characterFollowups.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/characters.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chatMedia.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/chatScenes.ts",
+      "imports": [
+        "src/content/chapter1Plan.ts",
+        "src/content/chapter2Continuation.ts",
+        "src/content/chapter2Reunion.ts",
+        "src/content/noraReunion.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/cipherV10.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/contactProfiles.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/continuationInvestigation.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/continuationSource.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/danielLife.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/digitalArchive.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/digitalArchiveDiscussion.ts",
+      "imports": [
+        "src/game/digitalArchiveFlow.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/e01Phase03b.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/e01Slice.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/episodes.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/galleryMedia.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/gcroExport.ts",
+      "imports": [],
+      "unresolved": [
+        "../../docs/narrative/phase-02/assets/GCRO-EXP-20261008-041.txt?raw"
+      ]
+    },
+    {
+      "path": "src/content/groupV4.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/inventoryFinaleV2.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/lastCheckInV2.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/lucasPhoto.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterChapterMetadata.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene01.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene01V2.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene01V3.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene01V4.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene02.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene02Eli.ts",
+      "imports": [
+        "src/content/masterScene02.ts",
+        "src/content/scene01.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene02Friends.ts",
+      "imports": [
+        "src/content/masterScene02.ts",
+        "src/content/scene01.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene02V2.ts",
+      "imports": [
+        "src/content/masterScene02.ts",
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene02V3.ts",
+      "imports": [
+        "src/content/masterScene02.ts",
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene03.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene04.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene04Cinematic.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene04V5.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene05.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene05ArchiveConversation.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene05V3.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene06.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene06V3.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene07.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene07Ver1.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene08.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene09.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene10.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterScene10Media.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterSceneAssessments.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterSceneV7.ts",
+      "imports": [
+        "src/content/masterScene02Eli.ts",
+        "src/content/scene01.ts",
+        "src/content/scene01V7Data.ts",
+        "src/content/scene02V7Data.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterSceneV8.ts",
+      "imports": [
+        "src/content/masterSceneV7.ts",
+        "src/content/openingV8Script.ts",
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/masterTraceFirst.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/mayaConversationV3.ts",
+      "imports": [
+        "src/content/masterScene08.ts",
+        "src/content/masterScene09.ts",
+        "src/content/storyPhotos.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/mirror.ts",
+      "imports": [
+        "src/content/galleryMedia.ts",
+        "src/content/opening.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/mirrorPresentation.ts",
+      "imports": [
+        "src/content/opening.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/naturalConversation.ts",
+      "imports": [
+        "src/content/scene01.ts",
+        "src/content/versionHistoryConversationData.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/noraReunion.ts",
+      "imports": [
+        "src/content/chapter2Reunion.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/opening.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/openingV4.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/openingV8Script.ts",
+      "imports": [
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/phone.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/recoveredAudio.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/recoverySequence.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/reunionSource.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene01.ts",
+      "imports": [
+        "src/content/scene01Script.ts",
+        "src/content/scene02.ts",
+        "src/content/scene03.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene01Script.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene01V7Data.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene02.ts",
+      "imports": [
+        "src/content/scene01.ts",
+        "src/content/scene02ContinuationScript.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene02ContinuationScript.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene02DinnerRevision.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene02V7Data.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene03.ts",
+      "imports": [
+        "src/content/scene01.ts",
+        "src/content/scene03Script.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene03Script.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene04Final.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene04SideBeats.ts",
+      "imports": [
+        "src/content/openingV8Script.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene04V8.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene05Final.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene05V8.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene0607Revision.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene06Final.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene06V8.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene09Final.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/scene10Final.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/secondaryCardV2.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/socialOpening.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/sourceInvestigations.ts",
+      "imports": [
+        "src/content/scene01.ts",
+        "src/content/scene09Final.ts",
+        "src/content/scene10Final.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/starredNumberV2.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/storyPhotos.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/traceBridgeV3.ts",
+      "imports": [
+        "src/content/scene01.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/traceReference.ts",
+      "imports": [
+        "src/content/scene04Final.ts",
+        "src/content/versionHistoryConversation.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/traceTools.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/unknownV9.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/versionHistoryConversation.ts",
+      "imports": [
+        "src/content/articleReplyTones.ts",
+        "src/content/scene01.ts",
+        "src/content/scene04Final.ts",
+        "src/content/versionHistoryConversationData.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/content/versionHistoryConversationData.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/archiveOrigin.ts",
+      "imports": [
+        "src/content/actIRegistry.ts",
+        "src/content/naturalConversation.ts",
+        "src/content/scene01.ts",
+        "src/content/traceBridgeV3.ts",
+        "src/content/versionHistoryConversation.ts",
+        "src/content/versionHistoryConversationData.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/scene01.ts",
+        "src/game/scene04.ts",
+        "src/game/scene05.ts",
+        "src/game/scene06.ts",
+        "src/game/traceBridge.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/board.ts",
+      "imports": [
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/campaign.ts",
+      "imports": [
+        "src/content/masterChapterMetadata.ts",
+        "src/game/development.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/campaignRecovery.ts",
+      "imports": [
+        "src/game/recoveryPuzzle.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/cardDisclosure.ts",
+      "imports": [
+        "src/content/mayaConversationV3.ts",
+        "src/game/mayaConversationV3.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/chapter1.ts",
+      "imports": [
+        "src/content/chapter1Investigation.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/inventoryFinaleV2.ts",
+        "src/game/lastCheckInV2.ts",
+        "src/game/scene04.ts",
+        "src/game/scene05.ts",
+        "src/game/scene06.ts",
+        "src/game/secondaryCardV2.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/game/starredNumberV2.ts",
+        "src/game/trace.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/chapter2Access.ts",
+      "imports": [
+        "src/content/chapter2Access.ts",
+        "src/content/chapter2AccessMirror.ts",
+        "src/content/danielLife.ts",
+        "src/game/chapter2Reunion.ts",
+        "src/game/danielLife.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/chapter2Continuation.ts",
+      "imports": [
+        "src/content/chapter2Continuation.ts",
+        "src/content/chapter2Reunion.ts",
+        "src/content/continuationInvestigation.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/chapter2Discussion.ts",
+      "imports": [
+        "src/content/chapter2Discussion.ts",
+        "src/game/groupTitle.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/chapter2Finale.ts",
+      "imports": [
+        "src/content/chapter2FinalActs.ts",
+        "src/content/recoveredAudio.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/chapter2Recovery.ts",
+      "imports": [
+        "src/content/chapter2Recovery.ts",
+        "src/game/campaignRecovery.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/chapter2Reunion.ts",
+      "imports": [
+        "src/content/chapter2Reunion.ts",
+        "src/content/noraReunion.ts",
+        "src/content/reunionSource.ts",
+        "src/game/chapter2Access.ts",
+        "src/game/chapter2Continuation.ts",
+        "src/game/playerDialogue.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/chapter2Warning.ts",
+      "imports": [
+        "src/game/chapter2WarningContent.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/chapter2WarningContent.ts",
+      "imports": [
+        "src/content/chapter2Warning.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/chapter3.ts",
+      "imports": [
+        "src/content/chapter3Screenplay.ts",
+        "src/content/chapter3VoiceScreenplay.ts",
+        "src/content/chapter4Screenplay.ts",
+        "src/content/chapter5Screenplay.ts",
+        "src/game/campaignRecovery.ts",
+        "src/game/cipherIdentity.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/playerDialogue.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/characterFollowups.ts",
+      "imports": [
+        "src/content/characterFollowups.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/cipherIdentity.ts",
+      "imports": [
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/cloudTelemetry.ts",
+      "imports": [
+        "src/game/campaignRecovery.ts",
+        "src/game/sceneLibrary.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/danielLife.ts",
+      "imports": [
+        "src/content/danielLife.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/development.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/devTelemetry.ts",
+      "imports": [
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/digitalArchiveDiscussion.ts",
+      "imports": [
+        "src/content/digitalArchiveDiscussion.ts",
+        "src/game/digitalArchiveFlow.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/digitalArchiveFlow.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/engine.ts",
+      "imports": [
+        "src/content/actIRegistry.ts",
+        "src/content/episodes.ts",
+        "src/content/mirror.ts",
+        "src/game/campaignRecovery.ts",
+        "src/game/chapter1.ts",
+        "src/game/chapter2Access.ts",
+        "src/game/chapter2Discussion.ts",
+        "src/game/chapter2Finale.ts",
+        "src/game/chapter2Recovery.ts",
+        "src/game/chapter2Warning.ts",
+        "src/game/chapter3.ts",
+        "src/game/characterFollowups.ts",
+        "src/game/fixture.ts",
+        "src/game/lucasPhoto.ts",
+        "src/game/masterCaseFile.ts",
+        "src/game/masterScene04.ts",
+        "src/game/masterScene05.ts",
+        "src/game/masterScene06.ts",
+        "src/game/masterScene07.ts",
+        "src/game/masterScene08.ts",
+        "src/game/masterScene09.ts",
+        "src/game/masterScene10.ts",
+        "src/game/opening.ts",
+        "src/game/phase03b.ts",
+        "src/game/slice.ts",
+        "src/game/storyDate.ts",
+        "src/game/traceBridge.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/familyPhoto.ts",
+      "imports": [
+        "src/content/storyPhotos.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/fixture.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/groupTitle.ts",
+      "imports": [
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/guidance.ts",
+      "imports": [
+        "src/content/actIRegistry.ts",
+        "src/content/naturalConversation.ts",
+        "src/content/traceBridgeV3.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/chapter2Access.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/scene06.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/game/traceBridge.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/inventoryFinaleV2.ts",
+      "imports": [
+        "src/content/inventoryFinaleV2.ts",
+        "src/content/starredNumberV2.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/investigationAccess.ts",
+      "imports": [
+        "src/content/naturalConversation.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/lastCheckInV2.ts",
+      "imports": [
+        "src/content/lastCheckInV2.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/lucasPhoto.ts",
+      "imports": [
+        "src/content/lucasPhoto.ts",
+        "src/content/storyPhotos.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/masterCaseFile.ts",
+      "imports": [
+        "src/content/characters.ts",
+        "src/content/digitalArchive.ts",
+        "src/content/masterScene05.ts",
+        "src/content/masterScene06.ts",
+        "src/content/masterScene08.ts",
+        "src/content/masterScene09.ts",
+        "src/content/masterSceneAssessments.ts",
+        "src/content/storyPhotos.ts",
+        "src/game/chapter3.ts",
+        "src/game/masterInvestigationGuidance.ts",
+        "src/game/masterScene07.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/masterContinuations.ts",
+      "imports": [
+        "src/content/masterScene10.ts",
+        "src/game/campaignRecovery.ts",
+        "src/game/chapter2Discussion.ts",
+        "src/game/chapter2Finale.ts",
+        "src/game/chapter2Recovery.ts",
+        "src/game/chapter2Warning.ts",
+        "src/game/chapter3.ts",
+        "src/game/masterScene05.ts",
+        "src/game/masterScene06.ts",
+        "src/game/masterScene07.ts",
+        "src/game/masterScene08.ts",
+        "src/game/masterScene09.ts",
+        "src/game/masterScene10.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/masterInvestigationGuidance.ts",
+      "imports": [
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/masterScene04.ts",
+      "imports": [
+        "src/content/cipherV10.ts",
+        "src/content/masterScene04.ts",
+        "src/content/masterScene04Cinematic.ts",
+        "src/content/masterScene04V5.ts",
+        "src/content/masterTraceFirst.ts",
+        "src/content/scene04V8.ts",
+        "src/content/unknownV9.ts",
+        "src/game/cipherIdentity.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/traceInstallation.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/masterScene05.ts",
+      "imports": [
+        "src/content/campaignRecoveryDialogue.ts",
+        "src/content/masterScene05.ts",
+        "src/content/masterScene05ArchiveConversation.ts",
+        "src/content/masterScene05V3.ts",
+        "src/content/scene05V8.ts",
+        "src/game/digitalArchiveDiscussion.ts",
+        "src/game/masterCaseFile.ts",
+        "src/game/masterScene04.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/masterScene06.ts",
+      "imports": [
+        "src/content/campaignRecoveryDialogue.ts",
+        "src/content/masterScene05.ts",
+        "src/content/masterScene06.ts",
+        "src/content/masterScene06V3.ts",
+        "src/content/scene06V8.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/masterScene07.ts",
+      "imports": [
+        "src/content/masterScene07.ts",
+        "src/content/masterScene07Ver1.ts",
+        "src/content/masterSceneAssessments.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/sophieScene07Chat.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/masterScene08.ts",
+      "imports": [
+        "src/content/masterScene08.ts",
+        "src/content/masterSceneAssessments.ts",
+        "src/content/mayaConversationV3.ts",
+        "src/content/storyPhotos.ts",
+        "src/game/mayaConversationV3.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/masterScene09.ts",
+      "imports": [
+        "src/content/masterScene09.ts",
+        "src/content/masterSceneAssessments.ts",
+        "src/content/mayaConversationV3.ts",
+        "src/game/cardDisclosure.ts",
+        "src/game/mayaConversationV3.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/masterScene10.ts",
+      "imports": [
+        "src/content/masterScene10.ts",
+        "src/content/masterScene10Media.ts",
+        "src/game/masterCaseFile.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/mayaConversationV3.ts",
+      "imports": [
+        "src/content/masterScene08.ts",
+        "src/content/masterScene09.ts",
+        "src/content/mayaConversationV3.ts",
+        "src/content/storyPhotos.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/mayaMessages.ts",
+      "imports": [
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/menuPreferences.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/mirror.ts",
+      "imports": [
+        "src/content/mirror.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/naturalConversation.ts",
+      "imports": [
+        "src/content/naturalConversation.ts",
+        "src/content/scene01.ts",
+        "src/content/traceBridgeV3.ts",
+        "src/content/versionHistoryConversation.ts",
+        "src/content/versionHistoryConversationData.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/scene01.ts",
+        "src/game/scene05.ts",
+        "src/game/scene06.ts",
+        "src/game/traceBridge.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/npcDelivery.ts",
+      "imports": [
+        "src/game/menuPreferences.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/opening.ts",
+      "imports": [
+        "src/content/groupV4.ts",
+        "src/content/mirror.ts",
+        "src/content/opening.ts",
+        "src/content/openingV4.ts",
+        "src/content/recoverySequence.ts",
+        "src/content/socialOpening.ts",
+        "src/game/mirror.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/recoverySequence.ts",
+        "src/game/scene01.ts",
+        "src/game/slice.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/openingPrivateV8.ts",
+      "imports": [
+        "src/content/bulletinConversation.ts",
+        "src/content/openingV8Script.ts",
+        "src/content/scene04SideBeats.ts",
+        "src/game/masterScene04.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/playerDialogue.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/phase03b.ts",
+      "imports": [
+        "src/content/e01Phase03b.ts",
+        "src/content/e01Slice.ts",
+        "src/content/gcroExport.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/slice.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/phoneHistory.ts",
+      "imports": [
+        "src/content/chapter3Screenplay.ts",
+        "src/game/chapter3.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/phonePresentation.ts",
+      "imports": [
+        "src/game/chapter2Finale.ts",
+        "src/game/chapter3.ts",
+        "src/game/cipherIdentity.ts",
+        "src/game/groupTitle.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/game/traceBridge.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/playerDialogue.ts",
+      "imports": [
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/playtest.ts",
+      "imports": [
+        "src/game/development.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/recoveryPatterns.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/recoveryPuzzle.ts",
+      "imports": [
+        "src/game/recoveryPatterns.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/recoverySequence.ts",
+      "imports": [
+        "src/content/recoverySequence.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/save.ts",
+      "imports": [
+        "src/game/campaign.ts",
+        "src/game/engine.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/scene01.ts",
+      "imports": [
+        "src/content/actIFinal.ts",
+        "src/content/actIRegistry.ts",
+        "src/content/masterScene02Eli.ts",
+        "src/content/masterScene02Friends.ts",
+        "src/content/masterScene02V2.ts",
+        "src/content/masterScene02V3.ts",
+        "src/content/masterScene03.ts",
+        "src/content/masterSceneV7.ts",
+        "src/content/masterSceneV8.ts",
+        "src/content/scene01.ts",
+        "src/content/scene02.ts",
+        "src/content/scene03.ts",
+        "src/content/scene04Final.ts",
+        "src/content/storyPhotos.ts",
+        "src/content/traceBridgeV3.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/chapter1.ts",
+        "src/game/groupTitle.ts",
+        "src/game/menuPreferences.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/openingPrivateV8.ts",
+        "src/game/playerDialogue.ts",
+        "src/game/scene04.ts",
+        "src/game/scene05.ts",
+        "src/game/scene06.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/game/traceBridge.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/scene04.ts",
+      "imports": [
+        "src/content/scene01.ts",
+        "src/content/scene04Final.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/scene05.ts",
+      "imports": [
+        "src/content/scene01.ts",
+        "src/content/scene05Final.ts",
+        "src/content/versionHistoryConversation.ts",
+        "src/content/versionHistoryConversationData.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/scene01.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/scene06.ts",
+      "imports": [
+        "src/content/naturalConversation.ts",
+        "src/content/scene01.ts",
+        "src/content/scene0607Revision.ts",
+        "src/content/scene06Final.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/scene01.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/scene09Config.ts",
+      "imports": [
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/scene10Config.ts",
+      "imports": [
+        "src/content/scene10Final.ts",
+        "src/game/scene01.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/sceneLibrary.ts",
+      "imports": [
+        "src/content/chapter1Plan.ts",
+        "src/content/chapter1V2.ts",
+        "src/content/masterChapterMetadata.ts",
+        "src/content/sourceInvestigations.ts",
+        "src/content/versionHistoryConversation.ts",
+        "src/game/campaign.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/masterScene04.ts",
+        "src/game/masterScene05.ts",
+        "src/game/masterScene06.ts",
+        "src/game/masterScene07.ts",
+        "src/game/masterScene08.ts",
+        "src/game/masterScene09.ts",
+        "src/game/opening.ts",
+        "src/game/scene01.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/secondaryCardV2.ts",
+      "imports": [
+        "src/content/secondaryCardV2.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/slice.ts",
+      "imports": [
+        "src/content/e01Slice.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/sophieScene07Chat.ts",
+      "imports": [
+        "src/content/masterScene07.ts",
+        "src/game/masterScene07.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/sourceInvestigation.ts",
+      "imports": [
+        "src/content/scene01.ts",
+        "src/content/scene0607Revision.ts",
+        "src/content/sourceInvestigations.ts",
+        "src/game/scene01.ts",
+        "src/game/scene09Config.ts",
+        "src/game/scene10Config.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/starredNumberV2.ts",
+      "imports": [
+        "src/content/starredNumberV2.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/store.ts",
+      "imports": [
+        "src/content/characterFollowups.ts",
+        "src/content/opening.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/board.ts",
+        "src/game/campaign.ts",
+        "src/game/campaignRecovery.ts",
+        "src/game/chapter1.ts",
+        "src/game/chapter2Access.ts",
+        "src/game/chapter2Discussion.ts",
+        "src/game/chapter2Finale.ts",
+        "src/game/chapter2Recovery.ts",
+        "src/game/chapter2Reunion.ts",
+        "src/game/chapter2Warning.ts",
+        "src/game/chapter3.ts",
+        "src/game/characterFollowups.ts",
+        "src/game/cloudTelemetry.ts",
+        "src/game/development.ts",
+        "src/game/engine.ts",
+        "src/game/familyPhoto.ts",
+        "src/game/inventoryFinaleV2.ts",
+        "src/game/lastCheckInV2.ts",
+        "src/game/lucasPhoto.ts",
+        "src/game/masterCaseFile.ts",
+        "src/game/masterContinuations.ts",
+        "src/game/masterScene04.ts",
+        "src/game/masterScene05.ts",
+        "src/game/masterScene06.ts",
+        "src/game/masterScene07.ts",
+        "src/game/masterScene08.ts",
+        "src/game/masterScene09.ts",
+        "src/game/masterScene10.ts",
+        "src/game/mirror.ts",
+        "src/game/opening.ts",
+        "src/game/openingPrivateV8.ts",
+        "src/game/phase03b.ts",
+        "src/game/phonePresentation.ts",
+        "src/game/playtest.ts",
+        "src/game/recoverySequence.ts",
+        "src/game/save.ts",
+        "src/game/scene01.ts",
+        "src/game/scene05.ts",
+        "src/game/scene06.ts",
+        "src/game/sceneLibrary.ts",
+        "src/game/secondaryCardV2.ts",
+        "src/game/slice.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/game/starredNumberV2.ts",
+        "src/game/storyDate.ts",
+        "src/game/trace.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/storyDate.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/storyTimer.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/trace.ts",
+      "imports": [
+        "src/content/traceReference.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/scene04.ts",
+        "src/game/scene05.ts",
+        "src/game/traceBridge.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/traceBridge.ts",
+      "imports": [
+        "src/content/traceBridgeV3.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/traceInstallation.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/traceTools.ts",
+      "imports": [
+        "src/content/traceTools.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/chapter2Access.ts",
+        "src/game/types.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/game/types.ts",
+      "imports": [
+        "src/content/recoverySequence.ts",
+        "src/game/campaignRecovery.ts",
+        "src/game/chapter1.ts",
+        "src/game/chapter2Access.ts",
+        "src/game/chapter2Discussion.ts",
+        "src/game/chapter2Finale.ts",
+        "src/game/chapter2Recovery.ts",
+        "src/game/chapter2Warning.ts",
+        "src/game/chapter3.ts",
+        "src/game/lucasPhoto.ts",
+        "src/game/masterCaseFile.ts",
+        "src/game/masterScene04.ts",
+        "src/game/masterScene05.ts",
+        "src/game/masterScene06.ts",
+        "src/game/masterScene07.ts",
+        "src/game/masterScene08.ts",
+        "src/game/masterScene09.ts",
+        "src/game/masterScene10.ts",
+        "src/game/openingPrivateV8.ts",
+        "src/game/storyDate.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/GameEntry.tsx",
+      "imports": [
+        "src/App.tsx",
+        "src/backend/cloudRegistration.ts",
+        "src/game/campaign.ts",
+        "src/game/development.ts",
+        "src/game/store.ts",
+        "src/ui/MainMenu.tsx",
+        "src/ui/TraceRecoveryPreview.tsx",
+        "src/ui/main-menu.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/main.tsx",
+      "imports": [
+        "src/GameEntry.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/AppIcon.tsx",
+      "imports": [
+        "src/content/phone.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/BulletinBrowser.tsx",
+      "imports": [
+        "src/content/bulletin.ts",
+        "src/game/storyDate.ts",
+        "src/ui/public-story.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/BulletinPresentation.tsx",
+      "imports": [
+        "src/content/e01Slice.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/BulletinSlice.tsx",
+      "imports": [
+        "src/content/e01Slice.ts",
+        "src/game/store.ts",
+        "src/ui/BulletinPresentation.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/Phase03bRelease.tsx",
+        "src/ui/Phase03bResearch.tsx",
+        "src/ui/Phase03bScenes.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/CampaignRecoveryMissions.tsx",
+      "imports": [
+        "src/game/campaignRecovery.ts",
+        "src/game/playtest.ts",
+        "src/game/recoveryPuzzle.ts",
+        "src/game/store.ts",
+        "src/ui/TraceRecoveryPreview.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/CaseBoardApp.tsx",
+      "imports": [
+        "src/game/board.ts",
+        "src/game/store.ts",
+        "src/ui/MirrorEvidenceBoard.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/CaseNavigation.tsx",
+      "imports": [
+        "src/content/chapter3Screenplay.ts",
+        "src/content/characterFollowups.ts",
+        "src/ui/PublicationReference.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Chapter1Investigation.tsx",
+      "imports": [
+        "src/content/chapter1Investigation.ts",
+        "src/content/chapter1Plan.ts",
+        "src/game/chapter1.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/game/store.ts",
+        "src/ui/Chapter1V2Hub.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/ChatProfile.tsx",
+        "src/ui/CorrectionsDesk.tsx",
+        "src/ui/InventoryFinaleV2.tsx",
+        "src/ui/InventorySheet.tsx",
+        "src/ui/LastCheckInV2.tsx",
+        "src/ui/PublicStory.tsx",
+        "src/ui/SceneStartMarker.tsx",
+        "src/ui/SecondaryCardV2.tsx",
+        "src/ui/SourceInvestigation.tsx",
+        "src/ui/StarredNumberV2.tsx",
+        "src/ui/TransferRegister.tsx",
+        "src/ui/VersionHistory.tsx",
+        "src/ui/VersionHistoryConversation.tsx",
+        "src/ui/chapter1.css",
+        "src/ui/chatGrouping.ts",
+        "src/ui/sceneMarkers.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Chapter1V2Hub.tsx",
+      "imports": [
+        "src/game/store.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Chapter2Access.tsx",
+      "imports": [
+        "src/content/chapter2Access.ts",
+        "src/game/chapter2Access.ts",
+        "src/game/phonePresentation.ts",
+        "src/game/store.ts",
+        "src/ui/Chapter2Continuation.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/ChatProfile.tsx",
+        "src/ui/DanielLifePhone.tsx",
+        "src/ui/SceneStartMarker.tsx",
+        "src/ui/chapter2-access.css",
+        "src/ui/chatGrouping.ts",
+        "src/ui/sceneMarkers.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Chapter2ActChat.tsx",
+      "imports": [
+        "src/content/storyPhotos.ts",
+        "src/game/chapter2Finale.ts",
+        "src/game/store.ts",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/NpcPhotoMessage.tsx",
+        "src/ui/PrivateChatTimeline.tsx",
+        "src/ui/RecoveredAudioPlayer.tsx",
+        "src/ui/V8PrivateChat.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Chapter2Continuation.tsx",
+      "imports": [
+        "src/content/chapter2AccessMirror.ts",
+        "src/content/chapter2Continuation.ts",
+        "src/content/continuationInvestigation.ts",
+        "src/game/chapter2Continuation.ts",
+        "src/game/playtest.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/continuation.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Chapter2Reunion.tsx",
+      "imports": [
+        "src/content/chapter2Reunion.ts",
+        "src/content/reunionSource.ts",
+        "src/game/chapter2Reunion.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/ChatProfile.tsx",
+        "src/ui/SceneStartMarker.tsx",
+        "src/ui/chapter2-reunion.css",
+        "src/ui/chatGrouping.ts",
+        "src/ui/sceneMarkers.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Chapter2TraceFinale.tsx",
+      "imports": [
+        "src/game/chapter3.ts",
+        "src/game/store.ts",
+        "src/ui/RecoveredAudioPlayer.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Chapter2TraceRecovery.tsx",
+      "imports": [
+        "src/game/chapter2Recovery.ts",
+        "src/game/store.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Chapter3Chat.tsx",
+      "imports": [
+        "src/content/chapter3Screenplay.ts",
+        "src/content/chapter5Screenplay.ts",
+        "src/content/storyPhotos.ts",
+        "src/game/campaignRecovery.ts",
+        "src/game/chapter3.ts",
+        "src/game/cipherIdentity.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/Chapter3Trace.tsx",
+        "src/ui/Chapter3Voice.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/CinematicRescueMedia.tsx",
+        "src/ui/NpcPhotoMessage.tsx",
+        "src/ui/PhoneCallScreen.tsx",
+        "src/ui/PrivateChatTimeline.tsx",
+        "src/ui/RecoveredAudioPlayer.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Chapter3Trace.tsx",
+      "imports": [
+        "src/game/chapter3.ts",
+        "src/game/store.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Chapter3Voice.tsx",
+      "imports": [
+        "src/content/chapter3Voice.ts",
+        "src/game/chapter3.ts",
+        "src/ui/PhoneCallScreen.tsx",
+        "src/ui/chapter3-voice.css",
+        "src/ui/usePhoneAudio.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/CharacterAvatar.tsx",
+      "imports": [
+        "src/content/characters.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/CharacterFollowupChat.tsx",
+      "imports": [
+        "src/content/characterFollowups.ts",
+        "src/game/characterFollowups.ts",
+        "src/game/store.ts",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/SceneStartMarker.tsx",
+        "src/ui/opening-v4.css",
+        "src/ui/sceneMarkers.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/chatGrouping.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/ChatPhotoViewer.tsx",
+      "imports": [
+        "src/content/chatMedia.ts",
+        "src/ui/usePhoneBack.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/ChatProfile.tsx",
+      "imports": [
+        "src/content/characters.ts",
+        "src/content/contactProfiles.ts",
+        "src/content/scene04Final.ts",
+        "src/game/groupTitle.ts",
+        "src/game/phonePresentation.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/ChatPhotoViewer.tsx",
+        "src/ui/chat-profile.css",
+        "src/ui/usePhoneBack.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/CinematicRescueMedia.tsx",
+      "imports": [
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/NpcPhotoMessage.tsx",
+        "src/ui/usePhoneAudio.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/ContactExportViewer.tsx",
+      "imports": [
+        "src/ui/contact-export-viewer.css",
+        "src/ui/usePhoneBack.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/CorrectionsDesk.tsx",
+      "imports": [
+        "src/content/scene04Final.ts",
+        "src/content/scene0607Revision.ts",
+        "src/content/scene06Final.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/scene01.ts",
+        "src/game/scene06.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/GuidanceDot.tsx",
+        "src/ui/NaturalDesk.tsx",
+        "src/ui/SceneStartMarker.tsx",
+        "src/ui/sceneMarkers.ts",
+        "src/ui/version-history.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/DanielLifePhone.tsx",
+      "imports": [
+        "src/content/chapter2AccessMirror.ts",
+        "src/content/danielLife.ts",
+        "src/game/danielLife.ts",
+        "src/game/playtest.ts",
+        "src/game/store.ts",
+        "src/ui/Chapter2Continuation.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/daniel-life.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/DanielMirror.tsx",
+      "imports": [
+        "src/content/galleryMedia.ts",
+        "src/content/mirror.ts",
+        "src/content/mirrorPresentation.ts",
+        "src/content/opening.ts",
+        "src/game/mirror.ts",
+        "src/game/store.ts",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/MirrorEvidenceBoard.tsx",
+        "src/ui/MirrorMediaViewer.tsx",
+        "src/ui/MirrorRecordActions.tsx",
+        "src/ui/MirrorRecordView.tsx",
+        "src/ui/RecoveredThumbnail.tsx",
+        "src/ui/RecoverySequence.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/DanielNoteContent.tsx",
+      "imports": [
+        "src/content/opening.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/FamilyPhotoReplies.tsx",
+      "imports": [
+        "src/content/storyPhotos.ts",
+        "src/game/store.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/FinaleCallOverlay.tsx",
+      "imports": [
+        "src/game/store.ts",
+        "src/ui/PhoneCallScreen.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/GuidanceDot.tsx",
+      "imports": [
+        "src/game/guidance.ts",
+        "src/game/menuPreferences.ts",
+        "src/game/types.ts",
+        "src/ui/guidance-dot.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/HomeScreen.tsx",
+      "imports": [
+        "src/content/phone.ts",
+        "src/content/scene04Final.ts",
+        "src/game/guidance.ts",
+        "src/game/menuPreferences.ts",
+        "src/game/store.ts",
+        "src/game/trace.ts",
+        "src/ui/AppIcon.tsx",
+        "src/ui/Chapter3Trace.tsx",
+        "src/ui/GuidanceDot.tsx",
+        "src/ui/MasterScene10.tsx",
+        "src/ui/bulletin-widget.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/InventoryFinaleV2.tsx",
+      "imports": [
+        "src/content/inventoryFinaleV2.ts",
+        "src/game/inventoryFinaleV2.ts",
+        "src/game/store.ts",
+        "src/ui/PhoneCallScreen.tsx",
+        "src/ui/phone-call.css",
+        "src/ui/useCallSubtitleReady.ts",
+        "src/ui/version-history.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/inventoryReference.ts",
+      "imports": [
+        "src/content/sourceInvestigations.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/InventorySheet.tsx",
+      "imports": [
+        "src/content/scene09Final.ts",
+        "src/content/scene10Final.ts",
+        "src/game/scene01.ts",
+        "src/game/scene10Config.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/SceneStartMarker.tsx",
+        "src/ui/inventory-sheet.css",
+        "src/ui/inventoryReference.ts",
+        "src/ui/sceneMarkers.ts",
+        "src/ui/version-history.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/LastCheckInV2.tsx",
+      "imports": [
+        "src/content/lastCheckInV2.ts",
+        "src/game/store.ts",
+        "src/ui/usePacedSceneLines.ts",
+        "src/ui/version-history.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/LockScreen.tsx",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/LucasPhotoChat.tsx",
+      "imports": [
+        "src/content/chapter2Discussion.ts",
+        "src/content/lucasPhoto.ts",
+        "src/content/storyPhotos.ts",
+        "src/game/chapter2Discussion.ts",
+        "src/game/lucasPhoto.ts",
+        "src/game/store.ts",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/NpcPhotoMessage.tsx",
+        "src/ui/PrivateChatTimeline.tsx",
+        "src/ui/V8PrivateChat.tsx",
+        "src/ui/opening-v4.css",
+        "src/ui/opening.css",
+        "src/ui/photoTranscript.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MainMenu.tsx",
+      "imports": [
+        "src/backend/cloudRegistration.ts",
+        "src/content/masterChapterMetadata.ts",
+        "src/game/campaign.ts",
+        "src/game/chapter3.ts",
+        "src/game/development.ts",
+        "src/game/masterScene04.ts",
+        "src/game/menuPreferences.ts",
+        "src/game/save.ts",
+        "src/game/sceneLibrary.ts",
+        "src/game/types.ts",
+        "src/ui/PhoneShell.tsx",
+        "src/ui/usePhoneAudio.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MapsApp.tsx",
+      "imports": [
+        "src/content/phone.ts",
+        "src/game/store.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MasterCaseFile.tsx",
+      "imports": [
+        "src/content/masterScene08.ts",
+        "src/game/masterCaseFile.ts",
+        "src/game/store.ts",
+        "src/ui/ChatPhotoViewer.tsx",
+        "src/ui/MasterScene08Evidence.tsx",
+        "src/ui/master-case-file.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MasterScene05Conversation.tsx",
+      "imports": [
+        "src/content/campaignRecoveryDialogue.ts",
+        "src/content/digitalArchiveDiscussion.ts",
+        "src/game/digitalArchiveFlow.ts",
+        "src/game/masterScene05.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/MasterScene06Conversation.tsx",
+        "src/ui/UnknownTypingBubble.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MasterScene06Conversation.tsx",
+      "imports": [
+        "src/game/masterScene06.ts",
+        "src/game/store.ts",
+        "src/ui/UnknownTypingBubble.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MasterScene07Call.tsx",
+      "imports": [
+        "src/content/masterScene07.ts",
+        "src/content/masterScene07Ver1.ts",
+        "src/content/scene07SubtitleCues.json",
+        "src/game/store.ts",
+        "src/ui/PhoneCallScreen.tsx",
+        "src/ui/usePhoneAudio.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MasterScene07Evidence.tsx",
+      "imports": [
+        "src/content/masterScene07.ts",
+        "src/game/store.ts",
+        "src/ui/ContactExportViewer.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MasterScene08Chat.tsx",
+      "imports": [
+        "src/content/mayaConversationV3.ts",
+        "src/content/storyPhotos.ts",
+        "src/game/chapter2Finale.ts",
+        "src/game/masterScene08.ts",
+        "src/game/masterScene09.ts",
+        "src/game/mayaConversationV3.ts",
+        "src/game/store.ts",
+        "src/ui/Chapter2ActChat.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/ChatPhotoViewer.tsx",
+        "src/ui/MasterScene08Evidence.tsx",
+        "src/ui/MasterScene09Evidence.tsx",
+        "src/ui/NpcPhotoMessage.tsx",
+        "src/ui/PrivateChatTimeline.tsx",
+        "src/ui/V8PrivateChat.tsx",
+        "src/ui/master-scene08.css",
+        "src/ui/opening-v4.css",
+        "src/ui/opening.css",
+        "src/ui/photoTranscript.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MasterScene08Evidence.tsx",
+      "imports": [
+        "src/content/mayaConversationV3.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MasterScene09Conversation.tsx",
+      "imports": [
+        "src/content/mayaConversationV3.ts",
+        "src/game/store.ts",
+        "src/ui/PrivateChatTimeline.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MasterScene09Evidence.tsx",
+      "imports": [
+        "src/content/masterScene09.ts",
+        "src/ui/NpcPhotoMessage.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MasterScene10.tsx",
+      "imports": [
+        "src/content/masterScene09.ts",
+        "src/content/masterScene10.ts",
+        "src/game/masterCaseFile.ts",
+        "src/game/masterScene10.ts",
+        "src/game/store.ts",
+        "src/ui/MasterCaseFile.tsx",
+        "src/ui/MasterScene10Media.tsx",
+        "src/ui/PhoneCallScreen.tsx",
+        "src/ui/SoftLaunchComplete.tsx",
+        "src/ui/master-scene10-inventory.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MasterScene10Media.tsx",
+      "imports": [
+        "src/content/masterScene10Media.ts",
+        "src/game/store.ts",
+        "src/ui/PhoneCallScreen.tsx",
+        "src/ui/scene10-media.css",
+        "src/ui/usePhoneAudio.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MasterTimeline.tsx",
+      "imports": [
+        "src/content/masterScene06.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/master-timeline.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MasterTrace.tsx",
+      "imports": [
+        "src/content/digitalArchive.ts",
+        "src/content/masterScene04.ts",
+        "src/content/masterScene05.ts",
+        "src/game/campaignRecovery.ts",
+        "src/game/chapter2Recovery.ts",
+        "src/game/chapter3.ts",
+        "src/game/masterScene05.ts",
+        "src/game/masterScene06.ts",
+        "src/game/store.ts",
+        "src/ui/CampaignRecoveryMissions.tsx",
+        "src/ui/Chapter2TraceFinale.tsx",
+        "src/ui/Chapter2TraceRecovery.tsx",
+        "src/ui/Chapter3Trace.tsx",
+        "src/ui/MasterCaseFile.tsx",
+        "src/ui/MasterTimeline.tsx",
+        "src/ui/NpcPhotoMessage.tsx",
+        "src/ui/master-trace-workspace.css",
+        "src/ui/usePhoneBack.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MasterUnknownConversation.tsx",
+      "imports": [
+        "src/content/masterScene04.ts",
+        "src/game/chapter2Finale.ts",
+        "src/game/chapter2Recovery.ts",
+        "src/game/cipherIdentity.ts",
+        "src/game/masterScene04.ts",
+        "src/game/menuPreferences.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/Chapter2ActChat.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/MasterScene05Conversation.tsx",
+        "src/ui/MasterScene09Conversation.tsx",
+        "src/ui/PrivateChatTimeline.tsx",
+        "src/ui/TraceInstallation.tsx",
+        "src/ui/opening-v4.css",
+        "src/ui/opening.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Messenger.tsx",
+      "imports": [
+        "src/content/chapter3Screenplay.ts",
+        "src/content/characterFollowups.ts",
+        "src/content/e01Phase03b.ts",
+        "src/game/campaign.ts",
+        "src/game/chapter2Finale.ts",
+        "src/game/chapter2Reunion.ts",
+        "src/game/chapter3.ts",
+        "src/game/characterFollowups.ts",
+        "src/game/cipherIdentity.ts",
+        "src/game/fixture.ts",
+        "src/game/groupTitle.ts",
+        "src/game/lucasPhoto.ts",
+        "src/game/mayaMessages.ts",
+        "src/game/phonePresentation.ts",
+        "src/game/store.ts",
+        "src/game/traceBridge.ts",
+        "src/game/types.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/Chapter1Investigation.tsx",
+        "src/ui/Chapter2Access.tsx",
+        "src/ui/Chapter2ActChat.tsx",
+        "src/ui/Chapter2Reunion.tsx",
+        "src/ui/Chapter3Chat.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/CharacterFollowupChat.tsx",
+        "src/ui/CorrectionsDesk.tsx",
+        "src/ui/GuidanceDot.tsx",
+        "src/ui/LucasPhotoChat.tsx",
+        "src/ui/MasterScene08Chat.tsx",
+        "src/ui/MasterUnknownConversation.tsx",
+        "src/ui/OpeningPrologue.tsx",
+        "src/ui/OpeningV4Chat.tsx",
+        "src/ui/Scene01Chat.tsx",
+        "src/ui/SceneStartMarker.tsx",
+        "src/ui/SophieConversation.tsx",
+        "src/ui/SourceInvestigation.tsx",
+        "src/ui/V8PrivateChat.tsx",
+        "src/ui/VersionHistoryConversation.tsx",
+        "src/ui/sceneMarkers.ts",
+        "src/ui/usePhoneBack.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MirrorEvidenceBoard.tsx",
+      "imports": [
+        "src/content/galleryMedia.ts",
+        "src/content/mirror.ts",
+        "src/game/mirror.ts",
+        "src/game/store.ts",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/MirrorMediaViewer.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MirrorMediaViewer.tsx",
+      "imports": [
+        "src/content/galleryMedia.ts",
+        "src/content/mirror.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MirrorRecordActions.tsx",
+      "imports": [
+        "src/content/mirror.ts",
+        "src/content/mirrorPresentation.ts",
+        "src/game/mirror.ts",
+        "src/game/store.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/MirrorRecordView.tsx",
+      "imports": [
+        "src/content/galleryMedia.ts",
+        "src/content/mirror.ts",
+        "src/content/mirrorPresentation.ts",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/RecoveredThumbnail.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/NaturalConversationActions.tsx",
+      "imports": [
+        "src/content/naturalConversation.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/store.ts",
+        "src/game/traceBridge.ts",
+        "src/game/types.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/GuidanceDot.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/NaturalDesk.tsx",
+      "imports": [
+        "src/game/investigationAccess.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/GuidanceDot.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/NaturalInquiryForm.tsx",
+      "imports": [
+        "src/content/naturalConversation.ts",
+        "src/content/versionHistoryConversationData.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/GuidanceDot.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/NpcPhotoMessage.tsx",
+      "imports": [
+        "src/ui/ChatPhotoViewer.tsx",
+        "src/ui/npc-photo-message.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/OpeningPrologue.tsx",
+      "imports": [
+        "src/content/opening.ts",
+        "src/game/opening.ts",
+        "src/game/store.ts",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/DanielMirror.tsx",
+        "src/ui/DanielNoteContent.tsx",
+        "src/ui/SceneStartMarker.tsx",
+        "src/ui/opening.css",
+        "src/ui/sceneMarkers.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/OpeningV4Chat.tsx",
+      "imports": [
+        "src/game/characterFollowups.ts",
+        "src/game/opening.ts",
+        "src/game/phonePresentation.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/ChatPhotoViewer.tsx",
+        "src/ui/SceneStartMarker.tsx",
+        "src/ui/opening-v4.css",
+        "src/ui/opening.css",
+        "src/ui/sceneMarkers.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Phase03bRelease.tsx",
+      "imports": [
+        "src/content/e01Phase03b.ts",
+        "src/content/gcroExport.ts",
+        "src/game/devTelemetry.ts",
+        "src/game/phase03b.ts",
+        "src/game/store.ts",
+        "src/ui/Phase03bScenes.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Phase03bResearch.tsx",
+      "imports": [
+        "src/content/e01Phase03b.ts",
+        "src/game/store.ts",
+        "src/ui/Phase03bScenes.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Phase03bScenes.tsx",
+      "imports": [
+        "src/content/e01Phase03b.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/CharacterAvatar.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/PhoneCallScreen.tsx",
+      "imports": [
+        "src/game/inventoryFinaleV2.ts",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/phone-call.css",
+        "src/ui/usePhoneAudio.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/PhoneHistory.tsx",
+      "imports": [
+        "src/game/phoneHistory.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/Chapter3Voice.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/phone-history.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/PhoneNotifications.tsx",
+      "imports": [
+        "src/game/phonePresentation.ts",
+        "src/game/types.ts",
+        "src/ui/CharacterAvatar.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/PhoneShell.tsx",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/photoTranscript.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/PrivateChatTimeline.tsx",
+      "imports": [
+        "src/game/types.ts",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/private-chat-timeline.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/PublicationReference.tsx",
+      "imports": [
+        "src/content/scene04Final.ts",
+        "src/content/scene05Final.ts",
+        "src/content/versionHistoryConversationData.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/GuidanceDot.tsx",
+        "src/ui/NaturalInquiryForm.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/PublicStory.tsx",
+      "imports": [
+        "src/content/scene04Final.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/scene01.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/GuidanceDot.tsx",
+        "src/ui/PublicationReference.tsx",
+        "src/ui/public-story.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/RecoveredAudioPlayer.tsx",
+      "imports": [
+        "src/content/recoveredAudio.ts",
+        "src/game/store.ts",
+        "src/ui/recovered-audio.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/RecoveredThumbnail.tsx",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/RecoverySequence.tsx",
+      "imports": [
+        "src/content/recoverySequence.ts",
+        "src/game/recoverySequence.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/recovery-sequence.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/Scene01Chat.tsx",
+      "imports": [
+        "src/content/actIRegistry.ts",
+        "src/content/chatMedia.ts",
+        "src/content/scene04Final.ts",
+        "src/content/storyPhotos.ts",
+        "src/game/campaign.ts",
+        "src/game/chapter2Discussion.ts",
+        "src/game/chapter2WarningContent.ts",
+        "src/game/groupTitle.ts",
+        "src/game/phonePresentation.ts",
+        "src/game/scene01.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/game/store.ts",
+        "src/ui/BulletinBrowser.tsx",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/Chapter1Investigation.tsx",
+        "src/ui/Chapter2ActChat.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/ChatPhotoViewer.tsx",
+        "src/ui/ChatProfile.tsx",
+        "src/ui/FamilyPhotoReplies.tsx",
+        "src/ui/GuidanceDot.tsx",
+        "src/ui/MasterScene07Call.tsx",
+        "src/ui/MasterScene07Evidence.tsx",
+        "src/ui/NpcPhotoMessage.tsx",
+        "src/ui/PrivateChatTimeline.tsx",
+        "src/ui/SceneStartMarker.tsx",
+        "src/ui/SophiePrivacyConversation.tsx",
+        "src/ui/V8PrivateChat.tsx",
+        "src/ui/chatGrouping.ts",
+        "src/ui/opening-v4.css",
+        "src/ui/opening.css",
+        "src/ui/photoTranscript.ts",
+        "src/ui/sceneMarkers.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/sceneMarkers.ts",
+      "imports": [
+        "src/content/chatScenes.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/SceneStartMarker.tsx",
+      "imports": [
+        "src/ui/scene-markers.css",
+        "src/ui/sceneMarkers.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/SecondaryCardV2.tsx",
+      "imports": [
+        "src/content/secondaryCardV2.ts",
+        "src/game/store.ts",
+        "src/ui/usePacedSceneLines.ts",
+        "src/ui/version-history.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/SoftLaunchComplete.tsx",
+      "imports": [
+        "src/backend/cloudRegistration.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/SophieConversation.tsx",
+      "imports": [
+        "src/game/store.ts",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/ChatPhotoViewer.tsx",
+        "src/ui/SceneStartMarker.tsx",
+        "src/ui/opening.css",
+        "src/ui/sceneMarkers.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/SophiePrivacyConversation.tsx",
+      "imports": [
+        "src/content/masterScene07.ts",
+        "src/game/sophieScene07Chat.ts",
+        "src/game/store.ts",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/chatGrouping.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/SourceInvestigation.tsx",
+      "imports": [
+        "src/content/scene04Final.ts",
+        "src/content/scene0607Revision.ts",
+        "src/content/sourceInvestigations.ts",
+        "src/game/scene01.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/SceneStartMarker.tsx",
+        "src/ui/sceneMarkers.ts",
+        "src/ui/version-history.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/StarredNumberV2.tsx",
+      "imports": [
+        "src/content/starredNumberV2.ts",
+        "src/game/store.ts",
+        "src/ui/usePacedSceneLines.ts",
+        "src/ui/version-history.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/TraceApp.tsx",
+      "imports": [
+        "src/content/traceReference.ts",
+        "src/content/versionHistoryConversation.ts",
+        "src/game/guidance.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/menuPreferences.ts",
+        "src/game/store.ts",
+        "src/game/trace.ts",
+        "src/game/traceBridge.ts",
+        "src/game/traceTools.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/GuidanceDot.tsx",
+        "src/ui/TraceBridgeFindings.tsx",
+        "src/ui/trace-app.css",
+        "src/ui/usePhoneBack.ts",
+        "src/ui/useTraceScan.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/TraceBridgeFindings.tsx",
+      "imports": [
+        "src/content/scene04Final.ts",
+        "src/content/versionHistoryConversation.ts",
+        "src/game/store.ts",
+        "src/game/traceBridge.ts",
+        "src/ui/GuidanceDot.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/TraceInstallation.tsx",
+      "imports": [
+        "src/game/traceInstallation.ts",
+        "src/ui/trace-installation.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/TraceRecoveryPreview.tsx",
+      "imports": [
+        "src/game/campaignRecovery.ts",
+        "src/game/recoveryPuzzle.ts",
+        "src/ui/trace-recovery-puzzle.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/TransferRegister.tsx",
+      "imports": [
+        "src/content/scene09Final.ts",
+        "src/game/scene01.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/SceneStartMarker.tsx",
+        "src/ui/sceneMarkers.ts",
+        "src/ui/version-history.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/UnknownTypingBubble.tsx",
+      "imports": [
+        "src/game/cipherIdentity.ts",
+        "src/game/store.ts",
+        "src/ui/CharacterAvatar.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/useAppearance.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/useCallSubtitleReady.ts",
+      "imports": [
+        "src/game/inventoryFinaleV2.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/usePacedSceneLines.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/usePhoneAudio.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/usePhoneBack.ts",
+      "imports": [],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/useTraceScan.ts",
+      "imports": [
+        "src/content/traceReference.ts",
+        "src/game/store.ts",
+        "src/game/trace.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/UtilityApps.tsx",
+      "imports": [
+        "src/content/characterFollowups.ts",
+        "src/content/e01Phase03b.ts",
+        "src/content/gcroExport.ts",
+        "src/content/phone.ts",
+        "src/game/characterFollowups.ts",
+        "src/game/devTelemetry.ts",
+        "src/game/development.ts",
+        "src/game/groupTitle.ts",
+        "src/game/lucasPhoto.ts",
+        "src/game/masterScene04.ts",
+        "src/game/menuPreferences.ts",
+        "src/game/save.ts",
+        "src/game/store.ts",
+        "src/ui/CaseBoardApp.tsx",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/ChatPhotoViewer.tsx",
+        "src/ui/ChatProfile.tsx",
+        "src/ui/DanielMirror.tsx",
+        "src/ui/MapsApp.tsx",
+        "src/ui/PhoneHistory.tsx",
+        "src/ui/opening.css",
+        "src/ui/useAppearance.ts",
+        "src/ui/usePhoneAudio.ts"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/V11Trace.tsx",
+      "imports": [
+        "src/game/campaignRecovery.ts",
+        "src/game/playtest.ts",
+        "src/game/recoveryPuzzle.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/MasterTrace.tsx",
+        "src/ui/TraceRecoveryPreview.tsx",
+        "src/ui/usePhoneBack.ts",
+        "src/ui/v11-trace.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/V8PrivateChat.tsx",
+      "imports": [
+        "src/game/openingPrivateV8.ts",
+        "src/game/store.ts",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/NpcPhotoMessage.tsx",
+        "src/ui/PrivateChatTimeline.tsx"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/VersionHistory.tsx",
+      "imports": [
+        "src/content/scene04Final.ts",
+        "src/content/scene05Final.ts",
+        "src/game/scene05.ts",
+        "src/game/store.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/public-story.css",
+        "src/ui/version-history.css"
+      ],
+      "unresolved": []
+    },
+    {
+      "path": "src/ui/VersionHistoryConversation.tsx",
+      "imports": [
+        "src/content/actIRegistry.ts",
+        "src/content/scene04Final.ts",
+        "src/content/traceBridgeV3.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/scene01.ts",
+        "src/game/store.ts",
+        "src/game/traceBridge.ts",
+        "src/ui/CaseNavigation.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/GuidanceDot.tsx",
+        "src/ui/NaturalConversationActions.tsx",
+        "src/ui/SceneStartMarker.tsx",
+        "src/ui/TraceApp.tsx",
+        "src/ui/chatGrouping.ts",
+        "src/ui/sceneMarkers.ts",
+        "src/ui/version-history.css"
+      ],
+      "unresolved": []
+    }
+  ]
+}

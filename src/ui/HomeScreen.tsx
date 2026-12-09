@@ -33,7 +33,7 @@ export function HomeScreen({ name, open, unread, alertsUnread = 0, archiveBadge 
   const monthStart = new Date(today.getFullYear(), today.getMonth(), 1).getDay()
   const monthDays = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate()
 
-  if(save.masterScene10&&(['ringing','missed','call','warning','ending'].includes(save.masterScene10.phase)||save.masterScene10.phase==='complete'&&!!save.masterScene10.media&&!save.masterScene10.media.completionSeen||inventoryOpen))return <MasterScene10 onClose={()=>setInventoryOpen(false)}/>
+  if(save.masterScene10&&(['ringing','missed','call','warning','ending'].includes(save.masterScene10.phase)||save.masterScene10.phase==='complete'&&!!save.masterScene10.media&&!save.masterScene10.media.completionSeen||inventoryOpen))return <MasterScene10 onClose={()=>setInventoryOpen(false)} onMenu={onMenu}/>
   return <main className="home" aria-label={name === 'Your' ? 'Phone home screen' : `${name}'s home screen`} onTouchStart={event => { touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY } }} onTouchEnd={event => { if (!touch.current) return; const dx = event.changedTouches[0].clientX - touch.current.x; const dy = event.changedTouches[0].clientY - touch.current.y; if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) setPage(dx < 0 ? 1 : 0); touch.current = null }}>
     <div className="home-content">
       <div className="home-topline"><span>{name === 'Your' ? 'Your phone' : `${name}'s phone`}</span><button onClick={onLock} aria-label="Lock phone"><LockKeyhole size={14}/></button></div>

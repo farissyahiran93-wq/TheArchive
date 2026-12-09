@@ -90,7 +90,7 @@ test('Sophie call pauses for a three-tone answer and the external export keeps r
  await page.getByRole('button',{name:'OPEN ATTACHMENT'}).click()
  const document=page.getByRole('dialog',{name:'Daniel contacts export document'})
  await expect(document.getByText('No saved name',{exact:true})).toBeVisible()
- await expect(document.getByText('••• ••• ••41',{exact:true})).toBeVisible()
+ await expect(document.getByText('••• ••• ••09',{exact:true})).toBeVisible()
  const sheet=document.locator('.contact-document-sheet'),size=await sheet.evaluate(e=>parseFloat(getComputedStyle(e).fontSize))
  await document.getByRole('button',{name:'Zoom in'}).click()
  await expect.poll(()=>sheet.evaluate(e=>parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThan(size)

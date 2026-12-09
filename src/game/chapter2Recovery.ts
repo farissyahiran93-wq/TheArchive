@@ -1,5 +1,5 @@
 import { v11RecoveryPercent } from './campaignRecovery'
-import { addedEntry, otherCopy } from '../content/chapter2Recovery'
+import { addedEntry, otherCopy, comparisonTurns, recoveryCampaignLines } from './chapter2ContentRegistry'
 import { npcDeliveryDelay } from './npcDelivery'
 import type { GameSave } from './types'
 
@@ -39,15 +39,7 @@ function schedule(texts: string[], now: number) {
   return texts.map((text, index) => ({ text, dueAt: dueAt += npcDeliveryDelay('unknown', text, index) }))
 }
 
-const comparisonTurns=otherCopy.turns.map((turn,index)=>index===2?{...turn,options:[
-  {text:"What did you look at?",replies:["The surviving entries on either side of yours. Their references line up."]},
-  {text:"Can TRACE compare them?",replies:["It can align the readable parts. The damaged blocks are still missing."]},
-  {text:"What can't the copy tell us?",replies:["Anything that depends on the missing portion. I can only compare what survived."]},
-]}:index===3?{...turn,options:[
-  {text:"Could someone have added my number later?",replies:["Possibly. The missing part prevents us from saying for certain yet."]},
-  {text:"Could Daniel have known me anyway?",replies:["The comparison can't tell us who Daniel personally knew."]},
-  {text:"Can you tell who changed it?",replies:["No. There’s no operator identity in this comparison."]},
-]}:turn)
+
 function script(scene: 14 | 15, v9 = false) {
   return scene === 14 ? v9?{...otherCopy,turns:comparisonTurns}:otherCopy : addedEntry
 }
@@ -69,20 +61,17 @@ export function advanceChapter2Recovery(save: GameSave, now: number): GameSave {
   if (!save.deliveredEvents.includes('TA-S13-COMPLETE')) return save
   const p = save.chapter2Recovery
   if (!p) return { ...save, chapter2Recovery: {
-    scene: 14, ...(save.traceCampaign?{campaignDialogue:true as const}:{}), turn: 0, sent: [], history: [], lines: [], queue: schedule(save.traceCampaign?[...otherCopy.opening.slice(0,2),"It concerns a contact export in my copy."]:otherCopy.opening, now + 2200),
+    scene: 14, ...(save.traceCampaign?{campaignDialogue:true as const}:{}), turn: 0, sent: [], history: [], lines: [], queue: schedule(save.traceCampaign?[...otherCopy.opening.slice(0,2),recoveryCampaignLines.opening]:otherCopy.opening, now + 2200),
     opened: false, transferred: false, compared: false, fragments: [], recovered: false,
   } }
   if(save.traceCampaign&&!p.queue.length){
     if(p.scene===14&&p.turn>=1&&!p.transferred)return {...save,chapter2Recovery:{...p,transferred:true},
       evidence:evidence(save,earlierExportId,'Unknown · incomplete contact export fragment; original unavailable',now)}
-    if(p.scene===14&&p.turn>=3&&!p.compared)return {...save,chapter2Recovery:{...p,compared:true,queue:schedule([
-        "I compared the two copies. Your starred entry has no match in the readable part of the earlier fragment.",
-        "The damaged area still leaves us with a gap. I can't say what the full earlier copy contained or who changed it.",
-      ],now)},
+    if(p.scene===14&&p.turn>=3&&!p.compared)return {...save,chapter2Recovery:{...p,compared:true,queue:schedule(recoveryCampaignLines.comparison,now)},
       evidence:evidence(save,discrepancyId,'TRACE · compared readable matching region; later starred entry has no match in the earlier fragment',now)}
     if(p.scene===15&&p.turn>=1&&!p.recovered&&save.traceCampaign.completed>=(save.traceCampaign.flow==='v11'?3:6))return {
       ...save,chapter2Recovery:{...p,recovered:true,readyAt:undefined,
-        queue:schedule(["The missions finished. TRACE has recovered partial messages, notes and record events."],now)},
+        queue:schedule(recoveryCampaignLines.completed,now)},
       evidence:evidence(save,reconstructionId,'TRACE · partial messages, notes and record events from additional local reference',now),
     }
   }

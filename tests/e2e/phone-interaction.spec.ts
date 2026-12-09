@@ -15,7 +15,7 @@ test('group notifications overlay another app, swipe away and open the joined th
   await page.clock.runFor(300)
   const box = (await banner.boundingBox())!, device = (await page.locator('.device').boundingBox())!
   expect(box.y - device.y).toBeLessThan(100)
-  await page.screenshot({ path: 'qa/phone-interaction/group-banner.png', animations: 'disabled' })
+  await page.screenshot({ path: test.info().outputPath('group-banner.png'), animations: 'disabled' })
   await page.mouse.move(box.x + 100, box.y + 40)
   await page.mouse.down()
   await page.mouse.move(box.x + 100, box.y - 30, { steps: 5 })

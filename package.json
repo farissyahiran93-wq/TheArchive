@@ -11,7 +11,11 @@
     "test": "vitest run --configLoader native --pool threads",
     "test:e2e": "playwright test",
     "cap:sync": "npm run build && cap sync",
-    "preview": "vite preview --configLoader native"
+    "preview": "vite preview --configLoader native",
+    "build:private": "npm run build -- --outDir dist-ssr/private-full-game",
+    "build:public": "npm run build -- --mode public-soft-launch --outDir dist-ssr/public-soft-launch-candidate && node scripts/audit-public-soft-launch.mjs dist-ssr/public-soft-launch-candidate",
+    "audit:public": "node scripts/audit-public-soft-launch.mjs dist-ssr/public-soft-launch-candidate",
+    "test:public-audit": "node --test scripts/audit-public-soft-launch.node.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.4.3",

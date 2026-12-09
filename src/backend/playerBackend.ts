@@ -52,6 +52,20 @@ export class PlayerBackend {
     return player as PlayerStart
   }
 
+  async accessToken(): Promise<string> {
+    await this.session()
+    const {data,error}=await this.client.auth.getSession()
+    if(error)throw error
+    if(!data.session?.access_token)throw new Error('Existing anonymous session unavailable; recovery is required')
+    return data.session.access_token
+  }
+
+  async registerInterest(interest: 'CHAPTER_2' | 'FULL_GAME'): Promise<void> {
+    await this.session()
+    const { error } = await this.client.rpc('v12_register_interest', { p_interest: interest, p_consent: true })
+    if (error) throw error
+  }
+
   async profile(): Promise<PlayerProfile | null> {
     await this.session()
     const { data, error } = await this.client.rpc('v12_current_profile')
@@ -102,6 +116,7 @@ export class PlayerBackend {
     if (error) throw error
   }
 }
+
 
 
 

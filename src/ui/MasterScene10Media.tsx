@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { scene10Clips } from '../content/masterScene10Media'
+import { warningCardInscription } from '../content/masterScene10'
 import { useGameStore } from '../game/store'
 import { PhoneCallScreen } from './PhoneCallScreen'
 import { useAudioPreferences } from './usePhoneAudio'
@@ -19,7 +20,7 @@ export function MasterScene10Media(){
  <PhoneCallScreen phase="call-first" lines={lines} connectedAt={m.connectedAt}>
   {m.stage==='connecting'&&<p role="status">Connecting video…</p>}
   {video&&m.stage!=='connecting'&&<div className="scene10-video-viewport" aria-label="Sophie video call">
-   {videoName?<video key={videoName} src={`/media/video/scene10-owner/${videoName}`} autoPlay={armed} muted loop playsInline aria-label="Sophie camera footage"/>:<div className="scene10-card" aria-label="Text representation of the separate warning card"><small>Mercer family folder · source unverified</small><p>★ ••• ••• ••41</p>{m.clip>=10&&<strong>DO NOT CONTACT THE STARRED NUMBER.</strong>}</div>}
+   {videoName?<video key={videoName} src={`/media/video/scene10-owner/${videoName}`} autoPlay={armed} muted loop playsInline aria-label="Sophie camera footage"/>:<div className="scene10-card" aria-label="Text representation of the separate warning card"><small>Mercer family folder · source unverified</small><p>★ ••• ••• ••09</p>{m.clip>=10&&<strong>{warningCardInscription}</strong>}</div>}
   </div>}
   {m.stage==='ready'&&<button className="opening-primary" onClick={()=>{setArmed(true);act({type:'media-play'})}}>PLAY SOPHIE’S CALL</button>}
   {m.stage==='playing'&&<><audio ref={audio} key={clip.file} src={`/media/audio/scene10-owner/${clip.file}`} aria-label={`Sophie ${clip.file}`} controls autoPlay={armed} muted={preferences.master===false||!preferences.effects} onEnded={()=>act({type:'media-ended'})} onError={()=>setFailedClip(m.clip)} onLoadedMetadata={e=>{e.currentTarget.volume=preferences.effectsVolume??1}}/>{!armed&&!failed&&<button className="opening-choice" onClick={()=>{setArmed(true);void audio.current?.play()}}>RESUME VOICE CLIP</button>}{failed&&<><p role="alert">Voice clip unavailable. Read the subtitle to continue.</p><button className="opening-choice" onClick={()=>act({type:'media-ended'})}>CONTINUE WITH SUBTITLES</button></>}</>}

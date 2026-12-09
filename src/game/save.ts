@@ -12,6 +12,17 @@ const PENDING_KEY = 'the-archive-reboot:pending-save:v1'
 
 type PendingSave = { baseRevision: number; save: GameSave; receipts?: WriteReceipt[] }
 
+/** The Chapter 1 candidate must never normalize or overwrite a later-campaign save. */
+export function hasLaterCampaignState(value: unknown): boolean {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false
+  const data = value as Record<string, unknown>
+  if (['chapter2Access','chapter2Warning','chapter2Discussion','chapter2Recovery','chapter2Finale','chapter3','chapter4','chapter5'].some(key => data[key] != null)) return true
+  return Array.isArray(data.deliveredEvents) && data.deliveredEvents.some(event => typeof event === 'string' && (/^TA-S(?:1[1-9]|[2-5][0-9])(?:-|$)/.test(event) || /^TA-CH0[2-5]-(?:COMPLETE|ELIGIBLE)/.test(event)))
+}
+function rawPendingSave(): unknown {
+  try { const raw = sessionStorage.getItem(PENDING_KEY); return raw ? (JSON.parse(raw) as {save?:unknown}).save : undefined } catch { return undefined }
+}
+
 function pendingSave(): PendingSave | null {
   try {
     const raw = sessionStorage.getItem(PENDING_KEY)
@@ -41,6 +52,10 @@ export function discardPendingSave(): void {
   try { sessionStorage.removeItem(PENDING_KEY) } catch { /* Best effort. */ }
 }
 
+function publicEditionRejects(...values: unknown[]): boolean {
+  return import.meta.env.MODE === 'public-soft-launch' && values.some(hasLaterCampaignState)
+}
+
 export class SaveConflictError extends Error {
   constructor() { super('This save changed in another tab.') }
 }
@@ -59,11 +74,16 @@ export async function loadGame(): Promise<{ save: GameSave; error?: string; reco
     const db = await database()
     const tx = db.transaction('saves','readwrite')
     try {
-      const pending = pendingSave()
+      const pendingRaw = rawPendingSave()
       const [storedRaw, receipt] = await Promise.all([
         tx.store.get(KEY), tx.store.get(RECEIPT_KEY) as Promise<WriteReceipt | undefined>,
       ])
       raw = storedRaw
+      if (import.meta.env.MODE === 'public-soft-launch' && (hasLaterCampaignState(raw) || hasLaterCampaignState(pendingRaw))) {
+        await tx.done
+        return {save:newGame(),recoveryRequired:true,raw:{persisted:raw,pending:pendingRaw},error:'This save contains later-chapter progress and cannot be opened in this Chapter 1 edition. Your original save remains unchanged.'}
+      }
+      const pending = pendingSave()
       const stored = raw === undefined ? newGame() : normalizeSave(raw)
       if (!pending) {
         await tx.done
@@ -107,9 +127,10 @@ export async function loadGame(): Promise<{ save: GameSave; error?: string; reco
 export async function writeGame(save: GameSave, expectedRevision?: number, receipt?: WriteReceipt): Promise<void> {
   const db = await database()
   const tx = db.transaction('saves','readwrite')
-  if (expectedRevision !== undefined) {
+  if (expectedRevision !== undefined || import.meta.env.MODE === 'public-soft-launch') {
     const stored = await tx.store.get(KEY) as GameSave | undefined
-    if ((stored?.saveRevision ?? 0) !== expectedRevision) {
+    if (publicEditionRejects(stored,save)) { tx.abort(); await tx.done.catch(() => undefined); throw new Error('Later-chapter saves cannot be written by this edition.') }
+    if (expectedRevision !== undefined && (stored?.saveRevision ?? 0) !== expectedRevision) {
       tx.abort()
       await tx.done.catch(() => undefined)
       throw new SaveConflictError()
@@ -126,6 +147,7 @@ export async function archiveAndReplaceGame(previous: GameSave, fresh: GameSave)
   const db = await database()
   const tx = db.transaction('saves','readwrite')
   const stored = await tx.store.get(KEY) as GameSave | undefined
+  if (publicEditionRejects(stored,previous,fresh)) { tx.abort(); await tx.done.catch(() => undefined); throw new Error('Later-chapter saves cannot be replaced by this edition.') }
   if ((stored?.saveRevision ?? 0) !== (previous.saveRevision ?? 0)) {
     tx.abort(); await tx.done.catch(() => undefined); throw new SaveConflictError()
   }
@@ -151,6 +173,7 @@ export async function restoreHistoricalSave(key:string, current:GameSave):Promis
   if((stored?.saveRevision??0)!==(current.saveRevision??0)){tx.abort();await tx.done.catch(()=>undefined);throw new SaveConflictError()}
   const archived=await tx.store.get(key)
   if(archived===undefined){tx.abort();await tx.done.catch(()=>undefined);throw Error('Historical save unavailable')}
+  if(publicEditionRejects(stored,current,archived)){tx.abort();await tx.done.catch(()=>undefined);throw Error('Later-chapter saves cannot be restored by this edition.') }
   const restored={...normalizeSave(archived),saveRevision:(current.saveRevision??0)+1}
   // An archived snapshot must never silently overwrite the current cloud revision.
   if (current.cloudRegistrationRequest || current.cloudSyncSuspended || restored.cloudRegistrationRequest) restored.cloudSyncSuspended = true
@@ -167,14 +190,16 @@ export async function restoreHistoricalSave(key:string, current:GameSave):Promis
 export async function loadScenePlaythrough(number: number, capturedAt: number): Promise<GameSave | undefined> {
   const db = await database()
   const raw = await db.get('saves', `scene-playthrough:${number}:${capturedAt}`)
+  if (publicEditionRejects(raw)) throw new Error('Later-chapter saves cannot be opened by this edition.')
   return raw === undefined ? undefined : normalizeSave(raw)
 }
 
 export async function writeScenePlaythrough(number: number, capturedAt: number, save: GameSave, expectedRevision?: number): Promise<void> {
   const db = await database(), tx = db.transaction('saves', 'readwrite'), key = `scene-playthrough:${number}:${capturedAt}`
-  if (expectedRevision !== undefined) {
+  if (expectedRevision !== undefined || import.meta.env.MODE === 'public-soft-launch') {
     const stored = await tx.store.get(key) as GameSave | undefined
-    if ((stored?.saveRevision ?? 0) !== expectedRevision) {
+    if (publicEditionRejects(stored,save)) { tx.abort(); await tx.done.catch(() => undefined); throw new Error('Later-chapter saves cannot be written by this edition.') }
+    if (expectedRevision !== undefined && (stored?.saveRevision ?? 0) !== expectedRevision) {
       tx.abort(); await tx.done.catch(() => undefined); throw new SaveConflictError()
     }
   }

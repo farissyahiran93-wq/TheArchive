@@ -1,9 +1,11 @@
-import { StrictMode } from 'react'
+import { StrictMode, Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './GameEntry.tsx'
 
+const AdminApp = lazy(() => import('./admin/AdminApp'))
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {location.pathname.replace(/\/$/, '') === '/admin' ? <Suspense fallback={<p>Opening administration…</p>}><AdminApp /></Suspense> : <App />}
   </StrictMode>,
 )

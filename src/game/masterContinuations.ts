@@ -17,7 +17,7 @@ import { masterScene10Action } from './masterScene10'
  * Initialisation never navigates, answers calls, sends player text or opens evidence. */
 export function advanceMasterContinuations(save:GameSave, now=Date.now()):GameSave {
  if(!save.prologue?.scene01?.masterScene01)return save
- let next=resumeV11RecoveryStory(save,now)
+ let next=import.meta.env.MODE==='public-soft-launch'?save:resumeV11RecoveryStory(save,now)
  if(next.masterScene04?.revision==='v10'&&next.traceCampaign&&next.traceCampaign.flow!=='v11'){
    const completed=missionLimit(next)
    if(completed>next.traceCampaign.completed)next={...next,traceCampaign:{...next.traceCampaign,completed}}
@@ -52,6 +52,7 @@ export function advanceMasterContinuations(save:GameSave, now=Date.now()):GameSa
    next=masterScene10Action(masterScene10Action(next,{type:'query',value:inventoryCode},now),{type:'search'},now)
  if(next.traceCampaign&&next.masterScene10?.phase==='return')
    next=masterScene10Action(next,{type:'home'},now)
+ if(import.meta.env.MODE==='public-soft-launch')return next
  next = advanceChapter2Warning(next, now)
  return advanceChapter2Finale(advanceChapter2Recovery(advanceChapter2Discussion(next, now), now), now)
 }

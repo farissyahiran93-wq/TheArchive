@@ -55,7 +55,7 @@ export async function syncCloudProgress(requestId: string, save: import('../game
   backend ??= createPlayerBackend(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
   const { sceneVisited, sceneComplete } = await import('../game/sceneLibrary')
   const events: { type: string; chapter: number; scene: number | null; eventId?: string; level?: number }[] = []
-  for (let scene = 1; scene <= 50; scene++) {
+  for (let scene = 1; scene <= (import.meta.env.MODE === 'public-soft-launch' ? 10 : 50); scene++) {
     const chapter = Math.ceil(scene / 10)
     if (!sceneVisited(save, scene)) continue
     if ((scene - 1) % 10 === 0) events.push({ type: 'chapter_started', chapter, scene: null })
@@ -66,7 +66,10 @@ export async function syncCloudProgress(requestId: string, save: import('../game
       if (scene === 50) events.push({ type: 'game_completed', chapter, scene })
     }
   }
-  for (const event of save.cloudTraceEvents ?? []) events.push({ type: event.type, chapter: event.chapter, scene: event.scene, eventId: event.id, level: event.level })
+  for (const event of save.cloudTraceEvents ?? []) {
+    if (import.meta.env.MODE === 'public-soft-launch' && (event.chapter !== 1 || event.level > (save.traceCampaign?.flow === 'v11' ? 2 : 4))) continue
+    events.push({ type: event.type, chapter: event.chapter, scene: event.scene, eventId: event.id, level: event.level })
+  }
   await queue.syncProgress(requestId, events, backend)
 }
 
@@ -84,3 +87,36 @@ export async function syncArchivedCloudSaves(): Promise<void> {
 }
 
 
+
+export async function loadTesterScene11(): Promise<void> {
+ if(!cloudRegistrationEnabled)throw new Error('Player session is unavailable')
+ backend ??= createPlayerBackend(import.meta.env.VITE_SUPABASE_URL,import.meta.env.VITE_SUPABASE_ANON_KEY)
+ const token=await backend.accessToken()
+ const { loadProtectedScene11 }=await import('./loadProtectedScene11')
+ await loadProtectedScene11({token,projectUrl:import.meta.env.VITE_SUPABASE_URL})
+}
+
+/** Explicit consent is captured by the caller before invoking this operation. */
+export async function registerPlayerInterest(requestId: string, interest: 'CHAPTER_2' | 'FULL_GAME'): Promise<void> {
+  if (!cloudRegistrationEnabled) throw new Error('Cloud registration is unavailable')
+  queue ??= new RegistrationQueue()
+  backend ??= createPlayerBackend(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
+  await queue.enqueue(requestId)
+  await queue.drain(backend)
+  const registration = await queue.result(requestId)
+  if (!registration) throw new Error('Player registration is pending')
+  const profile = await backend.profile()
+  if (!profile || profile.player_id !== registration.player_id) throw new Error('Cloud identity changed; recovery is required')
+  await backend.registerInterest(interest)
+}
+/** Read an existing player's public profile without creating a session or registration. */
+export async function getSupportProfile(requestId: string): Promise<{ public_player_id: string; display_name: string | null } | null> {
+  if (!cloudRegistrationEnabled) return null
+  queue ??= new RegistrationQueue()
+  const registration = await queue.result(requestId)
+  if (!registration) return null
+  backend ??= createPlayerBackend(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
+  const profile = await backend.profile()
+  if (!profile || profile.player_id !== registration.player_id) return null
+  return { public_player_id: profile.public_player_id, display_name: profile.display_name }
+}

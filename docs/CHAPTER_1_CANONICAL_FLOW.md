@@ -24,3 +24,9 @@ The ending is **DO NOT CONTACT THE STARRED NUMBER**. Scene 10 is the final playa
 Continue keeps stored dialogue revisions inside the approved campaign. Play from Scene 2 opens V8 and Play from Scene 4 opens V5 from compatible entry checkpoints. Older campaign saves are available to download. An explicitly confirmed New Game archives the old primary save, retains device preferences and starts V11. Existing V10 saves retain their compatibility path. The normal game never converts an older campaign's progress into completed current scenes.
 
 Archived implementation reports and source briefs describe historical decisions. Use this document and the registry for current gameplay instructions. The `compatibility-qa` browser mode is reserved for historical regression fixtures.
+
+## Owner canon revision — 9 December 2026
+
+The owner designated the supplied Scene 10 videos as authoritative visual sources. The starred contact display ends in **09**; no unseen digits are inferred. The supplied Scene 10 video `2.mp4` visibly shows a reference card marked `GH-DSC-03-A`, a star-like symbol, and a circular GH mark in the folder. The separate card visible in `6.mp4` bears the starred number and the inscription “DO NOT CONTACT THIS NUMBER!!”. A reference code and a warning remain separate observations; the video alone does not prove authorship, custody, a document's contents or Daniel's fate. Sophie's existing spoken wording is retained as a paraphrase until the embedded and separate audio are reviewed. Already delivered dialogue, evidence receipts and saved event IDs are not rewritten.
+
+This revision supersedes the earlier masked ending 41 and the visual mismatch rationale in prior reports. It does not assert that the videos or their embedded audio have passed complete spoiler and playback review; that work remains required before public approval.
