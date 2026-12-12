@@ -207,13 +207,13 @@ export function Messenger({ onHome, initialThread = null, onThreadChange }: { on
   if (threadOpen === 'sophie') return <SophieConversation onBack={() => setThreadOpen(null)}/>
   if (threadOpen === 'group' && save.prologue?.stage === 'group') return <OpeningPrologue onHome={() => setThreadOpen(null)}/>
   if (threadOpen === 'group') return <GroupHistory onBack={() => setThreadOpen(null)}/>
-  if (threadOpen === 'fixture') return <Conversation onBack={() => setThreadOpen(null)}/>
+  if (import.meta.env.MODE !== 'public-soft-launch' && threadOpen === 'fixture') return <Conversation onBack={() => setThreadOpen(null)}/>
   if (threadOpen === 'maya') return <MayaConversation onBack={() => setThreadOpen(null)}/>
   if (threadOpen === 'lucas' || threadOpen === 'eli' || threadOpen === 'nora') return <CharacterFollowupChat contact={threadOpen} readOnly={!!save.prologue?.scene01} onBack={() => setThreadOpen(null)}/>
   const messages = save.messages.filter(belongsToFixture)
   const latest = messages.at(-1)
   const unread = messages.filter(message => message.sender === 'fixture' && message.delivery !== 'read').length
-  const matches = devTools && `Test channel ${latest?.text ?? ''}`.toLowerCase().includes(query.trim().toLowerCase())
+  const matches = import.meta.env.MODE !== 'public-soft-launch' && devTools && `Test channel ${latest?.text ?? ''}`.toLowerCase().includes(query.trim().toLowerCase())
   const mayaConnected = !save.prologue?.scene01 && save.deliveredEvents.includes('CONN-E01-01')
   const sophieConnected = !!save.prologue
   const sophieLatest = reunion?.privateMessages.sophie.at(-1)?.text ?? save.prologue?.scene01?.messages.at(-1)?.text ?? save.prologue?.messages.at(-1)?.text ?? ''

@@ -29,11 +29,11 @@
     "Artifact snapshot applies to the observed public candidate; other build inputs require separate reconciliation."
   ],
   "counts": {
-    "PUBLIC": 60,
-    "PRIVATE": 80,
-    "SHARED": 52,
+    "PUBLIC": 61,
+    "PRIVATE": 82,
+    "SHARED": 62,
     "EXCLUDED": 300,
-    "UNCLASSIFIED": 335
+    "UNCLASSIFIED": 324
   },
   "artifactCounts": {
     "PUBLIC": 46,
@@ -4308,8 +4308,8 @@
     {
       "id": "scripts/audit-public-soft-launch.mjs",
       "source": "scripts/audit-public-soft-launch.mjs",
-      "sha256": "fd8f2fe6dd45d313856d6b5b8f7a675ee5ff16c3c8f2577c45326759605e5a61",
-      "bytes": 11230,
+      "sha256": "191551c08f11cd256caf4a8c35222cb42a8b1b3b0c5650679a2b6a7912c3e362",
+      "bytes": 13864,
       "kind": "source",
       "chapter": null,
       "scene": null,
@@ -4370,8 +4370,8 @@
     {
       "id": "scripts/v12-classification.mjs",
       "source": "scripts/v12-classification.mjs",
-      "sha256": "1a19cd640ecd2fdff9fc7d0601cabb36225e025c24d264acd95008ec1497f1be",
-      "bytes": 19889,
+      "sha256": "a2bdf8d1e17fdcdcef299e483020481bbfacd84124e2706ec2dd83521933eae0",
+      "bytes": 22549,
       "kind": "source",
       "chapter": null,
       "scene": null,
@@ -4751,13 +4751,13 @@
       "kind": "source",
       "chapter": null,
       "scene": null,
-      "classification": "UNCLASSIFIED",
+      "classification": "SHARED",
       "required": "UNKNOWN",
       "dependencies": [],
       "artifact": null,
       "buildInclusion": "PUBLIC_GRAPH",
-      "review": "REVIEW_REQUIRED",
-      "reason": "Source content and production dependencies have not been reviewed. Included in observed public module graph."
+      "review": "CONTENT_INSPECTED",
+      "reason": "Validates supplied browser backend settings and rejects privileged keys. Contains no configured keys."
     },
     {
       "id": "src/backend/loadProtectedScene11.ts",
@@ -4938,13 +4938,13 @@
       "kind": "source",
       "chapter": null,
       "scene": null,
-      "classification": "UNCLASSIFIED",
+      "classification": "SHARED",
       "required": "UNKNOWN",
       "dependencies": [],
       "artifact": null,
       "buildInclusion": "PUBLIC_GRAPH",
-      "review": "REVIEW_REQUIRED",
-      "reason": "Source content and production dependencies have not been reviewed. Included in observed public module graph."
+      "review": "CONTENT_INSPECTED",
+      "reason": "Wraps caller-provided fetch with rate-limit handling for the configured origin token refresh."
     },
     {
       "id": "src/backend/sameJson.test.ts",
@@ -4973,13 +4973,13 @@
       "kind": "source",
       "chapter": null,
       "scene": null,
-      "classification": "UNCLASSIFIED",
+      "classification": "SHARED",
       "required": "UNKNOWN",
       "dependencies": [],
       "artifact": null,
       "buildInclusion": "PUBLIC_GRAPH",
-      "review": "REVIEW_REQUIRED",
-      "reason": "Source content and production dependencies have not been reviewed. Included in observed public module graph."
+      "review": "CONTENT_INSPECTED",
+      "reason": "Canonicalizes caller-provided JSON object key order for comparison."
     },
     {
       "id": "src/backend/saveOutbox.test.ts",
@@ -5757,6 +5757,24 @@
       "reason": "Chapter 2 Life in Fragments recovered device records."
     },
     {
+      "id": "src/content/digitalArchive.public.ts",
+      "source": "src/content/digitalArchive.public.ts",
+      "sha256": "f652f1cfbc34b391aa9dc5b84d2bd1ac36726c2380905759499e3ba513c56e44",
+      "bytes": 223,
+      "kind": "source",
+      "chapter": null,
+      "scene": null,
+      "classification": "PUBLIC",
+      "required": "UNKNOWN",
+      "dependencies": [
+        "./digitalArchive"
+      ],
+      "artifact": null,
+      "buildInclusion": "PUBLIC_GRAPH",
+      "review": "CONTENT_INSPECTED",
+      "reason": "Type-only historical schema and empty recovered conversation and note collections."
+    },
+    {
       "id": "src/content/digitalArchive.ts",
       "source": "src/content/digitalArchive.ts",
       "sha256": "f70b779f8521dc85a7a9fb46d919a5a360e2ba0097b2cff11183b88fcde4e85c",
@@ -5764,13 +5782,13 @@
       "kind": "source",
       "chapter": null,
       "scene": null,
-      "classification": "UNCLASSIFIED",
+      "classification": "PRIVATE",
       "required": "UNKNOWN",
       "dependencies": [],
       "artifact": null,
-      "buildInclusion": "PUBLIC_GRAPH",
-      "review": "REVIEW_REQUIRED",
-      "reason": "Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph."
+      "buildInclusion": "NOT_IN_OBSERVED_GRAPH",
+      "review": "CONTENT_INSPECTED",
+      "reason": "Historical recovered phone conversations, private photos and notes."
     },
     {
       "id": "src/content/digitalArchiveDiscussion.ts",
@@ -8870,8 +8888,8 @@
     {
       "id": "src/game/engine.ts",
       "source": "src/game/engine.ts",
-      "sha256": "057ee8a393581a200decbc7fc73718f127111fdf0f4d24dd0c39e2b7f9c51197",
-      "bytes": 35878,
+      "sha256": "81d61561c4d303fe9562f8ff453a631136a24cdcfa4ee4ee82dba91c34505e5b",
+      "bytes": 36079,
       "kind": "source",
       "chapter": null,
       "scene": null,
@@ -8984,10 +9002,10 @@
       "reason": "State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph."
     },
     {
-      "id": "src/game/fixture.ts",
-      "source": "src/game/fixture.ts",
-      "sha256": "9fcf37c682c72c819da3995d2ea6c850697f8a9bf564bfe50d60a90287f68b52",
-      "bytes": 766,
+      "id": "src/game/fixture.public.ts",
+      "source": "src/game/fixture.public.ts",
+      "sha256": "b060020155a6e328eb7a8ee58e4d08a0a63e7767bf2d7112c2a5a3f9dfdc051c",
+      "bytes": 110,
       "kind": "source",
       "chapter": null,
       "scene": null,
@@ -8995,9 +9013,25 @@
       "required": "UNKNOWN",
       "dependencies": [],
       "artifact": null,
-      "buildInclusion": "PUBLIC_GRAPH",
+      "buildInclusion": "NOT_IN_OBSERVED_GRAPH",
       "review": "REVIEW_REQUIRED",
-      "reason": "State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph."
+      "reason": "State transitions, embedded content and imported story providers have not been reviewed. Not observed in public graph or static inclusion requires separate review."
+    },
+    {
+      "id": "src/game/fixture.ts",
+      "source": "src/game/fixture.ts",
+      "sha256": "9fcf37c682c72c819da3995d2ea6c850697f8a9bf564bfe50d60a90287f68b52",
+      "bytes": 766,
+      "kind": "source",
+      "chapter": null,
+      "scene": null,
+      "classification": "PRIVATE",
+      "required": "UNKNOWN",
+      "dependencies": [],
+      "artifact": null,
+      "buildInclusion": "NOT_IN_OBSERVED_GRAPH",
+      "review": "CONTENT_INSPECTED",
+      "reason": "Private development test conversation and choices."
     },
     {
       "id": "src/game/groupTitle.ts",
@@ -10067,13 +10101,13 @@
       "kind": "source",
       "chapter": null,
       "scene": null,
-      "classification": "UNCLASSIFIED",
+      "classification": "SHARED",
       "required": "UNKNOWN",
       "dependencies": [],
       "artifact": null,
       "buildInclusion": "PUBLIC_GRAPH",
-      "review": "REVIEW_REQUIRED",
-      "reason": "State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph."
+      "review": "CONTENT_INSPECTED",
+      "reason": "Local display and pacing preferences with no imports."
     },
     {
       "id": "src/game/mirror.test.ts",
@@ -13692,8 +13726,8 @@
     {
       "id": "src/ui/MasterScene07Call.tsx",
       "source": "src/ui/MasterScene07Call.tsx",
-      "sha256": "af368223626c49b3656a903def1acf5441f92fc1164416053a04cbf1ce57c5df",
-      "bytes": 5241,
+      "sha256": "3d0afed8e244ed72de8c63dc038530d90151ddc5588df996b7e9b4b92145955b",
+      "bytes": 5258,
       "kind": "source",
       "chapter": null,
       "scene": null,
@@ -14021,8 +14055,8 @@
     {
       "id": "src/ui/Messenger.tsx",
       "source": "src/ui/Messenger.tsx",
-      "sha256": "2d5dbeee9444e19c0d92b86ea1c0e375c0ef5ebba6fe2d46ad5f0b343c28bd79",
-      "bytes": 40178,
+      "sha256": "56c0eec52e4a743f507832717476d4eeeed91ddd74fe31ddbed856b2b5fa125d",
+      "bytes": 40276,
       "kind": "source",
       "chapter": null,
       "scene": null,
@@ -14701,7 +14735,7 @@
       "kind": "source",
       "chapter": null,
       "scene": null,
-      "classification": "UNCLASSIFIED",
+      "classification": "SHARED",
       "required": "UNKNOWN",
       "dependencies": [
         "./sceneMarkers",
@@ -14709,8 +14743,8 @@
       ],
       "artifact": null,
       "buildInclusion": "PUBLIC_GRAPH",
-      "review": "REVIEW_REQUIRED",
-      "reason": "UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph."
+      "review": "CONTENT_INSPECTED",
+      "reason": "Renders NEW MESSAGE and caller-provided labels. Only local runtime import is the reviewed marker stylesheet."
     },
     {
       "id": "src/ui/SecondaryCardV2.tsx",
@@ -15374,13 +15408,13 @@
       "kind": "source",
       "chapter": null,
       "scene": null,
-      "classification": "UNCLASSIFIED",
+      "classification": "SHARED",
       "required": "UNKNOWN",
       "dependencies": [],
       "artifact": null,
       "buildInclusion": "PUBLIC_GRAPH",
-      "review": "REVIEW_REQUIRED",
-      "reason": "UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph."
+      "review": "CONTENT_INSPECTED",
+      "reason": "Groups adjacent sender values and returns presentation classes."
     },
     {
       "id": "src/ui/contact-export-viewer.css",
@@ -16029,15 +16063,15 @@
       "kind": "source",
       "chapter": null,
       "scene": null,
-      "classification": "UNCLASSIFIED",
+      "classification": "SHARED",
       "required": "UNKNOWN",
       "dependencies": [
         "react"
       ],
       "artifact": null,
       "buildInclusion": "PUBLIC_GRAPH",
-      "review": "REVIEW_REQUIRED",
-      "reason": "UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph."
+      "review": "CONTENT_INSPECTED",
+      "reason": "React and browser APIs for storing display theme preference."
     },
     {
       "id": "src/ui/useCallSubtitleReady.ts",
@@ -16047,7 +16081,7 @@
       "kind": "source",
       "chapter": null,
       "scene": null,
-      "classification": "UNCLASSIFIED",
+      "classification": "SHARED",
       "required": "UNKNOWN",
       "dependencies": [
         "react",
@@ -16055,8 +16089,8 @@
       ],
       "artifact": null,
       "buildInclusion": "PUBLIC_GRAPH",
-      "review": "REVIEW_REQUIRED",
-      "reason": "UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph."
+      "review": "CONTENT_INSPECTED",
+      "reason": "React clock updates for caller-supplied subtitle timestamps. Later-scene import is type-only."
     },
     {
       "id": "src/ui/usePacedSceneLines.ts",
@@ -16066,15 +16100,15 @@
       "kind": "source",
       "chapter": null,
       "scene": null,
-      "classification": "UNCLASSIFIED",
+      "classification": "SHARED",
       "required": "UNKNOWN",
       "dependencies": [
         "react"
       ],
       "artifact": null,
       "buildInclusion": "PUBLIC_GRAPH",
-      "review": "REVIEW_REQUIRED",
-      "reason": "UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph."
+      "review": "CONTENT_INSPECTED",
+      "reason": "React timer and scrolling for caller-provided lines."
     },
     {
       "id": "src/ui/usePhoneAudio.ts",
@@ -16102,15 +16136,15 @@
       "kind": "source",
       "chapter": null,
       "scene": null,
-      "classification": "UNCLASSIFIED",
+      "classification": "SHARED",
       "required": "UNKNOWN",
       "dependencies": [
         "react"
       ],
       "artifact": null,
       "buildInclusion": "PUBLIC_GRAPH",
-      "review": "REVIEW_REQUIRED",
-      "reason": "UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph."
+      "review": "CONTENT_INSPECTED",
+      "reason": "React hook stack for Back handlers."
     },
     {
       "id": "src/ui/useTraceScan.ts",
@@ -16218,8 +16252,8 @@
     {
       "id": "vite.config.ts",
       "source": "vite.config.ts",
-      "sha256": "0c8c25a3d586f7141a34b842ba875957fd674d2cf7c760b2653c608da00039fd",
-      "bytes": 11866,
+      "sha256": "42f79511c353ec2ca38e6ac134ca3096ec19f05637ddc841239773391ca8ace7",
+      "bytes": 13005,
       "kind": "source",
       "chapter": null,
       "scene": null,
@@ -16252,9 +16286,18 @@
       "sources": []
     },
     {
-      "path": "assets/index-DDPMcdDP.js",
-      "sha256": "bf9384d41dbc130fb8b4034644778c448eaa39368eb7c224f5db67a21e2820ed",
-      "bytes": 2470442,
+      "path": "assets/index-Devg2atP.css",
+      "sha256": "6eb8a31dfc16590b0de69ba0dcd1219fd61b2378f6e76533f29ce000f2a606d0",
+      "bytes": 211463,
+      "classification": "PUBLIC",
+      "review": "HASH_REVIEWED_CSS",
+      "reason": "Inspected emitted stylesheet content declarations and asset URLs. Only UI counters, glyphs and two Greyhaven wallpapers are rendered or loaded. No CSS imports or attribute-generated text.",
+      "sources": []
+    },
+    {
+      "path": "assets/index-zb2Adtxp.js",
+      "sha256": "73ca2002b08c879a13e22325f040d41eb9c377cc2c5e9f744f9fde2292086564",
+      "bytes": 2461275,
       "classification": "UNCLASSIFIED",
       "review": "REVIEW_REQUIRED",
       "reason": "Generated or other artifact requires content and dependency review.",
@@ -16288,7 +16331,7 @@
         "src/content/cipherV10.ts",
         "src/content/cipherV13.ts",
         "src/content/contactProfiles.ts",
-        "src/content/digitalArchive.ts",
+        "src/content/digitalArchive.public.ts",
         "src/content/digitalArchiveDiscussion.ts",
         "src/content/e01Phase03b.public.ts",
         "src/content/e01Slice.public.ts",
@@ -16388,7 +16431,6 @@
         "src/game/digitalArchiveDiscussion.ts",
         "src/game/engine.ts",
         "src/game/familyPhoto.ts",
-        "src/game/fixture.ts",
         "src/game/groupTitle.ts",
         "src/game/guidance.ts",
         "src/game/inventoryFinaleV2.ts",
@@ -16575,17 +16617,8 @@
       ]
     },
     {
-      "path": "assets/index-Devg2atP.css",
-      "sha256": "6eb8a31dfc16590b0de69ba0dcd1219fd61b2378f6e76533f29ce000f2a606d0",
-      "bytes": 211463,
-      "classification": "PUBLIC",
-      "review": "HASH_REVIEWED_CSS",
-      "reason": "Inspected emitted stylesheet content declarations and asset URLs. Only UI counters, glyphs and two Greyhaven wallpapers are rendered or loaded. No CSS imports or attribute-generated text.",
-      "sources": []
-    },
-    {
-      "path": "assets/syncJournal-CnAgEHaX.js",
-      "sha256": "b83cfd2114755674009169195b483e27fed92b40968db1d72e51bec00bfe1ab0",
+      "path": "assets/syncJournal-DmNH1XUb.js",
+      "sha256": "1248120ee1f2996aa56ee81a08edd4699ef8906fb3425725765c386373f74cad",
       "bytes": 2500,
       "classification": "PUBLIC",
       "review": "HASH_REVIEWED_JS",
@@ -16595,8 +16628,8 @@
       ]
     },
     {
-      "path": "assets/web-Bf_-jRgo.js",
-      "sha256": "9869ae6296c39107bf194d07f422918fa578a0b15cf632b15aa0db4efc356032",
+      "path": "assets/web-B1A1uwmE.js",
+      "sha256": "d8a0891d7b162dce53c035ca6ca0738b8b1af5cf55dd3c774481793c8d804bb8",
       "bytes": 844,
       "classification": "PUBLIC",
       "review": "HASH_REVIEWED_JS",
@@ -16641,7 +16674,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "aeefd716a2f0ece8ddb01e5305cd9f123657d52673ecb78a2adf514647af776a",
+      "sha256": "103522d30c10c0f096823376dad6e2e2e3a614da145faaf54220836710ee1c6b",
       "bytes": 623,
       "classification": "PUBLIC",
       "review": "HASH_REVIEWED_HTML",

@@ -7,7 +7,7 @@ import { mkdir, readFile, realpath, writeFile } from 'node:fs/promises'
 import { isAbsolute, relative, resolve } from 'node:path'
 import type { PluginContext } from 'rolldown'
 
-let publicModuleChunks: { file: string; modules: string[]; imports: string[]; dynamicImports: string[] }[] = []
+let publicModuleChunks: { file: string; modules: string[]; lucideModules: string[]; imports: string[]; dynamicImports: string[] }[] = []
 let publicModuleImporters: Record<string, { static: string[]; dynamic: string[] }> = {}
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -30,9 +30,12 @@ export default defineConfig(({ mode }) => ({
       for (const output of Object.values(bundle)) {
         if (output.type !== 'chunk') continue
         const modules: string[] = []
+        const lucideModules: string[] = []
         for (const id of Object.keys(output.modules)) {
           const source = id.replaceAll('\\', '/').split('?')[0]
           if (source.includes('/src/admin/')) this.error('Administration code entered the public graph')
+          if (source.endsWith('/src/game/fixture.ts')) this.error('Development conversation entered the public graph')
+          if (source.endsWith('/src/content/digitalArchive.ts')) this.error('Historical recovered conversations entered the public graph')
           if (/\/src\/game\/chapter2Warning(?:Content)?\.ts$/.test(source))
             this.error('Private Scene 11 runner or installer entered the public graph')
           if (source.endsWith('/src/ui/main-menu-private.css')) this.error('Private episode cover styles entered the public graph')
@@ -50,11 +53,12 @@ export default defineConfig(({ mode }) => ({
           if (['/src/ui/BulletinSlice.tsx','/src/ui/Phase03bRelease.tsx','/src/content/gcroExport.ts','/docs/narrative/phase-02/assets/GCRO-EXP-20261008-041.txt'].some(path => id.replaceAll('\\', '/').split('?')[0].endsWith(path)))
             this.error('Excluded legacy GCRO content entered the public module graph')
           const path = relativeId(id)
+          if (/(?:^|\/)node_modules\/lucide-react\//.test(path)) lucideModules.push(path)
           const info = this.getModuleInfo(id)
           if (info) importers[path] = { static: info.importers.map(relativeId).sort(), dynamic: info.dynamicImporters.map(relativeId).sort() }
           if (!path.startsWith('../') && !path.startsWith('node_modules/') && !path.includes('/node_modules/')) modules.push(path)
         }
-        chunks.push({file:output.fileName,modules:modules.sort(),imports:output.imports,dynamicImports:output.dynamicImports})
+        chunks.push({file:output.fileName,modules:modules.sort(),lucideModules:lucideModules.sort(),imports:output.imports,dynamicImports:output.dynamicImports})
       }
       publicModuleChunks=chunks
       publicModuleImporters=importers
@@ -62,8 +66,12 @@ export default defineConfig(({ mode }) => ({
     async writeBundle(options) {
       if (!options.dir) this.error('Public graph requires an output directory')
       const chunks=await Promise.all(publicModuleChunks.map(async chunk=>({...chunk,sha256:createHash('sha256').update(await readFile(resolve(options.dir!,chunk.file))).digest('hex')})))
+      const lucideSourceHashes = Object.fromEntries(await Promise.all(
+        [...new Set(chunks.flatMap(chunk => chunk.lucideModules))].map(async path =>
+          [path, createHash('sha256').update(await readFile(path)).digest('hex')]),
+      ))
       await mkdir('artifacts/v12-inventory', {recursive:true})
-      await writeFile('artifacts/v12-inventory/public-module-graph.json',JSON.stringify({version:2,chunks,importers:publicModuleImporters},null,2)+'\n')
+      await writeFile('artifacts/v12-inventory/public-module-graph.json',JSON.stringify({version:3,chunks,importers:publicModuleImporters,lucideSourceHashes},null,2)+'\n')
     },
   } satisfies Plugin, {
     name: 'public-reviewed-media',
@@ -89,6 +97,10 @@ export default defineConfig(({ mode }) => ({
     name: 'public-chapter-content-registry',
     enforce: 'pre' as const,
     resolveId(source: string, importer: string | undefined) {
+      if ((source === './fixture' || source === '../game/fixture') && importer?.replaceAll('\\', '/').includes('/src/'))
+        return fileURLToPath(new URL('./src/game/fixture.public.ts', import.meta.url))
+      if (source === '../content/digitalArchive' && importer?.replaceAll('\\', '/').includes('/src/'))
+        return fileURLToPath(new URL('./src/content/digitalArchive.public.ts', import.meta.url))
       const warning = /(?:^|\/)(chapter2Warning|chapter2WarningContent)$/.exec(source)
       if (warning && importer?.replaceAll('\\', '/').includes('/src/'))
         return fileURLToPath(new URL(`./src/game/${warning[1]}.public.ts`, import.meta.url))

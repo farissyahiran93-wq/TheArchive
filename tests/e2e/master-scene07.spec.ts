@@ -1,6 +1,7 @@
 import { beginHistoricalMasterOpening } from '../../src/game/masterOpeningFixture'
 import { expect, test, type Page } from '@playwright/test'
 import { masterScene04Action } from '../../src/game/masterScene04'
+import { ver1CallTurns } from '../../src/content/masterScene07Ver1'
 import { readFileSync } from 'node:fs'
 const cues: {start:number;end:number;text:string}[][]=JSON.parse(readFileSync('src/content/scene07SubtitleCues.json','utf8'))
 import { cinematicBeats } from '../../src/content/masterScene04Cinematic'
@@ -45,6 +46,39 @@ async function persistedScene07(page:Page){
   const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open('the-archive-reboot',1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
   const save=await new Promise<GameSave>((resolve,reject)=>{const r=db.transaction('saves').objectStore('saves').get('primary');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
   db.close();return save.masterScene07
+ })
+}
+
+for (const outcome of ['missing', 'failed', 'delayed'] as const) {
+ test('Sophie Scene 07 audio resilience: '+outcome, async ({page})=>{
+  test.setTimeout(90000)
+  await page.route('**/media/audio/scene07-ver1/call-01.wav',async route=>{
+   if(outcome==='missing')return route.fulfill({status:404,body:''})
+   if(outcome==='failed')return route.abort('failed')
+   await new Promise(resolve=>setTimeout(resolve,1500))
+   await route.continue()
+  })
+  await seedScene(page,step5(afterSix(),{type:'view',id:'board'}))
+  await openSophie(page)
+  await page.clock.runFor(25000)
+  await sceneReply(page,"Of course. What's wrong?")
+  await page.getByRole('button',{name:'Answer'}).click()
+  const fallback=page.getByRole('button',{name:'CONTINUE CALL',exact:true})
+  if(outcome==='delayed'){
+   await expect.poll(()=>page.getByLabel('Sophie voice clip 1').evaluate((audio:HTMLAudioElement)=>audio.currentTime)).toBeGreaterThan(0)
+   await expect(fallback).toHaveCount(0)
+   return
+  }
+  await expect(fallback).toBeVisible()
+  expect((await persistedScene07(page))?.phase).toBe('playing')
+  await page.reload()
+  await page.getByRole('button',{name:'Unlock phone',exact:true}).click()
+  await openSophie(page)
+  await expect(page.getByRole('alert').filter({hasText:'audio is unavailable'})).toBeVisible()
+  await expect(page.getByText(ver1CallTurns[0].sophie,{exact:true})).toBeVisible()
+  await fallback.click()
+  await expect(page.locator('.phone-call-controls .opening-choice')).toHaveCount(3)
+  expect((await persistedScene07(page))?.phase).toBe('waiting')
  })
 }
 

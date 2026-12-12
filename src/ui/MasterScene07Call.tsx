@@ -15,7 +15,7 @@ export function MasterScene07Call(){
   const element=audio.current
   if(!element||phase!=='playing'||clip===undefined)return
   let disposed=false,started=false,lastSaved=useGameStore.getState().save.masterScene07?.playbackSeconds??0
-  setTime(lastSaved);setDuration(0);setBlocked(false);setFailed(false)
+  setTime(lastSaved);setDuration(0);setBlocked(false);setFailed(element.error !== null)
   const checkpoint=()=>{
    if(!started||!Number.isFinite(element.currentTime))return
    const seconds=element.currentTime

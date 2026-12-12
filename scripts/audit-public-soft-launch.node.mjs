@@ -4,8 +4,22 @@ import { copyFile, mkdtemp, mkdir, readFile, rm, unlink, writeFile } from 'node:
 import { randomUUID } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { audit } from './audit-public-soft-launch.mjs'
+import { audit, verifyLucideModules } from './audit-public-soft-launch.mjs'
 import { classifyReviewedArtifact, classifyReviewedShared, classifySource, classifications, unauthorizedModules } from './v12-classification.mjs'
+
+test('Lucide approval rejects changed bytes, unreviewed paths and mismatched package identity', async () => {
+ const review=JSON.parse(await readFile('docs/V13_PUBLIC_DEPENDENCY_REVIEW.json','utf8'))
+ const family=review.thirdPartyFamilyProvenance.find(entry=>entry.name==='lucide-react')
+ const installed={name:family.name,version:family.installedVersion}
+ const locked={version:family.lockVersion,integrity:family.lockfileIntegrity}
+ const {path,sha256}=family.representedFiles[0]
+ const hashes={[path]:sha256}
+ assert.deepEqual(verifyLucideModules([path],hashes,family,installed,locked),[])
+ assert.equal(verifyLucideModules([path],{[path]:'0'.repeat(64)},family,installed,locked).length,1)
+ assert.equal(verifyLucideModules([path+'-extra.mjs'],hashes,family,installed,locked).length,1)
+ assert.equal(verifyLucideModules([path],hashes,family,{...installed,version:'99.0.0'},locked).length,1)
+ assert.equal(verifyLucideModules([path],hashes,family,installed,{...locked,integrity:'sha512-changed'}).length,1)
+})
 
 test('classification requires test-framework evidence and never blindly approves runtime code', () => {
  assert.equal(classifySource('src/game/example.test.ts','', ['vitest'])?.classification,'EXCLUDED')
@@ -42,6 +56,8 @@ test('audit rejects protected narrative, media and source maps', async () => {
   await writeFile(join(dir,'assets','unexpected-dynamic.js'),'"/media/chat/ch02_s12_hidden.mp3"; "/videos/ch05_s49_hidden.mp4"; "START EPISODE 02 · PRIVATE QA"')
   await writeFile(join(dir,'assets','app.css'),'.cover{background:url(/media/chapter-03-cover.png)}')
   await writeFile(join(dir,'assets','admin.js'),'const storageKey = "greyhaven-admin-auth";')
+  await writeFile(join(dir,'assets','history.js'),'"/media/chat/recovered-sophie-selfie.png"')
+  await writeFile(join(dir,'assets','fixture.js'),'"Open Test channel conversation"')
   await copyFile('public/media/chat/ch02_s12_noah_failed_coffee.png',join(dir,'assets','renamed.png'))
   const result=await audit(dir)
   assert(result.some(x=>x.includes('protected narrative')))
@@ -56,6 +72,8 @@ test('audit rejects protected narrative, media and source maps', async () => {
   assert(result.includes('assets/unexpected-dynamic.js: private QA entry marker'))
   assert(result.includes('assets/app.css: restricted later-episode cover reference'))
   assert(result.includes('assets/admin.js: private administration marker'))
+  assert(result.includes('assets/history.js: historical recovered-photo reference'))
+  assert(result.includes('assets/fixture.js: development conversation marker'))
   assert(result.some(x=>x.includes('inventory')))
  } finally { await rm(dir,{recursive:true,force:true}) }
 })

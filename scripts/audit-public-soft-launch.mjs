@@ -24,6 +24,23 @@ const markers = [
   'The evidence suggests they wanted to know what Daniel had preserved and who had a copy.',
 ]
 const media = /(?:^|\/)(?:ch0[2-5]_s\d+|chapter[2-5](?:\/|[_-]))/i
+const lucideModule = /(?:^|\/)node_modules\/lucide-react\//
+export function verifyLucideModules(modules, sourceHashes, family, installed, locked) {
+  if (!modules.length) return []
+  if (family?.name !== 'lucide-react' || installed?.name !== family.name ||
+      installed.version !== family.installedVersion || locked?.version !== family.lockVersion ||
+      locked.version !== installed.version || !locked.integrity || locked.integrity !== family.lockfileIntegrity)
+    return modules.map(path => `${path}: Lucide package version or lockfile integrity differs from review`)
+  const approvedEntries = family.representedFiles.filter(entry => entry.auditApproval === 'EXACT_SHA256')
+  const approved = new Map(approvedEntries.map(entry => [entry.path, entry.sha256]))
+  if (approved.size !== approvedEntries.length) return ['Duplicate Lucide file approvals']
+  return modules.filter(path => {
+    const hash = approved.get(path)
+    return !/^node_modules\/lucide-react\/dist\/esm\/[\w./-]+\.mjs$/.test(path) || path.split('/').includes('..') ||
+      !/^[a-f0-9]{64}$/.test(hash ?? '') || !Object.hasOwn(sourceHashes, path) || sourceHashes[path] !== hash
+  }).map(path => `${path}: unauthorized or unclassified Lucide module`)
+}
+
 export async function audit(directory) {
   const root = resolve(directory)
   const failures = []
@@ -70,14 +87,28 @@ export async function audit(directory) {
   } catch { failures.push('Private module graph missing or invalid') }
   try {
     const graph=JSON.parse(await readFile('artifacts/v12-inventory/public-module-graph.json','utf8'))
-    if(!Array.isArray(graph.chunks)||!graph.chunks.length)throw new Error('invalid graph')
+    if(graph.version!==3 || !Array.isArray(graph.chunks)||!graph.chunks.length)throw new Error('invalid graph')
+    const emittedLucide = new Set()
     for(const chunk of graph.chunks){
-      if(!chunk.file || chunk.file.includes('..') || !Array.isArray(chunk.modules))throw new Error('invalid graph chunk')
+      if(!chunk.file || chunk.file.includes('..') || !Array.isArray(chunk.modules) || !Array.isArray(chunk.lucideModules))throw new Error('invalid graph chunk')
       if(graphChunks.has(chunk.file))throw new Error('duplicate graph chunk')
       graphChunks.add(chunk.file)
       const digest=createHash('sha256').update(await readFile(join(root,chunk.file))).digest('hex')
       if(digest!==chunk.sha256)failures.push(`${chunk.file}: public module graph does not match artifact`)
       for(const source of unauthorizedModules(chunk.modules,contentInventory.entries))failures.push(`${source}: unauthorized or unclassified public module`)
+      for(const path of chunk.lucideModules) emittedLucide.add(path)
+    }
+    const observedLucide = Object.keys(graph.importers).filter(path => lucideModule.test(path))
+    if (observedLucide.length !== emittedLucide.size || observedLucide.some(path => !emittedLucide.has(path)))
+      failures.push('Lucide chunk membership does not match resolved module provenance')
+    if (emittedLucide.size) {
+      const [review, installed, lock] = await Promise.all([
+        readFile('docs/V13_PUBLIC_DEPENDENCY_REVIEW.json','utf8').then(JSON.parse),
+        readFile('node_modules/lucide-react/package.json','utf8').then(JSON.parse),
+        readFile('package-lock.json','utf8').then(JSON.parse),
+      ])
+      const family = review.thirdPartyFamilyProvenance.find(entry => entry.name === 'lucide-react')
+      failures.push(...verifyLucideModules([...emittedLucide],graph.lucideSourceHashes,family,installed,lock.packages['node_modules/lucide-react']))
     }
   } catch { failures.push('Public module graph missing, invalid, or does not match this artifact') }
   const restrictedHashes = new Set(inventory.entries.filter(entry => /^chapter-[2-5]$/.test(entry.nameHint ?? '')).map(entry => entry.sha256))
@@ -114,6 +145,10 @@ export async function audit(directory) {
           failures.push(`${name}: restricted later-episode media reference`)
         if (/START EPISODE 0[2-5] · PRIVATE QA|TA-V13-EP02-PRIVATE-START/i.test(data)) failures.push(`${name}: private QA entry marker`)
         if (data.includes('greyhaven-admin-auth')) failures.push(`${name}: private administration marker`)
+        if (/This is a development conversation|Open Test channel conversation/i.test(data))
+          failures.push(`${name}: development conversation marker`)
+        if (/\/media\/chat\/recovered-(?:maya-dinner|sophie-selfie)\.png\b/i.test(data))
+          failures.push(`${name}: historical recovered-photo reference`)
         for (const marker of markers) if (data.includes(marker)) failures.push(`${name}: protected narrative marker`)
         if (/chapter2-narrative-candidate/i.test(data)) failures.push(`${name}: protected package reference`)
         if (/sb_secret_[A-Za-z0-9_-]{16,}/.test(data)) failures.push(`${name}: privileged key pattern`)

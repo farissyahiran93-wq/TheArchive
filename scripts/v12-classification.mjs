@@ -44,7 +44,21 @@ const reviewedUtilities=new Map([
  ['src/game/storyDate.ts','fdb1ecd68c7fc1abfd2c1aaa37cf1ba4ee2d942ea03d72bb69137a39b1492654'],
  ['src/game/playtest.ts','5dafda04deee61d8a1ee2e9bc3a8889d62a820bb8eaa1ec5978a17a9413f0a5f'],
 ])
+const reviewedSharedLeaves = new Map([
+ ['src/ui/chatGrouping.ts', ['ad6d6bf78c83f0cce6b036d5d87fab89d6b74b9dc9e84f7ad3d6b2e19e0d2559', 'Groups adjacent sender values and returns presentation classes.']],
+ ['src/ui/useCallSubtitleReady.ts', ['740d7695f99091fcfcd7a4083582f3d411388c632be0c1413055dae309fce1e5', 'React clock updates for caller-supplied subtitle timestamps. Later-scene import is type-only.']],
+ ['src/ui/usePhoneBack.ts', ['21ea26ef43f1fef8c29da99839a8f5862da030ca7d8218ef4843714671f71bc2', 'React hook stack for Back handlers.']],
+ ['src/ui/SceneStartMarker.tsx', ['8330b8f069ecfec3e807112876f53485c60e7b579be80638f1a5ccef7f841448', 'Renders NEW MESSAGE and caller-provided labels. Only local runtime import is the reviewed marker stylesheet.']],
+ ['src/ui/usePacedSceneLines.ts', ['a34068811abffcf13224febbe4f2f653d281df148a3a235b0c32caf1c2f39643', 'React timer and scrolling for caller-provided lines.']],
+ ['src/ui/useAppearance.ts', ['3d6b28ccbe19a8adb4f05c7a482f5753f8a4b6730652e95542d3743c6f18ca31', 'React and browser APIs for storing display theme preference.']],
+ ['src/game/menuPreferences.ts', ['0b6198f77b2ccb8ab70608cebd080388eeb3465dd24d359305e15ca5ea2fa060', 'Local display and pacing preferences with no imports.']],
+ ['src/backend/sameJson.ts', ['0d5da0fb29c5b84fdf22c9ea0efba6cbf06922a2ad6f20a15d9c7613196a2b25', 'Canonicalizes caller-provided JSON object key order for comparison.']],
+ ['src/backend/resilientAuthFetch.ts', ['23d065450816fff6700c3ca59a69c6ccb7b37ae553d4dae422f60db8fb4f757d', 'Wraps caller-provided fetch with rate-limit handling for the configured origin token refresh.']],
+ ['src/backend/config.ts', ['2cd29e1739fb0462bdf73dbddb46c745ca73ae2593ab0a58c6a00e45ecba53f3', 'Validates supplied browser backend settings and rejects privileged keys. Contains no configured keys.']],
+])
 const reviewedPublicSubstitutes = new Map([
+ ['src/game/fixture.public.ts', ['b060020155a6e328eb7a8ee58e4d08a0a63e7767bf2d7112c2a5a3f9dfdc051c', 'Empty choices and empty line function for the excluded development conversation.']],
+ ['src/content/digitalArchive.public.ts', ['f652f1cfbc34b391aa9dc5b84d2bd1ac36726c2380905759499e3ba513c56e44', 'Type-only historical schema and empty recovered conversation and note collections.']],
  ['src/game/PrivateChapterAccess.public.ts', ['b9440b3f0e9b2a178eba54a5a1b1eb4b674ff38514e5311deee5f7e82bd1b95d', 'Type-only imports and inert access functions. Invalid later state is rejected.']],
  ['src/game/chapter2ContentRegistry.public.ts', ['c032c47cc5d54ffa6eee29f292ff25d7fa06c9d135b1e5ca41775c39d8264466', 'Empty Episode 02 dialogue, evidence, media and options. No runtime imports.']],
  ['src/game/chapterContentRegistry.public.ts', ['02c5b6b698afd1e104b004c87f56b5ebe77ce794a46b61774e690a319c9ea6b6', 'Type-only screenplay import and empty Episode 03–05 registries.']],
@@ -72,6 +86,8 @@ export function classifyReviewedShared(path,hash,publicModules,privateModules){
  if(path==='index.html' && hash==='7fc349e542bb9b611faf10a19c1846b6113fc5c156a279b16e78d91e375a996c' && publicModules.has(path))
   return {classification:'PUBLIC',reason:'Inspected HTML entry contains approved GREYHAVEN branding and the application entrypoint; referenced modules require independent review.',review:'CONTENT_INSPECTED'}
  if(!publicModules.has(path) || !privateModules.has(path))return undefined
+ const reviewedLeaf = reviewedSharedLeaves.get(path)
+ if(reviewedLeaf?.[0]===hash)return {classification:'SHARED',reason:reviewedLeaf[1],review:'CONTENT_INSPECTED'}
  if(reviewedStyles.get(path)===hash)return {classification:'SHARED',reason:'Inspected stylesheet contains presentation rules without narrative or media; exact hash occurs in both observed build graphs.',review:'CONTENT_INSPECTED'}
  if(reviewedUtilities.get(path)===hash)return {classification:'SHARED',reason:'Inspected non-narrative utility; exact hash occurs in both observed build graphs.',review:'CONTENT_INSPECTED'}
  return undefined
@@ -79,11 +95,11 @@ export function classifyReviewedShared(path,hash,publicModules,privateModules){
 export function classifyReviewedArtifact(path,hash,privateHash){
  if(path==='assets/index-Devg2atP.css' && hash==='6eb8a31dfc16590b0de69ba0dcd1219fd61b2378f6e76533f29ce000f2a606d0')
   return {classification:'PUBLIC',review:'HASH_REVIEWED_CSS',reason:'Inspected emitted stylesheet content declarations and asset URLs. Only UI counters, glyphs and two Greyhaven wallpapers are rendered or loaded. No CSS imports or attribute-generated text.'}
- if(path==='assets/web-Bf_-jRgo.js' && hash==='9869ae6296c39107bf194d07f422918fa578a0b15cf632b15aa0db4efc356032')
+ if(path==='assets/web-B1A1uwmE.js' && hash==='d8a0891d7b162dce53c035ca6ca0738b8b1af5cf55dd3c774481793c8d804bb8')
   return {classification:'PUBLIC',review:'HASH_REVIEWED_JS',reason:'Inspected full Capacitor web chunk. It contains browser visibility, resume/pause and language handling only. Its application chunk is reviewed separately.'}
- if(path==='assets/syncJournal-CnAgEHaX.js' && hash==='b83cfd2114755674009169195b483e27fed92b40968db1d72e51bec00bfe1ab0')
+ if(path==='assets/syncJournal-DmNH1XUb.js' && hash==='1248120ee1f2996aa56ee81a08edd4699ef8906fb3425725765c386373f74cad')
   return {classification:'PUBLIC',review:'HASH_REVIEWED_JS',reason:'Inspected full IndexedDB sync journal chunk. It handles opaque save snapshots and checked revision acknowledgements with no embedded narrative, media or QA credentials.'}
- if(path==='index.html' && hash==='aeefd716a2f0ece8ddb01e5305cd9f123657d52673ecb78a2adf514647af776a')
+ if(path==='index.html' && hash==='103522d30c10c0f096823376dad6e2e2e3a614da145faaf54220836710ee1c6b')
   return {classification:'PUBLIC',review:'HASH_REVIEWED_HTML',reason:'Inspected the complete generated HTML. It has Greyhaven branding, an approved icon, the mount element and references to independently audited JavaScript and CSS.'}
  if(path==='index.html' && hash==='e03e2b8e5f4c3fd34c3f1ce057e1e7653ef5c2f7bb510924b3dc1ee51b3174c5')
   return {classification:'PUBLIC',review:'HASH_REVIEWED_HTML',reason:'Inspected generated HTML contains approved GREYHAVEN branding and references to independently audited CSS and JavaScript.'}
@@ -113,6 +129,8 @@ export function classifySource(path, text, dependencies) {
   const match=screenplays.find(([file,symbol])=>file===path && text.includes(`export const ${symbol}`))
   if (match) return {classification:'PRIVATE',reason:`Authored Chapter ${match[2]} screenplay exports ${match[1]}; protected narrative.`,chapter:`chapter-${match[2]}`,review:'CONTENT_INSPECTED'}
   const protectedModules=[
+    ['src/game/fixture.ts','This is a development conversation','Private development test conversation and choices.'],
+    ['src/content/digitalArchive.ts','recovered-sophie-selfie.png','Historical recovered phone conversations, private photos and notes.'],
     ['src/game/chapter2Warning.ts','TA-V13-EP02-PRIVATE-START','Private Scene 11 runner and internal Episode 02 entry receipt.'],
     ['src/game/chapter2WarningContent.ts','installChapter2Warning','Private Scene 11 content parser and installer.'],
     ['src/ui/main-menu-private.css','/media/chapter-03-cover.png','Private Chapter 3 cover image reference and presentation.'],

@@ -42,6 +42,7 @@ export function registerPlayer(state: GameSave, name: string, pronouns?: Pronoun
 }
 
 export function enterFixture(state: GameSave, now: number): GameSave {
+  if (import.meta.env.MODE === 'public-soft-launch') return state
   if (!state.player) return state
   return schedule({ ...state, sceneId: 'fixture' }, 'fixture.hello', now + 750)
 }
@@ -54,6 +55,7 @@ export function dueEvent(state: GameSave, now: number): GameSave {
   if (event.id.startsWith('EV-E01-S11-')) return paceOverdueNpc(deliverSliceEvent(state, now), now)
   if (event.id.startsWith('EV-E01-P03B:')) return paceOverdueNpc(deliverPhase03bEvent(state, now), now)
   if (event.id.startsWith('ARC-E01-')) return paceOverdueNpc(deliverFollowup(state, now), now)
+  if (import.meta.env.MODE === 'public-soft-launch') return state
   if (!eventIds.includes(event.id as FixtureEventId)) return state
   const pendingEvents = state.pendingEvents.filter(item => item.id !== event.id)
   if (state.deliveredEvents.includes(event.id)) return { ...state, pendingEvents }
@@ -84,6 +86,7 @@ function paceOverdueNpc(state: GameSave, now: number): GameSave {
 }
 
 export function sendFixtureChoice(state: GameSave, choiceId: string, now: number): GameSave {
+  if (import.meta.env.MODE === 'public-soft-launch') return state
   const choice = fixtureChoices.find(item => item.id === choiceId)
   if (!choice || !state.player || !state.deliveredEvents.includes('fixture.check') || state.choices['fixture.response']) return state
   const next: GameSave = {

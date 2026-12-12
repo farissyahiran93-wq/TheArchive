@@ -286,7 +286,7 @@ This pass changed the save journal and storage tests in `src/game/save.ts` and `
 | 8. Large save performance | FAIL | FAIL | Five new profiled passes with zero quota errors, reaching a 4.40 s maximum long task. | Resolve interaction latency and measure persistence phases with wall-clock instrumentation. |
 | 9. Storage reliability | PARTIAL | PARTIAL | Final draft/reload and aborted IndexedDB write checks passed 2/2. | Existing-profile pressure, process termination and wider supported historical workload coverage. |
 | 10. Mobile usability | PARTIAL | PARTIAL | Sampled Send and Case Files workflows plus 390 px draft and interruption recovery. | Remaining media and physical-device interactions. |
-| 11. Public content inventory | FAIL | FAIL | T01 records 827 sources and 60 outputs. Administration, Episode 03 cover and private Scene 11 runtime are isolated. | 335 unresolved sources, 257 unapproved graph entries and one unresolved output. |
+| 11. Public content inventory | FAIL | FAIL | T01 records 829 sources and 60 outputs. The machine-readable review accounts for all 257 starting entries. Two additional private sources were isolated. | 324 unresolved sources, 245 unapproved emitted modules and one unresolved output. |
 | 12. Public artifact audit | FAIL | FAIL | Fail-closed audit returned exit 1 after inventory refresh. Audit checker tests passed 10/10. | Complete reviewed content coverage. |
 | 13. Trusted episode entitlement | PARTIAL | PARTIAL | Local SQL verified direct grants, isolated tester policy, revoked grants, preceding completion and anonymous denial. | Trusted runtime progression producer and live-like authenticated integration. |
 | 14. Paid content delivery | PARTIAL | PARTIAL | Local signing tests exercise authorized episode-specific content and reject an unrelated signed object. | Configured private assets, full episode engine load, authenticated session restoration and production policy verification. |
@@ -349,3 +349,50 @@ The generated main JavaScript has SHA-256 `bf9384d41dbc130fb8b4034644778c448eaa3
 The owner Scene 10 video sequence was sampled visually for all six originals. Clip 2 shows GH-DSC-03-A. The following clips show the distinct starred card ending in 09, then the printed warning. Chrome decoded and advanced all six muted originals on the private build. The available audio sample could not be reviewed in this session. Public redistribution remains blocked until embedded audio is cleared. The public fallback and the private video sequence remain available in their respective builds. This pass supersedes the prior visual mismatch assessment for these exact Scene 10 assets. See the per-clip record in the public inventory.
 
 Final public browser regression passed 8/8 in 6.4 minutes. The final private production build passed and its browser regression completed 1/1 in 9.8 minutes. It reached all 50 scenes, restored Story Complete after reload and passed the alternative finale. The repeated public build produced the same main bundle SHA-256 and exited 1 at the fail-closed audit. T01 stays open. No release actions were taken.
+
+### T01 systematic dependency review
+
+The [machine-readable matrix](V13_PUBLIC_DEPENDENCY_REVIEW.json) accounts for every one of the 257 starting graph entries. Each row records the actual emitted chunk or isolation decision, resolved importers, nearest known entry chain, source hash where applicable, indicator checks and review status. Initial source/graph triage covers every entry. Unverified sensitivities remain explicitly open. Package provenance records 154 resolved files across 18 named and versioned families. The four observed files in the IndexedDB bridge, LZ-string codec and Capacitor App bridge were inspected for embedded-content safety. Remaining platform files are listed for further review. No package-wide approval was added to the audit.
+
+| Category | Starting count | Content decision reviewed | Approved | Isolated | Remaining |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Third-party dependency files, supplementary to the starting graph count | 154 | 4 | 4 scoped files | 0 | 150 |
+| Shared runtime | 4 | 4 | 4 | 0 | 0 |
+| Shared UI | 6 | 6 | 6 | 0 | 0 |
+| Episode 01 narrative or evidence newly approved in this pass | 0 | 0 | 0 | 0 | 0 |
+| Restricted later episode content identified in this pass | 0 | 0 | 0 | 0 | 0 |
+| Administrative modules in the starting unresolved graph | 0 | 0 | 0 | 0 | 0 |
+| Private development fixture | 1 | 1 | 0 | 1 | 0 |
+| Historical recovered archive | 1 | 1 | 0 | 1 | 0 |
+| Still unresolved first-party or generated modules | 245 | 0 complete, 245 triaged | 0 | 0 | 245 |
+| Generated artifacts | 1 | 1 inspected in part | 0 | 0 | 1 |
+
+The private development conversation was imported by the shared engine and Messenger. The public build now excludes its original module, public dispatch and conversation UI. The historical recovered archive entered through the Case Files aggregator and the TRACE reader. The public build uses an empty provider while the private runtime retains the original. The active V13 Notes, Activity Timeline and Scene 10 call are separate sources. The audit now rejects both recovered-photo references and development conversation markers.
+
+The new main JavaScript SHA-256 is `23114a3b6b12b09e8485ec87d82d0c9717275511253e854002191d117066ee79`. Inspection parsed 57,392 decoded literals and template parts. It found no Base64 data-URL literal or sampled development, recovered-photo, earlier private media, admin or later-reveal markers. The intended warning-card text remains present. This targeted inspection does not clear the main bundle. The re-inspected HTML and two small chunks match their newly recorded hashes. Vite emitted the public candidate. The production command and actual artifact audit exited 1. Audit regressions passed 10/10. T01 remains open and overall release remains NO-GO.
+
+The exact owner dialogue, runtime subtitle and visual placement for all six Scene 10 videos are in the [owner audio checklist](V13_PUBLIC_UNRESOLVED_INVENTORY.md#owner-checklist-for-scene-10-embedded-audio). No media tracks or original files were changed. Public video distribution remains pending embedded audio review. The text/call fallback remains available.
+
+The 245 unapproved emitted entries comprise 88 content modules, 62 game modules, 87 UI modules, three backend modules, two application shell modules and three generated entries. The final source-stable full unit regression passed 1,936/1,936, and lint passed with the three existing warnings. The repeated public production command emitted the same reviewed artifact set and rejected it at the audit with exit 1. Earlier browser attempts were interrupted before the fixture changes and are not final acceptance evidence.
+
+The first browser run on the final public bundle passed seven boundary cases. Its story case timed out waiting for “Call ended” in the Scene 07 helper, with the visible audio-unavailable fallback and Continue Call action. A repeat production build overlapped that run, so this does not isolate the cause. The stable retry uses the same built candidate without a concurrent build. All 11 Scene 07 MP3 URLs on the stable preview independently returned HTTP 206 with audio/mpeg and the requested byte range.
+
+Final private production compilation passed with the existing chunk-size warning. Its 50-scene acceptance passed 1/1 in 10.0 minutes, including the alternate finale, preserved ownership and Story Complete after reload.
+
+The stable public retry passed 8/8 in 6.4 minutes, including Episode 01 through reload, the public Scene 10 fallback and restricted paid continuation. No source or artifact changes were made during the retry. This confirms the final public gameplay scope separately from the failing artifact audit. T01 remains incomplete. No commit, push, deployment, hosted migration, payment activation or APK release was performed.
+
+### T01 batch and Scene 07 resilience
+
+The existing [dependency matrix](V13_PUBLIC_DEPENDENCY_REVIEW.json) records current hashes and resolved edges for all 245 outstanding entries. The largest queue is 88 unreviewed content modules. Lucide React 1.54.0 was the largest dependency family, with 95 exact represented files inspected for embedded content. Its provenance and earlier idb, LZ-string and Capacitor App reviews account for 99 of 154 represented package files. No audited first-party approval was added and the exact remaining graph count is 245. The actual audit still fails on unresolved sources and the main generated artifact.
+
+Scene 07 could clear the error flag when playback began even if the media element already had a terminal error from eager loading. The initial playback effect now reads the element's existing error state. Focused compatibility browser tests passed 3/3 with a delayed response, a 404 and an aborted request. Delay resumed normal playback without fallback. Both failure tests reloaded during the affected clip, verified the complete authored text, and advanced to the choice only after the visible Continue Call action. The original intermittent public timeout was not instrumented, so these tests do not prove that it was caused by the eager-load race or by a concurrent build. The Scene 10 owner audio checklist and release hold remain separate.
+
+The fresh public main chunk is `index-zb2Adtxp.js` with SHA-256 `73ca2002b08c879a13e22325f040d41eb9c377cc2c5e9f744f9fde2292086564`. A syntax-tree scan found 57,392 decoded literal segments, zero Base64 data-URL literals and no sampled private QA, historical photo, administration, or earlier removed media references. The Scene 10 warning text was present. HTML and the two secondary chunks were re-inspected after their references changed. The release build compiled, and the production command and refreshed artifact audit exited 1. Remaining module-level inspection is required before approving the main artifact. Audit tests passed 10/10.
+
+An initial full unit command inherited `VITE_FINAL_RELEASE=true` from the prior private build in the same shell. It recorded 1,924 passes and 12 failures including disabled development replay and altered historical entry selection. The separate typecheck and unit rerun without release-build overrides passed, with 1,936/1,936 tests. Lint passed with three existing warnings. The final public browser suite passed 8/8 in 6.4 minutes. Its fresh Episode 01 completed via normally available Scene 07 audio and retained completion after reload. The private browser suite was started sequentially after this public suite, with both production builds already finished.
+
+The final private production build and browser regression passed. The browser case completed 1/1 in 9.7 minutes, covering all 50 scenes, Story Complete after reload and the alternative finale. The release matrix remains NO-GO. No deployment or other release action was performed.
+
+### T01A Lucide React
+
+T01A approved 95 of 95 emitted Lucide React 1.54.0 modules by exact path and SHA-256, with the registry archive SHA-512 verified against the lockfile. These modules had previously been recorded only in third-party importer provenance and none belonged to the separate 245 unresolved source entries. The public graph now records them per chunk and the audit enforces exact membership and installed/locked package identity. The rebuilt application bundle retained its prior hash. Focused audit regression passed 11/11, including rejection of modified bytes, an unapproved module and mismatched version or integrity. The actual audit reported zero Lucide findings and remained FAIL on the 245 unrelated entries and the main JavaScript artifact. No gameplay change or release action was made.
