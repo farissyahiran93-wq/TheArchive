@@ -22,7 +22,7 @@ export function advanceMasterContinuations(save:GameSave, now=Date.now()):GameSa
    const completed=missionLimit(next)
    if(completed>next.traceCampaign.completed)next={...next,traceCampaign:{...next.traceCampaign,completed}}
  }
- if(!next.masterScene06&&!next.masterScene07&&!next.masterScene08&&!next.masterScene09&&!next.masterScene10&&(next.traceCampaign?.flow!=='v11'||next.deliveredEvents.includes('TA-V11-RECOVERY-001')))next=masterScene05Action(next,{type:'start'},now)
+ if(!next.masterScene06&&!next.masterScene07&&!next.masterScene08&&!next.masterScene09&&!next.masterScene10&&(next.masterScene04?.revision==='v13'||next.traceCampaign?.flow!=='v11'||next.deliveredEvents.includes('TA-V11-RECOVERY-001')))next=masterScene05Action(next,{type:'start'},now)
  if(next.traceCampaign&&next.masterScene05&&!next.masterScene05.pending)next=masterScene05Action(next,{type:'tick'},now)
  if(!next.masterScene07&&!next.masterScene08&&!next.masterScene09&&!next.masterScene10)next=masterScene06Action(next,{type:'start'},now)
  if(next.traceCampaign&&next.masterScene06&&!next.masterScene06.pending){
@@ -44,13 +44,13 @@ export function advanceMasterContinuations(save:GameSave, now=Date.now()):GameSa
    next={...next,masterScene04:{...unknown,messages:[...unknown.messages,{id:exportNote,text,sender:'unknown',at:now}]},
      deliveredEvents:[...next.deliveredEvents,exportNote],notifications:[...next.notifications,{id:exportNote,text,read:false}]}
  }
- if(next.traceCampaign&&next.masterScene08?.received&&!next.masterScene08.opened&&!next.masterScene08.pending?.length)
+ if(next.traceCampaign&&!next.masterScene08?.narrativeV13&&next.masterScene08?.received&&!next.masterScene08.opened&&!next.masterScene08.pending?.length)
    next=masterScene08Action(next,{type:'open'},now)
  if(!next.masterScene10)next=masterScene09Action(next,{type:'start'},now)
  next=masterScene10Action(next,{type:'start'},now)
- if(next.traceCampaign&&next.masterScene10?.phase==='inventory'&&next.masterScene10.investigationRevision==='public-index')
+ if(!next.deliveredEvents.includes('TA-V13-CAMPAIGN')&&next.traceCampaign&&next.masterScene10?.phase==='inventory'&&next.masterScene10.investigationRevision==='public-index')
    next=masterScene10Action(masterScene10Action(next,{type:'query',value:inventoryCode},now),{type:'search'},now)
- if(next.traceCampaign&&next.masterScene10?.phase==='return')
+ if(!next.deliveredEvents.includes('TA-V13-CAMPAIGN')&&next.traceCampaign&&next.masterScene10?.phase==='return')
    next=masterScene10Action(next,{type:'home'},now)
  if(import.meta.env.MODE==='public-soft-launch')return next
  next = advanceChapter2Warning(next, now)

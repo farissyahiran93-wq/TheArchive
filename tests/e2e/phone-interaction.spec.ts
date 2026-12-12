@@ -28,6 +28,20 @@ test('group notifications overlay another app, swipe away and open the joined th
   await expect(page.locator('.incoming .message-avatar img').first()).toBeVisible()
 })
 
+test('an incoming group banner leaves the open conversation back button clickable', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  let save = settleScene(sendScene01Choice(sceneAt('14'), 'a', '', true, sceneNow(sceneAt('14'))))
+  save = scene01Invitation(save, 'join', sceneNow(save))
+  await seedScene(page, save)
+  await openSophie(page)
+  await page.clock.runFor(6000)
+  const banner = page.getByLabel('Incoming notification', { exact: true })
+  await expect(banner).toBeVisible()
+  await expect(banner).toContainText('FIND DANIEL')
+  await page.getByRole('button', { name: 'Back to inbox', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Open FIND DANIEL group conversation' })).toBeVisible()
+})
+
 test('old Sophie note stays hidden and ordinary player photos retain the full-size viewer', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   const save = sceneAt('02'); save.prologue!.noteSeen = true

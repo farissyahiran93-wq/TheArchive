@@ -66,6 +66,7 @@ export function advanceChapter2Discussion(save: GameSave, now: number): GameSave
   if (next.warning) for (const recipient of recipients) characters[recipient] = [...new Set([...(characters[recipient] ?? []), warningId])]
   return {
     ...save,
+    ...(next.id===backupMessageId && save.deliveredEvents.includes('TA-V13-CAMPAIGN') ? {evidence:{...save.evidence,[backupEvidenceId]:save.evidence[backupEvidenceId]??{id:backupEvidenceId,source:'Lucas · private chat capture. Shows a backup request; creation, contents and transfer unverified.',collectedAt:now,verified:false}}} : {}),
     knowledge: next.warning ? { ...save.knowledge, characters } : save.knowledge,
     chapter2Discussion: {
       ...progress,

@@ -98,3 +98,13 @@ describe('TRACE Case File 001', () => {
     expect(selectCase(restored)?.nodes.find(node => node.id === family.id)?.source).toContain('source unverified')
   })
 })
+
+it('exposes delivered V13 documents in Case Files without a recovery receipt',()=>{
+ const notes={id:'TA-V13-DANIEL-NOTES',source:'Cipher',collectedAt:1,verified:false}
+ const timeline={id:'TA-V13-S06-TIMELINE-DELIVERED',source:'Cipher',collectedAt:2,verified:false}
+ const save={...newGame(),evidence:{[notes.id]:notes,[timeline.id]:timeline}}
+ const nodes=selectCase(save)!.nodes
+ expect(nodes.filter(node=>node.id===notes.id)).toHaveLength(1)
+ expect(nodes.filter(node=>node.id===timeline.id)).toHaveLength(1)
+ expect(save.deliveredEvents).not.toContain('TA-V11-RECOVERY-001')
+})

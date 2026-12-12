@@ -282,6 +282,22 @@ export function normalizeSave(input: unknown): GameSave {
     if (prologue.afterQueue !== undefined && prologue.afterQueue !== 'recovery') throw new Error('Invalid opening destination')
     if (prologue.queue !== undefined && (!Array.isArray(prologue.queue) || prologue.queue.some(line => !record(line) || typeof line.id !== 'string' || typeof line.text !== 'string' || typeof line.dueAt !== 'number' || !Number.isFinite(line.dueAt)))) throw new Error('Invalid opening schedule')
   }
+  if (input.v13MigrationHistory !== undefined) {
+    if (!record(input.v13MigrationHistory)) throw Error('Invalid V13 migration history')
+    if (input.v13MigrationHistory.scene04 !== undefined) {
+      if (!record(input.v13MigrationHistory.scene04) || 'messages' in input.v13MigrationHistory.scene04) throw Error('Invalid V13 Scene 4 history')
+      validateMasterScene04({ ...input.v13MigrationHistory.scene04, messages: [] })
+    }
+    if (input.v13MigrationHistory.scene06 !== undefined) {
+      if (!record(input.v13MigrationHistory.scene06) || 'messages' in input.v13MigrationHistory.scene06) throw Error('Invalid V13 Scene 6 history')
+      validateMasterScene06({ ...input.v13MigrationHistory.scene06, messages: [] })
+    }
+    if (input.v13MigrationHistory.scene10 !== undefined) validateMasterScene10(input.v13MigrationHistory.scene10)
+    if (input.v13MigrationHistory.scene05 !== undefined) {
+      if (!record(input.v13MigrationHistory.scene05) || 'messages' in input.v13MigrationHistory.scene05) throw Error('Invalid V13 Scene 5 history')
+      validateMasterScene05({ ...input.v13MigrationHistory.scene05, messages: [] })
+    }
+  }
   validateMasterScene04(input.masterScene04)
   validateMasterScene05(input.masterScene05)
   validateMasterCaseFile(input.masterCaseFile)

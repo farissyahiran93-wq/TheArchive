@@ -37,7 +37,8 @@ export function masterScene07Action(s:GameSave,a:MasterScene07Action,now=Date.no
  let p=s.masterScene07
  if(a.type==='start'){
   const six=s.masterScene06
-  if(p||!six?.complete||!six.recovered||!six.saved||!s.masterScene05?.recovered||s.masterScene05.packageStatus!=='installed'||!['TA-S06-SOPHIE-EXPORT','TA-S06-COMPLETE'].every(id=>s.deliveredEvents.includes(id)))return s
+  const v13Ready=s.deliveredEvents.includes('TA-V13-S06-CONVERSATION-COMPLETE')
+  if(p||!six?.complete||!['TA-S06-SOPHIE-EXPORT','TA-S06-COMPLETE'].every(id=>s.deliveredEvents.includes(id))||!v13Ready&&(!six.recovered||!six.saved||!s.masterScene05?.recovered||s.masterScene05.packageStatus!=='installed'))return s
   return {...s,masterScene07:{version:1,conversationRevision:'conversation-v3',chat:beginSophieChat(s,now),transferRevision:'manual-v1',phase:'chat',clip:0,lines:[],questioned:false,opened:false,metadata:false,entry:false,star:false,imported:false,analysis:false,saved:false,shareReviewed:false,shareSent:false,shareDeclined:false}}
  }
  if(!p)return s

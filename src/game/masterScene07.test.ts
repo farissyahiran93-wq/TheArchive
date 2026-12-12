@@ -242,3 +242,17 @@ describe('conversation-first Sophie call',()=>{
   expect(s.masterScene07).toMatchObject({conversationRevision:'starred-v2',saved:false,phase:'complete'})
  })
 })
+
+it('allows the future V13 Scene 6 narrative receipt without forging recovery',()=>{
+ const base=ready()
+ const pending={...base,masterScene05:undefined,masterScene06:{...base.masterScene06!,recovered:false,saved:false}}
+ expect(act(pending,{type:'start'})).toBe(pending)
+ const narrative={...pending,deliveredEvents:[...pending.deliveredEvents,'TA-V13-S06-CONVERSATION-COMPLETE']}
+ const started=act(narrative,{type:'start'},100)
+ expect(started.masterScene07?.phase).toBe('chat')
+ expect(started.masterScene06?.recovered).toBe(false)
+ expect(started.traceCampaign).toBeUndefined()
+ expect(act(started,{type:'start'})).toBe(started)
+ const missingCompletion={...narrative,deliveredEvents:narrative.deliveredEvents.filter(id=>id!=='TA-S06-COMPLETE')}
+ expect(act(missingCompletion,{type:'start'})).toBe(missingCompletion)
+})

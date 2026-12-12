@@ -68,3 +68,14 @@ describe('Chapter 2 discussions', () => {
     }
   })
 })
+
+it('retains Lucas’s delivered backup capture automatically on the V13 route',()=>{
+ let s=setup(false);s={...s,deliveredEvents:[...s.deliveredEvents,'TA-V13-CAMPAIGN']};s=settle(s)
+ for(let i=0;i<10;i++){s=act(s,{thread:'group',type:'draft',option:0});s=settle(act(s,{thread:'group',type:'send'}))}
+ s=settle(s);s=act(s,{thread:'lucas',type:'draft',option:0});s=settle(act(s,{thread:'lucas',type:'send'},500000))
+ expect(s.deliveredEvents).toContain(backupMessageId)
+ expect(s.evidence[backupEvidenceId]?.verified).toBe(false)
+ expect(discussionOptions(s,'lucas')).toHaveLength(3)
+ const record=s.evidence[backupEvidenceId];s=advance(s,99999999)
+ expect(s.evidence[backupEvidenceId]).toEqual(record)
+})

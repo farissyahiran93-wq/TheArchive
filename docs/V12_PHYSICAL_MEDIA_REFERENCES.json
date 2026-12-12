@@ -1,0 +1,418 @@
+{
+  "android/app/src/main/res/drawable/splash.png": [],
+  "android/app/src/main/res/drawable-land-hdpi/splash.png": [],
+  "android/app/src/main/res/drawable-land-mdpi/splash.png": [],
+  "android/app/src/main/res/drawable-land-xhdpi/splash.png": [],
+  "android/app/src/main/res/drawable-land-xxhdpi/splash.png": [],
+  "android/app/src/main/res/drawable-land-xxxhdpi/splash.png": [],
+  "android/app/src/main/res/drawable-port-hdpi/splash.png": [],
+  "android/app/src/main/res/drawable-port-mdpi/splash.png": [],
+  "android/app/src/main/res/drawable-port-xhdpi/splash.png": [],
+  "android/app/src/main/res/drawable-port-xxhdpi/splash.png": [],
+  "android/app/src/main/res/drawable-port-xxxhdpi/splash.png": [],
+  "android/app/src/main/res/mipmap-hdpi/ic_launcher.png": [],
+  "android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png": [],
+  "android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png": [],
+  "android/app/src/main/res/mipmap-mdpi/ic_launcher.png": [],
+  "android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png": [],
+  "android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png": [],
+  "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": [],
+  "android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png": [],
+  "android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png": [],
+  "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": [],
+  "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png": [],
+  "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png": [],
+  "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": [],
+  "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png": [],
+  "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png": [],
+  "artifacts/phase05/daniel-collage-crops/01-shelf-photo.png": [
+    "src/content/galleryMedia.ts"
+  ],
+  "artifacts/phase05/daniel-collage-crops/02-message-crop.png": [
+    "src/content/galleryMedia.ts"
+  ],
+  "artifacts/phase05/daniel-collage-crops/03-index-crop-1.png": [
+    "src/content/galleryMedia.ts"
+  ],
+  "artifacts/phase05/daniel-collage-crops/04-index-crop-2.png": [
+    "src/content/galleryMedia.ts"
+  ],
+  "artifacts/phase05/daniel-collage-crops/05-notice-board-photo.png": [
+    "src/content/galleryMedia.ts"
+  ],
+  "artifacts/phase05/daniel-collage-crops/06-map-screenshot.png": [
+    "src/content/galleryMedia.ts"
+  ],
+  "artifacts/phase05/prepared-media/gallery/01-shelf-photo-thumb.webp": [
+    "src/content/galleryMedia.ts"
+  ],
+  "artifacts/phase05/prepared-media/gallery/01-shelf-photo.webp": [],
+  "artifacts/phase05/prepared-media/gallery/02-message-crop-thumb.webp": [
+    "src/content/galleryMedia.ts"
+  ],
+  "artifacts/phase05/prepared-media/gallery/02-message-crop.webp": [],
+  "artifacts/phase05/prepared-media/gallery/03-index-crop-1-thumb.webp": [
+    "src/content/galleryMedia.ts"
+  ],
+  "artifacts/phase05/prepared-media/gallery/03-index-crop-1.webp": [],
+  "artifacts/phase05/prepared-media/gallery/04-index-crop-2-thumb.webp": [
+    "src/content/galleryMedia.ts"
+  ],
+  "artifacts/phase05/prepared-media/gallery/04-index-crop-2.webp": [],
+  "artifacts/phase05/prepared-media/gallery/05-notice-board-photo-thumb.webp": [
+    "src/content/galleryMedia.ts"
+  ],
+  "artifacts/phase05/prepared-media/gallery/05-notice-board-photo.webp": [],
+  "artifacts/phase05/prepared-media/gallery/06-map-screenshot-thumb.webp": [
+    "src/content/galleryMedia.ts"
+  ],
+  "artifacts/phase05/prepared-media/gallery/06-map-screenshot.webp": [],
+  "artifacts/phase05/prepared-media/portraits/ana-avatar.webp": [
+    "src/content/characters.ts"
+  ],
+  "artifacts/phase05/prepared-media/portraits/ana.webp": [
+    "src/content/characters.ts"
+  ],
+  "artifacts/phase05/prepared-media/portraits/daniel-avatar.webp": [
+    "src/content/characters.ts"
+  ],
+  "artifacts/phase05/prepared-media/portraits/daniel.webp": [
+    "src/content/bulletin.ts",
+    "src/content/characters.ts"
+  ],
+  "artifacts/phase05/prepared-media/portraits/eli-avatar.webp": [
+    "src/content/characters.ts"
+  ],
+  "artifacts/phase05/prepared-media/portraits/eli.webp": [
+    "src/content/characters.ts"
+  ],
+  "artifacts/phase05/prepared-media/portraits/june-avatar.webp": [],
+  "artifacts/phase05/prepared-media/portraits/june.webp": [],
+  "artifacts/phase05/prepared-media/portraits/lucas-avatar.webp": [
+    "src/content/characters.ts"
+  ],
+  "artifacts/phase05/prepared-media/portraits/lucas.webp": [
+    "src/content/characters.ts"
+  ],
+  "artifacts/phase05/prepared-media/portraits/maya-avatar.webp": [
+    "src/content/characters.ts"
+  ],
+  "artifacts/phase05/prepared-media/portraits/maya.webp": [
+    "src/content/characters.ts"
+  ],
+  "artifacts/phase05/prepared-media/portraits/nora-avatar.webp": [
+    "src/content/characters.ts"
+  ],
+  "artifacts/phase05/prepared-media/portraits/nora.webp": [
+    "src/content/characters.ts"
+  ],
+  "artifacts/phase05/prepared-media/portraits/rowan-avatar.webp": [],
+  "artifacts/phase05/prepared-media/portraits/rowan.webp": [],
+  "artifacts/phase05/prepared-media/portraits/sophie-avatar.webp": [
+    "src/content/characters.ts"
+  ],
+  "artifacts/phase05/prepared-media/portraits/sophie.webp": [
+    "src/content/characters.ts"
+  ],
+  "artifacts/phase05/prepared-media/portraits/vivian-avatar.webp": [],
+  "artifacts/phase05/prepared-media/portraits/vivian.webp": [],
+  "docs/sources/chapter3-voice-2026-12-04/ch03_s21_sophie_call.mp3": [
+    "src/ui/Chapter3Voice.tsx"
+  ],
+  "docs/sources/chapter3-voice-2026-12-04/ch03_s22_eli_voice_message.mp3": [
+    "src/ui/Chapter3Voice.tsx"
+  ],
+  "docs/sources/chapter3-voice-2026-12-04/ch03_s25_nora_call.mp3": [
+    "src/ui/Chapter3Voice.tsx"
+  ],
+  "docs/sources/chapter3-voice-2026-12-04/ch03_s29_detective_hayes_call.mp3": [
+    "src/ui/Chapter3Voice.tsx"
+  ],
+  "docs/sources/chapter3-voice-2026-12-04/ch03_s30_daniel_old_voicemail.mp3": [
+    "src/ui/Chapter3Voice.tsx"
+  ],
+  "docs/sources/chapter3-voice-2026-12-04/Subtle_old_telephone_#1-1796347665966.mp3": [],
+  "public/archive-mark.svg": [
+    "src/content/mirror.ts"
+  ],
+  "public/daniel-first-page.svg": [],
+  "public/daniel-note.svg": [
+    "src/content/mirror.ts",
+    "src/game/phonePresentation.test.tsx",
+    "src/ui/DanielNoteContent.tsx",
+    "src/ui/OpeningV4Chat.tsx",
+    "src/ui/SophieConversation.tsx",
+    "src/ui/UtilityApps.tsx"
+  ],
+  "public/e001-public-escort-row.svg": [
+    "src/content/mirror.ts",
+    "src/ui/Phase03bScenes.tsx"
+  ],
+  "public/greyhaven-mark.svg": [],
+  "public/greyhaven-phone-wallpaper.png": [
+    "src/content/mirror.ts",
+    "src/ui/maps-bulletin.css",
+    "src/ui/mirror.css",
+    "src/ui/phone-polish.css",
+    "src/ui/UtilityApps.tsx"
+  ],
+  "public/greyhaven-wallpaper.svg": [
+    "src/App.css",
+    "src/content/mirror.ts"
+  ],
+  "public/sophie-dinner.png": [
+    "src/content/scene02DinnerRevision.ts",
+    "src/game/phoneContinuity.test.ts"
+  ],
+  "public/sophie-sticky-note.png": [
+    "src/content/chatMedia.ts",
+    "src/content/versionHistoryConversation.ts"
+  ],
+  "public/images/investigation-room-poster.jpg": [
+    "src/ui/MainMenu.tsx"
+  ],
+  "public/media/chapter-03-cover.png": [
+    "src/ui/main-menu.css"
+  ],
+  "public/media/audio/ch02_s19_recovered_audio_003_final_v2.mp3": [
+    "src/content/recoveredAudio.ts"
+  ],
+  "public/media/audio/sophie-call-ver1-owner.mp3": [],
+  "public/media/audio/chapter3/ch03_s21_sophie_call.mp3": [
+    "src/ui/Chapter3Voice.tsx"
+  ],
+  "public/media/audio/chapter3/ch03_s22_eli_voice_message.mp3": [
+    "src/ui/Chapter3Voice.tsx"
+  ],
+  "public/media/audio/chapter3/ch03_s25_nora_call.mp3": [
+    "src/ui/Chapter3Voice.tsx"
+  ],
+  "public/media/audio/chapter3/ch03_s29_detective_hayes_call.mp3": [
+    "src/ui/Chapter3Voice.tsx"
+  ],
+  "public/media/audio/chapter3/ch03_s30_daniel_old_voicemail.mp3": [
+    "src/ui/Chapter3Voice.tsx"
+  ],
+  "public/media/audio/chapter3/telephone-ambience.mp3": [
+    "src/ui/Chapter3Voice.tsx"
+  ],
+  "public/media/audio/scene07-sophie-call/call-01.mp3": [],
+  "public/media/audio/scene07-sophie-call/call-02.mp3": [],
+  "public/media/audio/scene07-sophie-call/call-03.mp3": [],
+  "public/media/audio/scene07-sophie-call/call-04.mp3": [],
+  "public/media/audio/scene07-sophie-call/call-05.mp3": [],
+  "public/media/audio/scene07-sophie-call/call-06.mp3": [],
+  "public/media/audio/scene07-sophie-call/call-07.mp3": [],
+  "public/media/audio/scene07-sophie-call/call-08.mp3": [],
+  "public/media/audio/scene07-sophie-call/call-09.mp3": [],
+  "public/media/audio/scene07-sophie-call/call-10.mp3": [],
+  "public/media/audio/scene07-sophie-call/call-11.mp3": [],
+  "public/media/audio/scene07-ver1/call-01.wav": [],
+  "public/media/audio/scene07-ver1/call-02.wav": [],
+  "public/media/audio/scene07-ver1/call-03.wav": [],
+  "public/media/audio/scene07-ver1/call-04.wav": [],
+  "public/media/audio/scene07-ver1/call-05.wav": [],
+  "public/media/audio/scene07-ver1/call-06.wav": [],
+  "public/media/audio/scene07-ver1/call-07.wav": [],
+  "public/media/audio/scene07-ver1/call-08.wav": [],
+  "public/media/audio/scene07-ver1/call-09.wav": [],
+  "public/media/audio/scene07-ver1/call-10.wav": [],
+  "public/media/audio/scene07-ver1/call-11.wav": [],
+  "public/media/audio/scene10-owner/SOP10_VC_01.mp3": [
+    "src/content/masterScene10Media.ts"
+  ],
+  "public/media/audio/scene10-owner/SOP10_VC_02.mp3": [
+    "src/content/masterScene10Media.ts"
+  ],
+  "public/media/audio/scene10-owner/SOP10_VC_03.mp3": [
+    "src/content/masterScene10Media.ts"
+  ],
+  "public/media/audio/scene10-owner/SOP10_VC_04.mp3": [
+    "src/content/masterScene10Media.ts"
+  ],
+  "public/media/audio/scene10-owner/SOP10_VC_05.mp3": [
+    "src/content/masterScene10Media.ts"
+  ],
+  "public/media/audio/scene10-owner/SOP10_VC_06.mp3": [
+    "src/content/masterScene10Media.ts"
+  ],
+  "public/media/audio/scene10-owner/SOP10_VD_01.mp3": [
+    "src/content/masterScene10Media.ts"
+  ],
+  "public/media/audio/scene10-owner/SOP10_VD_02.mp3": [
+    "src/content/masterScene10Media.ts"
+  ],
+  "public/media/audio/scene10-owner/SOP10_VD_03.mp3": [
+    "src/content/masterScene10Media.ts"
+  ],
+  "public/media/audio/scene10-owner/SOP10_VD_04.mp3": [
+    "src/content/masterScene10Media.ts"
+  ],
+  "public/media/audio/scene10-owner/SOP10_VD_05.mp3": [
+    "src/content/masterScene10Media.ts"
+  ],
+  "public/media/audio/scene10-owner/SOP10_VD_06.mp3": [
+    "src/content/masterScene10Media.ts"
+  ],
+  "public/media/chat/ch02_s12_noah_failed_coffee.png": [
+    "src/content/storyPhotos.ts"
+  ],
+  "public/media/chat/ch02_s16_ana_old_memory.png": [
+    "src/content/storyPhotos.ts"
+  ],
+  "public/media/chat/ch02_s16_noah_takeaway.png": [
+    "src/content/storyPhotos.ts"
+  ],
+  "public/media/chat/lucas-cafe-owner.png": [
+    "src/content/storyPhotos.ts"
+  ],
+  "public/media/chat/lucas-daniel-friends.png": [
+    "src/game/masterCaseFile.ts"
+  ],
+  "public/media/chat/maya-mugs.png": [
+    "src/content/storyPhotos.ts"
+  ],
+  "public/media/chat/recovered-maya-dinner.png": [
+    "src/content/digitalArchive.ts"
+  ],
+  "public/media/chat/recovered-sophie-selfie.png": [
+    "src/content/digitalArchive.ts"
+  ],
+  "public/media/chat/same-old-chaos-waterfront.png": [],
+  "public/media/chat/sophie-birthday-owner.png": [
+    "src/content/masterScene01V2.ts",
+    "src/content/masterScene01V3.ts",
+    "src/content/masterScene01V4.ts",
+    "src/content/masterSceneV7.ts",
+    "src/content/storyPhotos.ts"
+  ],
+  "public/media/chat/sophie-biscuits.png": [
+    "src/content/storyPhotos.ts"
+  ],
+  "public/media/chat/sophie-daniel-family.png": [
+    "src/game/masterCaseFile.ts"
+  ],
+  "public/media/chat/v6/ana-waterfront.webp": [
+    "src/content/scene04SideBeats.ts"
+  ],
+  "public/media/chat/v6/eli-cafe.webp": [],
+  "public/media/chat/v6/eli-cooking.webp": [],
+  "public/media/chat/v6/eli-office.webp": [],
+  "public/media/chat/v6/maya-dinner.webp": [
+    "src/content/openingV8Script.ts"
+  ],
+  "public/media/chat/v6/noah-coffee-selfie.webp": [],
+  "public/media/chat/v6/noah-coffee.webp": [],
+  "public/media/chat/v6/noah-takeaway.webp": [],
+  "public/media/chat/v6/same-old-chaos.webp": [
+    "src/content/openingV8Script.ts"
+  ],
+  "public/media/evidence/secondary-reference-card.png": [
+    "src/content/masterScene09.ts"
+  ],
+  "public/media/gallery/01-shelf-photo-thumb.webp": [
+    "src/content/galleryMedia.ts"
+  ],
+  "public/media/gallery/01-shelf-photo.png": [
+    "src/content/galleryMedia.ts"
+  ],
+  "public/media/gallery/02-message-crop-thumb.webp": [
+    "src/content/galleryMedia.ts"
+  ],
+  "public/media/gallery/02-message-crop.png": [
+    "src/content/galleryMedia.ts"
+  ],
+  "public/media/gallery/03-index-crop-1-thumb.webp": [
+    "src/content/galleryMedia.ts"
+  ],
+  "public/media/gallery/03-index-crop-1.png": [
+    "src/content/galleryMedia.ts"
+  ],
+  "public/media/gallery/04-index-crop-2-thumb.webp": [
+    "src/content/galleryMedia.ts"
+  ],
+  "public/media/gallery/04-index-crop-2.png": [
+    "src/content/galleryMedia.ts"
+  ],
+  "public/media/gallery/05-notice-board-photo-thumb.webp": [
+    "src/content/galleryMedia.ts"
+  ],
+  "public/media/gallery/05-notice-board-photo.png": [
+    "src/content/galleryMedia.ts"
+  ],
+  "public/media/gallery/06-map-screenshot-thumb.webp": [
+    "src/content/galleryMedia.ts"
+  ],
+  "public/media/gallery/06-map-screenshot.png": [
+    "src/content/galleryMedia.ts"
+  ],
+  "public/media/portraits/ana-avatar.webp": [
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/ana.webp": [
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/daniel-avatar.webp": [
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/daniel.webp": [
+    "src/content/bulletin.ts",
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/eli-avatar.webp": [
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/eli.webp": [
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/june-avatar.webp": [],
+  "public/media/portraits/june.webp": [],
+  "public/media/portraits/lucas-avatar.webp": [
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/lucas.webp": [
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/maya-avatar.webp": [
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/maya.webp": [
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/noah-avatar.webp": [
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/noah.webp": [
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/nora-avatar.webp": [
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/nora.webp": [
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/rowan-avatar.webp": [],
+  "public/media/portraits/rowan.webp": [],
+  "public/media/portraits/sophie-avatar.webp": [
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/sophie.webp": [
+    "src/content/characters.ts"
+  ],
+  "public/media/portraits/vivian-avatar.webp": [],
+  "public/media/portraits/vivian.webp": [],
+  "public/media/video/scene10-owner/1.mp4": [
+    "src/ui/CinematicRescueMedia.tsx",
+    "src/ui/MasterScene10Media.tsx"
+  ],
+  "public/media/video/scene10-owner/2.mp4": [
+    "src/ui/MasterScene10Media.tsx"
+  ],
+  "public/media/video/scene10-owner/6.mp4": [
+    "src/ui/MasterScene10Media.tsx"
+  ],
+  "public/videos/investigation-room.mp4": [
+    "src/ui/MainMenu.tsx"
+  ],
+  "supabase/.temp/chapter2-verify-coffee.png": []
+}

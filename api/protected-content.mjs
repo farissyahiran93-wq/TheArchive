@@ -1,7 +1,6 @@
 import { createProtectedDelivery } from '../server/protectedDelivery.mjs'
 
-// These are pilot copies only. Original public paths remain exposed until migration completes.
-// Tester access is verified server-side; local story progression remains a separate game guard.
+// Pilot assets are separate from the explicitly provisioned paid asset inventory.
 const manifest = Object.freeze({
   'ch2-candidate-narrative': { chapter: 2, path: 'pilot/chapter2-narrative-candidate.json' },
   'ch2-recovered-audio': { chapter: 2, path: 'media/ch02_s19_recovered_audio_003_final_v2.mp3' },
@@ -21,7 +20,9 @@ export default async function handler(req,res) {
       })
       return result.ok && await result.json() === true
     }
-    const deliver=createProtectedDelivery({projectUrl,publicKey,serviceKey:process.env.SUPABASE_SECRET_KEY,manifest,progressionCheck})
+    const paid=typeof req.body?.asset==='string'&&req.body.asset.startsWith('paid-')
+    const assets=paid?JSON.parse(process.env.V13_PAID_ASSET_MANIFEST??'{}'):manifest
+    const deliver=createProtectedDelivery({projectUrl,publicKey,serviceKey:process.env.SUPABASE_SECRET_KEY,manifest:assets,progressionCheck,paid})
     const result=await deliver({authorization:req.headers.authorization,chapter:req.body?.chapter,asset:req.body?.asset})
     return res.status(result.status).json(result.body)
   } catch { return res.status(503).json({error:'Content unavailable'}) }

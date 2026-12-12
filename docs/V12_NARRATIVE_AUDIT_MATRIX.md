@@ -1,0 +1,59 @@
+# V12 narrative scene matrix — source coverage and gaps
+
+Developer-only: later-scene titles and source references can reveal plot details. Scene titles come from the runtime registry; status describes evidence available, not approval of every branch. For a completed audit every branch, delivery receipt, knowledge boundary and media cue still needs individual review.
+
+| Global scene | Chapter | Runtime title | Primary screenplay or source | Current verified finding / remaining review |
+| --- | --- | --- | --- | --- |
+| 01 | 1 | A Message from Sophie | `scene01V7Data.ts; scene01Script.ts` | Sophie states she cannot identify the person who added the entry; historical saved messages retain original text. |
+| 02 | 1 | The Uninvited Guest | `masterSceneV7.ts; scene02.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 03 | 1 | Just Between Us | `masterSceneV7.ts; scene03Script.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 04 | 1 | Cipher | `masterScene04.ts; traceBridgeV3.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 05 | 1 | The Digital Archive | `masterScene05.ts; digitalArchive.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 06 | 1 | The Missing Hour | `masterScene06.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 07 | 1 | Sophie’s Call | `masterScene07Ver1.ts; scene07SubtitleCues.json` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 08 | 1 | Maya’s Last Check-In | `mayaConversationV3.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 09 | 1 | The Secondary Card | `masterScene09.ts` | Reference card GH-DSC-03-A; distinct from warning card. |
+| 10 | 1 | The Warning | `masterScene10Media.ts; masterScene10.ts` | 30 choice-specific replies implemented and unit-tested; MP4/MP3 human review pending. |
+| 11 | 2 | The Warning Was About You | `chapter2Warning.ts; src/game/chapter2WarningContent.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 12 | 2 | An Uncomfortable Question | `chapter2Discussion.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 13 | 2 | What Lucas Kept | `chapter2Discussion.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 14 | 2 | The Other Copy | `chapter2Recovery.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 15 | 2 | The Added Entry | `chapter2Recovery.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 16 | 2 | Beyond the Investigation | `chapter2FinalActs.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 17 | 2 | Someone Changed It | `chapter2FinalActs.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 18 | 2 | An Outside Perspective | `chapter2FinalActs.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 19 | 2 | The Voice in the Static | `chapter2FinalActs.ts; recoveredAudio.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 20 | 2 | You Were Meant to Be Found | `chapter2FinalActs.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. |
+| 21 | 3 | What Daniel Never Told Us | `chapter3Screenplay.ts; chapter3VoiceScreenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 22 | 3 | Axiom Recovery | `chapter3Screenplay.ts; chapter3VoiceScreenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 23 | 3 | The Record That Changed | `chapter3Screenplay.ts; chapter3VoiceScreenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 24 | 3 | An Ordinary Evening | `chapter3Screenplay.ts; chapter3VoiceScreenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 25 | 3 | The Woman in the Record | `chapter3Screenplay.ts; chapter3VoiceScreenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 26 | 3 | Someone Was Asking | `chapter3Screenplay.ts; chapter3VoiceScreenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 27 | 3 | Before Everything Changed | `chapter3Screenplay.ts; chapter3VoiceScreenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 28 | 3 | The Original Copy | `chapter3Screenplay.ts; chapter3VoiceScreenplay.ts` | Previous Revision concerns June’s account; not the contact-export baseline. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 29 | 3 | What He Was Protecting | `chapter3Screenplay.ts; chapter3VoiceScreenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 30 | 3 | I’m Still Here | `chapter3Screenplay.ts; chapter3VoiceScreenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 31 | 4 | After the Revelation | `chapter4Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 32 | 4 | What Eli Knows | `chapter4Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 33 | 4 | Someone Named June | `chapter4Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 34 | 4 | The Connection | `chapter4Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 35 | 4 | A Familiar Voice | `chapter4Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 36 | 4 | No More Secrets | `chapter4Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 37 | 4 | The Anonymous Truth | `chapter4Screenplay.ts` | Adrian inquiry wording corrected; existing delivered text retained. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 38 | 4 | Daniel's Last Request | `chapter4Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 39 | 4 | We're Getting Close | `chapter4Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 40 | 4 | He's Still Alive | `chapter4Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 41 | 5 | The Morning After | `chapter5Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 42 | 5 | The Number That Never Belonged | `chapter5Screenplay.ts` | Earlier and later contact-export comparison; no prior Daniel–player relationship. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 43 | 5 | What Happened to June | `chapter5Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 44 | 5 | The Man Behind the Number | `chapter5Screenplay.ts` | Later attribution of manipulation requires chapter-specific evidence. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 45 | 5 | Vivian's Secret | `chapter5Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 46 | 5 | The Forgotten Building | `chapter5Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 47 | 5 | He's Inside | `chapter5Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 48 | 5 | Bring Him Home | `chapter5Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 49 | 5 | Finally, Daniel | `chapter5Screenplay.ts` | Daniel’s post-rescue explanation: warning, stranger status and limited account. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+| 50 | 5 | Until We Meet Again | `chapter5Screenplay.ts` | Runtime screenplay present; dialogue branches, timing, knowledge and media require manual audit. Base screenplay has ten decision turns; branch-level creative acceptance is not established. |
+
+Sources under `src/content` unless otherwise indicated; gameplay and guards also depend on `src/game`. Chapter 5 scenes 45–49 have alternate V11 material; Chapter 3 has voice variants. Ten decisions is a static source observation, not a claim every choice is reachable or correctly answered. See [continuity audit](V12_PLAYER_NUMBER_CONTINUITY_AUDIT.md), [media matrix](V12_SCENE_MEDIA_MATRIX.md), and [QA](V12_MEDIA_QA_REPORT.md).
+

@@ -1,3 +1,4 @@
+import { chapter2BackupLabel, chapter2BoardEntries } from './chapter2BoardContent'
 import { chapter3Evidence, chapter4Evidence, chapter5EvidenceFor } from './chapter3'
 import { hasTransferredScene07Export } from './masterScene07'
 import { fragmentExamination, masterFragments } from '../content/masterScene05'
@@ -90,12 +91,14 @@ const historicalPhotoAssets: Record<string, string> = {
 
 const openingStarIds = ['TA-S01-V4-AFTER-05-3', 'TA-S01-V7-AFTER-06-2']
 export function investigationBoardAvailable(save:GameSave) {
-  return save.masterScene04?.traceInstalled === true || save.masterScene05?.packageStatus==='installed' || !!(save.prologue?.scene01?.masterScene01 && save.prologue.scene01.messages.some(line=>openingStarIds.includes(line.id)))
+  return !!save.evidence['TA-V13-DANIEL-NOTES'] || save.masterScene04?.traceInstalled === true || save.masterScene05?.packageStatus==='installed' || !!(save.prologue?.scene01?.masterScene01 && save.prologue.scene01.messages.some(line=>openingStarIds.includes(line.id)))
 }
 
 function discoveredEvidence(save: GameSave): CaseEvidence[] {
   const evidence: CaseEvidence[] = []
   const five = save.masterScene05
+  const v13Notes=save.evidence['TA-V13-DANIEL-NOTES']
+  if(v13Notes) evidence.push({id:v13Notes.id,title:"Daniel's Notes",description:'June Ellis said the old records might be worth another look.\nGreyhaven records — ask June which copy she meant.',source:v13Notes.source,kind:'document',recordedAt:v13Notes.collectedAt})
   const six = save.masterScene06
   const opening = save.prologue?.scene01
   if (five?.discussion && five.packageStatus === 'installed') {
@@ -135,6 +138,17 @@ function discoveredEvidence(save: GameSave): CaseEvidence[] {
       }
     }
   }
+  // A V13 migration can archive the old recovery state while retaining its
+  // evidence receipts. Keep those actual receipts visible without treating
+  // the new conversation as a completed recovery or inventing missing items.
+  if (!five?.recovered && save.v13MigrationHistory?.scene05) {
+    for (const fragment of masterFragments) {
+      const receipt = save.evidence[fragment.id]
+      if (!receipt) continue
+      evidence.push({ id: receipt.id, title: fragmentExamination[fragment.id].title, description: fragment.body,
+        source: receipt.source, kind: fragment.category === 'Messages' ? 'message' : 'note', recordedAt: receipt.collectedAt })
+    }
+  }
   if (five?.recovered && five.discussion) {
     for (const chat of recoveredConversations) {
       const id = `TA-PH-CHAT-${chat.id.toUpperCase()}`
@@ -151,6 +165,8 @@ function discoveredEvidence(save: GameSave): CaseEvidence[] {
       evidence.push({ id: event.id, title: event.kind, description: `${event.text} ${event.uncertainty}`, source: 'TRACE activity recovery · device clock unverified', kind: 'log', timestamp: event.raw })
     }
   }
+  const v13Timeline = save.evidence['TA-V13-S06-TIMELINE-DELIVERED']
+  if (v13Timeline) evidence.push({ id: v13Timeline.id, title: 'Activity Timeline', description: '26 October 2026: file access at 19:00, no readable activity until automatic synchronisation at 20:00. The actor and location are unknown.', source: 'Cipher · activity record, device clock unverified', kind: 'document', recordedAt: v13Timeline.collectedAt })
   const finding = save.evidence['TA-FN-MISSING-HOUR']
   if (six?.saved && finding) {
     evidence.push({ id: finding.id, title: 'The Missing Hour', description: 'An unaccounted interval exists between Daniel’s last recovered file activity and a recorded backup. The available data cannot establish what happened during that period.', source: 'TRACE / Activity Logs · device clock unverified', kind: 'finding', recordedAt: finding.collectedAt })
@@ -189,16 +205,8 @@ function discoveredEvidence(save: GameSave): CaseEvidence[] {
     evidence.push({ id: 'TA-S10-WARNING-CARD', title: 'Starred number warning', description: 'Sophie described a separate warning card. Its handwriting and authorship are unverified.', source: 'Sophie · private call, family folder', kind: 'document', recordedAt: save.evidence['TA-S10-WARNING-CARD']?.collectedAt })
   }
   const backup = save.evidence['TA-S13-BACKUP-REQUEST']
-  if (backup) evidence.push({ id: backup.id, title: 'Daniel’s backup request', description: 'Daniel discussed preserving a backup. The capture leaves its existence, contents and any transfer unverified.', source: 'Lucas · private message capture', kind: 'message', recordedAt: backup.collectedAt })
-  for (const [id, title, description] of [
-    ['TA-S14-EARLIER-EXPORT', 'Earlier Contact Export Fragment', 'Incomplete comparison source. Its original is unavailable.'],
-    ['TA-S14-STARRED-DISCREPANCY', 'Starred Entry Discrepancy', 'The later starred player entry has no match in the readable earlier region.'],
-    ['TA-S15-RECORD-FRAGMENTS', 'Recovered Record Fragments', 'Further messages, notes and partial record events. The affected entry and operator remain unresolved.'],
-    ['TA-S17-EXPORT-MODIFICATION', 'Post-Verification Record Modification', 'The modification and the starred entry share an export identifier. Operator and reason remain unavailable.'],
-    ['TA-S18-INDEPENDENT-ASSESSMENT', 'Independent Verification Assessment', 'Nora assessed the disclosed discrepancy. The available copies remain unauthenticated.'],
-    ['TA-S19-RECOVERED-AUDIO', 'Recovered Audio 003', 'Partially recovered recording. Speakers are unidentified and part of the signal is unrecoverable.'],
-    ['TA-S20-LOCKED-REVISION', 'Locked Previous Revision', 'A separate revision reference. The source requires verification and access remains locked.'],
-  ]) {
+  if (backup && chapter2BackupLabel) evidence.push({ id: backup.id, ...chapter2BackupLabel, kind: 'message', recordedAt: backup.collectedAt })
+  for (const [id, title, description] of chapter2BoardEntries) {
     const finding = save.evidence[id]
     if (finding) evidence.push({ id, title, description, source: 'TRACE · local analysis', kind: 'document', recordedAt: finding.collectedAt })
   }

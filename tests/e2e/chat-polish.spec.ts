@@ -15,6 +15,7 @@ for (const width of [320, 390]) test(`Sophie groups avatars and the group stays 
   const layout = await rows.evaluateAll(elements => elements.map(el => ({
     incoming: el.classList.contains('incoming'),
     end: el.classList.contains('chat-group-end'),
+    startsRun: el.classList.contains('chat-group-start'),
     avatars: el.querySelectorAll('.message-avatar').length,
     x: el.querySelector('.conversation-body')!.getBoundingClientRect().left,
     overflow: el.scrollWidth > el.clientWidth,
@@ -25,7 +26,10 @@ for (const width of [320, 390]) test(`Sophie groups avatars and the group stays 
     expect(row.avatars).toBe(row.incoming && row.end ? 1 : 0)
     expect(row.overflow).toBe(false)
   }
-  for (let i = 1; i < layout.length; i++) expect(layout[i].top - layout[i - 1].bottom).toBeGreaterThanOrEqual(4)
+  for (let i = 1; i < layout.length; i++) {
+    const gap = layout[i].top - layout[i - 1].bottom
+    expect(gap).toBeGreaterThanOrEqual(layout[i].startsRun ? 12 : 6)
+  }
   const incoming = layout.filter(row => row.incoming)
   expect(incoming.some(row => !row.end)).toBe(true)
   expect(Math.max(...incoming.map(row => row.x)) - Math.min(...incoming.map(row => row.x))).toBeLessThan(2)

@@ -74,3 +74,28 @@ it('persists a provisional comparison and unlocks only the evidence-backed missi
  expect(s.masterScene06?.pending?.text).toBe(reconstructionReportBeat.replies[1])
 })
 })
+
+it('V13 delivers timeline once and produces completion only after the chosen reply and Sophie handoff',async()=>{
+ const { beginScene01 } = await import('./scene01')
+ const { masterScene07Action } = await import('./masterScene07')
+ const { validateMasterScene06 } = await import('./masterScene06')
+ const { cipherV13Timeline } = await import('../content/cipherV13')
+ for(let option=0;option<3;option++){
+  const base=ready()
+  let s:GameSave={...beginScene01(newGame()),masterScene04:base.masterScene04,masterScene05:{...base.masterScene05!,conversationRevision:'v13' as const,packageStatus:'conversation' as const,recovered:false},deliveredEvents:['TA-S05-SCENE06-UNLOCKED']}
+  s=act(s,{type:'start'},1000)
+  expect(s.masterScene06?.conversationRevision).toBe('v13')
+  while(s.masterScene06?.pending){s=act(s,{type:'tick'},s.masterScene06.pending.dueAt);validateMasterScene06(JSON.parse(JSON.stringify(s.masterScene06)))}
+  expect(s.evidence['TA-V13-S06-TIMELINE-DELIVERED']).toBeDefined()
+  expect(s.deliveredEvents).not.toContain('TA-V13-S06-CONVERSATION-COMPLETE')
+  s=act(s,{type:'draft',index:option});s=act(s,{type:'send'},20000)
+  while(s.masterScene06?.pending)s=act(s,{type:'tick'},s.masterScene06.pending.dueAt)
+  expect(s.masterScene06?.messages.some(m=>m.text===cipherV13Timeline.replies[option][0])).toBe(true)
+  expect(s.deliveredEvents).toContain('TA-V13-S06-CONVERSATION-COMPLETE')
+  expect(s.deliveredEvents.filter(id=>id==='TA-S06-SOPHIE-EXPORT')).toHaveLength(1)
+  expect(s.masterScene06?.recovered).toBe(false)
+  expect(masterScene07Action(s,{type:'start'}).masterScene07).toBeDefined()
+  validateMasterScene06(JSON.parse(JSON.stringify(s.masterScene06)))
+ }
+})
+

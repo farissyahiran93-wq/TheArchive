@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { beginScene01, draftActIChoice, pauseScene03, sendScene01Choice } from './scene01'
 import { newGame } from './types'
 import { actINodes } from '../content/actIRegistry'
-import { currentObjective } from './guidance'
+import { currentObjective, guidanceTarget } from './guidance'
 import { normalizeSave } from './engine'
 import { canonicalSent, canonicalSourceGate } from './archiveOrigin'
 import { ConversationFixture } from '../../tests/helpers/versionHistoryConversation'
@@ -34,6 +34,16 @@ describe('TRACE introduction and conservative guidance', () => {
     const save = newGame(), before = JSON.stringify(save)
     expect(currentObjective(save)).toBeUndefined()
     expect(JSON.stringify(save)).toBe(before)
+  })
+  it('uses conversation guidance for V13 and clears stale objectives at Story Complete', () => {
+    const active = {
+      ...newGame(), deliveredEvents:['TA-V13-CAMPAIGN'],
+      chapter5:{narrativeV13:true as const,scene:49,turn:0,complete:false,queue:[],lines:[]},
+    }
+    expect(currentObjective(active)?.app).toBe('messages')
+    const finished = {...active,chapter5:{...active.chapter5,scene:50,complete:true}}
+    expect(currentObjective(finished)).toBeUndefined()
+    expect(guidanceTarget(finished)).toBeUndefined()
   })
   it('only guides the installed reference after installation and clears it after inspection and reload', () => {
     const f = new ConversationFixture().bridge()

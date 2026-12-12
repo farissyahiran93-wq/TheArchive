@@ -1639,6 +1639,48 @@
         "src/ui/MasterScene07Call.tsx:4",
         "docs/SCENE_07_SUBTITLE_QA_2026-11-17.md:5"
       ]
+    },
+    {
+      "path": "public/media/video/scene10-owner/3.mp4",
+      "bytes": 1787883,
+      "sha256": "ed6510df4abdf31a71aafae8337462361966cb431d1699d2699dcf8ae2c13b52",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": "chapter-1",
+      "lexicalReferences": [
+        "src/ui/MasterScene10Media.tsx"
+      ],
+      "reason": "Owner-supplied Scene 10 footage; public distribution awaits full privacy, spoiler and audio review.",
+      "sourceReferences": [
+        "src/ui/MasterScene10Media.tsx"
+      ]
+    },
+    {
+      "path": "public/media/video/scene10-owner/4.mp4",
+      "bytes": 1965309,
+      "sha256": "dcc9d8b24ad778d9e9249908dfe4cf43b6c6f7a8fc7482ce25ba531ef13dc919",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": "chapter-1",
+      "lexicalReferences": [
+        "src/ui/MasterScene10Media.tsx"
+      ],
+      "reason": "Owner-supplied Scene 10 footage; public distribution awaits full privacy, spoiler and audio review.",
+      "sourceReferences": [
+        "src/ui/MasterScene10Media.tsx"
+      ]
+    },
+    {
+      "path": "public/media/video/scene10-owner/5.mp4",
+      "bytes": 1903454,
+      "sha256": "48a76ac6fb51cc7fbadfc1d2330b0e7296ab7950f12b4d1385e3e563ff9d0f92",
+      "classification": "REVIEW_REQUIRED",
+      "nameHint": "chapter-1",
+      "lexicalReferences": [
+        "src/ui/MasterScene10Media.tsx"
+      ],
+      "reason": "Owner-supplied Scene 10 footage; public distribution awaits full privacy, spoiler and audio review.",
+      "sourceReferences": [
+        "src/ui/MasterScene10Media.tsx"
+      ]
     }
   ]
 }

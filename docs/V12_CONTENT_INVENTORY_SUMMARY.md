@@ -1,0 +1,462 @@
+# V12 content inventory — incomplete review
+
+The earlier baseline covered only 632 source/static files. The current snapshot covers 821 source, static, archive and build-input files plus 62 observed public-build files. The same asset may appear in both source and artifact counts: these are file-path records, not unique works. Dependencies, hashes, observed public module inclusion and detailed classifications are in [the machine-readable inventory](V12_CONTENT_INVENTORY.json).
+
+| Classification | Before | After |
+| --- | ---: | ---: |
+| Total inventoried files | 632 | 883 |
+| PUBLIC | 43 | 86 |
+| PRIVATE | 12 | 75 |
+| SHARED | 13 | 49 |
+| EXCLUDED | 0 | 300 |
+| UNCLASSIFIED | 564 | 373 |
+
+Source-side counts: {"PUBLIC":44,"PRIVATE":75,"SHARED":35,"EXCLUDED":300,"UNCLASSIFIED":367}. Public artifact snapshot: {"PUBLIC":42,"PRIVATE":0,"SHARED":14,"EXCLUDED":0,"UNCLASSIFIED":6}. The 138 test files were classified as excluded only when they import a test framework; archived source files and five Node tooling files were excluded after checking the observed public module graph. Inspected later-chapter and historical narrative modules are private. Individually inspected, hash-bound stylesheets and non-narrative utilities are marked shared only when present in both observed build graphs. Existing hash-bound media classifications are preserved; they do not substitute for unresolved human media approval.
+
+The artifact module graph is saved outside the distributed candidate at `artifacts/v12-inventory/public-module-graph.json` and chunk hashes are checked against the candidate. Unclassified, private, excluded, missing and invalid-classification modules fail that check. The existing incomplete-review gate remains in force. Absence from one graph is not proof a file can never be imported in a future build; every new build must regenerate and validate the graph.
+
+Scope covers `src`, `public`, `docs/sources`, `docs/narrative`, selected build inputs and the current public candidate. Dependency installations, temporary files, local environment files, private builds, other archives and generated outputs are not fully inventoried. Local environment files may influence a build and require separate secret-safe review; this report does not disclose their values. This snapshot does not establish a complete mixed-content, privacy or spoiler review.
+
+## Individual unresolved source and build-input files (367)
+
+- `api/admin-overview.mjs`: Build input and its influence on public output have not been reviewed.
+- `api/protected-content.mjs`: Build input and its influence on public output have not been reviewed.
+- `package-lock.json`: Build input and its influence on public output have not been reviewed.
+- `package.json`: Build input and its influence on public output have not been reviewed.
+- `public/daniel-first-page.svg`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/daniel-note.svg`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/e001-public-escort-row.svg`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/audio/sophie-call-ver1-owner.mp3`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/chat/lucas-daniel-friends.png`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/chat/recovered-maya-dinner.png`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/chat/recovered-sophie-selfie.png`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/chat/same-old-chaos-waterfront.png`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/chat/sophie-daniel-family.png`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/chat/v6/eli-cafe.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/chat/v6/eli-cooking.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/chat/v6/eli-office.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/chat/v6/noah-coffee-selfie.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/chat/v6/noah-coffee.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/chat/v6/noah-takeaway.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/gallery/01-shelf-photo-thumb.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/gallery/01-shelf-photo.png`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/gallery/02-message-crop-thumb.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/gallery/02-message-crop.png`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/gallery/03-index-crop-1-thumb.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/gallery/03-index-crop-1.png`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/gallery/04-index-crop-2-thumb.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/gallery/04-index-crop-2.png`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/gallery/05-notice-board-photo-thumb.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/gallery/05-notice-board-photo.png`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/gallery/06-map-screenshot-thumb.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/gallery/06-map-screenshot.png`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/portraits/ana.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/portraits/daniel.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/portraits/eli.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/portraits/lucas.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/portraits/maya.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/portraits/noah.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/portraits/nora.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/portraits/sophie.webp`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/video/scene10-owner/1.mp4`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/video/scene10-owner/2.mp4`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/video/scene10-owner/3.mp4`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/video/scene10-owner/4.mp4`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/video/scene10-owner/5.mp4`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/media/video/scene10-owner/6.mp4`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/sophie-dinner.png`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/sophie-sticky-note.png`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `public/videos/investigation-room.mp4`: No hash-bound public/private classification and content, privacy and spoiler review for this asset.
+- `server/adminOverview.mjs`: Build input and its influence on public output have not been reviewed.
+- `server/protectedDelivery.mjs`: Build input and its influence on public output have not been reviewed.
+- `src/App.css`: Source content and production dependencies have not been reviewed. Included in observed public module graph.
+- `src/App.tsx`: Source content and production dependencies have not been reviewed. Included in observed public module graph.
+- `src/GameEntry.tsx`: Source content and production dependencies have not been reviewed. Included in observed public module graph.
+- `src/admin/AdminApp.tsx`: Source content and production dependencies have not been reviewed. Included in observed public module graph.
+- `src/backend/cloudRegistration.ts`: Source content and production dependencies have not been reviewed. Included in observed public module graph.
+- `src/backend/config.ts`: Source content and production dependencies have not been reviewed. Included in observed public module graph.
+- `src/backend/loadProtectedScene11.ts`: Source content and production dependencies have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/backend/playerBackend.ts`: Source content and production dependencies have not been reviewed. Included in observed public module graph.
+- `src/backend/protectedAsset.ts`: Source content and production dependencies have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/backend/registrationQueue.ts`: Source content and production dependencies have not been reviewed. Included in observed public module graph.
+- `src/backend/resilientAuthFetch.ts`: Source content and production dependencies have not been reviewed. Included in observed public module graph.
+- `src/backend/sameJson.ts`: Source content and production dependencies have not been reviewed. Included in observed public module graph.
+- `src/backend/saveOutbox.ts`: Source content and production dependencies have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/backend/syncJournal.ts`: Source content and production dependencies have not been reviewed. Included in observed public module graph.
+- `src/content/actIFinal.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/actIRegistry.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/articleReplyTones.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/bulletin.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/bulletinConversation.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/campaignRecoveryDialogue.ts`: Current Chapter 1 authority permits the incomplete June fragment after Scene 5 TRACE Level 1; remaining mixed recovery dialogue and public guards still need review. Included in observed public graph.
+- `src/content/chapter1Investigation.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/chapter1Plan.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/chapter1V2.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/characterFollowups.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/characters.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/chatMedia.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/chatScenes.public.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/cipherV10.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/cipherV13.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/contactProfiles.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/digitalArchive.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/digitalArchiveDiscussion.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/e01Phase03b.public.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/e01Slice.public.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/episodes.ts`: Narrative content, ownership and reveal gates have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/content/galleryMedia.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/gcroExport.public.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/groupV4.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/inventoryFinaleV2.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/lastCheckInV2.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/lucasPhoto.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterChapterMetadata.public.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene01.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene01V2.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene01V3.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene01V4.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene02.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene02Eli.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene02Friends.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene02V2.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene02V3.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene03.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene04.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene04Cinematic.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene04V5.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene05.ts`: Current Chapter 1 authority permits the incomplete June fragment after Scene 5 TRACE Level 1; remaining mixed historical branches and public guards still need review. Included in observed public graph.
+- `src/content/masterScene05ArchiveConversation.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene05V3.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene06.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene06V3.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene07.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene07Ver1.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene08.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene09.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene10.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterScene10Media.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterSceneAssessments.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterSceneV7.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterSceneV8.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/masterTraceFirst.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/mayaConversationV3.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/mirror.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/mirrorPresentation.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/naturalConversation.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/opening.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/openingV4.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/openingV8Script.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/phone.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/recoverySequence.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene01.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene01Script.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene01V7Data.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene02.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene02ContinuationScript.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene02DinnerRevision.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene02V7Data.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene03.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene03Script.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene04Final.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene04SideBeats.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene04V8.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene05Final.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene05V8.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene0607Revision.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene06Final.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene06V8.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene08Staged.ts`: Narrative content, ownership and reveal gates have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/content/scene09Final.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/scene10Final.public.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/secondaryCardV2.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/socialOpening.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/sourceInvestigations.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/starredNumberV2.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/storyPhotos.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/traceBridgeV3.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/traceReference.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/traceTools.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/unknownV9.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/versionHistoryConversation.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/content/versionHistoryConversationData.ts`: Narrative content, ownership and reveal gates have not been reviewed. Included in observed public module graph.
+- `src/game/PrivateChapterAccess.public.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/PrivateChapterEngines.public.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/archiveOrigin.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/board.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/campaign.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/campaignRecovery.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/cardDisclosure.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/chapter1.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/chapter2BoardContent.public.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/chapter2ContentRegistry.public.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/chapter2Warning.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/chapter2WarningContent.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/chapter2WarningRegistry.public.ts`: State transitions, embedded content and imported story providers have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/game/chapter2WarningRegistry.ts`: State transitions, embedded content and imported story providers have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/game/chapter3.public.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/chapterContentRegistry.public.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/characterFollowups.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/cipherIdentity.public.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/cloudTelemetry.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/danielLife.ts`: State transitions, embedded content and imported story providers have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/game/devTelemetry.ts`: State transitions, embedded content and imported story providers have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/game/development.ts`: State transitions, embedded content and imported story providers have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/game/digitalArchiveDiscussion.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/digitalArchiveFlow.ts`: State transitions, embedded content and imported story providers have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/game/engine.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/familyPhoto.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/fixture.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/groupTitle.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/guidance.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/inventoryFinaleV2.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/investigationAccess.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/lastCheckInV2.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/lucasPhoto.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/masterCaseFile.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/masterContinuations.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/masterInvestigationGuidance.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/masterOpeningFixture.ts`: State transitions, embedded content and imported story providers have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/game/masterScene04.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/masterScene05.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/masterScene06.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/masterScene07.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/masterScene08.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/masterScene09.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/masterScene10.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/mayaConversationV3.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/mayaMessages.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/menuPreferences.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/mirror.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/naturalConversation.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/opening.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/openingPrivateV8.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/phase03b.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/phoneHistory.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/phonePresentation.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/playerDialogue.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/recoveryPatterns.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/recoveryPuzzle.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/recoverySequence.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/save.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/scene01.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/scene04.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/scene05.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/scene06.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/scene09Config.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/scene10Config.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/sceneLibrary.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/secondaryCardV2.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/slice.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/sophieScene07Chat.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/sourceInvestigation.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/starredNumberV2.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/store.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/trace.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/traceBridge.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/traceInstallation.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/traceTools.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/types.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/game/v13Migration.ts`: State transitions, embedded content and imported story providers have not been reviewed. Included in observed public module graph.
+- `src/main.tsx`: Source content and production dependencies have not been reviewed. Included in observed public module graph.
+- `src/support/whatsapp.ts`: Source content and production dependencies have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/ui/AppIcon.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/BulletinBrowser.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/BulletinPresentation.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/ui/BulletinSlice.public.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/CampaignRecoveryMissions.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/CaseBoardApp.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/CaseNavigation.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/Chapter1Investigation.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/Chapter1V2Hub.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/Chapter3V13Document.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/CharacterAvatar.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/CharacterFollowupChat.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/ChatPhotoViewer.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/ChatProfile.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/CipherDocumentViewer.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/ContactExportViewer.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/CorrectionsDesk.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/DanielMirror.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/DanielNoteContent.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/Episode2DocumentViewer.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/FamilyPhotoReplies.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/FinaleCallOverlay.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/GuidanceDot.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/HomeScreen.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/InventoryFinaleV2.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/InventorySheet.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/LastCheckInV2.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/LockScreen.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/LucasPhotoChat.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MainMenu.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MapsApp.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MasterCaseFile.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MasterScene05Conversation.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MasterScene06Conversation.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MasterScene07Call.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MasterScene07Evidence.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MasterScene08Chat.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MasterScene08Evidence.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MasterScene09Conversation.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MasterScene09Evidence.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MasterScene10.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MasterScene10Media.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MasterStatementAssessment.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/ui/MasterTimeline.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MasterTrace.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MasterUnknownConversation.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/Messenger.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MirrorEvidenceBoard.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MirrorMediaViewer.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MirrorRecordActions.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/MirrorRecordView.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/NaturalConversationActions.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/NaturalDesk.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/NaturalInquiryForm.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/NpcPhotoMessage.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/OpeningPrologue.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/OpeningV4Chat.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/Phase03bResearch.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/ui/PhoneCallScreen.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/PhoneHistory.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/PhoneNotifications.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/PhoneShell.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/PrivateChapterScreens.public.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/PrivateChatTimeline.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/PublicStory.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/PublicationReference.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/RecoveredThumbnail.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/RecoverySequence.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/Scene01Chat.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/SceneStartMarker.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/SecondaryCardV2.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/SoftLaunchComplete.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/SophieConversation.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/SophiePrivacyConversation.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/SourceInvestigation.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/StarredNumberV2.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/SupportSettings.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/TraceApp.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/TraceBridgeFindings.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/TraceInstallation.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/TraceRecoveryPreview.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/TraceTools.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/ui/TransferRegister.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/UnknownTypingBubble.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/UtilityApps.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/V11Trace.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/V8PrivateChat.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/VersionHistory.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/VersionHistoryConversation.tsx`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/chapter2-access.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/ui/chapter2-reunion.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/ui/chapter3-voice.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/ui/chatGrouping.ts`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/contact-export-viewer.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `src/ui/continuation.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/ui/daniel-life.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/ui/inventoryReference.ts`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/ios-overhaul.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `src/ui/main-menu.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `src/ui/maps-bulletin.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `src/ui/master-assessment.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/ui/master-case-file.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `src/ui/master-trace-workspace.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `src/ui/mirror.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `src/ui/opening.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `src/ui/phone-call.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `src/ui/phone-interaction.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `src/ui/phone-polish.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `src/ui/photoTranscript.ts`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/private-chat-timeline.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `src/ui/public-story.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `src/ui/recovered-audio.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/ui/sceneMarkers.ts`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/trace-app.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `src/ui/trace-recovery-puzzle.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `src/ui/trace-tools.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Not observed in public graph or static inclusion requires separate review.
+- `src/ui/useAppearance.ts`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/useCallSubtitleReady.ts`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/usePacedSceneLines.ts`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/usePhoneAudio.ts`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/usePhoneBack.ts`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/useTraceScan.ts`: UI text, embedded narrative and imported providers have not been reviewed. Included in observed public module graph.
+- `src/ui/v11-trace.css`: Stylesheet declarations, generated output and any asset references have not been reviewed. Included in observed public module graph.
+- `tsconfig.app.json`: Build input and its influence on public output have not been reviewed.
+- `tsconfig.json`: Build input and its influence on public output have not been reviewed.
+- `tsconfig.node.json`: Build input and its influence on public output have not been reviewed.
+- `vite.config.ts`: Build input and its influence on public output have not been reviewed.
+
+## Individual unresolved public artifacts (6)
+
+- `dist-ssr/public-soft-launch-candidate/assets/AdminApp-DYNWCFCw.js`: Generated or other artifact requires content and dependency review.
+- `dist-ssr/public-soft-launch-candidate/assets/index-C7I0kVL1.js`: Generated or other artifact requires content and dependency review.
+- `dist-ssr/public-soft-launch-candidate/assets/index-CpuBFLgp.css`: Generated or other artifact requires content and dependency review.
+- `dist-ssr/public-soft-launch-candidate/assets/syncJournal-BpTRFG8F.js`: Generated or other artifact requires content and dependency review.
+- `dist-ssr/public-soft-launch-candidate/assets/web-CzGAcH6T.js`: Generated or other artifact requires content and dependency review.
+- `dist-ssr/public-soft-launch-candidate/index.html`: Generated or other artifact requires content and dependency review.
+
+## Unresolved generated virtual modules (3)
+
+- "\u0000rolldown/runtime.js": Bundler-generated virtual module; generated code and dependency provenance have not been reviewed.
+- "\u0000vite/modulepreload-polyfill.js": Bundler-generated virtual module; generated code and dependency provenance have not been reviewed.
+- "\u0000vite/preload-helper.js": Bundler-generated virtual module; generated code and dependency provenance have not been reviewed.
+
+## June fragment authority
+
+The current [Chapter 1 canonical flow](CHAPTER_1_CANONICAL_FLOW.md) explicitly permits the incomplete June archive fragment after V11 TRACE Level 1 in Scene 5. That current authority resolves the earlier broad question about whether the fragment may appear at that checkpoint; do not ask the owner to reapprove it. The complete mixed-source contents and public guards still need technical review before classifying those modules.
+
+## Media requiring human review (50)
+
+These entries retain their existing human review requirement; that status alone does not establish that an owner decision is needed for every file. Inspect each item and supporting rights/privacy evidence first, then request an owner decision only for a concrete unresolved question. A PRIVATE classification restricts release and is not approval for later publication.
+
+- `public/daniel-first-page.svg`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/daniel-note.svg`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/e001-public-escort-row.svg`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/audio/sophie-call-ver1-owner.mp3`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/chat/lucas-daniel-friends.png`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/chat/recovered-maya-dinner.png`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/chat/recovered-sophie-selfie.png`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/chat/same-old-chaos-waterfront.png`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/chat/sophie-daniel-family.png`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/chat/v6/eli-cafe.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/chat/v6/eli-cooking.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/chat/v6/eli-office.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/chat/v6/noah-coffee-selfie.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/chat/v6/noah-coffee.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/chat/v6/noah-takeaway.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/gallery/01-shelf-photo-thumb.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/gallery/01-shelf-photo.png`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/gallery/02-message-crop-thumb.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/gallery/02-message-crop.png`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/gallery/03-index-crop-1-thumb.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/gallery/03-index-crop-1.png`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/gallery/04-index-crop-2-thumb.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/gallery/04-index-crop-2.png`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/gallery/05-notice-board-photo-thumb.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/gallery/05-notice-board-photo.png`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/gallery/06-map-screenshot-thumb.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/gallery/06-map-screenshot.png`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/portraits/ana.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/portraits/daniel.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/portraits/eli.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/portraits/june-avatar.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: PRIVATE.
+- `public/media/portraits/june.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: PRIVATE.
+- `public/media/portraits/lucas.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/portraits/maya.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/portraits/noah.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/portraits/nora.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/portraits/rowan-avatar.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: PRIVATE.
+- `public/media/portraits/rowan.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: PRIVATE.
+- `public/media/portraits/sophie.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/portraits/vivian-avatar.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: PRIVATE.
+- `public/media/portraits/vivian.webp`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: PRIVATE.
+- `public/media/video/scene10-owner/1.mp4`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/video/scene10-owner/2.mp4`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/video/scene10-owner/3.mp4`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/video/scene10-owner/4.mp4`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/video/scene10-owner/5.mp4`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/media/video/scene10-owner/6.mp4`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/sophie-dinner.png`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/sophie-sticky-note.png`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.
+- `public/videos/investigation-room.mp4`: existing media manifest requires human review for rights, privacy, spoiler timing and creative suitability; current classification: UNCLASSIFIED.

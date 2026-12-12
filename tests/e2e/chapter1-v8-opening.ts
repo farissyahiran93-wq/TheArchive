@@ -3,7 +3,7 @@ import { beginScene01 } from '../../src/game/scene01'
 import { newGame } from '../../src/game/types'
 import { sceneNow, sceneReply, seedScene } from './scene01-helper'
 
-export async function playV8Opening(page:Page, readArticle = false, flow: 'v10' | 'v11' = 'v11') {
+export async function playV8Opening(page:Page, readArticle = false, flow: 'v10' | 'v11' | 'v13' = 'v11') {
  if (flow === 'v10') {
   const save = {...newGame(), chapter1Edition:'ch01-v2-10' as const, masterOpening:true as const}
   await seedScene(page,beginScene01(save,sceneNow(save)),{release:true})
@@ -98,5 +98,5 @@ export async function playV8Opening(page:Page, readArticle = false, flow: 'v10' 
  await expect(page.locator('[aria-label="Unknown conversation"]')).toHaveCount(0)
  await page.getByRole('button',{name:'Back to inbox'}).click()
  await page.getByRole('button',{name:'Open Unknown Sender conversation',exact:true}).click()
- await expect(page.getByRole('region',{name:'Unknown Sender conversation'}).getByText("You're the person Sophie contacted, aren't you?",{exact:true})).toHaveCount(1)
+ await expect(page.getByRole('region',{name:'Unknown Sender conversation'}).getByText(flow==='v13'?"You're the one Sophie's been talking to, right?":"You're the person Sophie contacted, aren't you?",{exact:true})).toHaveCount(1)
 }

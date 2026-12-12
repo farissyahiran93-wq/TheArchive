@@ -1,3 +1,4 @@
+import { migrateV13BeforeCipher } from './v13Migration'
 import { recordTraceTelemetry } from './cloudTelemetry'
 import { markPhoneThreadRead, type PhoneNotice } from './phonePresentation'
 import { chapter3Action, chapter4Action, chapter5Action, type Chapter3Action } from './chapter3'
@@ -26,7 +27,7 @@ import { masterScene09Action, type MasterScene09Action } from './masterScene09'
 import { finaleAction, type FinaleAction } from './chapter2Finale'
 import { chapter2RecoveryAction, type Chapter2RecoveryAction } from './chapter2Recovery'
 import { chapter2DiscussionAction, type DiscussionAction } from './chapter2Discussion'
-import { chapter2WarningAction } from './chapter2Warning'
+import { beginV13PrivateEpisode2, chapter2WarningAction } from './chapter2Warning'
 import { masterScene10Action, type MasterScene10Action } from './masterScene10'
 import { advanceMasterContinuations } from './masterContinuations'
 import { familyPhotoAction, type FamilyPhotoAction } from './familyPhoto'
@@ -69,6 +70,7 @@ interface GameStore {
   draftActI: (choiceId: string) => void
   draftGroupName: (name: string) => void
   chapter1Action: (action: Chapter1Action) => void
+  startV13Episode2: () => void
   continueChapter2: () => void
   accessAction: (action: AccessAction) => void
   sendScene01: (id: string, name?: string) => void
@@ -214,14 +216,43 @@ interface GameStore {
 }
 
 let writeQueue = Promise.resolve()
+let queuedWrite: { save: GameSave; expectedRevision: number; receipt: ReturnType<typeof stagePendingSave> } | undefined
+let writing = false
 let hydration: Promise<void> | undefined
 let restarting = false
 let runtimeSuspended = false
 let sessionGeneration = 0
+const journalWarning = 'Temporary recovery backup unavailable; keep this screen open until saving finishes'
 export function suspendRuntime() { runtimeSuspended = true; sessionGeneration++ }
 export function resumeRuntime() { runtimeSuspended = false; sessionGeneration++ }
 export const runtimeGeneration = () => sessionGeneration
-export async function flushGameWrites() { await writeQueue }
+export async function flushGameWrites() {
+  do { await writeQueue } while (writing || queuedWrite)
+}
+
+function drainGameWrites() {
+  if (writing) return
+  writing = true
+  writeQueue = (async () => {
+    try {
+      while (queuedWrite && !useGameStore.getState().recoveryRequired) {
+        const next = queuedWrite
+        queuedWrite = undefined
+        await writeGame(next.save,next.expectedRevision,next.receipt)
+        clearPendingSave(next.save.saveRevision ?? 0)
+        if (!queuedWrite && useGameStore.getState().save.saveRevision === next.save.saveRevision && useGameStore.getState().saveError === journalWarning) {
+          useGameStore.setState({ saveError: null })
+        }
+      }
+    } catch (error) {
+      queuedWrite = undefined
+      useGameStore.setState({ saveError: error instanceof Error ? error.message : 'Save failed', recoveryRequired: true, recoveryRaw: useGameStore.getState().save })
+    } finally {
+      if (useGameStore.getState().recoveryRequired) queuedWrite = undefined
+      writing = false
+    }
+  })()
+}
 /** Rewind the primary save atomically to an actual recorded scene entry. */
 export async function startSceneReplay(number: number): Promise<void> {
   if (!developmentToolsEnabled) throw new Error('Scene replay is unavailable in this build.')
@@ -262,13 +293,13 @@ function commit(next: GameSave) {
   const expectedRevision = current.saveRevision ?? 0
   const revised = { ...next, saveRevision: expectedRevision+1 }
   const receipt = stagePendingSave(revised,expectedRevision)
-  useGameStore.setState({ save: revised, saveError: null })
-  writeQueue = writeQueue.then(async () => { if (useGameStore.getState().recoveryRequired) return; await writeGame(revised,expectedRevision,receipt); clearPendingSave(revised.saveRevision) }).catch(error => {
-    useGameStore.setState({ saveError: error instanceof Error ? error.message : 'Save failed', recoveryRequired: true, recoveryRaw: useGameStore.getState().save })
-  })
+  useGameStore.setState({ save: revised, saveError: receipt ? null : journalWarning })
+  queuedWrite = { save: revised, expectedRevision: queuedWrite?.expectedRevision ?? expectedRevision, receipt }
+  drainGameWrites()
 }
 
 export const useGameStore = create<GameStore>((set, get) => ({
+  startV13Episode2: () => commit(beginV13PrivateEpisode2(get().save)),
   masterScene04Action: action => commit(masterScene04Action(get().save,action)),
   masterScene05Action: action => commit(masterScene05Action(get().save,action)),
   masterCaseFileAction: action => commit(masterCaseFileAction(get().save,action)),
@@ -320,7 +351,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       const result = await loadGame()
       set({ save: result.save, ready: true, saveError: result.error ?? null, recoveryRequired: result.recoveryRequired ?? false, recoveryRaw: result.raw })
       if(!compatibilityFixturesEnabled&&!canContinueCampaign(result.save))return
-    if(!result.recoveryRequired){const continued=advanceMasterContinuations(compatibilityFixturesEnabled?result.save:migrateCampaignRecovery(result.save));if(continued!==result.save){commit(continued);result.save=get().save}}
+    if(!result.recoveryRequired){const continued=advanceMasterContinuations(compatibilityFixturesEnabled?result.save:migrateV13BeforeCipher(migrateCampaignRecovery(result.save)));if(continued!==result.save){commit(continued);result.save=get().save}}
       if(!result.recoveryRequired){const migrated=resumeScene0607(result.save,Date.now());if(migrated!==result.save){commit(migrated);result.save=get().save}}
       if (!result.recoveryRequired && result.save.prologue?.scene01?.invitation === 'joined' && !result.save.prologue.scene01.groupScript && !result.save.prologue.scene01.masterScene01) { commit(beginScene02(result.save)); return }
       if (!result.recoveryRequired && result.save.prologue?.scene01?.nodeId === 'OPEN-S02-SOURCE-BOUNDARY') { commit(resumeScene02(result.save)); return }
@@ -337,7 +368,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const result = await loadGame()
     set({ save: result.save, ready: true, saveError: result.error ?? null, recoveryRequired: result.recoveryRequired ?? false, recoveryRaw: result.raw })
     if(!compatibilityFixturesEnabled&&!canContinueCampaign(result.save))return
-    if(!result.recoveryRequired){const continued=advanceMasterContinuations(compatibilityFixturesEnabled?result.save:migrateCampaignRecovery(result.save));if(continued!==result.save){commit(continued);result.save=get().save}}
+    if(!result.recoveryRequired){const continued=advanceMasterContinuations(compatibilityFixturesEnabled?result.save:migrateV13BeforeCipher(migrateCampaignRecovery(result.save)));if(continued!==result.save){commit(continued);result.save=get().save}}
       if(!result.recoveryRequired){const migrated=resumeScene0607(result.save,Date.now());if(migrated!==result.save){commit(migrated);result.save=get().save}}
     if (!result.recoveryRequired && result.save.prologue?.scene01?.invitation === 'joined' && !result.save.prologue.scene01.groupScript && !result.save.prologue.scene01.masterScene01) { commit(beginScene02(result.save)); return }
     if (!result.recoveryRequired && result.save.prologue?.scene01?.nodeId === 'OPEN-S02-SOURCE-BOUNDARY') { commit(resumeScene02(result.save)); return }
@@ -347,7 +378,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     else if (!result.recoveryRequired && !result.save.prologue?.scene01 && result.save.prologue?.dialogueVersion === 4 && result.save.prologue.stage === 'complete' && !result.save.e01) commit(beginSlice(result.save))
   },
   register: (name, pronouns) => commit(registerPlayer(get().save, name, pronouns)),
-  startPhone: () => {const current=get().save;const fresh=!current.player&&!current.prologue&&!current.chapter1&&!current.chapter2Access&&current.deliveredEvents.length===0&&current.pendingEvents.length===0;commit(startPhoneOpening(fresh?{...current,chapter1Edition:'ch01-v2-10',masterOpening:true,traceCampaign:{completed:0,flow:'v11' as const}}:current))},
+  startPhone: () => {const current=get().save;const fresh=!current.player&&!current.prologue&&!current.chapter1&&!current.chapter2Access&&current.deliveredEvents.length===0&&current.pendingEvents.length===0;commit(startPhoneOpening(fresh?{...current,chapter1Edition:'ch01-v2-10',masterOpening:true,deliveredEvents:[...current.deliveredEvents,'TA-V13-CAMPAIGN'],traceCampaign:{completed:0,flow:'v11' as const}}:current))},
   sendOpeningName: name => commit(sendOpeningName(get().save, name)),
   decidePendingRecovery: decision => commit(decidePendingRecovery(get().save, decision)),
   openFixture: () => commit(enterFixture(get().save, Date.now())),
@@ -426,7 +457,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       if (get().recoveryRequired) return false
       const current = get().save
       const revision = current.saveRevision ?? 0
-      const fresh = { ...newGame(), ...(cloudRegistrationRequest ? { cloudRegistrationRequest } : {}), storyDate: captureStoryDate(), traceCampaign: { completed: 0, flow:'v11' as const }, chapter1Edition:'ch01-v2-10' as const, masterOpening:true as const, saveRevision: revision + 1, settings: { reduceMotion: current.settings.reduceMotion } }
+      const fresh = { ...newGame(), deliveredEvents:['TA-V13-CAMPAIGN'], ...(cloudRegistrationRequest ? { cloudRegistrationRequest } : {}), storyDate: captureStoryDate(), traceCampaign: { completed: 0, flow:'v11' as const }, chapter1Edition:'ch01-v2-10' as const, masterOpening:true as const, saveRevision: revision + 1, settings: { reduceMotion: current.settings.reduceMotion } }
       await archiveAndReplaceGame(current, fresh)
       discardPendingSave()
       set({ save: fresh, saveError: null })
@@ -522,6 +553,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   linkBoardPair: (a,b) => commit(linkBoardPair(get().save,a,b)),
   unlinkBoardPair: key => commit(unlinkBoardPair(get().save,key)),
 }))
+
 
 
 

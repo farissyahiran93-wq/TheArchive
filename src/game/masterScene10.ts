@@ -1,6 +1,6 @@
 import { finaleLast, finaleTurns, finaleWarning, inventoryCode, inventoryConclusions } from '../content/masterScene10'
 import type { GameSave } from './types'
-import { scene10Clips } from '../content/masterScene10Media'
+import { scene10ChoiceReplies, scene10Clips } from '../content/masterScene10Media'
 import { selectMasterCaseFile } from './masterCaseFile'
 type Line={id:string;sender:'sophie'|'player';text:string;at:number}
 export interface MasterInventoryTheory {
@@ -11,7 +11,7 @@ export interface MasterInventoryTheory {
  supportingIds:string[]
  contradictingIds:string[]
 }
-export interface MasterScene10 {version:1;investigationRevision?:'theory-v1'|'public-index';theoryDraft?:MasterInventoryTheory;theory?:MasterInventoryTheory;query:string;searched:boolean;matched:boolean;metadata:boolean;limitations:boolean;compared:boolean;conclusion?:number;saved:boolean;phase:'inventory'|'return'|'ringing'|'missed'|'call'|'warning'|'ending'|'complete';beat:number;draft?:number;lines:Line[];warning:boolean;media?:{revision:1;stage:'ready'|'playing'|'waiting'|'connecting'|'hold'|'fade';clip:number;draft?:number;connectedAt?:number;completionSeen?:boolean;videoConsent:boolean;responses:{decision:number;choice:number;text:string}[]}}
+export interface MasterScene10 {version:1;investigationRevision?:'theory-v1'|'public-index'|'narrative-v13';theoryDraft?:MasterInventoryTheory;theory?:MasterInventoryTheory;query:string;searched:boolean;matched:boolean;metadata:boolean;limitations:boolean;compared:boolean;conclusion?:number;saved:boolean;phase:'inventory'|'return'|'ringing'|'missed'|'call'|'warning'|'ending'|'complete';beat:number;draft?:number;lines:Line[];warning:boolean;media?:{revision:1;stage:'ready'|'playing'|'waiting'|'connecting'|'hold'|'fade';clip:number;draft?:number;connectedAt?:number;completionSeen?:boolean;videoConsent:boolean;responses:{decision:number;choice:number;text:string}[]}}
 export type MasterScene10Action={type:'start'|'search'|'compare'|'save'|'save-theory'|'discard-theory-draft'|'home'|'answer'|'decline'|'send'|'reveal-final'|'finish'|'media-play'|'media-ended'|'media-send'|'media-connect'|'media-fade'|'media-finish'|'media-dismiss'}|{type:'query';value:string}|{type:'conclusion'|'draft'|'media-draft';index:number}
  | {type:'theory-text';field:'hypothesis'|'alternative'|'outstanding';value:string}
  | {type:'theory-question';questionId:string}
@@ -24,6 +24,9 @@ export function inventoryTheoryReady(theory:MasterInventoryTheory):boolean {
 const valid=(n:number)=>Number.isInteger(n)&&n>=0&&n<3
 export function masterScene10Action(s:GameSave,a:MasterScene10Action,now=Date.now()):GameSave{
  const p=s.masterScene10
+ if(a.type==='start'&&s.deliveredEvents.includes('TA-V13-CAMPAIGN')&&s.masterScene09?.v13IndexBridge)return s
+ if(a.type==='start'&&p&&(p.phase==='inventory'||p.phase==='return')&&p.investigationRevision==='public-index'&&s.deliveredEvents.includes('TA-V13-CAMPAIGN')&&s.deliveredEvents.includes('TA-V13-S09-PUBLIC-INDEX')&&s.evidence['TA-S10-PUBLIC-INDEX'])return {...s,v13MigrationHistory:{...s.v13MigrationHistory,scene10:p},masterScene10:{version:1,investigationRevision:'narrative-v13',query:'',searched:false,matched:false,metadata:false,limitations:false,compared:false,saved:false,phase:'ringing',beat:0,lines:[],warning:false,media:p.media}}
+ if(a.type==='start'&&s.deliveredEvents.includes('TA-V13-CAMPAIGN')&&s.masterScene09?.complete&&s.deliveredEvents.includes('TA-V13-S09-PUBLIC-INDEX')&&s.evidence['TA-S10-PUBLIC-INDEX']&&!p)return {...s,masterScene10:{version:1,investigationRevision:'narrative-v13',query:'',searched:false,matched:false,metadata:false,limitations:false,compared:false,saved:false,phase:'ringing',beat:0,lines:[],warning:false,media:{revision:1,stage:'ready',clip:0,videoConsent:false,responses:[]}}}
  if(a.type==='start')return p||!s.masterScene09?.complete||!s.masterScene09.received&&!s.masterScene09.saved||!s.deliveredEvents.includes('TA-S09-SCENE10-UNLOCKED')?s:{...s,masterScene10:{version:1,...(s.masterScene09.conversationRevision==='conversation-v3'?{investigationRevision:'public-index' as const}:s.masterScene05?.packageStatus==='installed'?{investigationRevision:'theory-v1' as const}:{}),query:'',searched:false,matched:false,metadata:false,limitations:false,compared:false,saved:false,phase:'inventory',beat:0,lines:[],warning:false,media:{revision:1,stage:'ready',clip:0,videoConsent:false,responses:[]}}}
  if(!p)return s
  const put=(v:MasterScene10):GameSave=>({...s,masterScene10:v})
@@ -77,8 +80,8 @@ export function masterScene10Action(s:GameSave,a:MasterScene10Action,now=Date.no
   if(a.type==='media-draft'&&media.stage==='waiting'&&valid(a.index))return saveMedia({...media,draft:a.index})
   if(a.type==='media-send'&&media.stage==='waiting'&&media.draft!==undefined&&media.clip<10){
    const n=media.clip,i=media.draft,t=scene10Clips[n];if(!('choices' in t))return s
-   const id=`TA-S10-RESPONSE-${n+1}-${media.responses.length}`,text=t.choices[i],responses=[...media.responses,{decision:n+1,choice:i,text}],stay=n===5&&i!==0
-   return {...s,messages:[...s.messages,{id,sender:'player',recipient:'sophie',channel:'messages',text,at:now,delivery:'delivered'}],deliveredEvents:[...new Set([...s.deliveredEvents,id])],masterScene10:{...p,lines:[...p.lines,{id,sender:'player',text,at:now}],media:{...media,responses,draft:undefined,videoConsent:media.videoConsent||(n===5&&i===0),stage:stay?'waiting':n===5?'connecting':'playing',clip:stay?n:n+1}}}
+   const id=`TA-S10-RESPONSE-${n+1}-${media.responses.length}`,replyId=`${id}-SOPHIE`,text=t.choices[i],responses=[...media.responses,{decision:n+1,choice:i,text}],stay=n===5&&i!==0
+   return {...s,messages:[...s.messages,{id,sender:'player',recipient:'sophie',channel:'messages',text,at:now,delivery:'delivered'}],deliveredEvents:[...new Set([...s.deliveredEvents,id,replyId])],masterScene10:{...p,lines:[...p.lines,{id,sender:'player',text,at:now},{id:replyId,sender:'sophie',text:scene10ChoiceReplies[n][i],at:now}],media:{...media,responses,draft:undefined,videoConsent:media.videoConsent||(n===5&&i===0),stage:stay?'waiting':n===5?'connecting':'playing',clip:stay?n:n+1}}}
   }
   if(a.type==='media-fade'&&media.stage==='hold')return saveMedia({...media,stage:'fade'})
   if(a.type==='media-finish'&&media.stage==='fade'&&p.warning)return {...s,deliveredEvents:[...new Set([...s.deliveredEvents,'TA-S10-COMPLETE','TA-CH01-COMPLETE','TA-CH02-UNLOCKED'])],masterScene10:{...p,phase:'complete'}}
@@ -110,5 +113,7 @@ export function validateMasterScene10(v:unknown):void{
   if(p.compared&&!p.matched||p.phase!=='inventory'&&!p.saved||p.saved&&(!p.theory||!validInventoryTheory(p.theory)||!inventoryTheoryReady(p.theory))||!p.saved&&p.theory!==undefined||p.theoryDraft!==undefined&&!validInventoryTheory(p.theoryDraft))throw Error('Invalid Scene 10 theory')
  }else if(p.investigationRevision==='public-index'){
   if(p.phase!=='inventory'&&!p.matched||p.matched&&!p.searched||p.saved||p.theory||p.theoryDraft)throw Error('Invalid public inventory search')
+ }else if(p.investigationRevision==='narrative-v13'){
+  if(p.phase==='inventory'||p.searched||p.matched||p.saved||p.theory||p.theoryDraft)throw Error('Invalid narrative Scene 10 progress')
  }else if(p.investigationRevision!==undefined||p.theory!==undefined||p.theoryDraft!==undefined||p.saved&&p.conclusion===undefined)throw Error('Invalid legacy Scene 10 progress')
 }

@@ -38,7 +38,9 @@ export async function playChapter3(page:Page,info:TestInfo,entry:'chapter2-endin
    const choice=choices.nth(index%3),label=await choice.textContent()
    await choice.click()
    if(scene===21&&index===1){
-    await readPrimarySave(page)
+    const persisted=await readPrimarySave(page)
+    if(persisted.chapter3?.draft!==index%3)console.log('Draft persistence diagnostic:',await page.evaluate(() => ({ journalError:(window as Window & {journalWriteError?:string}).journalWriteError ?? 'none observed', pending:sessionStorage.getItem('the-archive-reboot:pending-save:v1') !== null })))
+    expect(persisted.chapter3?.draft).toBe(index%3)
     await reloadScene(page,true)
     await button('Open Messages').first().click()
     await dismiss();await button('Open Sophie Mercer conversation').click()

@@ -13,8 +13,41 @@ export type GuidanceObjective = { app: 'messages' | 'archive'; title: string; de
 export type GuidanceAction = 'open-thread'|'choose-reply'|'send-reply'|'review-package'|'install'|'installation-done'|'open-article'|'mark-article-read'|'inspect-update'|'save-update-analysis'|'open-policy'|'read-policy'|'inspect-reference'|'start-trace'|'view-findings'|'compare-reference'|'enter-version-history'|'discuss-article'|'discuss-index'|'discuss-policy'|'open-register'|'save-register-finding'|'enter-desk'|'next-lead'|'open-inquiry'|'choose-inquiry'|'review-inquiry'|'send-inquiry'|'open-app'
 export type GuidanceTarget = { app: 'messages'|'archive'|'bulletin'; action: GuidanceAction; thread?: 'sophie'|'group'|'unknown' }
 
+function v13Objective(save: GameSave): GuidanceObjective | undefined {
+  const later = save.chapter5 ?? save.chapter4 ?? save.chapter3
+  if (later) return later.complete ? undefined : {
+    app:'messages', title:'Continue the conversation', detail:'Open Messages to follow the latest lead.',
+  }
+  if (save.deliveredEvents.includes('TA-CH02-COMPLETE')) return undefined
+  if (save.masterScene10?.phase === 'complete') {
+    if (import.meta.env.MODE === 'public-soft-launch') return undefined
+    if (!save.deliveredEvents.includes('TA-CH01-COMPLETE') || !save.deliveredEvents.includes('TA-V13-EP02-PRIVATE-START')) return undefined
+    return {app:'messages',title:'Continue the investigation',detail:'Open Messages to follow the latest lead.'}
+  }
+  if (save.masterScene10) return undefined
+  if (save.masterScene08 || save.masterScene07?.phase === 'complete') return {
+    app:'messages', title:'Continue with Maya', detail:'Open Maya’s conversation to follow her lead.',
+  }
+  if (save.masterScene06?.complete) return {
+    app:'messages', title:'Hear from Sophie', detail:'Open Sophie’s conversation to follow her lead.',
+  }
+  if (!save.masterScene04) return undefined
+  return {app:'messages',title:'Continue with Cipher',detail:'Open the conversation and send a response when you are ready.'}
+}
+
 /** One next action, derived from actual progress. Pure presentation; never a gate. */
 export function guidanceTarget(save: GameSave): GuidanceTarget | undefined {
+  if(save.deliveredEvents.includes('TA-V13-CAMPAIGN')){
+    if(save.masterScene04||save.chapter3||save.chapter4||save.chapter5)
+      return v13Objective(save)?{app:'messages',action:'open-app'}:undefined
+    const scene=save.prologue?.scene01
+    if(scene?.privateHandoff?.deliveredAt!==undefined&&scene.privateHandoff.openedAt===undefined)
+      return {app:'messages',thread:'sophie',action:'open-thread'}
+    const node=scene&&!scene.queue.length?actINodes(scene)[scene.nodeId]:undefined
+    return node?.kind==='choice'&&/^OPEN-S0[123]-/.test(scene!.nodeId)
+      ?{app:'messages',thread:node.channel==='group'?'group':'sophie',action:scene?.draft?'send-reply':'choose-reply'}
+      :undefined
+  }
   if(save.masterScene09){if(save.masterScene09.complete)return undefined;return {app:'messages',action:'open-app'}}
   if(save.masterScene08?.complete)return {app:'messages',action:'open-app'}
   if(save.masterScene08)return {app:'messages',action:'open-app'}
@@ -104,6 +137,7 @@ export function guidanceTarget(save: GameSave): GuidanceTarget | undefined {
 }
 /** Conservative projections: only actions already available in the saved route are surfaced. */
 export function currentObjective(save: GameSave): GuidanceObjective | undefined {
+  if(save.deliveredEvents.includes('TA-V13-CAMPAIGN'))return v13Objective(save)
   if(save.masterScene09?.complete)return {app:'messages',title:'Follow the public reference',detail:'The public inventory search is the next lead.'}
   if(save.masterScene09)return {app:'messages',title:'Continue with Maya',detail:'Talk with Maya about the photograph she found.'}
   if(save.masterScene08?.complete)return {app:'messages',title:'Continue with Maya',detail:'Open Maya’s conversation when ready to inspect the photograph.'}

@@ -6,6 +6,14 @@ import { apps, searchResults, type AppId } from '../content/phone'
 import { downloadBackup } from '../game/save'
 import { useGameStore } from '../game/store'
 import { usesScene04ToolPreview } from '../game/masterScene04'
+import { selectMasterCaseFile } from '../game/masterCaseFile'
+import { Chapter3V13Document } from './Chapter3V13Document'
+import { chapter3V13Documents } from '../game/chapterContentRegistry'
+import { Episode2DocumentViewer } from './Episode2DocumentViewer'
+import { RecoveredAudioPlayer } from './RecoveredAudioPlayer'
+import { v13Episode2Documents } from '../game/chapter2ContentRegistry'
+import { CipherDocumentViewer } from './CipherDocumentViewer'
+import { ContactExportViewer } from './ContactExportViewer'
 import type { Appearance } from './useAppearance'
 import type { AudioPreferences } from './usePhoneAudio'
 import { MapsApp } from './MapsApp'
@@ -51,10 +59,22 @@ function SearchApp() {
 }
 
 function CaseFiles() {
-  const slice = useGameStore(state => state.save.e01)
+  const save = useGameStore(state => state.save)
+  const slice = save.e01
+  const [document,setDocument] = useState<'notes'|'timeline'|'contact'>()
   const r04 = useGameStore(state => state.save.deliveredEvents.includes('R04'))
+  const [episode2Document,setEpisode2Document] = useState<string>()
+  const [episode3Document,setEpisode3Document] = useState<string>()
   const [page,setPage] = useState<number | null>(null)
   const pages = gcroPages(slice?.s28Payload ?? '')
+  if (save.deliveredEvents.includes('TA-V13-CAMPAIGN') || save.masterScene04?.revision==='v13') {
+    const nodes=selectMasterCaseFile(save)?.nodes ?? []
+    const documents = [{id:'TA-V13-DANIEL-NOTES',type:'notes' as const,label:"Daniel's Notes"},{id:'TA-V13-S06-TIMELINE-DELIVERED',type:'timeline' as const,label:'Activity Timeline'},{id:'TA-EX-STARRED-ENTRY',type:'contact' as const,label:'Daniel_Contacts_Export'}].filter(item=>nodes.some(node=>node.id===item.id))
+    const historical = nodes.filter(node=>node.id.startsWith('TA-PH-')&&!!save.evidence[node.id])
+    const episode2 = Object.entries(v13Episode2Documents).filter(([id])=>!!save.evidence[id])
+    const episode3 = Object.entries(chapter3V13Documents).filter(([id])=>!!save.evidence[id])
+    return <section aria-label="Case Files"><p className="section-caption">CASE FILES</p>{documents.map(item=><button className="choice" key={item.id} onClick={()=>setDocument(item.type)}>Open {item.label}</button>)}{!documents.length&&!historical.length&&!episode2.length&&!episode3.length&&!save.evidence['TA-S19-RECOVERED-AUDIO']&&<p className="utility-note">Documents received during the investigation will appear here.</p>}{historical.map(node=><details className="utility-card" key={node.id}><summary>{node.title}</summary><p>{node.description}</p><small>{node.source}</small></details>)}{episode3.map(([id,doc])=><button className="choice" key={id} onClick={()=>setEpisode3Document(id)}>Open {doc.title}</button>)}{episode3Document&&<Chapter3V13Document id={episode3Document} onClose={()=>setEpisode3Document(undefined)}/>}{episode2.map(([id,doc])=><button className="choice" key={id} onClick={()=>setEpisode2Document(id)}>Open {doc.title}</button>)}{save.evidence['TA-S19-RECOVERED-AUDIO']&&<details><summary>Audio recording</summary><RecoveredAudioPlayer/></details>}{episode2Document&&<Episode2DocumentViewer id={episode2Document} onClose={()=>setEpisode2Document(undefined)}/>}{document==='contact'?<ContactExportViewer damaged={save.masterScene07?.conversationRevision==='starred-v2'||save.masterScene07?.conversationRevision==='conversation-v3'} onClose={()=>setDocument(undefined)}/>:document&&<CipherDocumentViewer document={document} onClose={()=>setDocument(undefined)}/>}</section>
+  }
   if (!slice?.s28Issue) return <EmptyCard Icon={LockKeyhole} title="Investigation files unavailable" text="A request receipt is not an issued copy. Files appear only when the story grants a sourced release."/>
   return <><article className="utility-card"><small>FICTIONAL GCRO · REQUEST SESSION ONLY</small><h2>GCRO-EXP-20261008-041</h2><p>{r04 ? 'Previously verified local release · R04. Later office availability does not erase this saved receipt.' : slice.s28CorrectionRequested ? 'Earlier issue quarantined; correction requested. No valid replacement has arrived.' : 'Issued but not yet validated. Return to the case investigation to check it.'}</p><p>Resident details remain redacted. The file is not shared with Maya.</p></article>{pages.length ? pages.map((_,index) => <button className="choice" key={index} onClick={() => setPage(index+1)}>Read delivered page {index+1} of {pages.length}</button>) : <p role="status">The delivered file is missing; the issue envelope alone is not evidence.</p>}{page && pages[page-1] && <pre className="phase-export-page">{pages[page-1]}</pre>}</>
 }
@@ -191,7 +211,7 @@ export function UtilityApp({ app, back, appearance, setAppearance, audio, setAud
     {app === 'search' ? <SearchApp/> : app === 'board' ? <CaseBoardApp/> : app === 'calendar' ? <CalendarApp/> : app === 'notes' ? <NotesApp/> : app === 'contacts' ? <ContactsApp/> : app === 'photos' ? <PhotosApp/> : app === 'settings' ? <SettingsApp appearance={appearance} setAppearance={setAppearance} audio={audio} setAudio={setAudio} onMenu={onMenu} onRestart={onRestart}/> : <div className="utility-content">
       {app === 'calls' && <PhoneHistory/>}
       {app === 'bulletin' && <><p className="section-caption">PUBLIC BULLETIN</p><article className="utility-card bulletin-card"><span>GREYHAVEN CIVIC DESK</span><h2>A city of records</h2><p>Public notices and historical documents are indexed for residents. Check back for new records.</p></article></>}
-      {app === 'files' && <><p className="section-caption">LOCAL FILES</p><article className="utility-card file-row"><FileText size={21}/><div><strong>Welcome.txt</strong><small>Device setup · read only</small></div></article>{(usesScene04ToolPreview(save.masterScene04)?save.masterScene05?.archiveStatus==='accepted':save.masterScene04?.status==='accepted')&&<article className="utility-card file-row"><FileText size={21}/><div><strong>DNL_PHONE_ARCHIVE.arc</strong><small>Encrypted · source unverified · original retained</small></div></article>}<CaseFiles/></>}
+      {app === 'files' && <><p className="section-caption">LOCAL FILES</p><article className="utility-card file-row"><FileText size={21}/><div><strong>Welcome.txt</strong><small>Device setup · read only</small></div></article>{!save.deliveredEvents.includes('TA-V13-CAMPAIGN')&&save.masterScene04?.revision!=='v13'&&(usesScene04ToolPreview(save.masterScene04)?save.masterScene05?.archiveStatus==='accepted':save.masterScene04?.status==='accepted')&&<article className="utility-card file-row"><FileText size={21}/><div><strong>DNL_PHONE_ARCHIVE.arc</strong><small>Encrypted · source unverified · original retained</small></div></article>}<CaseFiles/></>}
       {app === 'archive' && (save.prologue?.restored ? <DanielMirror/> : <><p className="section-caption">TRACE</p><ArchiveCase/></>)}
       {app === 'alerts' && <AlertsApp/>}
       {app === 'mail' && <EmailApp/>}

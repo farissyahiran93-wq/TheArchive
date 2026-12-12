@@ -13,3 +13,12 @@ export const chapter4Evidence = {}
 export const chapter5Evidence = {}
 export const chapter5CinematicEvidence = {}
 export const chapter3VoiceScripts = {}
+
+export const chapter3V13Screenplay: CampaignScene[] = []
+export const chapter4V13Screenplay: CampaignScene[] = []
+export const chapter4V13OriginalScreenplay: CampaignScene[] = []
+export const chapter4V13DecisionIds: Record<number, number[]> = {}
+export const chapter3V13Documents:Record<string,{title:string;description:string;source:string}> = {}
+export const chapter5V13Screenplay: CampaignScene[] = []
+export const chapter5V13DecisionIds: Record<number, number[]> = {}
+export const chapter5V13Deliveries: Record<string, string> = {}

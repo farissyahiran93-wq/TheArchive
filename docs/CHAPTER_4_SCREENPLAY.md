@@ -1036,7 +1036,7 @@ Developer screenplay. 100 decisions and 300 options. The runtime source is `src/
 - **C** — Did Daniel give you my number?
   - **Adrian** — I can't tell you who put it there.
 
-- **Adrian** — I found your number through the public enquiry connected to Daniel's disappearance.
+- **Adrian** — I came across your number while looking into Daniel's disappearance.
 - **Adrian** — Then I realised the same number was connected to the recovered material.
 - **Adrian** — That made me even more cautious.
 - **Adrian** — I still don't know why someone put it there.

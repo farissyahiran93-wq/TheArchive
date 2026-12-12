@@ -1,5 +1,5 @@
 import { v11RecoveryPercent } from './campaignRecovery'
-import { addedEntry, otherCopy, comparisonTurns, recoveryCampaignLines } from './chapter2ContentRegistry'
+import { addedEntry, otherCopy, comparisonTurns, recoveryCampaignLines, v13OtherCopy, v13AddedEntry } from './chapter2ContentRegistry'
 import { npcDeliveryDelay } from './npcDelivery'
 import type { GameSave } from './types'
 
@@ -7,6 +7,7 @@ type RecoveryLine = { id: string; sender: 'unknown' | 'player'; text: string; at
 export interface Chapter2RecoveryState {
   scene: 14 | 15
   campaignDialogue?: true
+  narrativeV13?: true
   turn: number
   draft?: number
   sent: number[]
@@ -40,7 +41,8 @@ function schedule(texts: string[], now: number) {
 }
 
 
-function script(scene: 14 | 15, v9 = false) {
+function script(scene: 14 | 15, v9 = false, v13 = false) {
+  if(v13)return scene===14?v13OtherCopy:v13AddedEntry
   return scene === 14 ? v9?{...otherCopy,turns:comparisonTurns}:otherCopy : addedEntry
 }
 
@@ -61,10 +63,10 @@ export function advanceChapter2Recovery(save: GameSave, now: number): GameSave {
   if (!save.deliveredEvents.includes('TA-S13-COMPLETE')) return save
   const p = save.chapter2Recovery
   if (!p) return { ...save, chapter2Recovery: {
-    scene: 14, ...(save.traceCampaign?{campaignDialogue:true as const}:{}), turn: 0, sent: [], history: [], lines: [], queue: schedule(save.traceCampaign?[...otherCopy.opening.slice(0,2),recoveryCampaignLines.opening]:otherCopy.opening, now + 2200),
+    scene: 14, ...(save.deliveredEvents.includes('TA-V13-CAMPAIGN')?{narrativeV13:true as const}:{}), ...(save.traceCampaign?{campaignDialogue:true as const}:{}), turn: 0, sent: [], history: [], lines: [], queue: schedule(save.deliveredEvents.includes('TA-V13-CAMPAIGN')?v13OtherCopy.opening:save.traceCampaign?[...otherCopy.opening.slice(0,2),recoveryCampaignLines.opening]:otherCopy.opening, now + 2200),
     opened: false, transferred: false, compared: false, fragments: [], recovered: false,
   } }
-  if(save.traceCampaign&&!p.queue.length){
+  if(save.traceCampaign&&!p.narrativeV13&&!p.queue.length){
     if(p.scene===14&&p.turn>=1&&!p.transferred)return {...save,chapter2Recovery:{...p,transferred:true},
       evidence:evidence(save,earlierExportId,'Unknown · incomplete contact export fragment; original unavailable',now)}
     if(p.scene===14&&p.turn>=3&&!p.compared)return {...save,chapter2Recovery:{...p,compared:true,queue:schedule(recoveryCampaignLines.comparison,now)},
@@ -83,23 +85,26 @@ export function advanceChapter2Recovery(save: GameSave, now: number): GameSave {
   const [line, ...rest] = p.queue
   if (!line || line.dueAt > now) return save
   const id = `TA-S${p.scene}-LINE-${p.lines.length + 1}`
-  const complete = !rest.length && p.turn === 10
+  const complete = !rest.length && p.turn === (p.narrativeV13?1:10)
   const events = complete ? [...save.deliveredEvents, id, `TA-S${p.scene}-COMPLETE`] : [...save.deliveredEvents, id]
   const next = { ...p, lines: [...p.lines, { id, sender: 'unknown' as const, text: line.text, at: now }],
     queue: rest.map(item => ({ ...item, dueAt: item.dueAt + now - line.dueAt })) }
   if (complete && p.scene === 14) Object.assign(next, {
-    scene: 15, turn: 0, history: p.sent, sent: [], queue: schedule(addedEntry.opening, now + 2400),
+    scene: 15, turn: 0, history: p.sent, sent: [], queue: schedule(p.narrativeV13?v13AddedEntry.opening:addedEntry.opening, now + 2400),
   })
-  const settled = { ...save, deliveredEvents: events, chapter2Recovery: next,
+  let v13Evidence=save.evidence
+  if(p.narrativeV13&&line.text==='Earlier Contact Export')v13Evidence={...v13Evidence,[earlierExportId]:v13Evidence[earlierExportId]??{id:earlierExportId,source:'Cipher · incomplete contact export fragment; original unavailable',collectedAt:now,verified:false},[discrepancyId]:v13Evidence[discrepancyId]??{id:discrepancyId,source:'Cipher · compared readable region; earlier fragment incomplete',collectedAt:now,verified:false}}
+  if(p.narrativeV13&&line.text==='Daniel’s record fragments')v13Evidence={...v13Evidence,[reconstructionId]:v13Evidence[reconstructionId]??{id:reconstructionId,source:'Cipher · partial messages, notes and record events from Daniel’s shared material',collectedAt:now,verified:false}}
+  const settled = { ...save, evidence:v13Evidence, deliveredEvents: events, chapter2Recovery: next,
     notifications: [...save.notifications, { id, text: 'Unknown: ' + line.text, read: false }],
   }
-  return save.traceCampaign&&!next.queue.length&&!complete?advanceChapter2Recovery(settled,now):settled
+  return save.traceCampaign&&!p.narrativeV13&&!next.queue.length&&!complete?advanceChapter2Recovery(settled,now):settled
 }
 
 export function recoveryOptions(save: GameSave) {
   const p = save.chapter2Recovery
-  if (!p || p.queue.length || !gate(p)) return []
-  return script(p.scene,!!p.campaignDialogue).turns[p.turn]?.options ?? []
+  if (!p || p.queue.length || !p.narrativeV13&&!gate(p)) return []
+  return script(p.scene,!!p.campaignDialogue,!!p.narrativeV13).turns[p.turn]?.options ?? []
 }
 
 export function chapter2RecoveryAction(save: GameSave, action: Chapter2RecoveryAction, now = Date.now()): GameSave {
@@ -111,6 +116,7 @@ export function chapter2RecoveryAction(save: GameSave, action: Chapter2RecoveryA
     return { ...save, notifications: save.notifications.map(item => /^TA-S1[45]-LINE-/.test(item.id) ? { ...item, read: true } : item) }
   }
   if (p.queue.length) return save
+  if (p.narrativeV13 && !['draft','send'].includes(action.type)) return save
   if (action.type === 'open' && p.scene === 14 && p.turn >= 1 && !p.opened) return put({ opened: true })
   if (action.type === 'transfer' && p.opened && !p.transferred) {
     return { ...put({ transferred: true }), evidence: evidence(save, earlierExportId, 'Unknown · incomplete contact export fragment; original unavailable', now) }
@@ -131,13 +137,13 @@ export function chapter2RecoveryAction(save: GameSave, action: Chapter2RecoveryA
   const options = recoveryOptions(save)
   if (action.type === 'draft' && options[action.option] && p.draft !== action.option) return put({ draft: action.option })
   if (action.type !== 'send' || p.draft === undefined || !options[p.draft]) return save
-  const turn = script(p.scene,!!p.campaignDialogue).turns[p.turn]
+  const turn = script(p.scene,!!p.campaignDialogue,!!p.narrativeV13).turns[p.turn]
   const id = `TA-S${p.scene}-C${p.turn + 1}-PLAYER`
   const text = options[p.draft].text
   return {
     ...put({ turn: p.turn + 1, draft: undefined, sent: [...p.sent, p.draft],
       lines: [...p.lines, { id, sender: 'player', text, at: now }],
-      queue: schedule([...options[p.draft].replies, ...turn.closing, ...(script(p.scene,!!p.campaignDialogue).turns[p.turn + 1]?.prompts ?? [])], now),
+      queue: schedule([...options[p.draft].replies, ...turn.closing, ...(script(p.scene,!!p.campaignDialogue,!!p.narrativeV13).turns[p.turn + 1]?.prompts ?? [])], now),
     }),
     deliveredEvents: [...save.deliveredEvents, id],
   }
@@ -147,9 +153,9 @@ export function validateChapter2Recovery(value: unknown) {
   if (value === undefined) return
   const p = value as Chapter2RecoveryState
   const choice = (n: number) => Number.isInteger(n) && n >= 0 && n < 3
-  if (!p || ![14, 15].includes(p.scene) || !Number.isInteger(p.turn) || p.turn < 0 || p.turn > 10 ||
+  if (!p || p.narrativeV13!==undefined&&p.narrativeV13!==true || ![14, 15].includes(p.scene) || !Number.isInteger(p.turn) || p.turn < 0 || p.turn > (p.narrativeV13?1:10) ||
       !Array.isArray(p.sent) || p.sent.length !== p.turn || !p.sent.every(choice) ||
-      !Array.isArray(p.history) || p.history.length !== (p.scene === 14 ? 0 : 10) || !p.history.every(choice) ||
+      !Array.isArray(p.history) || p.history.length !== (p.scene === 14 ? 0 : p.narrativeV13?1:10) || !p.history.every(choice) ||
       (p.draft !== undefined && !choice(p.draft)) ||
       !Array.isArray(p.queue) || p.queue.some(item => !item || !Number.isFinite(item.dueAt) || typeof item.text !== 'string') ||
       !Array.isArray(p.lines) || p.lines.some(item => !item || !Number.isFinite(item.at) || typeof item.id !== 'string' ||

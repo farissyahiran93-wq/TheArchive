@@ -5,15 +5,16 @@ import { Chapter3Ending, Chapter4Ending, Chapter5Ending } from './Chapter3Trace'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ChevronRight } from 'lucide-react'
 import type { Chapter3Thread } from '../content/chapter3Screenplay'
-import { adrianRevealed, campaignContactName, canStartChapter4, canStartChapter5, chapter3Lines, chapter3Names, chapter3Options, chapter4CallLine, cinematicCallOffers } from '../game/chapter3'
-import { chapter5Screenplay } from '../game/chapterContentRegistry'
+import { adrianRevealed, blueBoatTurn, campaignContactName, canStartChapter4, canStartChapter5, canStartV13Episode5, chapter3Lines, chapter3Names, chapter3Options, chapter4CallLine, cinematicCallOffers } from '../game/chapter3'
+import { Chapter3V13Document } from './Chapter3V13Document'
+import { chapter3V13Documents, chapter5Screenplay, chapter5V13Deliveries } from '../game/chapterContentRegistry'
 import { useGameStore } from '../game/store'
 import { CharacterAvatar } from './CharacterAvatar'
 import { PrivateChatTimeline } from './PrivateChatTimeline'
 import { PhoneCallScreen } from './PhoneCallScreen'
 import { NpcPhotoMessage } from './NpcPhotoMessage'
 import { RecoveredAudioPlayer } from './RecoveredAudioPlayer'
-import { anaMemoryPhoto } from '../content/storyPhotos'
+import { anaMemoryPhoto } from '../content/laterStoryPhotos'
 import { Chapter3Voice } from './Chapter3Voice'
 import { CinematicRescueMedia } from './CinematicRescueMedia'
 
@@ -44,7 +45,7 @@ export function Chapter3Inbox({open,older,onHome}:{open:(thread:Chapter3Thread)=
   </section>
 }
 export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBack:()=>void;earlier?:()=>void}) {
-  const { openArchive } = useCaseNavigation()
+  const { openArchive, openCaseFiles } = useCaseNavigation()
   const save=useGameStore(s=>s.save)
   const p=save.chapter5??save.chapter4??save.chapter3!
   const act3=useGameStore(s=>s.chapter3Action)
@@ -56,6 +57,7 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
   const revealed=thread==='unknown'&&adrianRevealed(save)
   const [endingClosed,setEndingClosed]=useState(false)
   const [profileOpen,setProfileOpen]=useState(false)
+  const [documentId,setDocumentId]=useState<string>()
   const [playing,setPlaying]=useState<{thread:Chapter3Thread;id:string}>()
   const options=chapter3Options(p,thread)
   const pending=p.queue[0]
@@ -63,17 +65,18 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
   const follow=useRef(true)
   useEffect(()=>{act3({type:'read',thread});if(save.chapter4)act4({type:'read',thread});if(save.chapter5)act5({type:'read',thread})},[act3,act4,act5,save.chapter4,save.chapter5,thread,lines.length])
   useLayoutEffect(()=>{const node=scroll.current;if(node&&follow.current)node.scrollTop=node.scrollHeight},[thread,lines.length,pending?.id])
+  const callTurn=p.scene===40?blueBoatTurn(p):0
+  const ringing=callTurn===4&&!pending
   const offline=p.scene===30&&(thread==='unknown'&&p.turn>=4&&p.turn<9&&pending?.thread!=='unknown'||thread==='unknown-number'&&p.complete)
     ||p.scene===40&&p.complete&&thread==='unknown-number'||thread==='unknown-number'&&save.deliveredEvents.includes('TA-S48-C6-REPLY-1')
   const reply=options.length>0&&playing?.thread!==thread&&<div className="opening-actions opening-v4-composer" aria-label="Choose a reply">
     <div className="scene01-options">{options.map(([text],index)=><button key={index} className="opening-choice" aria-pressed={p.draft===index}
       onClick={()=>act({type:'draft',thread,index})}>{text}</button>)}</div>
-    <button className="opening-primary" disabled={p.draft===undefined} onClick={()=>act({type:'send',thread})}>Send</button>
+    <button className="opening-primary" disabled={p.draft===undefined} onClick={()=>act({type:'send',thread})}>{p.episode4Polished&&ringing?'Answer':'Send'}</button>
   </div>
   const callLines=lines.filter(chapter4CallLine)
   const callEnded=callLines.some(line=>line.text==='Call ended.')
-  const ringing=p.turn===4&&!pending
-  if(thread==='unknown-number'&&p.scene===40&&(ringing||p.turn>=5&&p.turn<=8&&!callEnded)){
+  if(thread==='unknown-number'&&p.scene===40&&(ringing||callTurn>=5&&callTurn<=8&&!callEnded)){
     return <PhoneCallScreen phase={ringing?'ringing':'call-first'} caller="Unknown Number" character="unknown"
       connectedAt={callLines[0]?.at} lines={callLines} speakerLabel={sender=>speakerName(sender)}>
       {reply}
@@ -93,7 +96,7 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
       {earlier&&<button className="opening-choice" onClick={earlier}>Earlier messages</button>}
     </header>
     {revealed&&profileOpen&&<section aria-label="Adrian Ellis profile"><p>June Ellis’s younger sibling.</p></section>}
-    {save.traceCampaign?.flow==='v11'&&missionLimit(save)>save.traceCampaign.completed&&<button className="opening-choice" onClick={openArchive}>Open TRACE · Encrypted block ready</button>}
+    {!save.chapter3?.narrativeV13&&save.traceCampaign?.flow==='v11'&&missionLimit(save)>save.traceCampaign.completed&&<button className="opening-choice" onClick={openArchive}>Open TRACE · Encrypted block ready</button>}
     <div className="opening-thread" ref={scroll} onScroll={event=>{
       const node=event.currentTarget
       follow.current=node.scrollHeight-node.scrollTop-node.clientHeight<80
@@ -107,6 +110,9 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
           const cinematic=p.cinematicRescue&&/^TA-S4[5-9]-/.test(line.id)
           const labelled=thread==='group'||chapter4CallLine(line)||cinematic&&line.sender!==thread
           const bubble=<div className="opening-bubble sophie">{labelled&&<small>{line.sender==='unknown'?'Adrian Ellis':speakerName(line.sender)}</small>}<div>{line.text}</div></div>
+          const finalDocument=save.chapter5?.narrativeV13?chapter5V13Deliveries[line.id]:undefined
+          const docId=finalDocument??(line.id==='TA-S23-C1-NEXT-2'?'TA-S23-verification':line.id==='TA-S28-OPEN-2'?'TA-S28-revisions':line.id==='TA-S35-C5-REPLY-3'?'TA-S35-recovered-references':line.id==='TA-S39-C5-REPLY-2'?'TA-S39-linked-records':undefined)
+          const attachment=save.chapter3?.narrativeV13&&docId&&save.evidence[docId]&&<button className="opening-choice" onClick={()=>setDocumentId(docId)}>Open {finalDocument?chapter3V13Documents[docId].title:line.text}</button>
           if(voice)return <>{bubble}<Chapter3Voice who={voice} record={voice==='eli'||voice==='daniel'?undefined:save.chapter3?.voiceCalls?.[voice]} onCall={(id,response)=>act3({type:'voice-call',id,response})}/></>
           if(cinematic){
             const call=cinematicCallOffers.find(id=>id===line.id)
@@ -115,21 +121,23 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
             const response=turn?chapter5Screenplay[8][1][turn-1][2].findIndex(([text])=>
               lines.some(item=>item.id==='TA-S49-C'+turn+'-PLAYER'&&item.text===text)):undefined
             const hasMedia=call||checkpoint||['TA-S46-C3-REPLY-1','TA-S47-C2-REPLY-2','TA-S48-C1-REPLY-2'].includes(line.id)
-            if(hasMedia)return <>{bubble}<CinematicRescueMedia lineId={line.id} response={response} callResponse={call?p.cinematicCalls?.[call]:checkpoint?p.cinematicCalls?.['TA-S49-C3-REPLY-1']:undefined}
+            if(hasMedia)return <>{bubble}{attachment}<CinematicRescueMedia lineId={line.id} response={response} textFallback={p.narrativeV13} callResponse={call?p.cinematicCalls?.[call]:checkpoint?p.cinematicCalls?.['TA-S49-C3-REPLY-1']:undefined}
               onCall={(id,response)=>act5({type:'cinematic-call',id,response})}
               onPlayback={(id,active)=>setPlaying(current=>active?{thread,id}:current?.id===id?undefined:current)}/></>
           }
-          if(line.id==='TA-S34-C4-NEXT-1')return <>{bubble}<NpcPhotoMessage src={anaMemoryPhoto.src} alt={anaMemoryPhoto.alt} sender="Ana" unavailableText="It was from the campus festival. I remember how relaxed we were that day."/></>
+          if(attachment)return <>{bubble}{attachment}</>
+          if(line.id==='TA-S34-C4-NEXT-1'||p.episode4Polished&&line.id==='TA-S34-C1-NEXT-1')return <>{bubble}<NpcPhotoMessage src={anaMemoryPhoto.src} alt={anaMemoryPhoto.alt} sender="Ana" unavailableText="It was from the campus festival. I remember how relaxed we were that day."/></>
           if(line.id==='TA-S35-OPEN-1')return <>{bubble}<details><summary>Recovered Audio 003</summary><RecoveredAudioPlayer/></details></>
           return labelled?bubble:undefined
         }}
         typing={pending?.thread===thread}/>
     </div>
+    {documentId&&<Chapter3V13Document id={documentId} onClose={()=>setDocumentId(undefined)}/>}
     {reply}
-    {thread==='sophie'&&save.chapter5?.complete&&!save.chapter5.endingSeen&&<Chapter5Ending close={()=>act5({type:'dismiss-ending'})} messages={onBack}/>}
+    {thread==='sophie'&&save.chapter5?.complete&&!save.chapter5.endingSeen&&<Chapter5Ending close={()=>act5({type:'dismiss-ending'})} messages={onBack} files={openCaseFiles}/>}
     {thread==='unknown-number'&&!save.chapter5&&p.complete&&!endingClosed&&(save.chapter4
-      ?<Chapter4Ending close={()=>{setEndingClosed(true);onBack()}} begin5={canStartChapter5(save)?()=>{act5({type:'start'});onBack()}:undefined}/>
-      :<Chapter3Ending close={()=>setEndingClosed(true)} begin4={canStartChapter4(save)?()=>{act4({type:'start'});setEndingClosed(true);onBack()}:undefined}/>)}
+      ?<Chapter4Ending close={()=>{setEndingClosed(true);onBack()}} begin5={canStartV13Episode5(save)||canStartChapter5(save)?()=>{act5({type:save.chapter4?.narrativeV13?'start-private-v13':'start'});onBack()}:undefined}/>
+      :<Chapter3Ending close={()=>setEndingClosed(true)} begin4={!save.chapter3?.narrativeV13&&canStartChapter4(save)?()=>{act4({type:'start'});setEndingClosed(true);onBack()}:undefined}/>)}
   </section>
 }
 

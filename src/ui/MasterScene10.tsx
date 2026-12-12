@@ -3,7 +3,7 @@ import { finaleTurns, warningCardInscription, inventoryCode, inventoryConclusion
 import { referenceCardImage } from '../content/masterScene09'
 import { selectMasterCaseFile } from '../game/masterCaseFile'
 import { emptyInventoryTheory, inventoryTheoryReady, inventoryTheoryTextLimit, type MasterScene10 as InventoryProgress, type MasterScene10Action } from '../game/masterScene10'
-import { useGameStore } from '../game/store'
+import { flushGameWrites, useGameStore } from '../game/store'
 import { PhoneCallScreen } from './PhoneCallScreen'
 import { SoftLaunchComplete } from './SoftLaunchComplete'
 import { MasterScene10Media } from './MasterScene10Media'
@@ -57,7 +57,11 @@ function MasterScene10Investigation({ progress, onAction }: { progress: Inventor
 export function MasterScene10({onClose,onMenu}:{onClose:()=>void;onMenu?:()=>void}){
  const p=useGameStore(s=>s.save.masterScene10),act=useGameStore(s=>s.masterScene10Action)
  const registrationRequest=useGameStore(s=>s.save.cloudRegistrationRequest)
+ const v13=useGameStore(s=>s.save.deliveredEvents.includes('TA-V13-CAMPAIGN'))
  const [pauseOver,setPauseOver]=useState(false)
+ const [episodeLibrary,setEpisodeLibrary]=useState(false)
+ const [completionSaved,setCompletionSaved]=useState(false)
+ useEffect(()=>{if(!v13||p?.phase!=='complete')return;let active=true;void flushGameWrites().then(()=>{if(active&&!useGameStore.getState().recoveryRequired)setCompletionSaved(true)});return()=>{active=false}},[v13,p?.phase])
  useEffect(()=>{if(p?.phase!=='ending')return;const timer=window.setTimeout(()=>setPauseOver(true),3000);return()=>window.clearTimeout(timer)},[p?.phase])
  if(!p)return null
  if(p.phase==='ringing')return <PhoneCallScreen phase="ringing" onAnswer={()=>act({type:'answer'})} onDecline={()=>act({type:'decline'})}/>
@@ -68,6 +72,8 @@ export function MasterScene10({onClose,onMenu}:{onClose:()=>void;onMenu?:()=>voi
   {p.phase==='warning'&&<><article className="utility-card" aria-label="Description of Sophie's separate warning card"><strong>Handwritten card · Sophie’s paper folder</strong><p>★ ••• ••• ••09</p><blockquote>{warningCardInscription}</blockquote><small>Sophie describes the card. The number is masked; handwriting and authorship are unverified.</small></article><button className="opening-primary" onClick={()=>act({type:'reveal-final'})}>CONTINUE</button></>}
   {p.phase==='ending'&&<button className="opening-primary" disabled={!pauseOver} onClick={()=>act({type:'finish'})}>END CHAPTER</button>}
  </PhoneCallScreen>
+ if(p.phase==='complete'&&v13&&episodeLibrary)return <section className="opening-screen opening-v4" aria-label="Episode Library"><div className="opening-thread" style={{padding:'2rem'}}><h1>Episode Library</h1><p>Episode 01 — The First Trace · Complete</p><p>Episode 02 — The Other Copy · Coming soon</p><p>Episodes 03–05 · Locked</p>{import.meta.env.MODE!=='public-soft-launch'&&<button className="opening-choice" onClick={()=>{useGameStore.getState().startV13Episode2();if(p.media)act({type:'media-dismiss'});onClose()}}>START EPISODE 02 · PRIVATE QA</button>}<button className="opening-primary" onClick={()=>{if(p.media)act({type:'media-dismiss'});onClose()}}>RETURN HOME</button></div></section>
+ if(p.phase==='complete'&&v13)return <section className="opening-screen opening-v4" aria-label="Episode 1 complete"><div className="opening-thread" style={{padding:'2rem'}}><p>THE ARCHIVE</p><h1>EPISODE 01 COMPLETE</h1><h2>The First Trace</h2><p>The investigation has only just begun.</p><h2>Episode 02 — The Other Copy</h2><p>Coming soon</p><p role="status">{completionSaved?'Your progress has been saved.':'Saving progress…'}</p><button className="opening-primary" disabled={!completionSaved} onClick={()=>setEpisodeLibrary(true)}>RETURN TO EPISODE LIBRARY</button><button className="opening-choice" disabled={!completionSaved} onClick={()=>{if(p.media)act({type:'media-dismiss'});onClose()}}>RETURN HOME</button></div></section>
  if(p.phase==='complete' && import.meta.env.MODE==='public-soft-launch')return <SoftLaunchComplete requestId={registrationRequest} onReturn={()=>{if(p.media)act({type:'media-dismiss'});onClose()}} onMenu={onMenu?()=>{if(p.media)act({type:'media-dismiss'});onMenu()}:undefined}/>
  if(p.phase==='complete')return <section className="opening-screen opening-v4"><div className="opening-thread" style={{padding:'2rem'}}><p>CHAPTER 1 COMPLETE</p><h1>The First Trace</h1><p>Chapter 2 — The Other Copy unlocked</p><p>TRACE recovery: 20%</p><p>Sophie will message you after the call.</p><button className="opening-primary" onClick={()=>{if(p.media)act({type:'media-dismiss'});onClose()}}>RETURN HOME</button></div></section>
  if(p.investigationRevision==='public-index')return <section className="opening-screen opening-v4" aria-label="Greyhaven Public Inventory">

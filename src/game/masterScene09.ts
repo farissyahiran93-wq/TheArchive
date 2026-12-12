@@ -6,7 +6,7 @@ import type { GameSave } from './types'
 import { cardAssessments } from '../content/masterSceneAssessments'
 
 export interface MasterScene09 {
- version:1; conversationRevision?:'conversation-v3'; pending?:PendingMayaLine[]; disclosure?:CardDisclosure; beat:number; draft?:number; messages:MayaLine[]
+ version:1; v13IndexBridge?:true; conversationRevision?:'conversation-v3'; pending?:PendingMayaLine[]; disclosure?:CardDisclosure; beat:number; draft?:number; messages:MayaLine[]
  received:boolean; opened:boolean; inspected:string[]; imported:boolean; analysis:boolean; comparisons:string[]; hypothesis?:number; assessment?:typeof cardAssessments[number]['id']; reviewed:boolean; saved:boolean; complete:boolean
 }
 export type MasterScene09Action=DisclosureAction|{type:'start'}|{type:'send'|'open'|'tick'}|{type:'draft';index:number}|{type:'record-assessment';id:string}
@@ -56,6 +56,7 @@ export function validateMasterScene09(value:unknown):void{
  const p=value as MasterScene09
  if(!p||p.version!==1||!Number.isInteger(p.beat)||p.beat<0||p.beat>10||!Array.isArray(p.messages)||!Array.isArray(p.inspected)||!Array.isArray(p.comparisons)||p.inspected.some(x=>!cardFields.includes(x as typeof cardFields[number]))||p.comparisons.some(x=>!comparisons.includes(x))||['received','opened','imported','analysis','reviewed','saved','complete'].some(k=>typeof p[k as keyof MasterScene09]!=='boolean')||p.draft!==undefined&&!validChoice(p.draft)||p.hypothesis!==undefined&&!validChoice(p.hypothesis)||p.opened&&!p.received||p.imported&&cardFields.some(f=>!p.inspected.includes(f))||p.assessment!==undefined&&(!cardAssessments.some(item=>item.id===p.assessment)||!p.saved||!p.opened||p.beat<8)||p.saved&&!p.assessment&&(!p.analysis||!p.reviewed||!p.comparisons.includes('contact')||!p.comparisons.includes('capture')||p.hypothesis===undefined)||p.complete&&p.beat!==(p.conversationRevision==='conversation-v3'?mayaCard.length:10))throw Error('Invalid Scene 9 progress')
  if(p.conversationRevision==='conversation-v3'){
-  if(!validQueue(p.pending)||p.beat>mayaCard.length||p.complete&&p.pending?.length||p.draft!==undefined&&!mayaCard[p.beat]?.choices[p.draft]||p.saved||p.imported||p.analysis||p.beat>3&&!p.received||p.disclosure!==undefined&&(!p.complete||!validDisclosure(p.disclosure)))throw Error('Invalid Maya card conversation')
+  if(p.v13IndexBridge!==undefined&&(p.v13IndexBridge!==true||!p.complete||!p.pending?.length||p.pending.some(line=>line.id!=='TA-V13-S09-PUBLIC-INDEX')))throw Error('Invalid V13 index bridge')
+  if(!validQueue(p.pending)||p.beat>mayaCard.length||p.complete&&p.pending?.length&&!p.v13IndexBridge||p.draft!==undefined&&!mayaCard[p.beat]?.choices[p.draft]||p.saved||p.imported||p.analysis||p.beat>3&&!p.received||p.disclosure!==undefined&&(!p.complete||!validDisclosure(p.disclosure)))throw Error('Invalid Maya card conversation')
  }else if(p.conversationRevision!==undefined||p.pending!==undefined||p.disclosure!==undefined)throw Error('Invalid historical card conversation')
 }

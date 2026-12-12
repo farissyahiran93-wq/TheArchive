@@ -9,9 +9,16 @@ export interface Chapter2WarningState {
   queue: { id: string; text: string; dueAt: number }[]
 }
 
+/** Internal full-game QA entry; it is never offered or accepted by the public build. */
+export function beginV13PrivateEpisode2(save: GameSave): GameSave {
+ if(import.meta.env.MODE==='public-soft-launch'||!save.deliveredEvents.includes('TA-V13-CAMPAIGN')||!save.deliveredEvents.includes('TA-CH01-COMPLETE')||save.masterScene10?.phase!=='complete'||save.deliveredEvents.includes('TA-V13-EP02-PRIVATE-START'))return save
+ return {...save,deliveredEvents:[...save.deliveredEvents,'TA-V13-EP02-PRIVATE-START']}
+}
+
 export function advanceChapter2Warning(save: GameSave, now: number): GameSave {
   const chapter2Warning=chapter2WarningContent()
   if(!chapter2Warning)return save
+  if(save.deliveredEvents.includes('TA-V13-CAMPAIGN')&&!save.deliveredEvents.includes('TA-V13-EP02-PRIVATE-START'))return save
   const opening = save.prologue?.scene01
   if (!opening?.masterScene01 || save.chapter2Access || save.masterScene10?.phase !== 'complete' ||
       !save.deliveredEvents.includes('TA-CH01-COMPLETE')) return save

@@ -23,6 +23,7 @@ export default function GameEntry() {
   const [cloudArchiveWarning,setCloudArchiveWarning]=useState('')
   const [chapterLoadWarning,setChapterLoadWarning]=useState('')
   const scene11Loaded=useRef(false)
+  const cloudSaveInFlight=useRef(false)
   const chapter1Complete=save.deliveredEvents?.includes('TA-CH01-COMPLETE') ?? false
   const cloudWarning=cloudNameWarning||cloudSaveWarning||cloudArchiveWarning
   const [startScene,setStartScene]=useState<number | undefined>()
@@ -60,14 +61,29 @@ export default function GameEntry() {
   useEffect(()=>{
     if (!cloudRegistrationEnabled || !ready || recoveryRequired || !save.cloudRegistrationRequest) return
     const requestId=save.cloudRegistrationRequest
-    const retry=()=>{void (async()=>{
-      await flushGameWrites()
-      const current=useGameStore.getState()
-      if (!current.recoveryRequired && current.save.cloudRegistrationRequest===requestId) { await syncCloudSave(requestId,current.save); await syncCloudProgress(requestId,current.save); setCloudSaveWarning('') }
-    })().catch(()=>setCloudSaveWarning('Cloud sync needs attention. Progress remains saved on this device.'))}
+    let active=true
+    let acknowledgedRevision = -1
+    // The primary save is durable. Sample its latest revision on the retry
+    // cadence instead of creating a concurrent cloud task for every update.
+    const retry=()=>{
+      if(cloudSaveInFlight.current)return
+      const state=useGameStore.getState()
+      if(state.recoveryRequired || state.save.cloudRegistrationRequest!==requestId || (state.save.saveRevision??0)===acknowledgedRevision)return
+      cloudSaveInFlight.current=true
+      void (async()=>{
+        await flushGameWrites()
+        const current=useGameStore.getState()
+        if (!active || current.recoveryRequired || current.save.cloudRegistrationRequest!==requestId)return
+        await syncCloudSave(requestId,current.save)
+        await syncCloudProgress(requestId,current.save)
+        acknowledgedRevision=current.save.saveRevision??0
+        if(active)setCloudSaveWarning('')
+      })().catch(()=>{if(active)setCloudSaveWarning('Cloud sync needs attention. Progress remains saved on this device.')})
+        .finally(()=>{cloudSaveInFlight.current=false})
+    }
     retry(); window.addEventListener('online', retry); const timer=window.setInterval(retry,30000)
-    return()=>{window.removeEventListener('online', retry);window.clearInterval(timer)}
-  },[ready,recoveryRequired,save.saveRevision,save.cloudRegistrationRequest])
+    return()=>{active=false;window.removeEventListener('online', retry);window.clearInterval(timer)}
+  },[ready,recoveryRequired,save.cloudRegistrationRequest])
   useEffect(()=>{
     if (!cloudRegistrationEnabled || !ready || recoveryRequired) return
     const retry=()=>{void syncArchivedCloudSaves().then(()=>setCloudArchiveWarning('')).catch(()=>setCloudArchiveWarning('An earlier playthrough could not sync. It remains saved on this device.'))}

@@ -4,12 +4,24 @@ import { newGame, type GameSave } from './types'
 import { markPhoneThreadRead, openingPresence, phoneNotices } from './phonePresentation'
 import { PhoneNotifications } from '../ui/PhoneNotifications'
 import { ChatPhotoViewer } from '../ui/ChatPhotoViewer'
+import { beginScene01 } from './scene01'
 
 afterEach(cleanup)
 function incoming(): GameSave {
   return { ...newGame(), prologue: { dialogueVersion: 4, stage: 'chat', step: 0, messages: [{ id: 'one', sender: 'sophie', text: 'Hello.' }, { id: 'two', sender: 'player', text: 'Hi.' }], noteSeen: false, offerInspected: false, restored: false, viewed: [], indexCompared: false, v4Beat: 'question' } }
 }
 describe('phone presentation', () => {
+  it('suppresses historical recovery notices on the V13 phone without deleting their history', () => {
+    const legacy = beginScene01(newGame(), 1000)
+    legacy.notifications = [
+      {id:'TA-S20-TRACE-REFERENCE',text:'Reference',read:false},
+      {id:'TA-S35-RECOVERY',text:'Recovery: 70%',read:false},
+    ]
+    const migrated = {...legacy,deliveredEvents:[...legacy.deliveredEvents,'TA-V13-CAMPAIGN']}
+    expect(phoneNotices(legacy).filter(notice=>notice.thread==='archive').map(notice=>notice.id)).toEqual(['TA-S20-TRACE-REFERENCE','TA-S35-RECOVERY'])
+    expect(phoneNotices(migrated).some(notice=>notice.thread==='archive')).toBe(false)
+    expect(migrated.notifications).toEqual(legacy.notifications)
+  })
   it('projects only received messages without changing story state or replaying teaser media', () => {
     const save = incoming()
     save.prologue!.messages.push({ id: 'OPEN-V4-FIRST-PAGE', sender: 'sophie', text: 'Older teaser' })

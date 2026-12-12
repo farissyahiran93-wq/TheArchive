@@ -36,6 +36,7 @@ export const v11LateMissions = [
 ] as const
 
 export function missionLimit(save:GameSave) {
+  if(save.deliveredEvents.includes('TA-V13-CAMPAIGN'))return 0
   if (import.meta.env.MODE==='public-soft-launch') {
     if (!save.masterScene04?.traceInstalled && !(save.masterScene04?.revision==='v10' && save.deliveredEvents.includes('TA-S04-SCENE05-UNLOCKED'))) return 0
     return save.traceCampaign?.flow==='v11' ? (save.masterScene05?.complete ? 2 : 1) : (save.masterScene05?.complete ? 4 : 2)
@@ -69,6 +70,7 @@ export function migrateCampaignRecovery(save:GameSave):GameSave {
   }
 }
 export function campaignRecoveryAction(save:GameSave, action:CampaignRecoveryAction, allowShortcut=false, now=Date.now()):GameSave {
+  if(save.deliveredEvents.includes('TA-V13-CAMPAIGN'))return save
   const progress=save.traceCampaign
   if (!progress) return save
   const active=progress.active

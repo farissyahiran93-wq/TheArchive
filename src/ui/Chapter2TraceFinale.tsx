@@ -69,10 +69,10 @@ export function Chapter2TraceFinale({view,onHome}:{view:string;onHome:()=>void})
         <button className="trace-action" onClick={()=>setEnding(true)}>View chapter ending</button></>:
         <button className="trace-action" onClick={()=>{act({type:'discover-revision'});setEnding(true)}}>Open revision reference</button>}
     </section>}
-    {(!save.chapter3&&(ending||p.revision&&!p.endingSeen))&&<div className="trace-recovery-overlay" role="dialog" aria-modal="true" aria-label="Chapter 2 complete">
+    {((!save.chapter3&&(ending||p.revision&&!p.endingSeen))||leaving)&&<div className="trace-recovery-overlay" role="dialog" aria-modal="true" aria-label="Chapter 2 complete">
       <div className="trace-recovery-panel"><small>GREYHAVEN</small><h1>Chapter 2 Complete</h1><h2>The Other Copy</h2>
         <p>TRACE RECOVERY · 40%</p><p>What if you weren’t found by accident?</p>
-        <p>The Hidden Record is available from the phone.</p>
+        <p>The Hidden Record is available from the phone.</p>{leaving&&<p role="status">Saving progress…</p>}
         {canStartChapter3(save)&&<button className="trace-action" disabled={leaving} onClick={()=>{useGameStore.getState().chapter3Action({type:'start'});void leave()}}>Continue to Chapter 3</button>}<button className="trace-action" disabled={leaving} onClick={()=>void leave()}>Return to phone</button>
       </div>
     </div>}

@@ -15,3 +15,8 @@ The supplied videos `3.mp4`, `4.mp4` and `5.mp4` show a different starred number
 ## Testing
 
 See the final agent report for current test results. Browser automation simulates the HTML audio `ended` event; it validates state progression, but does not prove that a human heard the clips or that lips and sounds match. A complete Chapter 1 fresh-game UI playthrough is not represented by the Scene 9–10 acceptance test, which constructs the earlier route using the actual scene reducers.
+
+
+## Owner continuation — 9 December 2026
+
+The owner supplied all six originals and requested integration of the missing clips. Videos 3–5 are now copied byte-for-byte into `public/media/video/scene10-owner/` and the existing video call maps clips 1–6 to VD_01–VD_06 in sequence. This supersedes the earlier text-card fallback description for the active media route. Video 3 transitions from the reference card to the starred number; video 4 brings the warning card closer; video 5 shows the warning. Video 2 still shows the reference card during wording that calls it “the card”; the existing audio and delivered dialogue are unchanged. The videos remain muted while the separate Sophie recordings play. The warning evidence receipt, choice/Send behavior, save format and player consent are unchanged. The public build still excludes these files pending its existing review gate; this change does not approve public distribution. Visual frame sampling is not a full audio, spoiler or privacy review.

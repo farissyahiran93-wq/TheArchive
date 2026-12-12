@@ -1,7 +1,8 @@
 import { Chapter3TraceRecords } from './Chapter3Trace'
 import { v11RecoveryPercent } from '../game/campaignRecovery'
 import { campaignChatRecovery } from '../game/chapter3'
-import { earlierExportId, discrepancyId, reconstructionId } from '../game/chapter2Recovery'
+import { earlierExportId } from '../game/chapter2Recovery'
+import { chapter2TraceDocuments } from '../game/chapter2ContentRegistry'
 import { CampaignRecoveryMissions } from './CampaignRecoveryMissions'
 import { Chapter2TraceFinale } from './Chapter2TraceFinale'
 import { Chapter2RecoveredContent, Chapter2TraceRecovery } from './Chapter2TraceRecovery'
@@ -129,8 +130,7 @@ export function MasterTrace({onHome,onBackToRecovery}:{onHome:()=>void;onBackToR
     {!campaign&&<Chapter2TraceRecovery/>}<div className="trace-section-title"><h2>Modules</h2><span>FIRST PASS / {recovery}%</span></div><div className="trace-grid">{modules.filter(module=>campaign||module.id!=='documents').map(({id,label,icon:Icon,status})=><button className="trace-tile" key={id} onClick={()=>{if(id==='activity'&&p.discussion&&p.recovered)act({type:'read',id:'TA-PH-ACTIVITY-FIRST'});navigate(id)}} disabled={['calls','gallery','contacts'].includes(id)||id==='audio'&&!audioAvailable||!!campaign&&status==='LOCKED'} aria-label={`Open ${label} module`}><span className="trace-tile-icon"><Icon size={23}/></span><strong>{label}</strong><small className={status==='LOCKED'?'locked':''}>{status}</small></button>)}<button className="trace-tile" onClick={()=>setBoardOpen(true)} aria-label="Open Investigation Board"><span className="trace-tile-icon"><ScanLine size={23}/></span><strong>Investigation Board</strong><small>LOCAL</small></button></div>
    </>}
    {view==='documents'&&campaign&&<section className="trace-module"><h2>Documents</h2>
-    {([['TA-EX-STARRED-ENTRY','Starred contact export'],[earlierExportId,'Earlier Contact Export fragment'],
-      [discrepancyId,'Comparison of the readable entries'],[reconstructionId,'Recovered record fragments']] as const)
+    {([['TA-EX-STARRED-ENTRY','Starred contact export'],...chapter2TraceDocuments] as const)
       .map(([id,title])=>evidence[id]&&<article key={id}><h3>{title}</h3><p>{evidence[id].source}</p></article>)}
    </section>}
    {(view==='documents'||view==='home')&&<Chapter3TraceRecords/>}

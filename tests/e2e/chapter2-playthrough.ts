@@ -212,6 +212,11 @@ export async function playChapter2(page:Page,branch:0|2=2,{fromScene14=false,int
   if(v9){
     await page.screenshot({path:test.info().outputPath('chapter2-completion.png')})
     await ending.getByRole('button',{name:'Return to phone'}).click()
+    try { await expect(ending).not.toBeVisible({timeout:30_000}) }
+    catch (error) {
+      console.log('Ending save diagnostic:',await page.evaluate(() => ({journalError:(window as Window & {journalWriteError?:string}).journalWriteError ?? 'none observed', pending:sessionStorage.getItem('the-archive-reboot:pending-save:v1') !== null})))
+      throw error
+    }
     await expect(page.getByRole('button',{name:'Open TRACE',exact:true})).toBeVisible()
     await reload()
     const save=await readPrimarySave(page)

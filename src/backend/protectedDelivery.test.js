@@ -46,6 +46,20 @@ describe('protected content delivery',()=>{
   expect(result).toEqual({status:200,body:{url:'https://example.supabase.co/storage/v1/object/sign/chapter-02/story/scene.json?token=test',expiresIn:60}})
   expect(JSON.parse(fetcher.mock.calls[2][1].body)).toEqual({expiresIn:60})
  })
+ it('uses trusted paid checks for each asset and refuses the wrong signed object',async()=>{
+  const fetcher=vi.fn().mockResolvedValueOnce(response({id:'player'})).mockResolvedValueOnce(response(false))
+   .mockResolvedValueOnce(response({id:'player'})).mockResolvedValueOnce(response(true))
+   .mockResolvedValueOnce(response({signedURL:'/object/sign/chapter-04/media/wrong.mp4?token=test'}))
+   .mockResolvedValueOnce(response({id:'player'})).mockResolvedValueOnce(response(true))
+   .mockResolvedValueOnce(response({signedURL:'/object/sign/chapter-04/media/scene.mp4?token=test'}))
+  const deliver=createProtectedDelivery({...options,paid:true,manifest:{'paid-video':{chapter:4,path:'media/scene.mp4'}},fetcher})
+  const request={authorization:'Bearer token',chapter:4,asset:'paid-video',owned:true,previousComplete:true}
+  expect((await deliver(request)).status).toBe(403)
+  expect((await deliver(request)).status).toBe(503)
+  expect(await deliver(request)).toEqual({status:200,body:{url:'https://example.supabase.co/storage/v1/object/sign/chapter-04/media/scene.mp4?token=test',expiresIn:60}})
+  expect(fetcher.mock.calls[1][0].pathname).toBe('/rest/v1/rpc/v13_paid_delivery_access')
+  expect(JSON.parse(fetcher.mock.calls[1][1].body)).toEqual({p_chapter:4})
+ })
 })
 
 

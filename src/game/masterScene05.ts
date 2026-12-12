@@ -1,3 +1,4 @@
+import { cipherV13Notes } from '../content/cipherV13'
 import { archiveArrival, archiveArrivalV10, archiveDecisions, archiveDecisionsV10, archiveRecovered } from '../content/campaignRecoveryDialogue'
 import { scene05V8 } from '../content/scene05V8'
 import { usesScene04Install } from './masterScene04'
@@ -11,7 +12,7 @@ import { scene05V3 } from '../content/masterScene05V3'
 import { archiveConversation } from '../content/masterScene05ArchiveConversation'
 
 export interface MasterScene05 {
-  version: 1; revision?:'trace-first'; conversationRevision?:'archive-v1'|'archive-v3'|'archive-v8'; beat: number; draft?: number; messages: {id:string; sender:'unknown'|'player'; text:string; at:number}[]; pending?:{id:string;text:string;dueAt:number;remaining?:string[]}; archiveStatus?:'unavailable'|'offered'|'deferred'|'declined'|'accepted'; archiveInspected?:boolean; archiveRisks?:boolean
+  version: 1; revision?:'trace-first'; conversationRevision?:'archive-v1'|'archive-v3'|'archive-v8'|'v13'; beat: number; draft?: number; messages: {id:string; sender:'unknown'|'player'; text:string; at:number}[]; pending?:{id:string;text:string;dueAt:number;remaining?:string[]}; archiveStatus?:'unavailable'|'offered'|'deferred'|'declined'|'accepted'; archiveInspected?:boolean; archiveRisks?:boolean
   packageStatus:'conversation'|'offered'|'deferred'|'declined'|'installed'; inspected:boolean; risksRead:boolean
   opened:boolean; selected:boolean; recovered:boolean; read:string[]; saved:string[]; complete:boolean; traceView?:string; traceReturn?:'messages'|'notes'|'timeline'|'summary'|'board'
   installationAcknowledgment?:true; earlySetup?:boolean; examination?:'evidence'; observations?:string[]; comparison?:[string,string]
@@ -29,8 +30,9 @@ export const v8RequiredFragments=['TA-PH-MESSAGE-FAMILY-01','TA-PH-MESSAGE-JUNE-
 export const archiveV8=(p:MasterScene05)=>p.conversationRevision==='archive-v8'
 export const canStartArchiveRecovery=(p:MasterScene05)=>archiveV8(p)?p.beat>=3&&!p.pending:p.beat>=(p.conversationRevision==='archive-v3'?6:8)
 const campaignDecisions=(p:MasterScene05)=>p.campaignV10?archiveDecisionsV10:archiveDecisions
-export const canReplyInMasterScene05=(p:MasterScene05)=>p.campaignV9?p.recovered&&!p.pending&&!p.complete&&p.beat<campaignDecisions(p).length:archiveV8(p)&&p.campaignAuto?!p.pending&&!p.complete&&p.beat<10&&(p.beat!==2||!!p.importComplete)&&(p.beat<3||p.recovered):archiveV8(p)?!p.pending&&!p.complete&&p.beat<10&&(p.beat!==2||!!p.importComplete)&&(p.beat<3||p.recovered&&!!p.recoveryAnimation?.acknowledged)&&(p.beat<4||p.read.includes(v8RequiredFragments[0])&&p.read.includes(v8RequiredFragments[1]))&&(p.beat<6||v8RequiredFragments.every(id=>p.read.includes(id)))&&(p.beat<9||p.read.includes('TA-PH-ACTIVITY-FIRST')):p.conversationRevision==='archive-v3'?!p.complete&&!p.pending&&p.beat<10&&(p.beat<4||p.archiveStatus==='accepted'&&!!p.importComplete)&&(p.beat<6||p.recovered&&!!p.recoveryAnimation?.acknowledged):p.conversationRevision==='archive-v1'?!p.complete&&!p.pending&&p.beat<8&&(p.beat<3||p.archiveStatus==='accepted'):!p.complete&&!p.pending&&(p.revision!=='trace-first'||p.archiveStatus==='accepted')&&(p.beat<8&&(p.packageStatus==='conversation'||p.earlySetup&&p.packageStatus==='installed')||p.beat>=8&&p.beat<10&&readyToDiscuss(p))
+export const canReplyInMasterScene05=(p:MasterScene05)=>p.conversationRevision==='v13'?!p.pending&&!p.complete&&p.beat===0:p.campaignV9?p.recovered&&!p.pending&&!p.complete&&p.beat<campaignDecisions(p).length:archiveV8(p)&&p.campaignAuto?!p.pending&&!p.complete&&p.beat<10&&(p.beat!==2||!!p.importComplete)&&(p.beat<3||p.recovered):archiveV8(p)?!p.pending&&!p.complete&&p.beat<10&&(p.beat!==2||!!p.importComplete)&&(p.beat<3||p.recovered&&!!p.recoveryAnimation?.acknowledged)&&(p.beat<4||p.read.includes(v8RequiredFragments[0])&&p.read.includes(v8RequiredFragments[1]))&&(p.beat<6||v8RequiredFragments.every(id=>p.read.includes(id)))&&(p.beat<9||p.read.includes('TA-PH-ACTIVITY-FIRST')):p.conversationRevision==='archive-v3'?!p.complete&&!p.pending&&p.beat<10&&(p.beat<4||p.archiveStatus==='accepted'&&!!p.importComplete)&&(p.beat<6||p.recovered&&!!p.recoveryAnimation?.acknowledged):p.conversationRevision==='archive-v1'?!p.complete&&!p.pending&&p.beat<8&&(p.beat<3||p.archiveStatus==='accepted'):!p.complete&&!p.pending&&(p.revision!=='trace-first'||p.archiveStatus==='accepted')&&(p.beat<8&&(p.packageStatus==='conversation'||p.earlySetup&&p.packageStatus==='installed')||p.beat>=8&&p.beat<10&&readyToDiscuss(p))
 export function masterScene05Beat(p:MasterScene05) {
+  if(p.conversationRevision==='v13')return {choices:cipherV13Notes.choices,replies:cipherV13Notes.replies.map(lines=>lines.join(' '))}
   if(p.campaignV9)return campaignDecisions(p)[p.beat]
   if(archiveV8(p)){const beat=scene05V8[p.beat];return beat&&{choices:beat.choices,replies:beat.replies.map(lines=>lines.join(' '))}}
   if(p.installationAcknowledgment&&p.beat===0)return {choices:["It's installed."],replies:['Good.']}
@@ -61,9 +63,13 @@ export function masterScene05Action(s:GameSave,a:MasterScene05Action,now=Date.no
   let p=s.masterScene05
   if(a.type==='start') {
     const four=s.masterScene04
-    if(p||!four||(four.revision==='v10'
+    if(p||!four||(four.revision==='v13'&&!s.deliveredEvents.includes('TA-S04-SCENE05-UNLOCKED'))||(four.revision==='v10'
       ?!s.deliveredEvents.includes('TA-S04-SCENE05-UNLOCKED')
       :!four.complete||four.status!=='accepted'||usesScene04Install(four)&&!four.traceInstalled))return s
+    if(four.revision==='v13')return {...s,masterCaseFile:s.masterCaseFile??createMasterCaseFile(),masterScene05:{
+      version:1,conversationRevision:'v13',beat:0,messages:[],pending:{id:'TA-V13-S05-NOTES-DELIVERED',text:"Daniel's Notes",dueAt:now+1200,remaining:[...cipherV13Notes.opening]},
+      packageStatus:'conversation',inspected:false,risksRead:false,opened:false,selected:false,recovered:false,read:[],saved:[],complete:false,
+    }}
     const revised=usesScene04ToolPreview(four)
     const introduction=four.revision==='guarded-chat'
       ? "The viewer is called TRACE. Here's the encrypted copy I mentioned. I believe it contains Daniel's phone data. Its source hasn't been verified."
@@ -79,6 +85,25 @@ export function masterScene05Action(s:GameSave,a:MasterScene05Action,now=Date.no
   }
   if(!p)return s
   const put=(next:MasterScene05):GameSave=>({...s,masterScene05:next})
+  if(p.conversationRevision==='v13'){
+    if(a.type==='tick'&&p.pending&&p.pending.dueAt<=now){
+      const {id,text,remaining}=p.pending
+      const [next,...rest]=remaining??[]
+      const delivered=id==='TA-V13-S05-NOTES-DELIVERED'
+      const messages=p.messages.some(m=>m.id===id)?p.messages:[...p.messages,{id,text,sender:'unknown' as const,at:now}]
+      const complete=p.beat===1&&!next
+      const updated={...p,messages,pending:next?{id:id+'-next',text:next,remaining:rest,dueAt:now+npcDeliveryDelay('unknown',next)}:undefined,complete}
+      return {...s,masterScene05:updated,deliveredEvents:[...new Set([...s.deliveredEvents,id,...(complete?['TA-S05-COMPLETE','TA-S05-SCENE06-UNLOCKED']:[])])],
+        evidence:delivered?{...s.evidence,'TA-V13-DANIEL-NOTES':s.evidence['TA-V13-DANIEL-NOTES']??{id:'TA-V13-DANIEL-NOTES',source:'Cipher · copy of Daniel’s notes, source unverified',collectedAt:now,verified:false}}:s.evidence,
+        notifications:s.notifications.some(n=>n.id===id)?s.notifications:[...s.notifications,{id,text,read:false}]}
+    }
+    if(a.type==='draft'&&canReplyInMasterScene05(p)&&Number.isInteger(a.index)&&a.index>=0&&a.index<3)return put({...p,draft:a.index})
+    if(a.type==='send'&&canReplyInMasterScene05(p)&&p.draft!==undefined){
+      const choice=p.draft,id='TA-V13-S05-CHOICE',text=cipherV13Notes.replies[choice][0]
+      return {...put({...p,beat:1,draft:undefined,messages:[...p.messages,{id:id+'-PLAYER',sender:'player',text:cipherV13Notes.choices[choice],at:now}],pending:{id:id+'-REPLY',text,dueAt:now+npcDeliveryDelay('unknown',text)}}),deliveredEvents:[...new Set([...s.deliveredEvents,id+'-PLAYER'])]}
+    }
+    return s
+  }
   if(p.campaignV9){
     const makeQueue=(id:string, lines:string[])=>({id,text:lines[0],remaining:lines.slice(1),dueAt:now+npcDeliveryDelay('unknown',lines[0])})
     if(a.type==='tick'&&p.pending&&p.pending.dueAt<=now){
@@ -202,6 +227,10 @@ export function masterScene05Action(s:GameSave,a:MasterScene05Action,now=Date.no
 export function validateMasterScene05(value:unknown):void {
   if(value===undefined)return
   const p=value as MasterScene05
+  if(p?.conversationRevision==='v13'){
+    if(p.version!==1||![0,1].includes(p.beat)||!Array.isArray(p.messages)||p.messages.some(m=>!m||typeof m.id!=='string'||!['unknown','player'].includes(m.sender)||typeof m.text!=='string'||!Number.isFinite(m.at))||new Set(p.messages.map(m=>m.id)).size!==p.messages.length||p.draft!==undefined&&(!Number.isInteger(p.draft)||p.draft<0||p.draft>2)||p.pending!==undefined&&(!p.pending||typeof p.pending.id!=='string'||typeof p.pending.text!=='string'||!Number.isFinite(p.pending.dueAt)||p.pending.remaining!==undefined&&(!Array.isArray(p.pending.remaining)||p.pending.remaining.some(x=>typeof x!=='string')))||p.complete&&(p.beat!==1||!!p.pending)||p.packageStatus!=='conversation'||p.recovered||p.selected||p.opened||!Array.isArray(p.read)||!Array.isArray(p.saved))throw Error('Invalid V13 Scene 5 progress')
+    return
+  }
   if(!p||p.version!==1||p.traceReturn!==undefined&&!sourceViews.includes(p.traceReturn)||p.traceView!==undefined&&(!traceViews.includes(p.traceView)||ids.includes(p.traceView)&&!p.recovered)||p.revision!==undefined&&p.revision!=='trace-first'||p.pending!==undefined&&(!p.pending||typeof p.pending.id!=='string'||typeof p.pending.text!=='string'||!Number.isFinite(p.pending.dueAt))||p.revision==='trace-first'&&(!['offered','deferred','declined','accepted',...(p.conversationRevision?['unavailable']:[])].includes(p.archiveStatus??'')||typeof p.archiveInspected!=='boolean'||typeof p.archiveRisks!=='boolean')||!Number.isInteger(p.beat)||p.beat<0||p.beat>10||!Array.isArray(p.messages)||!Array.isArray(p.read)||!Array.isArray(p.saved)||p.read.some(id=>!ids.includes(id))||p.saved.some(id=>!p.read.includes(id))||!['conversation','offered','deferred','declined','installed'].includes(p.packageStatus)||['inspected','risksRead','opened','selected','recovered','complete'].some(k=>typeof p[k as keyof MasterScene05]!=='boolean')||p.recovered&&(!p.selected||!p.opened||p.packageStatus!=='installed')||p.complete&&(p.beat!==10||(p.conversationRevision!=='archive-v3'&&!archiveV8(p)&&!p.campaignV9&&!readyToDiscuss(p))))throw Error('Invalid Scene 5 progress')
   if(p.conversationRevision!==undefined&&(!['archive-v1','archive-v3','archive-v8'].includes(p.conversationRevision)||p.revision!=='trace-first'||!p.earlySetup||!p.discussion||p.archiveStatus==='unavailable'&&p.beat>(archiveV8(p)?1:p.conversationRevision==='archive-v3'?4:3)))throw Error('Invalid archive conversation')
   if(p.pending?.remaining!==undefined&&(!Array.isArray(p.pending.remaining)||p.pending.remaining.some(text=>typeof text!=='string')))throw Error('Invalid queued reply')

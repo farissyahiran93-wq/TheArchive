@@ -21,6 +21,6 @@ export function MasterScene07Evidence(){
   <FileText size={20} aria-hidden="true"/><h3>Daniel_Contacts_Export</h3>
   {p.exportStatus==='deferred'?<button className="opening-choice" onClick={()=>act({type:'request-export'})}>REQUEST EXPORT</button>:
   <button className="opening-choice" onClick={()=>{act({type:'open'});setViewing(true)}}>OPEN ATTACHMENT</button>}
-  {viewing&&<ContactExportViewer damaged={p.conversationRevision==='starred-v2'||p.conversationRevision==='conversation-v3'} onAnalyse={()=>act({type:'analyse-fragment'})} onClose={()=>setViewing(false)}/>}
+  {viewing&&<ContactExportViewer damaged={p.conversationRevision==='starred-v2'||p.conversationRevision==='conversation-v3'} onClose={()=>setViewing(false)}/>}
  </article>
 }

@@ -44,6 +44,45 @@ it('separates release, full-game and chapter-specific tester access',async()=>{
   await expect(db.query(update,[5,'PUBLIC',true,'Undeployed content'])).rejects.toThrow('chapter content is not deployed')
   await db.query(update,[5,'PRIVATE_ACCESS',true,'Private tester access'])
   await db.exec('reset role')
+  await db.exec(await readFile('supabase/migrations/202612120001_v13_episode_catalog.sql','utf8'))
+  const catalogue = () => db.query<{episode:number;availability:string;is_free:boolean;owned:boolean;price_minor:number|null;price_currency:string|null}>('select * from public.v13_episode_catalog()')
+  await db.exec(`select set_config('request.jwt.claim.sub','',false);set role anon`)
+  expect((await catalogue()).rows.map(row => [row.episode,row.is_free,row.owned])).toEqual([
+    [1,true,false],[2,false,false],[3,false,false],[4,false,false],[5,false,false],
+  ])
+  await db.exec(`reset role;select set_config('request.jwt.claim.sub','${id}',false);
+    update public.player_entitlements set revoked_at=now() where kind='FULL_GAME';
+    update public.chapter_releases set price_minor=499,price_currency='MYR' where chapter_id=5;
+    set role authenticated`)
+  expect((await catalogue()).rows.find(row=>row.episode===2)?.owned).toBe(false)
+  expect((await catalogue()).rows.find(row=>row.episode===5)).toMatchObject({
+    availability:'COMING_SOON',is_free:false,owned:false,price_minor:null,price_currency:null,
+  })
+  await expect(db.query('update public.chapter_releases set price_minor=1 where chapter_id=5')).rejects.toThrow()
+  await db.exec(`reset role;insert into public.player_entitlements(player_id,kind,chapter_id) values ('${id}','CHAPTER',5);set role authenticated`)
+  expect((await catalogue()).rows.find(row=>row.episode===5)?.owned).toBe(true)
+  expect(await allowed(5)).toBe(false)
+  await db.exec('reset role;update public.player_entitlements set revoked_at=now() where kind=\'CHAPTER\';set role authenticated')
+  expect((await catalogue()).rows.find(row=>row.episode===5)?.owned).toBe(false)
+  await db.exec('reset role;create role service_role bypassrls')
+  await db.exec(await readFile('supabase/migrations/202612120002_v13_paid_delivery_access.sql','utf8'))
+  const paid=async(n:number)=>(await db.query<{ok:boolean}>('select public.v13_paid_delivery_access($1::smallint) as ok',[n])).rows[0].ok
+  await db.exec(`update public.chapter_releases set release_status='PUBLIC',is_free=false where chapter_id in (2,4);set role authenticated`)
+  expect(await paid(2)).toBe(false)
+  await expect(db.query(`insert into public.v13_verified_episode_completions values ('${id}',1)`)).rejects.toThrow()
+  await db.exec(`reset role;insert into public.player_entitlements(player_id,kind,chapter_id) values ('${id}','CHAPTER',2),('${id}','CHAPTER',4);set role authenticated`)
+  expect(await paid(2)).toBe(false)
+  await db.exec(`reset role;set role service_role;
+    insert into public.v13_verified_episode_completions(player_id,episode) values ('${id}',1),('${id}',3);
+    reset role;set role authenticated`)
+  expect(await paid(2)).toBe(true)
+  expect(await paid(4)).toBe(true)
+  expect(await paid(3)).toBe(false)
+  await db.exec(`reset role;update public.player_entitlements set revoked_at=now() where kind='CHAPTER' and chapter_id=2;set role authenticated`)
+  expect(await paid(2)).toBe(false)
+  expect(await paid(4)).toBe(true)
+  await db.exec('reset role;set role anon')
+  await expect(paid(4)).rejects.toThrow()
  } finally {await db.close()}
 },30000)
 

@@ -1,15 +1,101 @@
 import 'fake-indexeddb/auto'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { openDB } from 'idb'
 import { registerPlayer } from './engine'
 import { draftPhase03b, sendPhase03b } from './phase03b'
 import { linkBoardPair } from './board'
-import { discardPendingSave, listHistoricalSaves, loadGame, SaveConflictError, stagePendingSave, writeGame } from './save'
+import { clearPendingSave, discardPendingSave, listHistoricalSaves, loadGame, SaveConflictError, stagePendingSave, writeGame } from './save'
 import { newGame, type GameSave } from './types'
 import { flushGameWrites, resumeRuntime, useGameStore } from './store'
 
 describe('IndexedDB save', () => {
   beforeEach(() => discardPendingSave())
+
+  it('reuses metadata for the exact staged bytes and invalidates it if another journal replaces them', async () => {
+    const base={...registerPlayer(newGame(),'Rae'),saveRevision:230}
+    await writeGame(base)
+    const key='the-archive-reboot:pending-save:v1'
+    stagePendingSave({...base,saveRevision:231},230)
+    const replacement={...base,saveRevision:232,choices:{reply:'keep this draft'}}
+    sessionStorage.setItem(key,JSON.stringify({baseRevision:230,save:replacement}))
+    clearPendingSave(231)
+    expect(sessionStorage.getItem(key)).not.toBeNull()
+    const loaded=await loadGame()
+    expect(loaded.save).toEqual(replacement)
+    expect(sessionStorage.getItem(key)).toBeNull()
+  })
+
+  it('recovers a compressed pending journal after session storage quota is exceeded', async () => {
+    const base = { ...registerPlayer(newGame(),'Rae'), saveRevision: 50 }
+    await writeGame(base)
+    const pending = { ...base, saveRevision: 51, choices: { note: 'repeatable clue '.repeat(4000) } }
+    const original = Storage.prototype.setItem
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function(this: Storage, key, value) {
+      if (key === 'the-archive-reboot:pending-save:v1' && !value.startsWith('LZ1:')) throw new DOMException('quota', 'QuotaExceededError')
+      return original.call(this, key, value)
+    })
+    try {
+      expect(stagePendingSave(pending,50)).toBeDefined()
+      expect(sessionStorage.getItem('the-archive-reboot:pending-save:v1')).toMatch(/^LZ1:/)
+      const loaded = await loadGame()
+      expect(loaded.recoveryRequired).toBeUndefined()
+      expect(loaded.save).toEqual(pending)
+      expect(sessionStorage.getItem('the-archive-reboot:pending-save:v1')).toBeNull()
+    } finally { setItem.mockRestore() }
+  })
+
+  it('recovers the latest compressed journal after an earlier queued write commits', async () => {
+    const base = { ...registerPlayer(newGame(),'Rae'), saveRevision: 60 }
+    await writeGame(base)
+    const first = { ...base, saveRevision: 61, choices: { note: 'repeatable clue '.repeat(4000) } }
+    const second = { ...first, saveRevision: 62, choices: { ...first.choices, reply: 'draft' } }
+    const original = Storage.prototype.setItem
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function(this: Storage, key, value) {
+      if (key === 'the-archive-reboot:pending-save:v1' && !value.startsWith('LZ1:')) throw new DOMException('quota', 'QuotaExceededError')
+      return original.call(this, key, value)
+    })
+    try {
+      const receipt=stagePendingSave(first,60)
+      expect(receipt).toBeDefined()
+      expect(stagePendingSave(second,61)).toBeDefined()
+      await writeGame(first,60,receipt)
+      const loaded=await loadGame()
+      expect(loaded.recoveryRequired).toBeUndefined()
+      expect(loaded.save).toEqual(second)
+    } finally { setItem.mockRestore() }
+  })
+
+  it('avoids repeating a known oversized uncompressed journal after quota failure', () => {
+    const base = { ...registerPlayer(newGame(),'Rae'), saveRevision: 80, choices: { note: 'repeatable clue '.repeat(4000) } }
+    const original = Storage.prototype.setItem
+    let oversizedAttempts = 0
+    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function(this: Storage, key, value) {
+      if (key === 'the-archive-reboot:pending-save:v1' && !value.startsWith('LZ1:')) {
+        oversizedAttempts++
+        throw new DOMException('quota', 'QuotaExceededError')
+      }
+      return original.call(this, key, value)
+    })
+    try {
+      expect(stagePendingSave({...base,saveRevision:81},80)).toBeDefined()
+      clearPendingSave(81)
+      expect(stagePendingSave({...base,saveRevision:82},81)).toBeDefined()
+      expect(oversizedAttempts).toBe(1)
+    } finally { setItem.mockRestore() }
+  })
+
+  it('persists the latest of a burst of store updates to IndexedDB', async () => {
+    await flushGameWrites()
+    const base={...newGame(),saveRevision:70}
+    await writeGame(base)
+    useGameStore.setState({save:base,recoveryRequired:false,saveError:null})
+    for(let i=0;i<40;i++)useGameStore.getState().setReduceMotion(i%2===0)
+    await flushGameWrites()
+    const loaded=await loadGame()
+    expect(loaded.recoveryRequired).toBeUndefined()
+    expect(loaded.save.saveRevision).toBe(110)
+    expect(loaded.save.settings.reduceMotion).toBe(false)
+  })
 
   it('survives load with identity, progress, knowledge, and events', async () => {
     const state = registerPlayer(newGame(), 'Rae', 'they/them')

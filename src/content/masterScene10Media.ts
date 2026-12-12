@@ -1,3 +1,17 @@
+/** Text replies follow the player's sent choice; recordings remain unchanged. */
+export const scene10ChoiceReplies = [
+  ["Thank you. I wasn't sure how to begin.", "I'll tell you what I found.", "I'm at home. I'm safe, just shaken."],
+  ["I'm trying. It's been difficult going through them.", "It was in the family paper folder.", "Yes. I don't want to confuse the two."],
+  ["I thought I'd checked everything already.", "I'll describe what I can see.", "I can't rule that out. I don't know who put it there."],
+  ["It's strange seeing something that reminds me of him.", "The shape of the letters feels familiar, but that's all I can say.", "You're right. I can't be certain."],
+  ["Thank you. I checked it more than once.", "Yes. As far as I can tell, they match.", "I know. I don't know why it's there."],
+  ["Thank you. I'll switch it on.", "I think so. You can say no if you'd rather not.", "That's okay. We can stay on audio until you're ready."],
+  ["Thank you. Give me a moment.", "Yes. I'll show you the folder first.", "I will. I'll be careful what I show you."],
+  ["Okay. I'll keep the camera steady.", "I'll try. There are a few things in the folder.", "You're right. I don't want to show anything else unnecessarily."],
+  ["It frightened me too. I don't understand it.", "Yes. I checked against the copy I found.", "No. I wish I knew who did."],
+  ["Thank you. I can barely make it out.", "I'll bring it closer.", "Yes. I don't want to guess at the words."],
+] as const
+
 /** Supplied recordings; automatic transcript, human listening acceptance pending. */
 export const scene10Clips = [
   {

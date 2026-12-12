@@ -73,3 +73,22 @@ describe('Scene 4 V5',()=>{
   expect(s.masterScene05).toMatchObject({installationAcknowledgment:true,archiveStatus:'unavailable',recovered:false})
  })
 })
+
+it('delivers the V13 Cipher introduction and unlocks Scene 5 without installation',()=>{
+ for(let choice=0;choice<3;choice++){
+  let s=before();s={...s,deliveredEvents:[...s.deliveredEvents,'TA-V13-CAMPAIGN']}
+  s=drain(masterScene04Action(masterScene04Action(s,{type:'start'},200000),{type:'open'}))
+  expect(s.masterScene04?.revision).toBe('v13')
+  expect(s.deliveredEvents).not.toContain('TA-S04-SCENE05-UNLOCKED')
+  s=masterScene04Action(s,{type:'draft',index:choice})
+  s=masterScene04Action(s,{type:'send'},300000)
+  expect(s.masterScene04?.complete).toBe(false)
+  s=drain(s)
+  expect(s.masterScene04?.complete).toBe(true)
+  expect(s.masterScene04?.traceInstalled).toBeUndefined()
+  expect(s.deliveredEvents).toContain('TA-S04-CIPHER-ALIAS')
+  expect(s.deliveredEvents).toContain('TA-S04-SCENE05-UNLOCKED')
+  expect(s.deliveredEvents).not.toContain('TA-S04-TRACE-INSTALLED')
+  expect(masterScene04Action(s,{type:'tick'},999999)).toBe(s)
+ }
+})

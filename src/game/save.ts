@@ -1,5 +1,6 @@
 import { canContinueCampaign, compatibilityFixturesEnabled } from './campaign'
 import { openDB } from 'idb'
+import { compressToUTF16, decompressFromUTF16 } from 'lz-string'
 import { newGame, type GameSave } from './types'
 import { normalizeSave } from './engine'
 
@@ -9,8 +10,19 @@ const RECEIPT_KEY = 'primary:write-receipt'
 type WriteReceipt = { revision: number; token: string }
 const ARCHIVE_PREFIX = 'historical-save:'
 const PENDING_KEY = 'the-archive-reboot:pending-save:v1'
+const COMPRESSED_PENDING_PREFIX = 'LZ1:'
+// The representative browser journal exceeded quota around 5.4 million
+// characters. Compress large snapshots before attempting a synchronous write.
+const LARGE_JOURNAL_CHARS = 4_500_000
+// Once this tab hits its sessionStorage limit, stop retrying an uncompressed
+// journal on every state change. IndexedDB remains the authoritative store.
+let preferCompressedPending = false
 
 type PendingSave = { baseRevision: number; save: GameSave; receipts?: WriteReceipt[] }
+type JournalMetadata = { baseRevision: number; revision: number; receipts: WriteReceipt[] }
+// Session storage remains the recovery source. Cache only metadata keyed by the
+// exact bytes we wrote, so a different journal is still parsed and validated.
+let stagedJournal: { raw: string; metadata: JournalMetadata } | undefined
 
 /** The Chapter 1 candidate must never normalize or overwrite a later-campaign save. */
 export function hasLaterCampaignState(value: unknown): boolean {
@@ -19,41 +31,101 @@ export function hasLaterCampaignState(value: unknown): boolean {
   if (['chapter2Access','chapter2Warning','chapter2Discussion','chapter2Recovery','chapter2Finale','chapter3','chapter4','chapter5'].some(key => data[key] != null)) return true
   return Array.isArray(data.deliveredEvents) && data.deliveredEvents.some(event => typeof event === 'string' && (/^TA-S(?:1[1-9]|[2-5][0-9])(?:-|$)/.test(event) || /^TA-CH0[2-5]-(?:COMPLETE|ELIGIBLE)/.test(event)))
 }
-function rawPendingSave(): unknown {
-  try { const raw = sessionStorage.getItem(PENDING_KEY); return raw ? (JSON.parse(raw) as {save?:unknown}).save : undefined } catch { return undefined }
+/** A public-only build cannot safely resume the excluded historical Scene 10 graph. */
+export function hasExcludedHistoricalScene(value: unknown): boolean {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false
+  const data=value as Record<string, unknown>
+  if(data.e01!=null)return true
+  const chapter=data.chapter1
+  return !!chapter && typeof chapter === 'object' && !Array.isArray(chapter) && (chapter as Record<string, unknown>).inventorySheet != null
+}
+function parsePendingJournal(raw: string): PendingSave {
+  const decoded = raw.startsWith(COMPRESSED_PENDING_PREFIX)
+    ? decompressFromUTF16(raw.slice(COMPRESSED_PENDING_PREFIX.length))
+    : raw
+  if (!decoded) throw new Error('Invalid pending save compression')
+  return JSON.parse(decoded) as PendingSave
 }
 
-function pendingSave(): PendingSave | null {
+function readPendingJournal(): PendingSave | undefined {
   try {
     const raw = sessionStorage.getItem(PENDING_KEY)
-    if (!raw) return null
-    const value = JSON.parse(raw) as PendingSave
-    if (!Number.isSafeInteger(value.baseRevision) || value.baseRevision < 0) throw new Error('Invalid pending save base')
-    return {...value,save:normalizeSave(value.save)}
+    return raw ? parsePendingJournal(raw) : undefined
+  } catch { return undefined }
+}
+
+function pendingSave(value = readPendingJournal()): PendingSave | null {
+  try {
+    if (!value || !Number.isSafeInteger(value.baseRevision) || value.baseRevision < 0) return null
+    const receipts = Array.isArray(value.receipts)
+      ? value.receipts.filter(entry => entry && Number.isSafeInteger(entry.revision) && typeof entry.token === 'string')
+      : []
+    return {...value,receipts,save:normalizeSave(value.save)}
   } catch { return null }
+}
+
+function journalMetadata(raw: string | null): JournalMetadata | undefined {
+  if (!raw) return undefined
+  if (stagedJournal?.raw === raw) return stagedJournal.metadata
+  try {
+    const pending = pendingSave(parsePendingJournal(raw))
+    if (!pending) return undefined
+    const metadata = { baseRevision: pending.baseRevision, revision: pending.save.saveRevision ?? 0, receipts: pending.receipts ?? [] }
+    stagedJournal = { raw, metadata }
+    return metadata
+  } catch { return undefined }
 }
 
 export function stagePendingSave(save: GameSave, expectedRevision: number): WriteReceipt | undefined {
   try {
-    const prior = pendingSave()
+    const raw = sessionStorage.getItem(PENDING_KEY)
+    const prior = journalMetadata(raw)
     const receipt = { revision: save.saveRevision ?? 0, token: crypto.randomUUID() }
-    sessionStorage.setItem(PENDING_KEY,JSON.stringify({
-      baseRevision: prior?.baseRevision ?? expectedRevision, save, receipts: [...(prior?.receipts ?? []), receipt],
-    } satisfies PendingSave))
+    const baseRevision = prior?.baseRevision ?? expectedRevision
+    const receipts = [...(prior?.receipts ?? []), receipt]
+    const serialized = JSON.stringify({baseRevision,save,receipts} satisfies PendingSave)
+    const useCompression = serialized.length >= LARGE_JOURNAL_CHARS
+      || preferCompressedPending || !!raw?.startsWith(COMPRESSED_PENDING_PREFIX)
+    const store = (encoded: string) => {
+      sessionStorage.setItem(PENDING_KEY, encoded)
+      stagedJournal = {raw:encoded,metadata:{baseRevision,revision:receipt.revision,receipts}}
+    }
+    try {
+      if (useCompression) {
+        const compressed = COMPRESSED_PENDING_PREFIX + compressToUTF16(serialized)
+        store(compressed.length < serialized.length ? compressed : serialized)
+      } else store(serialized)
+    }
+    catch (error) {
+      if (!(error instanceof DOMException) || error.name !== 'QuotaExceededError') throw error
+      // A compressed attempt already failed: do not retry the same payload.
+      if (useCompression) throw error
+      preferCompressedPending = true
+      const compressed=COMPRESSED_PENDING_PREFIX+compressToUTF16(serialized)
+      if (compressed.length >= serialized.length) throw error
+      store(compressed)
+    }
     return receipt
   } catch { /* IndexedDB remains the primary store; a failed journal never blocks play. */ }
 }
 
 export function clearPendingSave(revision: number): void {
-  try { if (pendingSave()?.save.saveRevision === revision) sessionStorage.removeItem(PENDING_KEY) } catch { /* Best effort. */ }
+  try {
+    if (journalMetadata(sessionStorage.getItem(PENDING_KEY))?.revision === revision) {
+      sessionStorage.removeItem(PENDING_KEY)
+      stagedJournal = undefined
+    }
+  } catch { /* Best effort. */ }
 }
 
 export function discardPendingSave(): void {
   try { sessionStorage.removeItem(PENDING_KEY) } catch { /* Best effort. */ }
+  stagedJournal = undefined
+  preferCompressedPending = false
 }
 
 function publicEditionRejects(...values: unknown[]): boolean {
-  return import.meta.env.MODE === 'public-soft-launch' && values.some(hasLaterCampaignState)
+  return import.meta.env.MODE === 'public-soft-launch' && values.some(value=>hasLaterCampaignState(value)||hasExcludedHistoricalScene(value))
 }
 
 export class SaveConflictError extends Error {
@@ -74,16 +146,17 @@ export async function loadGame(): Promise<{ save: GameSave; error?: string; reco
     const db = await database()
     const tx = db.transaction('saves','readwrite')
     try {
-      const pendingRaw = rawPendingSave()
+      const journal = readPendingJournal()
+      const pendingRaw = journal?.save
       const [storedRaw, receipt] = await Promise.all([
         tx.store.get(KEY), tx.store.get(RECEIPT_KEY) as Promise<WriteReceipt | undefined>,
       ])
       raw = storedRaw
-      if (import.meta.env.MODE === 'public-soft-launch' && (hasLaterCampaignState(raw) || hasLaterCampaignState(pendingRaw))) {
+      if (publicEditionRejects(raw,pendingRaw)) {
         await tx.done
-        return {save:newGame(),recoveryRequired:true,raw:{persisted:raw,pending:pendingRaw},error:'This save contains later-chapter progress and cannot be opened in this Chapter 1 edition. Your original save remains unchanged.'}
+        return {save:newGame(),recoveryRequired:true,raw:{persisted:raw,pending:pendingRaw},error:'This save contains later-chapter progress or a historical investigation unavailable in this Chapter 1 edition. Your original save remains unchanged.'}
       }
-      const pending = pendingSave()
+      const pending = journal ? pendingSave(journal) : null
       const stored = raw === undefined ? newGame() : normalizeSave(raw)
       if (!pending) {
         await tx.done

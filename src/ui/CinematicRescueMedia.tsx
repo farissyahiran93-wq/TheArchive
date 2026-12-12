@@ -17,9 +17,10 @@ const checkpoints: Record<string, { file: string; label: string; caller?: 'noah'
   'TA-S49-C3-REPLY-1': {file:'ch05_s49_daniel_video_call_001_03.mp4',label:'Finally, Daniel',caller:'daniel'},
 }
 
-export function CinematicRescueMedia({lineId, response, callResponse, onCall, onPlayback}:{
+export function CinematicRescueMedia({lineId, response, callResponse, onCall, onPlayback, textFallback}:{
   lineId:string; response?:number; callResponse?:'accepted'|'declined';
-  onCall:(id:string,response:'accepted'|'declined')=>void; onPlayback:(id:string,playing:boolean)=>void
+  onCall:(id:string,response:'accepted'|'declined')=>void; onPlayback:(id:string,playing:boolean)=>void;
+  textFallback?:boolean
 }) {
   const checkpoint=checkpoints[lineId]
   const nextDaniel=/^TA-S49-C([4-9]|10)-REPLY-0$/.exec(lineId)
@@ -34,14 +35,15 @@ export function CinematicRescueMedia({lineId, response, callResponse, onCall, on
   const caller=checkpoint?.caller==='noah'?'Noah Reed':checkpoint?.caller==='daniel'?'Daniel Mercer':undefined
   const label=checkpoint?.label??'Daniel · Video segment'
   if(!file)return null
-  if(file.endsWith('.webp'))return src?<NpcPhotoMessage src={src} alt={label} sender="Lucas" unavailableText="Lucas described the building in his messages."/>:null
+  if(file.endsWith('.webp'))return src?<NpcPhotoMessage src={src} alt={label} sender="Lucas" unavailableText="Lucas described the building in his messages."/>:textFallback?<p>Photo unavailable. Lucas described the building in his messages.</p>:null
   if(caller&&!callResponse)return <div className="opening-bubble sophie" role="region" aria-label={'Incoming video call from '+caller}>
     <CharacterAvatar character={checkpoint.caller!} fallback={caller[0]} className="opening-avatar"/>
     <p>Incoming video call · {caller}</p>
     <button className="opening-choice" onClick={()=>onCall(lineId,'accepted')}>Accept video call</button>
     <button className="opening-choice" onClick={()=>onCall(lineId,'declined')}>Decline video call</button>
   </div>
-  if(callResponse==='declined'||failed||!src)return null
+  if(callResponse==='declined')return null
+  if(failed||!src)return textFallback&&checkpoint?<p>{label} · Video unavailable. Continue in Messages.</p>:null
   return <div className="opening-bubble sophie">
     <small>{label}</small>
     <video ref={video} aria-label={label} src={src} controls playsInline preload="metadata"

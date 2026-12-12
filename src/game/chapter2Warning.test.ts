@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { chapter2Warning } from '../content/chapter2Warning'
-import { advanceChapter2Warning as advance, chapter2WarningAction as act } from './chapter2Warning'
+import { advanceChapter2Warning as advance, beginV13PrivateEpisode2, chapter2WarningAction as act } from './chapter2Warning'
 import { beginScene01 } from './scene01'
 import { newGame, type GameSave } from './types'
 
@@ -46,4 +46,14 @@ describe('The Warning Was About You', () => {
     expect(save.prologue?.scene01?.groupMessages).toEqual(originalGroup)
     expect(save.deliveredEvents.filter(event => event === 'TA-S11-COMPLETE')).toHaveLength(1)
   })
+})
+
+it('requires an explicit private QA start before beginning V13 Episode 02',()=>{
+ const base={...completed(),deliveredEvents:['TA-CH01-COMPLETE','TA-V13-CAMPAIGN']}
+ expect(advance(base,0)).toBe(base)
+ const started=beginV13PrivateEpisode2(base)
+ expect(started.deliveredEvents).toContain('TA-V13-EP02-PRIVATE-START')
+ expect(beginV13PrivateEpisode2(started)).toBe(started)
+ expect(advance(started,0).chapter2Warning).toBeDefined()
+ expect(beginV13PrivateEpisode2({...base,masterScene10:undefined})).toEqual({...base,masterScene10:undefined})
 })

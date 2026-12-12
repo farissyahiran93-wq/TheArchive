@@ -56,7 +56,10 @@ export function phoneNotices(save: GameSave): PhoneNotice[] {
     for(const id of ['eli-lucas','maya-lucas'] as const){const notice=save.notifications.find(n=>n.id===(id==='eli-lucas'?'C2-SPY-ELI-UNLOCK':'C2-SPY-MAYA-UNLOCK'));if(notice)incoming.push({id:notice.id,title:'SPY · READ ONLY',text:notice.text,thread:id,avatar:'unknown'})}
     if(save.chapter1?.correctionsDesk?.replyDelivered)incoming.push({id:'EV-S06-DESK-REPLY-001',title:'Greyhaven Bulletin — Corrections Desk',text:'Re: your article question',thread:save.chapter1.correctionsDesk.flowRevision==='2026-10-31'?'mail':'archive',avatar:'unknown'})
     for(const [p,title] of [[save.chapter1?.byline,'Greyhaven Bulletin — Reporter Inbox'],[save.chapter1?.issuer,'Greyhaven Civic Services — Routing Inbox'],[save.chapter1?.transferRegister,'Greyhaven Records Centre'],[save.chapter1?.inventorySheet,'Records Centre']] as const)if(p?.reply)incoming.push({id:p.reply.id,title,text:p.reply.id==='EV-S10-CATALOGUE-DESK-REPLY-001'?'Catalogue enquiry reply':title.includes('Bulletin')?'Reply to your article question':title.includes('Records Centre')?'Reply to your series question':'Your locating question',thread:'archive',avatar:'unknown'})
-    return incoming.map(notice=>notice.thread==='unknown'&&(save.masterScene04||save.chapter3)?{...notice,title:campaignContactName(save,'unknown'),avatar:cipherAvatar(save)}:notice.thread==='unknown-number'?{...notice,avatar:'unknown-number'}:notice)
+    const active = save.deliveredEvents.includes('TA-V13-CAMPAIGN')
+      ? incoming.filter(notice=>notice.title!=='TRACE'&&notice.thread!=='archive'&&!notice.id.startsWith('C2-SPY-'))
+      : incoming
+    return active.map(notice=>notice.thread==='unknown'&&(save.masterScene04||save.chapter3)?{...notice,title:campaignContactName(save,'unknown'),avatar:cipherAvatar(save)}:notice.thread==='unknown-number'?{...notice,avatar:'unknown-number'}:notice)
   }
   const identified = save.deliveredEvents.some(id => id.startsWith('OPEN-V4-FIRST-ANSWER-')) || save.prologue?.restored || !!save.prologue && save.prologue.dialogueVersion !== 4
   const notices: PhoneNotice[] = []

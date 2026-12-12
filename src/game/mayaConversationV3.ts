@@ -45,7 +45,7 @@ export function mayaConversationAction(save: GameSave, scene: 'masterScene08' | 
 
   if (action.type === 'open') {
     if (!p.received || p.opened) return save
-    const pending = checkIn && p.beat === 3 ? queueMayaLines(prefix + '-OPEN', captureFollowup, now) : p.pending
+    const pending = checkIn && p.beat === 3 && !('narrativeV13' in p && p.narrativeV13) ? queueMayaLines(prefix + '-OPEN', captureFollowup, now) : p.pending
     return { ...save, [scene]: { ...p, opened: true, pending } }
   }
 
@@ -54,8 +54,9 @@ export function mayaConversationAction(save: GameSave, scene: 'masterScene08' | 
     if (!queue?.length || queue[0].dueAt > now) return save
     const item = queue[0]
     let pending = remainingLines(queue, now)
-    const autoOpen=!!save.traceCampaign&&checkIn&&p.beat===3&&!p.opened&&!pending&&(p.received||item.kind==='capture')
-    if(autoOpen)pending=queueMayaLines(prefix+'-OPEN',captureFollowup,now)
+    const v13=save.deliveredEvents.includes('TA-V13-CAMPAIGN')
+    const autoOpen=!v13&&!!save.traceCampaign&&checkIn&&p.beat===3&&!p.opened&&!pending&&(p.received||item.kind==='capture')
+    if(autoOpen || v13&&checkIn&&p.beat===3&&!pending&&!save.deliveredEvents.includes(prefix+'-OPEN-1')&&(p.received||item.kind==='capture'))pending=queueMayaLines(prefix+'-OPEN',captureFollowup,now)
     const duplicate = p.messages.some(message => message.id === item.id)
     const line: MayaLine = { id:item.id, text:item.text, sender:'maya', at:now }
     if (item.kind === 'capture' || item.kind === 'card') line.attachment = item.kind
@@ -66,15 +67,18 @@ export function mayaConversationAction(save: GameSave, scene: 'masterScene08' | 
     const completedEvents = checkIn ? ['TA-S08-COMPLETE','TA-S08-SCENE09-UNLOCKED'] : ['TA-S09-PUBLIC-SEARCH-TARGET','TA-S09-COMPLETE','TA-S09-SCENE10-UNLOCKED']
     const sourceEvent = item.kind === 'capture' ? ['TA-S08-CAPTURE-RECEIVED'] : item.kind === 'card' ? ['TA-S09-PHOTO-RECEIVED'] : []
     const attachmentId = item.kind === 'capture' ? captureId : item.kind === 'card' ? referenceCardId : storyPhotos.mayaMugs.id
+    const indexDelivered=item.id==='TA-V13-S09-PUBLIC-INDEX'
+    const evidenceId='TA-S10-PUBLIC-INDEX'
     return {
       ...save,
-      [scene]: {...p, received, opened:p.opened||autoOpen, complete, pending, messages:duplicate ? p.messages : [...p.messages, line]},
+      ...(indexDelivered?{evidence:{...save.evidence,[evidenceId]:save.evidence[evidenceId]??{id:evidenceId,source:'Maya shared the public inventory listing; reference match only, underlying record unavailable',collectedAt:now,verified:false}}}:{}),
+      [scene]: {...p, ...(!checkIn&&'v13IndexBridge' in p&&p.v13IndexBridge&&!pending?{v13IndexBridge:undefined}:{}), received, opened:p.opened||autoOpen, complete, pending, messages:duplicate ? p.messages : [...p.messages, line]},
       messages: duplicate ? save.messages : [...save.messages, { id:item.id, text:item.kind ? item.kind === 'capture' ? 'Screenshot' : 'Photo' : item.text, sender:'maya', channel:'messages', delivery:'delivered', at:now, ...(item.kind ? {attachmentIds:[attachmentId]} : {}) }],
       deliveredEvents: [...new Set([...save.deliveredEvents, item.id, ...sourceEvent, ...(complete ? completedEvents : [])])],
     }
   }
 
-  if (p.complete || !turn || p.pending?.length || checkIn && p.beat === 3 && !p.opened) return save
+  if (p.complete || !turn || p.pending?.length || checkIn && p.beat === 3 && !p.opened && !('narrativeV13' in p && p.narrativeV13)) return save
   if (action.type === 'draft') {
     if (!Number.isInteger(action.index) || !turn.choices[action.index]) return save
     return { ...save, [scene]: {...p, draft:action.index} }
@@ -84,9 +88,12 @@ export function mayaConversationAction(save: GameSave, scene: 'masterScene08' | 
   const text = turn.choices[p.draft]
   const id = prefix + '-C' + (p.beat + 1) + '-P' + p.draft
   const line: MayaLine = {id, text, sender:'player', at:now}
+  const finalV13=!checkIn&&save.deliveredEvents.includes('TA-V13-CAMPAIGN')&&p.beat===turns.length-1
+  const pending=queueMayaLines(id+'-M',turn.after,now)
+  if(finalV13)pending.push({id:'TA-V13-S09-PUBLIC-INDEX',text:'I found a public inventory listing for GH-DSC-03-A. It matches the reference on the card, but it does not show what is inside.',dueAt:(pending.at(-1)?.dueAt??now)+4000})
   return {
     ...save,
-    [scene]: {...p, beat:p.beat + 1, draft:undefined, messages:[...p.messages,line], pending:queueMayaLines(id + '-M',turn.after,now)},
+    [scene]: {...p, beat:p.beat + 1, draft:undefined, messages:[...p.messages,line], pending},
     messages:[...save.messages,{...line,sender:'player',recipient:'maya',channel:'messages',delivery:'delivered'}],
     deliveredEvents:[...new Set([...save.deliveredEvents,id])],
   }

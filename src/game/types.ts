@@ -195,6 +195,8 @@ export interface GameSave {
   bulletinOpened?: true
   traceCampaign?: import('./campaignRecovery').CampaignRecovery
   storyDate?: StoryDate
+  /** Historical progression metadata retained once when migrating the active opening. */
+  v13MigrationHistory?: { scene04?: Omit<import('./masterScene04').MasterScene04, 'messages'>; scene05?: Omit<import('./masterScene05').MasterScene05, 'messages'>; scene06?: Omit<import('./masterScene06').MasterScene06, 'messages'>; scene10?: import('./masterScene10').MasterScene10 }
   masterScene04?: import('./masterScene04').MasterScene04
   masterScene05?: import('./masterScene05').MasterScene05
   masterCaseFile?: import('./masterCaseFile').MasterCaseFileState

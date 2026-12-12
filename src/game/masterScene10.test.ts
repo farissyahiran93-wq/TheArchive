@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { finaleLast, finaleTurns, finaleWarning } from '../content/masterScene10'
+import { scene10ChoiceReplies } from '../content/masterScene10Media'
 import { masterScene10Action as act } from './masterScene10'
 import { newGame, type GameSave } from './types'
 import { normalizeSave } from './engine'
@@ -8,6 +9,20 @@ import { referenceCardId } from '../content/masterScene09'
 function ready():GameSave{return {...newGame(),masterScene09:{complete:true,saved:true} as GameSave['masterScene09'],deliveredEvents:['TA-S09-SCENE10-UNLOCKED']}}
 function legacyStart():GameSave{const s=act(ready(),{type:'start'});return {...s,masterScene10:{...s.masterScene10!,media:undefined}}}
 describe('Scene 10 finale',()=>{
+ it('records the matching private Sophie reply only after Send and retains it on reload',()=>{
+  for(let beat=0;beat<10;beat++)for(let choice=0;choice<3;choice++){
+   const started=act(ready(),{type:'start'})
+   let s:GameSave={...started,masterScene10:{...started.masterScene10!,phase:'call',media:{...started.masterScene10!.media!,stage:'waiting',clip:beat,videoConsent:beat>=6}}}
+   const drafted=act(s,{type:'media-draft',index:choice})
+   expect(drafted.masterScene10!.lines).toEqual([])
+   s=act(drafted,{type:'media-send'},123)
+   const reply=s.masterScene10!.lines.at(-1)!
+   expect(reply).toMatchObject({sender:'sophie',text:scene10ChoiceReplies[beat][choice]})
+   expect(s.deliveredEvents).toContain(reply.id)
+   expect(normalizeSave(JSON.parse(JSON.stringify({...s,masterScene09:undefined}))).masterScene10!.lines).toContainEqual(reply)
+   if(beat===5&&choice!==0)expect(s.masterScene10!.media).toMatchObject({stage:'waiting',videoConsent:false,clip:5})
+  }
+ })
  it('compares the actual reference and saves or revises a private evidence-backed theory before the call',()=>{
   let s=act({
    ...ready(),
