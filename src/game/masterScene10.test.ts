@@ -9,6 +9,39 @@ import { referenceCardId } from '../content/masterScene09'
 function ready():GameSave{return {...newGame(),masterScene09:{complete:true,saved:true} as GameSave['masterScene09'],deliveredEvents:['TA-S09-SCENE10-UNLOCKED']}}
 function legacyStart():GameSave{const s=act(ready(),{type:'start'});return {...s,masterScene10:{...s.masterScene10!,media:undefined}}}
 describe('Scene 10 finale',()=>{
+ it('plays the four-part recorded call and waits for the final Send before completion',()=>{
+  const started=act(ready(),{type:'start'})
+  let s:GameSave={...newGame(),masterScene10:{...started.masterScene10!,investigationRevision:'narrative-v13',phase:'ringing'}}
+  s=act(act(s,{type:'answer'}),{type:'media-play'})
+  for(let clip=0;clip<4;clip++){
+   expect(s.masterScene10?.media).toMatchObject({recordedVoice:true,clip,stage:'playing',videoConsent:false})
+   s=act(s,{type:'media-ended'})
+   expect(s.deliveredEvents).not.toContain('TA-CH01-COMPLETE')
+   s=normalizeSave(JSON.parse(JSON.stringify(s)))
+   s=act(act(s,{type:'media-draft',index:2}),{type:'media-send'})
+  }
+  expect(s.evidence['TA-S10-WARNING-CARD']).toBeDefined()
+  expect(s.masterScene10?.media?.responses).toHaveLength(4)
+  s=act(act(s,{type:'media-fade'}),{type:'media-finish'})
+  expect(s.deliveredEvents).toContain('TA-CH01-COMPLETE')
+ })
+ it('keeps the V13 call on voice and delivers card clues without inspecting evidence',()=>{
+  const before=act(ready(),{type:'start'})
+  for(const choice of [0,1,2]){
+   let s:GameSave={...newGame(),masterScene10:{...before.masterScene10!,investigationRevision:'narrative-v13',phase:'call',media:{...before.masterScene10!.media!,clip:5,stage:'playing'}}}
+   for(let n=5;n<10;n++){
+    s=act(s,{type:'media-ended'})
+    s=act(act(s,{type:'media-draft',index:choice}),{type:'media-send'})
+    expect(s.masterScene10!.media).toMatchObject({clip:n+1,stage:'playing',videoConsent:false})
+   }
+   expect(s.masterScene10!.lines.some(line=>line.text.includes('GH-DSC-03-A')&&line.text.includes('ending in 09'))).toBe(true)
+   s=normalizeSave(JSON.parse(JSON.stringify(s)))
+   s=act(s,{type:'media-ended'})
+   expect(s.evidence['TA-S10-WARNING-CARD']).toBeDefined()
+   s=act(act(act(s,{type:'media-ended'}),{type:'media-fade'}),{type:'media-finish'})
+   expect(s.deliveredEvents).toContain('TA-CH01-COMPLETE')
+  }
+ })
  it('records the matching private Sophie reply only after Send and retains it on reload',()=>{
   for(let beat=0;beat<10;beat++)for(let choice=0;choice<3;choice++){
    const started=act(ready(),{type:'start'})

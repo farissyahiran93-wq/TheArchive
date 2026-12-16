@@ -83,6 +83,17 @@ export async function playV13Episode5(page:Page, inspect:boolean) {
     await dismiss()
     await invitation.getByRole('button',{name:scene===49||inspect?'Accept video call':'Decline video call'}).click()
     await expect(invitation).toHaveCount(0)
+    if(inspect&&scene!==49){
+     const video=page.getByLabel(scene===46?'The forgotten building':'Daniel is safe',{exact:true})
+     await expect(video).toHaveAttribute('src',new RegExp(`S${scene}_04_Part01`))
+     await video.evaluate((element:HTMLVideoElement)=>element.play())
+     const partCount=scene===46?4:3
+     for(let part=1;part<=partCount;part++){
+      await expect(video).toHaveAttribute('src',new RegExp(`S${scene}_04_Part0${part}`),{timeout:30000})
+      await expect.poll(()=>video.evaluate((element:HTMLVideoElement)=>element.currentTime)).toBeGreaterThan(0)
+     }
+     await expect.poll(()=>video.evaluate((element:HTMLVideoElement)=>element.ended),{timeout:30000}).toBe(true)
+    }
     if(scene===49){
      if(inspect){
       await reloadConversation('daniel')

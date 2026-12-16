@@ -1,5 +1,13 @@
 # Chapter 5 media manifest
 
+The supplied Scene 47.02 CCTV now uses `S47_02_Part01.mp4` followed by `S47_02_Part02.mp4` at the existing Recorded footage attachment. Both originals were copied byte-for-byte and decoded successfully. The player mutes both parts. Their combined duration is about 18 seconds.
+
+Scene 49 now has the supplied opening video and 21 Daniel reply clips. Each of the seven supplied decision recordings was split at 0, 3 and 6 seconds into the existing A, B and C runtime filenames. Every reply clip is 3.00 seconds and decoded successfully. The opening retains its original bytes. Spoken dialogue continuity at the cuts has not been reviewed by ear.
+
+The owner supplied the Scene 46.04 and 48.04 video calls in numbered parts. The private build plays `S46_04_Part01.mp4` through `S46_04_Part04.mp4`, and `S48_04_Part01.mp4` through `S48_04_Part03.mp4`, from `src/assets/chapter5-v12/` at the existing Noah call offers. The original uploads were verified byte-for-byte by SHA-256. These seven parts supersede the missing single-file placeholders for those two calls. Other availability findings below describe the earlier inventory.
+
+The private 50-scene Chrome playthrough accepted both calls and verified all seven parts played in order. The alternative finale declined both calls and still reached Story Complete after reload. The playback check verified sequence and decoding. Dialogue and audiovisual quality have not been reviewed.
+
 All six V12 media checkpoints await approved files. Build-time integration looks in the chapter5-v12 directory under src/assets. Use the filenames in the per-file table below. Optional call offers and authored fallback messages are implemented. Playback with final files remains unverified.
 
 | Asset ID | Checkpoint | Type and duration | People and spoken beats | Fallback |
@@ -22,7 +30,7 @@ The directory `src/assets/chapter5-v12/` is absent. Searches of the available Ar
 | 46.03, `TA-S46-C3-REPLY-1` | `ch05_s46_property_exterior_001.webp` or `ch05_s46_property_exterior_001.jpg` | Same former records-storage facility exterior as Noah’s first call. Lucas recognizes the building. | Still image, 16:9. |
 | 46.04, `TA-S46-C4-REPLY-1`, accept Noah’s offer | `ch05_s46_noah_video_call_001.mp4` | Noah and Lucas remain outside, identify the building and explain their uncertainty. See the 46.04 transcript. | MP4, 25–45 seconds. |
 | 47.02, `TA-S47-C2-REPLY-2` | `ch05_s47_cctv_daniel_001.mp4` | Fixed, unscored past recording. Daniel shifts and lifts his head. Hayes describes it and Sophie identifies him. | MP4, 12–15 seconds. |
-| 48.01, `TA-S48-C1-REPLY-2` | `ch05_s48_rescue_aftermath_001.mp4` | Responders and aftermath at the same property. Hayes’s messages carry the confirmation. | MP4, 5–10 seconds. |
+| 48.01, `TA-S48-C1-REPLY-2` | `ch05_s48_rescue_aftermath_001.mp4` | Single continuous police bodycam clip from the property exterior to the ambulance. Hayes’s messages carry the confirmation. | MP4, 36.25 seconds. |
 | 48.04, `TA-S48-C4-REPLY-1`, accept Noah’s offer | `ch05_s48_noah_rescue_call_001.mp4` | Noah and Lucas react away from the response. Use the 48.04 transcript. | MP4, 20–35 seconds. |
 | 49.03, `TA-S49-C3-REPLY-1`, accept Daniel’s offer | `ch05_s49_daniel_video_call_001_03.mp4` | Daniel during recovery in natural daylight and ordinary clothes. Use the introduction at 49.03. | Segmented MP4, 60–120 seconds total across the selected call path. |
 
@@ -48,7 +56,7 @@ All 27 logical assets are missing. The photograph accepts either listed encoding
 | 46 | `ch05_s46_property_exterior_001` | `ch05_s46_property_exterior_001.jpg` | `src/assets/chapter5-v12/` | Still | Lucas (recognizes it) | Same approved exterior still, alternate encoding. | Missing, either encoding satisfies the asset | `TA-S46-C3-REPLY-1` | 16:9 |
 | 46 | `ch05_s46_noah_video_call_001` | `ch05_s46_noah_video_call_001.mp4` | `src/assets/chapter5-v12/` | Video | Noah and Lucas | Outside the building. Identify the exterior and describe their uncertainty. | Missing | `TA-S46-C4-REPLY-1` | 25–45 s |
 | 47 | `ch05_s47_cctv_daniel_001` | `ch05_s47_cctv_daniel_001.mp4` | `src/assets/chapter5-v12/` | Video | Daniel | Fixed, silent recording. Daniel shifts and lifts his head. Story subtitles come from Hayes and Sophie in Messages. | Missing | `TA-S47-C2-REPLY-2` | 12–15 s |
-| 48 | `ch05_s48_rescue_aftermath_001` | `ch05_s48_rescue_aftermath_001.mp4` | `src/assets/chapter5-v12/` | Video | Responders | Aftermath at the same property. Preserve Hayes's confirmation in Messages. | Missing | `TA-S48-C1-REPLY-2` | 5–10 s |
+| 48 | `ch05_s48_rescue_aftermath_001` | `ch05_s48_rescue_aftermath_001.mp4` | `src/assets/chapter5-v12/` | Video | Responders | Four supplied bodycam parts joined with short picture and audio blends. Preserve Hayes's confirmation in Messages. | Present | `TA-S48-C1-REPLY-2` | 36.25 s |
 | 48 | `ch05_s48_noah_rescue_call_001` | `ch05_s48_noah_rescue_call_001.mp4` | `src/assets/chapter5-v12/` | Video | Noah and Lucas | Their reactions to Daniel being safe, away from the responders. | Missing | `TA-S48-C4-REPLY-1` | 20–35 s |
 | 49 | `ch05_s49_daniel_video_call_001_03` | `ch05_s49_daniel_video_call_001_03.mp4` | `src/assets/chapter5-v12/` | Video | Daniel | First introduction during recovery, ordinary clothes and natural daylight. | Missing | `TA-S49-C3-REPLY-1` | Part of 60–120 s total |
 | 49 | `ch05_s49_daniel_video_call_001_04_a` | `ch05_s49_daniel_video_call_001_04_a.mp4` | `src/assets/chapter5-v12/` | Video | Daniel | First meeting, reply A. | Missing | `TA-S49-C4-REPLY-0` | Part of 60–120 s total |

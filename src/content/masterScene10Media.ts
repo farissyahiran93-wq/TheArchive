@@ -12,6 +12,34 @@ export const scene10ChoiceReplies = [
   ["Thank you. I can barely make it out.", "I'll bring it closer.", "Yes. I don't want to guess at the words."],
 ] as const
 
+/** The original recordings for these beats refer to the camera. */
+export const scene10VoiceOnlyBeats: Partial<Record<number, {
+  sophie: string
+  choices: readonly [string, string, string]
+  replies: readonly [string, string, string]
+}>> = {
+  5: {
+    sophie: "I keep staring at this card, trying to find a less frightening explanation. Can I tell you what it says?",
+    choices: ["Yes, Sophie. Tell me what you found.", "Are you sure you're comfortable sharing it?", "Take your time. I'm listening."],
+    replies: ["Thank you. I'll describe it.", "Yes. I want you to know.", "Thanks. Give me a moment."],
+  },
+  6: {
+    sophie: "My hands are shaking a little. I haven't told anyone else about this yet.",
+    choices: ["Take your time, Sophie.", "Is the card still in the folder?", "Only tell me what you're comfortable sharing."],
+    replies: ["Thank you. Give me a moment.", "Yes. It's still with the papers.", "I will. Thank you."],
+  },
+  7: {
+    sophie: "The GH-DSC-03-A reference card is in the folder. The card I'm calling about is a different one. It has a star beside a number ending in 09.",
+    choices: ["I understand. There's no rush.", "Can you read out the part that matters?", "Let's keep the two cards separate."],
+    replies: ["Okay. The star is beside the number.", "Yes. I checked the number against the export.", "Yes. They're two different cards."],
+  },
+  9: {
+    sophie: "There's writing underneath it. I nearly missed it because it's so faint. It says…",
+    choices: ["I'm here, Sophie. What does it say?", "Can you make out the writing?", "Tell me only what you can read clearly."],
+    replies: ["Thank you. I'll read it.", "Yes. I can just make it out.", "Yes. I don't want to guess at the words."],
+  },
+}
+
 /** Supplied recordings; automatic transcript, human listening acceptance pending. */
 export const scene10Clips = [
   {

@@ -68,15 +68,14 @@ test('V13 private New Game through all fifty scenes and reload', {tag:'@producti
  await expect(page.getByLabel('Incoming call from Sophie')).toBeVisible()
  await page.getByRole('button',{name:'Answer'}).click()
  await page.getByRole('button',{name:'PLAY SOPHIE’S CALL'}).click()
- for(let i=0;i<10;i++){
-  if(i>=6)await expect(page.getByLabel('Sophie camera footage')).toHaveAttribute('src',new RegExp(`/scene10-owner/${i-5}\\.mp4`))
-  await expect(page.locator('.phone-call-controls .opening-choice').first()).toBeVisible({timeout:120000})
+ for(let i=0;i<4;i++){
+  await expect(page.getByLabel('Sophie camera footage')).toHaveCount(0)
+  const choices=page.getByRole('button',{name:'Send',exact:true})
+  await expect(choices).toBeVisible({timeout:120000})
   await page.locator('.phone-call-controls .opening-choice').first().click()
-  await page.getByRole('button',{name:'Send',exact:true}).click()
+  await choices.click()
  }
- await expect(page.getByLabel('Sophie camera footage')).toHaveAttribute('src',/5\.mp4/)
- await expect(page.getByLabel('Sophie camera footage')).toHaveAttribute('src',/6\.mp4/,{timeout:120000})
- await expect(page.getByText(/But… I already did/).first()).toBeVisible({timeout:120000})
+ await expect(page.getByText(/But I already did/).first()).toBeVisible({timeout:120000})
  await expect(page.locator('audio')).toHaveCount(0,{timeout:120000})
  await page.clock.runFor(3100)
  await page.clock.runFor(1500)
@@ -201,6 +200,14 @@ async function playEpisode4(page:Page,inspect:boolean){
    if(scene===40&&decision===5)await expect(page.getByRole('region',{name:'Incoming call from Unknown Number'})).toBeVisible()
    if(scene===40&&decision===8)await expect(page.getByRole('log',{name:'Call subtitles'})).toContainText('The Blue Boat.')
    await choices.nth(scene===37&&decision===4&&!inspect?2:index%3).click();await button(scene===40&&decision===5?'Answer':'Send').click()
+   if(scene===40&&[5,7,8].includes(decision)){
+    const clips=decision===5?['Daniel voice recording 1']:decision===7?['Daniel voice recording 2']:['Daniel voice recording 3','Unknown voice recording']
+    for(const label of clips){
+     const recording=page.getByLabel(label,{exact:true})
+     await expect.poll(()=>recording.evaluate((audio:HTMLAudioElement)=>audio.currentTime),{timeout:15000}).toBeGreaterThan(0)
+     await expect(recording).toHaveCount(0,{timeout:30000})
+    }
+   }
    if(inspect&&(scene===35||scene===39)&&decision===5){
     const title=scene===35?'References to the older material':'Linked records'
     await reveal(button('Open '+title));await dismiss();await button('Open '+title).click();await expect(page.getByRole('dialog',{name:title})).toBeVisible();await button('Close document').click()

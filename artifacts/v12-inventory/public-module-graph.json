@@ -2,7 +2,7 @@
   "version": 3,
   "chunks": [
     {
-      "file": "assets/index-zb2Adtxp.js",
+      "file": "assets/index-Dh1KCbZ-.js",
       "modules": [
         "\u0000rolldown/runtime.js",
         "\u0000vite/modulepreload-polyfill.js",
@@ -416,33 +416,33 @@
       ],
       "imports": [],
       "dynamicImports": [
-        "assets/syncJournal-DmNH1XUb.js",
-        "assets/index-zb2Adtxp.js",
-        "assets/web-B1A1uwmE.js"
+        "assets/syncJournal-DhPE6BOb.js",
+        "assets/index-Dh1KCbZ-.js",
+        "assets/web-BxKMAH2g.js"
       ],
-      "sha256": "73ca2002b08c879a13e22325f040d41eb9c377cc2c5e9f744f9fde2292086564"
+      "sha256": "954e398a3876ce0a331e00a8e66bb68a1117fc94e2a82ef2bb1306d6c4dc0a87"
     },
     {
-      "file": "assets/syncJournal-DmNH1XUb.js",
+      "file": "assets/syncJournal-DhPE6BOb.js",
       "modules": [
         "src/backend/syncJournal.ts"
       ],
       "lucideModules": [],
       "imports": [
-        "assets/index-zb2Adtxp.js"
+        "assets/index-Dh1KCbZ-.js"
       ],
       "dynamicImports": [],
-      "sha256": "1248120ee1f2996aa56ee81a08edd4699ef8906fb3425725765c386373f74cad"
+      "sha256": "0c578ec71e63ef004898128d9accfa9522bac1c4e095bc66ca22523c5897f240"
     },
     {
-      "file": "assets/web-B1A1uwmE.js",
+      "file": "assets/web-BxKMAH2g.js",
       "modules": [],
       "lucideModules": [],
       "imports": [
-        "assets/index-zb2Adtxp.js"
+        "assets/index-Dh1KCbZ-.js"
       ],
       "dynamicImports": [],
-      "sha256": "d8a0891d7b162dce53c035ca6ca0738b8b1af5cf55dd3c774481793c8d804bb8"
+      "sha256": "6998ae35a1817bed5e71e4cd81d4cf7ee27417cae4df2ba881d9938a15d68acf"
     }
   ],
   "importers": {

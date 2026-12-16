@@ -1,6 +1,7 @@
+import { sophieScene10Call } from '../content/sophieScene10Call'
 import { finaleLast, finaleTurns, finaleWarning, inventoryCode, inventoryConclusions } from '../content/masterScene10'
 import type { GameSave } from './types'
-import { scene10ChoiceReplies, scene10Clips } from '../content/masterScene10Media'
+import { scene10ChoiceReplies, scene10Clips, scene10VoiceOnlyBeats } from '../content/masterScene10Media'
 import { selectMasterCaseFile } from './masterCaseFile'
 type Line={id:string;sender:'sophie'|'player';text:string;at:number}
 export interface MasterInventoryTheory {
@@ -11,7 +12,7 @@ export interface MasterInventoryTheory {
  supportingIds:string[]
  contradictingIds:string[]
 }
-export interface MasterScene10 {version:1;investigationRevision?:'theory-v1'|'public-index'|'narrative-v13';theoryDraft?:MasterInventoryTheory;theory?:MasterInventoryTheory;query:string;searched:boolean;matched:boolean;metadata:boolean;limitations:boolean;compared:boolean;conclusion?:number;saved:boolean;phase:'inventory'|'return'|'ringing'|'missed'|'call'|'warning'|'ending'|'complete';beat:number;draft?:number;lines:Line[];warning:boolean;media?:{revision:1;stage:'ready'|'playing'|'waiting'|'connecting'|'hold'|'fade';clip:number;draft?:number;connectedAt?:number;completionSeen?:boolean;videoConsent:boolean;responses:{decision:number;choice:number;text:string}[]}}
+export interface MasterScene10 {version:1;investigationRevision?:'theory-v1'|'public-index'|'narrative-v13';theoryDraft?:MasterInventoryTheory;theory?:MasterInventoryTheory;query:string;searched:boolean;matched:boolean;metadata:boolean;limitations:boolean;compared:boolean;conclusion?:number;saved:boolean;phase:'inventory'|'return'|'ringing'|'missed'|'call'|'warning'|'ending'|'complete';beat:number;draft?:number;lines:Line[];warning:boolean;media?:{revision:1;recordedVoice?:true;stage:'ready'|'playing'|'waiting'|'connecting'|'hold'|'fade';clip:number;draft?:number;connectedAt?:number;completionSeen?:boolean;videoConsent:boolean;responses:{decision:number;choice:number;text:string}[]}}
 export type MasterScene10Action={type:'start'|'search'|'compare'|'save'|'save-theory'|'discard-theory-draft'|'home'|'answer'|'decline'|'send'|'reveal-final'|'finish'|'media-play'|'media-ended'|'media-send'|'media-connect'|'media-fade'|'media-finish'|'media-dismiss'}|{type:'query';value:string}|{type:'conclusion'|'draft'|'media-draft';index:number}
  | {type:'theory-text';field:'hypothesis'|'alternative'|'outstanding';value:string}
  | {type:'theory-question';questionId:string}
@@ -65,23 +66,38 @@ export function masterScene10Action(s:GameSave,a:MasterScene10Action,now=Date.no
  }
  if(a.type==='home'&&p.phase==='return'&&!p.theoryDraft)return put({...p,phase:'ringing'})
  if(a.type==='decline'&&p.phase==='ringing')return put({...p,phase:'missed'})
- if(a.type==='answer'&&(p.phase==='ringing'||p.phase==='missed'))return put({...p,phase:'call',...(p.media?{media:{...p.media,connectedAt:now}}:{}),lines:p.media?[]:[{id:'TA-S10-SOP-01',sender:'sophie',text:finaleTurns[0].sophie,at:now}]})
+ if(a.type==='answer'&&(p.phase==='ringing'||p.phase==='missed'))return put({...p,phase:'call',...(p.media?{media:{...p.media,connectedAt:now,...(p.investigationRevision==='narrative-v13'&&p.media.stage==='ready'&&p.media.clip===0?{recordedVoice:true as const}:{})}}:{}),lines:p.media?[]:[{id:'TA-S10-SOP-01',sender:'sophie',text:finaleTurns[0].sophie,at:now}]})
  const media=p.media
  if(media&&p.phase==='call'){
+  const voiceOnly=p.investigationRevision==='narrative-v13'
   const saveMedia=(m:typeof media):GameSave=>put({...p,media:m})
   if(a.type==='media-play'&&media.stage==='ready')return saveMedia({...media,stage:'playing'})
-  if(a.type==='media-connect'&&media.stage==='connecting'&&media.videoConsent)return saveMedia({...media,stage:'playing'})
+  if(media.recordedVoice&&a.type==='media-ended'&&media.stage==='playing'){
+   const n=media.clip,id=`TA-S10-MEDIA-S${n+1}`,clip=sophieScene10Call[n]
+   if(!clip)return s
+   const next=put({...p,lines:[...p.lines,{id,sender:'sophie',text:clip.sophie,at:now}],media:{...media,stage:'waiting'}})
+   if(n!==3)return next
+   const warningId='TA-S10-WARNING-CARD'
+   return {...next,evidence:{...s.evidence,[warningId]:s.evidence[warningId]??{id:warningId,source:'Sophie describes a separate card with the starred number ending in 09 and reads the warning: DO NOT CONTACT THIS NUMBER!!',collectedAt:now,verified:false}},deliveredEvents:[...new Set([...s.deliveredEvents,'TA-S10-WARNING','TA-S10-FINAL'])],masterScene10:{...next.masterScene10!,warning:true}}
+  }
+  if(media.recordedVoice&&a.type==='media-send'&&media.stage==='waiting'&&media.draft!==undefined){
+   const n=media.clip,i=media.draft,text=sophieScene10Call[n]?.choices[i]
+   if(!text)return s
+   const id=`TA-S10-RESPONSE-${n+1}-${media.responses.length}`
+   return {...s,messages:[...s.messages,{id,sender:'player',recipient:'sophie',channel:'messages',text,at:now,delivery:'delivered'}],deliveredEvents:[...new Set([...s.deliveredEvents,id])],masterScene10:{...p,lines:[...p.lines,{id,sender:'player',text,at:now}],media:{...media,responses:[...media.responses,{decision:n+1,choice:i,text}],draft:undefined,stage:n===3?'hold':'playing',clip:n===3?n:n+1}}}
+  }
+  if(a.type==='media-connect'&&media.stage==='connecting'&&(voiceOnly||media.videoConsent))return saveMedia({...media,stage:'playing',videoConsent:!voiceOnly&&media.videoConsent})
   if(a.type==='media-ended'&&media.stage==='playing'){
-   const n=media.clip,id=`TA-S10-MEDIA-S${n+1}`,line={id,sender:'sophie' as const,text:scene10Clips[n].sophie,at:now},lines=p.lines.some(x=>x.id===id)?p.lines:[...p.lines,line]
+   const n=media.clip,id=`TA-S10-MEDIA-S${n+1}`,line={id,sender:'sophie' as const,text:(voiceOnly?scene10VoiceOnlyBeats[n]?.sophie:undefined)??scene10Clips[n].sophie,at:now},lines=p.lines.some(x=>x.id===id)?p.lines:[...p.lines,line]
    if(n===10)return {...s,evidence:{...s.evidence,'TA-S10-WARNING-CARD':{id:'TA-S10-WARNING-CARD',source:'Sophie describes a physical card in the Mercer family folder; handwriting and authorship unverified; related to starred contact export; visible inscription: DO NOT CONTACT THIS NUMBER!!',collectedAt:now,verified:false}},deliveredEvents:[...new Set([...s.deliveredEvents,'TA-S10-WARNING'])],masterScene10:{...p,lines,warning:true,media:{...media,clip:11,stage:'playing'}}}
    if(n===11)return {...s,deliveredEvents:[...new Set([...s.deliveredEvents,'TA-S10-FINAL'])],masterScene10:{...p,lines,media:{...media,stage:'hold'}}}
    return put({...p,lines,media:{...media,stage:'waiting'}})
   }
   if(a.type==='media-draft'&&media.stage==='waiting'&&valid(a.index))return saveMedia({...media,draft:a.index})
   if(a.type==='media-send'&&media.stage==='waiting'&&media.draft!==undefined&&media.clip<10){
-   const n=media.clip,i=media.draft,t=scene10Clips[n];if(!('choices' in t))return s
-   const id=`TA-S10-RESPONSE-${n+1}-${media.responses.length}`,replyId=`${id}-SOPHIE`,text=t.choices[i],responses=[...media.responses,{decision:n+1,choice:i,text}],stay=n===5&&i!==0
-   return {...s,messages:[...s.messages,{id,sender:'player',recipient:'sophie',channel:'messages',text,at:now,delivery:'delivered'}],deliveredEvents:[...new Set([...s.deliveredEvents,id,replyId])],masterScene10:{...p,lines:[...p.lines,{id,sender:'player',text,at:now},{id:replyId,sender:'sophie',text:scene10ChoiceReplies[n][i],at:now}],media:{...media,responses,draft:undefined,videoConsent:media.videoConsent||(n===5&&i===0),stage:stay?'waiting':n===5?'connecting':'playing',clip:stay?n:n+1}}}
+   const n=media.clip,i=media.draft,beat=voiceOnly?scene10VoiceOnlyBeats[n]:undefined,t=beat??scene10Clips[n];if(!('choices' in t))return s
+   const id=`TA-S10-RESPONSE-${n+1}-${media.responses.length}`,replyId=`${id}-SOPHIE`,text=t.choices[i],responses=[...media.responses,{decision:n+1,choice:i,text}],stay=!voiceOnly&&n===5&&i!==0
+   return {...s,messages:[...s.messages,{id,sender:'player',recipient:'sophie',channel:'messages',text,at:now,delivery:'delivered'}],deliveredEvents:[...new Set([...s.deliveredEvents,id,replyId])],masterScene10:{...p,lines:[...p.lines,{id,sender:'player',text,at:now},{id:replyId,sender:'sophie',text:beat?.replies[i]??scene10ChoiceReplies[n][i],at:now}],media:{...media,responses,draft:undefined,videoConsent:!voiceOnly&&(media.videoConsent||(n===5&&i===0)),stage:stay?'waiting':!voiceOnly&&n===5?'connecting':'playing',clip:stay?n:n+1}}}
   }
   if(a.type==='media-fade'&&media.stage==='hold')return saveMedia({...media,stage:'fade'})
   if(a.type==='media-finish'&&media.stage==='fade'&&p.warning)return {...s,deliveredEvents:[...new Set([...s.deliveredEvents,'TA-S10-COMPLETE','TA-CH01-COMPLETE','TA-CH02-UNLOCKED'])],masterScene10:{...p,phase:'complete'}}
@@ -108,7 +124,7 @@ function validInventoryTheory(t:MasterInventoryTheory):boolean {
 export function validateMasterScene10(v:unknown):void{
  if(v===undefined)return
  const p=v as MasterScene10,m=p?.media
- if(!p||p.version!==1||!['inventory','return','ringing','missed','call','warning','ending','complete'].includes(p.phase)||!Number.isInteger(p.beat)||p.beat<0||p.beat>8||!Array.isArray(p.lines)||p.draft!==undefined&&!valid(p.draft)||p.conclusion!==undefined&&!valid(p.conclusion)||p.saved&&!p.compared||['warning','ending','complete'].includes(p.phase)&&!p.warning||m!==undefined&&(m.revision!==1||!['ready','playing','waiting','connecting','hold','fade'].includes(m.stage)||!Number.isInteger(m.clip)||m.clip<0||m.clip>11||!Array.isArray(m.responses)||typeof m.videoConsent!=='boolean'||m.clip>=6&&!m.videoConsent||m.draft!==undefined&&!valid(m.draft)))throw Error('Invalid Scene 10 progress')
+ if(!p||p.version!==1||!['inventory','return','ringing','missed','call','warning','ending','complete'].includes(p.phase)||!Number.isInteger(p.beat)||p.beat<0||p.beat>8||!Array.isArray(p.lines)||p.draft!==undefined&&!valid(p.draft)||p.conclusion!==undefined&&!valid(p.conclusion)||p.saved&&!p.compared||['warning','ending','complete'].includes(p.phase)&&!p.warning||m!==undefined&&(m.revision!==1||m.recordedVoice!==undefined&&(m.recordedVoice!==true||p.investigationRevision!=='narrative-v13'||m.clip>3||m.videoConsent||m.stage==='connecting')||!['ready','playing','waiting','connecting','hold','fade'].includes(m.stage)||!Number.isInteger(m.clip)||m.clip<0||m.clip>11||!Array.isArray(m.responses)||typeof m.videoConsent!=='boolean'||m.clip>=6&&!m.videoConsent&&p.investigationRevision!=='narrative-v13'||m.draft!==undefined&&!valid(m.draft)))throw Error('Invalid Scene 10 progress')
  if(p.investigationRevision==='theory-v1'){
   if(p.compared&&!p.matched||p.phase!=='inventory'&&!p.saved||p.saved&&(!p.theory||!validInventoryTheory(p.theory)||!inventoryTheoryReady(p.theory))||!p.saved&&p.theory!==undefined||p.theoryDraft!==undefined&&!validInventoryTheory(p.theoryDraft))throw Error('Invalid Scene 10 theory')
  }else if(p.investigationRevision==='public-index'){

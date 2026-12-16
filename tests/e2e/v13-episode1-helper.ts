@@ -60,15 +60,15 @@ export async function playV13Episode1(page: Page, publicTarget = false) {
  await expect(page.getByLabel('Incoming call from Sophie')).toBeVisible()
  await page.getByRole('button',{name:'Answer'}).click()
  await page.getByRole('button',{name:'PLAY SOPHIE’S CALL'}).click()
- for(let i=0;i<10;i++){
-  if(!publicTarget&&i>=6)await expect(page.getByLabel('Sophie camera footage')).toHaveAttribute('src',new RegExp(`/scene10-owner/${i-5}\\.mp4`))
-  await expect(page.locator('.phone-call-controls .opening-choice').first()).toBeVisible({timeout:120000})
+ for(let i=0;i<4;i++){
+  await expect(page.getByLabel('Sophie camera footage')).toHaveCount(0)
+  if(publicTarget)await page.getByRole('button',{name:'CONTINUE WITH SUBTITLES',exact:true}).click()
+  const choices=page.getByRole('button',{name:'Send',exact:true})
+  await expect(choices).toBeVisible({timeout:120000})
   await page.locator('.phone-call-controls .opening-choice').first().click()
-  await page.getByRole('button',{name:'Send',exact:true}).click()
+  await choices.click()
  }
- if(!publicTarget)await expect(page.getByLabel('Sophie camera footage')).toHaveAttribute('src',/5\.mp4/)
- if(!publicTarget)await expect(page.getByLabel('Sophie camera footage')).toHaveAttribute('src',/6\.mp4/,{timeout:120000})
- await expect(page.getByText(/But… I already did/).first()).toBeVisible({timeout:120000})
+ await expect(page.getByText(/But I already did/).first()).toBeVisible({timeout:120000})
  await expect(page.locator('audio')).toHaveCount(0,{timeout:120000})
  await page.clock.runFor(3100)
  await page.clock.runFor(1500)

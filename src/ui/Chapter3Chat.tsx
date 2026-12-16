@@ -17,6 +17,8 @@ import { RecoveredAudioPlayer } from './RecoveredAudioPlayer'
 import { anaMemoryPhoto } from '../content/laterStoryPhotos'
 import { Chapter3Voice } from './Chapter3Voice'
 import { CinematicRescueMedia } from './CinematicRescueMedia'
+import { CallMusicBed } from './CallMusicBed'
+import { useAudioPreferences } from './usePhoneAudio'
 
 const anonymous=(thread:Chapter3Thread)=>thread==='hayes'
 const chapter3VoiceOffers:Record<string,'sophie'|'eli'|'nora'|'hayes'|'daniel'>={'TA-S21-C9-NEXT-0':'sophie','TA-S22-C9-NEXT-0':'eli','TA-S25-C9-NEXT-0':'nora','TA-S29-C5-NEXT-0':'hayes','TA-S30-C5-NEXT-1':'daniel'}
@@ -59,6 +61,8 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
   const [profileOpen,setProfileOpen]=useState(false)
   const [documentId,setDocumentId]=useState<string>()
   const [playing,setPlaying]=useState<{thread:Chapter3Thread;id:string}>()
+  const [danielAudioThrough,setDanielAudioThrough]=useState(0)
+  const {preferences}=useAudioPreferences()
   const options=chapter3Options(p,thread)
   const pending=p.queue[0]
   const scroll=useRef<HTMLDivElement>(null)
@@ -67,18 +71,32 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
   useLayoutEffect(()=>{const node=scroll.current;if(node&&follow.current)node.scrollTop=node.scrollHeight},[thread,lines.length,pending?.id])
   const callTurn=p.scene===40?blueBoatTurn(p):0
   const ringing=callTurn===4&&!pending
+  const recordedDaniel=p.scene===40&&p.narrativeV13&&p.episode4Polished
+  const danielClip=recordedDaniel
+    ? callTurn===5&&danielAudioThrough<1?1
+      : callTurn===7&&danielAudioThrough<2?2
+      : callTurn===8&&danielAudioThrough<4?Math.max(3,danielAudioThrough+1)
+      : undefined
+    : undefined
   const offline=p.scene===30&&(thread==='unknown'&&p.turn>=4&&p.turn<9&&pending?.thread!=='unknown'||thread==='unknown-number'&&p.complete)
     ||p.scene===40&&p.complete&&thread==='unknown-number'||thread==='unknown-number'&&save.deliveredEvents.includes('TA-S48-C6-REPLY-1')
-  const reply=options.length>0&&playing?.thread!==thread&&<div className="opening-actions opening-v4-composer" aria-label="Choose a reply">
+  const reply=options.length>0&&playing?.thread!==thread&&!(thread==='unknown-number'&&danielClip)&&<div className="opening-actions opening-v4-composer" aria-label="Choose a reply">
     <div className="scene01-options">{options.map(([text],index)=><button key={index} className="opening-choice" aria-pressed={p.draft===index}
       onClick={()=>act({type:'draft',thread,index})}>{text}</button>)}</div>
     <button className="opening-primary" disabled={p.draft===undefined} onClick={()=>act({type:'send',thread})}>{p.episode4Polished&&ringing?'Answer':'Send'}</button>
   </div>
   const callLines=lines.filter(chapter4CallLine)
   const callEnded=callLines.some(line=>line.text==='Call ended.')
-  if(thread==='unknown-number'&&p.scene===40&&(ringing||callTurn>=5&&callTurn<=8&&!callEnded)){
+  if(thread==='unknown-number'&&p.scene===40&&(ringing||callTurn>=5&&callTurn<=8&&(!callEnded||danielClip))){
     return <PhoneCallScreen phase={ringing?'ringing':'call-first'} caller="Unknown Number" character="unknown"
-      connectedAt={callLines[0]?.at} lines={callLines} speakerLabel={sender=>speakerName(sender)}>
+      connectedAt={callLines[0]?.at} lines={danielClip?callLines.filter(line=>line.text!=='Call ended.'):callLines} speakerLabel={sender=>speakerName(sender)}>
+      {recordedDaniel&&!ringing&&<CallMusicBed file="yevhenastafiev-suspenseful-suspenseful-music-629127.mp3"/>}
+      {danielClip&&<audio key={danielClip} controls autoPlay
+        aria-label={danielClip===4?'Unknown voice recording':'Daniel voice recording '+danielClip}
+        src={`/media/audio/v13-calls/ch04_s40_daniel_call_0${danielClip}.mp3`}
+        muted={preferences.master===false||!preferences.effects}
+        onLoadedMetadata={event=>{event.currentTarget.volume=preferences.effectsVolume??1}}
+        onEnded={()=>setDanielAudioThrough(danielClip)} onError={()=>setDanielAudioThrough(danielClip)}/>}
       {reply}
       {!ringing&&!options.length&&pending&&<p role="status">Call in progress…</p>}
       <button className="opening-choice" onClick={onBack}>Back to inbox</button>
