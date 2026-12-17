@@ -10,11 +10,35 @@ import type { PluginContext } from 'rolldown'
 let publicModuleChunks: { file: string; modules: string[]; lucideModules: string[]; imports: string[]; dynamicImports: string[] }[] = []
 let publicModuleImporters: Record<string, { static: string[]; dynamic: string[] }> = {}
 // https://vite.dev/config/
+export const episodeRegistry = (episode: number): Plugin => ({
+  name: 'episode-registry',
+  enforce: 'pre',
+  resolveId(source, importer) {
+    const module = source.split('/').at(-1)
+    if (episode >= 2 && /^(chapter2(Warning(Content|Registry)?|Discussion|Recovery|Finale|ContentRegistry|BoardContent)|Chapter2(ActChat|TraceRecovery|TraceFinale)|RecoveredAudioPlayer|laterStoryPhotos)$/.test(module ?? '')) return
+    if (episode >= 4 && module === 'cipherIdentity') return
+    if (episode >= 3 && /^(chapter3|chapterContentRegistry|Chapter3(Chat|Voice|Trace))$/.test(module ?? '')) return
+    return publicRegistry(source, importer)
+  },
+})
+
 export default defineConfig(({ mode }) => ({
   // The public candidate may copy only explicitly reviewed assets; the private
   // target continues to use Vite's ordinary public directory unchanged.
-  publicDir: mode === 'public-soft-launch' ? false : 'public',
-  plugins: [react(), ...(mode === 'public-soft-launch' ? [{
+  publicDir: mode === 'public-soft-launch' || mode === 'admin-console' ? false : 'public',
+  plugins: [react(), ...(mode === 'admin-console' ? [{
+    name: 'restricted-admin-entry',
+    transformIndexHtml: {
+      order: 'pre' as const,
+      handler: (html:string) => html.replace('"/src/main.tsx"', '"/src/admin/main.tsx"')
+    }
+  }] : []), ...(mode === 'private-qa' ? [{
+    name: 'private-qa-entry',
+    transformIndexHtml: {
+      order: 'pre' as const,
+      handler: (html:string) => html.replace('"/src/main.tsx"', '"/src/main.qa.tsx"')
+    }
+  }] : []), ...(mode === 'public-soft-launch' ? [{
     name: 'public-excluded-story-graph',
     transformIndexHtml: {
       order: 'pre',
@@ -70,8 +94,8 @@ export default defineConfig(({ mode }) => ({
         [...new Set(chunks.flatMap(chunk => chunk.lucideModules))].map(async path =>
           [path, createHash('sha256').update(await readFile(path)).digest('hex')]),
       ))
-      await mkdir('artifacts/v12-inventory', {recursive:true})
-      await writeFile('artifacts/v12-inventory/public-module-graph.json',JSON.stringify({version:3,chunks,importers:publicModuleImporters,lucideSourceHashes},null,2)+'\n')
+      await mkdir('artifacts/v151-inventory', {recursive:true})
+      await writeFile('artifacts/v151-inventory/public-module-graph.json',JSON.stringify({version:3,chunks,importers:publicModuleImporters,lucideSourceHashes},null,2)+'\n')
     },
   } satisfies Plugin, {
     name: 'public-reviewed-media',
@@ -93,10 +117,15 @@ export default defineConfig(({ mode }) => ({
         this.emitFile({ type: 'asset', fileName: name, source: data })
       }
     },
-  }, {
-    name: 'public-chapter-content-registry',
-    enforce: 'pre' as const,
-    resolveId(source: string, importer: string | undefined) {
+  }, episodeRegistry(1)] : [])],
+  server: { watch: { ignored: ['**/dist-ssr/**', '**/android/**', '**/.npm-cache/**', '**/.gradle-user-home/**', '**/test-results/**'] } },
+  test: {
+    environment: 'jsdom',
+    exclude: [...configDefaults.exclude, 'tests/e2e/**', '**/test-results/**'],
+  },
+}))
+
+function publicRegistry(source: string, importer: string | undefined) {
       if ((source === './fixture' || source === '../game/fixture') && importer?.replaceAll('\\', '/').includes('/src/'))
         return fileURLToPath(new URL('./src/game/fixture.public.ts', import.meta.url))
       if (source === '../content/digitalArchive' && importer?.replaceAll('\\', '/').includes('/src/'))
@@ -140,11 +169,4 @@ export default defineConfig(({ mode }) => ({
         return fileURLToPath(new URL('./src/game/chapter2WarningRegistry.public.ts', import.meta.url))
       if ((source === './chapterContentRegistry' && importer?.replaceAll('\\', '/').endsWith('/src/game/chapter3.ts')) || (source === '../game/chapterContentRegistry' && /\/src\/ui\/(?:Chapter3(?:Chat|Voice|V13Document)|UtilityApps)\.tsx$/.test(importer?.replaceAll('\\', '/') ?? '')))
         return fileURLToPath(new URL('./src/game/chapterContentRegistry.public.ts', import.meta.url))
-    },
-  }] : [])],
-  server: { watch: { ignored: ['**/dist-ssr/**', '**/android/**', '**/.npm-cache/**', '**/.gradle-user-home/**', '**/test-results/**'] } },
-  test: {
-    environment: 'jsdom',
-    exclude: [...configDefaults.exclude, 'tests/e2e/**', '**/test-results/**'],
-  },
-}))
+}

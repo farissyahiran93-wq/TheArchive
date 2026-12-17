@@ -1,15 +1,18 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createClient } from '@supabase/supabase-js'
 import { publicBackendConfig } from '../backend/config'
 import './admin.css'
+import { PlayerManagement } from './PlayerManagement'
 
 type Overview = {players:number;playthroughs:number;dailyActive:number;weeklyActive:number;chapterStarts:number;chapterCompletions:number;completionRate:number|null;chapter2Interest:number;fullGameInterest:number}
-export default function AdminApp() {
- const client=useMemo(()=>{
+function configureAdmin() {
   try {const config=publicBackendConfig(import.meta.env.VITE_SUPABASE_URL,import.meta.env.VITE_SUPABASE_ANON_KEY)
    return config ? createClient(config.url,config.publishableKey,{auth:{storageKey:'greyhaven-admin-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}) : null
   } catch {return null}
- },[])
+ }
+const client=configureAdmin()
+
+export default function AdminApp() {
  const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[code,setCode]=useState('')
  const [factor,setFactor]=useState(''),[enrollment,setEnrollment]=useState<{id:string;qr:string;secret:string}>(),[overview,setOverview]=useState<Overview>(),[status,setStatus]=useState(''),[busy,setBusy]=useState(false)
  async function load(){
@@ -33,7 +36,15 @@ export default function AdminApp() {
   if(!value||typeof value!=='object'||!keys.every(key=>key in value&&typeof (value as Record<string,unknown>)[key]==='number')||!('completionRate' in value)||(value.completionRate!==null&&typeof value.completionRate!=='number'))throw new Error('Unexpected server response.')
   setOverview(value as Overview)
  }
- useEffect(()=>{void load().catch(error=>setStatus(error instanceof Error?error.message:'Unable to load administration.'))},[client]) // eslint-disable-line react-hooks/exhaustive-deps
+ useEffect(()=>{
+  let active=true
+  queueMicrotask(()=>{
+   if(active)void load().catch(error=>{
+    if(active)setStatus(error instanceof Error?error.message:'Unable to load administration.')
+   })
+  })
+  return ()=>{active=false}
+ },[]) // eslint-disable-line react-hooks/exhaustive-deps
  async function signIn(event:React.FormEvent){event.preventDefault();if(!client)return;setBusy(true);setStatus('');setOverview(undefined)
   try {const result=await client.auth.signInWithPassword({email:email.trim(),password});if(result.error)throw result.error;setPassword('');await load()}
   catch {setStatus('Unable to sign in or verify administrative access.')}finally{setBusy(false)}
@@ -50,8 +61,8 @@ export default function AdminApp() {
   catch {setStatus('Unable to verify the authenticator or administrative access.')}finally{setBusy(false)}
  }
  async function logout(){if(client)await client.auth.signOut();setFactor('');setEnrollment(undefined);setOverview(undefined);setPassword('');setCode('');setStatus('')}
- return <main className="admin-shell"><header><p>AFS STUDIO</p><h1>TheArchive Administration</h1><a href="/">Return to game</a></header>
-  {!client?<p role="alert">Administration configuration is unavailable.</p>:overview?<><div className="admin-heading"><h2>Overview</h2><button onClick={()=>void logout()}>Sign out</button></div><p>Counts exclude marked test players and active tester entitlements. Anonymous identities are not a count of individual people.</p><div className="admin-metrics"><article><span>Unique player identities</span><strong>{overview.players}</strong></article><article><span>Playthroughs</span><strong>{overview.playthroughs}</strong></article><article><span>Active identities · last 24 hours</span><strong>{overview.dailyActive}</strong></article><article><span>Active identities · last 7 days</span><strong>{overview.weeklyActive}</strong></article><article><span>Chapter 1 started · playthroughs</span><strong>{overview.chapterStarts}</strong></article><article><span>Chapter 1 completed · playthroughs</span><strong>{overview.chapterCompletions}</strong></article><article><span>Chapter 1 completion rate</span><strong>{overview.completionRate===null?'—':`${(overview.completionRate*100).toFixed(1)}%`}</strong></article><article><span>Chapter 2 interest · identities</span><strong>{overview.chapter2Interest}</strong></article><article><span>Full game interest · identities</span><strong>{overview.fullGameInterest}</strong></article></div><p>Additional analytics and management are not available yet.</p></>:factor==='enroll'&&!enrollment?<section><h2>Set up an authenticator</h2><p>Add a TOTP authenticator before accessing administration. Only approved administrators can access records after setup.</p><button disabled={busy} onClick={()=>void enroll()}>Start setup</button><button onClick={()=>void logout()}>Sign out</button></section>:factor?<form onSubmit={event=>void verify(event)}><h2>{enrollment?'Set up an authenticator':'Authenticator verification'}</h2>{enrollment&&<><p>Scan this code in your authenticator app, or enter the setup key there. Keep it private.</p><img src={enrollment.qr} alt="Authenticator setup QR code"/><details><summary>Show setup key</summary><code>{enrollment.secret}</code></details></>}<label>Authenticator code<input inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e=>setCode(e.target.value)} required/></label><button disabled={busy}>Verify</button><button type="button" onClick={()=>void logout()}>Sign out</button></form>:<form onSubmit={event=>void signIn(event)}><h2>Administrator sign in</h2><label>Email<input type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>Password<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button disabled={busy}>Sign in</button></form>}
+ return <main className="admin-shell"><header><p>AFS STUDIO</p><h1>THEARCHIVE Administration</h1><a href="/">Return to game</a></header>
+  {!client?<p role="alert">Administration configuration is unavailable.</p>:overview?<><PlayerManagement client={client}/><div className="admin-heading"><h2>Overview</h2><button onClick={()=>void logout()}>Sign out</button></div><p>Counts exclude marked test players and active tester entitlements. Anonymous identities are not a count of individual people.</p><div className="admin-metrics"><article><span>Unique player identities</span><strong>{overview.players}</strong></article><article><span>Playthroughs</span><strong>{overview.playthroughs}</strong></article><article><span>Active identities · last 24 hours</span><strong>{overview.dailyActive}</strong></article><article><span>Active identities · last 7 days</span><strong>{overview.weeklyActive}</strong></article><article><span>Chapter 1 started · playthroughs</span><strong>{overview.chapterStarts}</strong></article><article><span>Chapter 1 completed · playthroughs</span><strong>{overview.chapterCompletions}</strong></article><article><span>Chapter 1 completion rate</span><strong>{overview.completionRate===null?'—':`${(overview.completionRate*100).toFixed(1)}%`}</strong></article><article><span>Chapter 2 interest · identities</span><strong>{overview.chapter2Interest}</strong></article><article><span>Full game interest · identities</span><strong>{overview.fullGameInterest}</strong></article></div></>:factor==='enroll'&&!enrollment?<section><h2>Set up an authenticator</h2><p>Add a TOTP authenticator before accessing administration. Only approved administrators can access records after setup.</p><button disabled={busy} onClick={()=>void enroll()}>Start setup</button><button onClick={()=>void logout()}>Sign out</button></section>:factor?<form onSubmit={event=>void verify(event)}><h2>{enrollment?'Set up an authenticator':'Authenticator verification'}</h2>{enrollment&&<><p>Scan this code in your authenticator app, or enter the setup key there. Keep it private.</p><img src={enrollment.qr} alt="Authenticator setup QR code"/><details><summary>Show setup key</summary><code>{enrollment.secret}</code></details></>}<label>Authenticator code<input inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e=>setCode(e.target.value)} required/></label><button disabled={busy}>Verify</button><button type="button" onClick={()=>void logout()}>Sign out</button></form>:<form onSubmit={event=>void signIn(event)}><h2>Administrator sign in</h2><label>Email<input type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label>Password<input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button disabled={busy}>Sign in</button></form>}
   {status&&<p role="alert">{status}</p>}
  </main>
 }

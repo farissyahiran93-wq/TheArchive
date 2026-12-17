@@ -1,0 +1,5813 @@
+{
+  "baseline": 254,
+  "matches": [
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "file": "src/content/chapter2Access.ts",
+      "sha256": "edfd1aefe1732f76d0bdd3da3f858e523fbf40fa8ab57f011e58225848152eda"
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "file": "src/content/chapter2Recovery.ts",
+      "sha256": "cb61b11b788e460565e478397fca25b3d4c55a3f95e23259058fb85bc576ea5b"
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "file": "src/content/chapter3Screenplay.ts",
+      "sha256": "02a7cefacec3d3dd56fdcbd0a5573242f8156c028f17e4220bd51dfbae71f7cc"
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "file": "src/content/chapter4Screenplay.ts",
+      "sha256": "db2ebde035d9aeedb6e91a5567a6e1e94e50bd21d3776008d764f610c1cc0fd3"
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "file": "src/content/chapter4Screenplay.ts",
+      "sha256": "d1c24f8d05c68b506c556cec781228f997b2d005856dead2fd7c388479bdabdd"
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "file": "src/content/chapter5Screenplay.ts",
+      "sha256": "5324d29dc7f7d98238fbaa828b2f84b2bddc1fbfd0359dc92467bc0a5d581367"
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "file": "src/content/chapter5Screenplay.ts",
+      "sha256": "4787dfb17401f2310decc3ca75396de91a83b7eb5ea3a7ba611eb6480d31a4a3"
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "file": "src/content/chapter5Screenplay.ts",
+      "sha256": "e4cb6d6cc1a1892518555e63051433d99b1965cce02c024abef11da65cada3cd"
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "file": "src/content/chapter5Screenplay.ts",
+      "sha256": "f47d05bff6d1cb7ef63bd82090120a1fa12099b9b68f226d2708aa4efe1cee76"
+    }
+  ],
+  "rows": [
+    {
+      "path": "\u0000vite/modulepreload-polyfill.js",
+      "files": [
+        "assets/index-CMTW82OG.js"
+      ],
+      "category": "bundler runtime",
+      "blocker": "Virtual source needs generated-code review and a pinned bundler identity."
+    },
+    {
+      "path": "\u0000vite/preload-helper.js",
+      "files": [
+        "assets/index-CMTW82OG.js"
+      ],
+      "category": "bundler runtime",
+      "blocker": "Virtual source needs generated-code review and a pinned bundler identity."
+    },
+    {
+      "path": "src/Account.tsx",
+      "files": [
+        "assets/index-CMTW82OG.js"
+      ],
+      "sha256": "5a10fd2077af204a1368838bcebed5c8b0f9196f21c2f107d9f4a3f0e167dc4a",
+      "category": "public application",
+      "imports": [
+        "@supabase/supabase-js",
+        "react",
+        "./backend/config",
+        "./backend/accountScope",
+        "./backend/chapterAccess",
+        "./platform/Library",
+        "./account.css",
+        "./GameEntry",
+        "./game/save",
+        "./game/sceneLibrary",
+        "./game/store",
+        "./game/sceneLibrary",
+        "./game/store",
+        "./backend/playerBackend",
+        "./game/save",
+        "./backend/syncJournal"
+      ],
+      "proseCount": 5,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Google PKCE, scoped session, own profile RPC and owner restore. No privileged key or embedded chapter content. Lazy dependencies require independent review."
+    },
+    {
+      "path": "src/account.css",
+      "files": [
+        "assets/index-CMTW82OG.js"
+      ],
+      "sha256": "99291fbbd10c3e5f7147fd336d1352890313c3ad2a4c0608dd6bf9858c7b52a8",
+      "category": "media reference",
+      "imports": [],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/images/investigation-room-poster.jpg"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Account styling. Only resource is the existing investigation room poster."
+    },
+    {
+      "path": "src/backend/accountScope.ts",
+      "files": [
+        "assets/index-CMTW82OG.js"
+      ],
+      "sha256": "d7ff6892c82bcf483f56d63b7ed760716d56c5d3dfc3a7c60b296e34f6c8e5c6",
+      "category": "public application",
+      "imports": [
+        "../platform/stories",
+        "@supabase/supabase-js"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "In-memory owner binding and key separation with no embedded credentials or payloads."
+    },
+    {
+      "path": "src/backend/chapterAccess.ts",
+      "files": [
+        "assets/index-CMTW82OG.js"
+      ],
+      "sha256": "ae2dc7b01da2a4b884a449dc393bdca002bb12a132a7f4e26109806f087ffd11",
+      "category": "public application",
+      "imports": [
+        "react"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Empty React context for entitlement display only."
+    },
+    {
+      "path": "src/platform/Library.tsx",
+      "files": [
+        "assets/index-CMTW82OG.js"
+      ],
+      "sha256": "839f990f39ca58c5a952e007d5609320e9e14f79c7eea3c23f1ffc3840053aa6",
+      "category": "public application",
+      "imports": [
+        "react",
+        "./stories",
+        "./library.css"
+      ],
+      "proseCount": 2,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Catalog UI and two non-interactive slots. Reads safe metadata and position from props."
+    },
+    {
+      "path": "src/platform/library.css",
+      "files": [
+        "assets/index-CMTW82OG.js"
+      ],
+      "sha256": "3f295d2fd39944bffcce3183964d1d8bdb73fc67a1df7061d268b87f2a408114",
+      "category": "public application",
+      "imports": [],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Catalog presentation only. No external resources or story copy."
+    },
+    {
+      "path": "src/platform/stories.ts",
+      "files": [
+        "assets/index-CMTW82OG.js"
+      ],
+      "sha256": "a0f4f7a06d8e53295473f1bd77b9d4a2fb612ca9450ffcb4b22d55d9168e7907",
+      "category": "media reference",
+      "imports": [],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/images/investigation-room-poster.jpg"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Safe Episode 1 premise and catalog, poster reference and account-scoped key helper only."
+    },
+    {
+      "path": "src/App.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "5098a641d37690e9c183a0488b65c08be4b7e3658d36ee5d86b161f0afa80ffa",
+      "category": "public application",
+      "imports": [
+        "./ui/V11Trace",
+        "./game/phonePresentation",
+        "./ui/BulletinBrowser",
+        "./game/openingPrivateV8",
+        "./game/campaign",
+        "./game/masterCaseFile",
+        "./ui/MasterCaseFile",
+        "./ui/MasterTrace",
+        "./game/investigationAccess",
+        "./ui/GuidanceDot",
+        "./game/guidance",
+        "./game/trace",
+        "./ui/usePhoneBack",
+        "./game/archiveOrigin",
+        "./ui/VersionHistoryConversation",
+        "./ui/PublicationReference",
+        "./ui/PublicStory",
+        "./game/storyTimer",
+        "./ui/Chapter1Investigation",
+        "./ui/FinaleCallOverlay",
+        "./game/chapter1",
+        "./game/playtest",
+        "react",
+        "@capacitor/core",
+        "@capacitor/app",
+        "lucide-react",
+        "./game/store",
+        "./game/menuPreferences",
+        "./game/types",
+        "./content/phone",
+        "./content/e01Slice",
+        "./game/save",
+        "./game/devTelemetry",
+        "./ui/HomeScreen",
+        "./game/chapter2Access",
+        "./ui/Chapter2Access",
+        "./ui/LockScreen",
+        "./ui/Messenger",
+        "./ui/BulletinSlice",
+        "./ui/PhoneShell",
+        "./game/chapter3",
+        "./game/chapter2Finale",
+        "./ui/PhoneNotifications",
+        "./ui/phone-interaction.css",
+        "./ui/UtilityApps",
+        "./ui/useAppearance",
+        "./ui/usePhoneAudio",
+        "./ui/OpeningPrologue",
+        "./ui/CaseNavigation",
+        "./content/characterFollowups",
+        "./App.css",
+        "./ui/phone-polish.css",
+        "./ui/maps-bulletin.css",
+        "./ui/ios-overhaul.css",
+        "./ui/mirror.css",
+        "./ui/settings-polish.css"
+      ],
+      "proseCount": 6,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/GameEntry.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "5f833089bb79f4ab926422fc080bbb1dac9a4c8e07969b8589472eff32b3e6b8",
+      "category": "public application",
+      "imports": [
+        "./ui/TraceRecoveryPreview",
+        "./backend/cloudRegistration",
+        "./game/development",
+        "./game/campaign",
+        "react",
+        "@capacitor/app",
+        "@capacitor/core",
+        "./App",
+        "./game/store",
+        "./ui/MainMenu",
+        "./ui/main-menu.css"
+      ],
+      "proseCount": 5,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/backend/cloudRegistration.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "cd6a7aa2f8d4353c9eedb123b1c6329ab1a94df66bc21dc51cecc9fb44663904",
+      "category": "public application",
+      "imports": [
+        "./playerBackend",
+        "./registrationQueue",
+        "./sameJson",
+        "../game/types",
+        "./syncJournal",
+        "../game/types",
+        "../game/sceneLibrary",
+        "../game/save",
+        "./loadProtectedScene11",
+        "./accountScope"
+      ],
+      "proseCount": 4,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/backend/registrationQueue.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "edda60b22aa6cda6a98f5dcf456bb7adb49e3c7c2c5aa75628faa57a83eba392",
+      "category": "public application",
+      "imports": [
+        "./accountScope",
+        "idb",
+        "./playerBackend"
+      ],
+      "proseCount": 2,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/bulletin.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "469e087beba8d73520e37fe8c7c2b8b39afe0191ff9154f05f6708b90be8d530",
+      "category": "media reference",
+      "imports": [],
+      "proseCount": 42,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/media/portraits/daniel.webp"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/chatMedia.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "aade0e0a075e9533798fe11a352aa7160f1d8457dce92cd9933e4e45188fe358",
+      "category": "media reference",
+      "imports": [],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/sophie-sticky-note.jpg",
+        "/sophie-sticky-note.png"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/chatScenes.public.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "2d2747da22e88669ef4c76b5e9cd3e8dc816a36723fddfee1eaaab6ae559f5bf",
+      "category": "narrative or metadata",
+      "imports": [
+        "./chapter1Plan"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/contactProfiles.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "1a95e56d696904ba815c966ac54efe926f7ec253d57227f56b38ede9c2ccfd27",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 2,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/mirrorPresentation.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "19db479cf89d28f072f8392c39ef393551710a1cd0c9016259934c6eb2f867bf",
+      "category": "narrative or metadata",
+      "imports": [
+        "./opening"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/phone.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "453651251b0046a50607fd1e7d76fd84231df19e7bcfa98c2688acf42edeeac5",
+      "category": "narrative or metadata",
+      "imports": [
+        "lucide-react"
+      ],
+      "proseCount": 6,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/traceTools.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "a417b3802006fdada418fe1a131086f7a1d82b45c885f259948493e5dfdbbce8",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 8,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/guidance.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "9de3f8e2bcb13bce0a8bec324b12cff141af26e7c90a57125d9f5f88cb289ad0",
+      "category": "shared engine",
+      "imports": [
+        "./investigationAccess",
+        "../content/naturalConversation",
+        "./types",
+        "./archiveOrigin",
+        "../content/actIRegistry",
+        "./chapter2Access",
+        "./sourceInvestigation",
+        "./scene06",
+        "../content/traceBridgeV3",
+        "./traceBridge"
+      ],
+      "proseCount": 32,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/mayaMessages.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "0b33ca1ff0ec68b46054f86a346782b49fa2ee7e0e1f1ff07ec5063d59ae64f0",
+      "category": "shared engine",
+      "imports": [
+        "./types"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/phoneHistory.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "c6c96ebec66226eda63d34b72fa613bc6026b96bbeaf8a5a09389c8215c96eed",
+      "category": "later episode references",
+      "imports": [
+        "./types",
+        "../content/chapter3Screenplay",
+        "./chapter3"
+      ],
+      "proseCount": 2,
+      "overlap": [],
+      "protectedReferences": [
+        "chapter3Screenplay",
+        "TA-S21-C9-NEXT-0",
+        "TA-S25-C9-NEXT-0",
+        "TA-S29-C5-NEXT-0",
+        "TA-S30-C5-NEXT-1",
+        "TA-S40-C4-NEXT",
+        "TA-S40-C5-NEXT",
+        "TA-S40-CALL",
+        "TA-S49-C2-NEXT-0",
+        "TA-S49-LEGACY-CALL",
+        "TA-S49-C3-PLAYER",
+        "TA-S46-C4-REPLY-1",
+        "TA-S48-C4-REPLY-1",
+        "TA-S49-C3-REPLY-1"
+      ],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of later episode references and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/traceTools.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "6a9ba33958d58dc970817cf4109b43ce216d71cb89fc71a1511e7cb05e52dfb9",
+      "category": "shared engine",
+      "imports": [
+        "../content/traceTools",
+        "./archiveOrigin",
+        "./chapter2Access",
+        "./types"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/AppIcon.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "163ca42090106ad728b5a758b2d96cd044a6271f34b22af46e42913db165ef5c",
+      "category": "public application",
+      "imports": [
+        "../content/phone",
+        "lucide-react"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/BulletinBrowser.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "9f3896e1bb676ca790ebbc43d041965301dcaab2764c69e677cb09ad642ea130",
+      "category": "public application",
+      "imports": [
+        "lucide-react",
+        "../content/bulletin",
+        "../game/storyDate",
+        "./public-story.css"
+      ],
+      "proseCount": 2,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/CallMusicBed.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "957283e3a56aae78b26a0891d08856753de93ac281caf1e8f5ceef55a195bfd2",
+      "category": "public application",
+      "imports": [
+        "react",
+        "./usePhoneAudio"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Volume control with caller-supplied file. Audio element suppressed in public mode."
+    },
+    {
+      "path": "src/ui/CampaignRecoveryMissions.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "5c47b57df9f0cd25edabb4e8d425bfae25b82580fe9be2b9141c92af9682229a",
+      "category": "public application",
+      "imports": [
+        "react",
+        "../game/campaignRecovery",
+        "../game/recoveryPuzzle",
+        "../game/playtest",
+        "../game/store",
+        "./TraceRecoveryPreview"
+      ],
+      "proseCount": 3,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/CaseBoardApp.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "a63095b5fb985863ca5f345ed9cb70b2978f71f542fa5b3830e715bf528a8dd6",
+      "category": "public application",
+      "imports": [
+        "./MirrorEvidenceBoard",
+        "react",
+        "../game/board",
+        "../game/store"
+      ],
+      "proseCount": 11,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/CaseNavigation.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "7fe2344033435e2ab0db46e5ff5749a781bb059ec0d01fca761d3e3406bb239d",
+      "category": "later episode references",
+      "imports": [
+        "../content/chapter3Screenplay",
+        "./PublicationReference",
+        "react",
+        "../content/characterFollowups"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [
+        "chapter3Screenplay"
+      ],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of later episode references and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/Chapter1Investigation.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "1c194998bd643b0591a532f6e5cdd30d24953cb6175e5b9e8c573fa9f54d912e",
+      "category": "public application",
+      "imports": [
+        "./VersionHistoryConversation",
+        "./sceneMarkers",
+        "./SceneStartMarker",
+        "./InventorySheet",
+        "./TransferRegister",
+        "./SourceInvestigation",
+        "../game/sourceInvestigation",
+        "./CorrectionsDesk",
+        "./StarredNumberV2",
+        "./LastCheckInV2",
+        "./SecondaryCardV2",
+        "./InventoryFinaleV2",
+        "./Chapter1V2Hub",
+        "./VersionHistory",
+        "./PublicStory",
+        "react",
+        "lucide-react",
+        "../content/chapter1Plan",
+        "../content/chapter1Investigation",
+        "../game/chapter1",
+        "../game/store",
+        "./CharacterAvatar",
+        "./ChatProfile",
+        "./chatGrouping",
+        "./chapter1.css"
+      ],
+      "proseCount": 45,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/Chapter1V2Hub.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "4a6402861ba1dd5ac5dcf5e1bf992a14f590fd75413c68b7b4a11d767a26e7b4",
+      "category": "public application",
+      "imports": [
+        "lucide-react",
+        "../game/store"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/Chapter3V13Document.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "ddd9533e712ea694faccec0915596e66052f8b1dfb7537050e236885af58b357",
+      "category": "public application",
+      "imports": [
+        "react",
+        "react-dom",
+        "lucide-react",
+        "../game/chapterContentRegistry",
+        "./usePhoneBack",
+        "./contact-export-viewer.css"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Generic portal and close controls. Document text comes from separately gated registry, never inline."
+    },
+    {
+      "path": "src/ui/CharacterAvatar.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "4fd66a2068bf4a57786de77596ecf8ff7926c4826ecd9882af6318254eaa697d",
+      "category": "public application",
+      "imports": [
+        "lucide-react",
+        "react",
+        "../content/characters"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Fingerprint icon, fallback and image rendering from separately classified character registry."
+    },
+    {
+      "path": "src/ui/CharacterFollowupChat.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "45186d83a4c397eca4b0cb372bf7ee889473d18f99ef9aa0e0980ad27343c94f",
+      "category": "public application",
+      "imports": [
+        "./sceneMarkers",
+        "./SceneStartMarker",
+        "react",
+        "lucide-react",
+        "../content/characterFollowups",
+        "../game/characterFollowups",
+        "../game/store",
+        "./CharacterAvatar",
+        "./opening-v4.css"
+      ],
+      "proseCount": 2,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/ChatPhotoViewer.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "b2442c05ac0dbc4b83cd674a011127dc256d6f4080ce09d96a287d8ea6ff22dc",
+      "category": "public application",
+      "imports": [
+        "./usePhoneBack",
+        "react",
+        "lucide-react",
+        "../content/chatMedia"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Focus trap, pan and zoom over supplied children or chatPhotoSource. No embedded photo."
+    },
+    {
+      "path": "src/ui/ChatProfile.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "b9da41018664184714487af980b1e124a20ded8327c8aef22063ad0c594f04de",
+      "category": "public application",
+      "imports": [
+        "../game/groupTitle",
+        "./usePhoneBack",
+        "./ChatPhotoViewer",
+        "./CaseNavigation",
+        "../content/scene04Final",
+        "react",
+        "react-dom",
+        "lucide-react",
+        "../content/characters",
+        "../content/contactProfiles",
+        "../game/store",
+        "../game/phonePresentation",
+        "./CharacterAvatar",
+        "./chat-profile.css"
+      ],
+      "proseCount": 3,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/CipherDocumentViewer.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "d52e9343bf6ff41adecd3a82b379a5a6d57bd01506779644ffb00d684c4eb2f3",
+      "category": "public application",
+      "imports": [
+        "react",
+        "react-dom",
+        "lucide-react",
+        "./usePhoneBack",
+        "./contact-export-viewer.css"
+      ],
+      "proseCount": 4,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/ContactExportViewer.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "d762b19808933975d9b4f232093c5c79e9bd2166f311c58f8bafd1f71182cefe",
+      "category": "public application",
+      "imports": [
+        "react",
+        "react-dom",
+        "lucide-react",
+        "./usePhoneBack",
+        "./contact-export-viewer.css"
+      ],
+      "proseCount": 3,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/CorrectionsDesk.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "072c07c43cf99ea9503ea4e1843b2a9a58fb8d86c912a9f99b1f0eccd118cb1b",
+      "category": "public application",
+      "imports": [
+        "./NaturalDesk",
+        "../game/investigationAccess",
+        "./GuidanceDot",
+        "../content/scene0607Revision",
+        "./sceneMarkers",
+        "./SceneStartMarker",
+        "react",
+        "lucide-react",
+        "../content/scene06Final",
+        "../content/scene04Final",
+        "../game/scene06",
+        "../game/scene01",
+        "../game/store",
+        "./CaseNavigation",
+        "./version-history.css"
+      ],
+      "proseCount": 37,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/DanielMirror.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "a7b40157fe07870c9995abcfe294026cad341901c76e2e51ec7295dd0870b4fa",
+      "category": "public application",
+      "imports": [
+        "./RecoveredThumbnail",
+        "./RecoverySequence",
+        "../content/galleryMedia",
+        "react",
+        "lucide-react",
+        "../content/opening",
+        "../content/mirror",
+        "../game/mirror",
+        "../game/store",
+        "./MirrorRecordView",
+        "./MirrorMediaViewer",
+        "./MirrorEvidenceBoard",
+        "./MirrorRecordActions",
+        "./CharacterAvatar",
+        "../content/mirrorPresentation"
+      ],
+      "proseCount": 9,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/DanielNoteContent.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "e89b0a2e9aee0837688da7a71cf1d702575041e3d089bb3c9ca9f8a2b196b6ca",
+      "category": "public application",
+      "imports": [
+        "../content/opening"
+      ],
+      "proseCount": 2,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/Episode2DocumentViewer.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "c0257cece943f2338b8aad58cf1606947750dcf7180d56423a07f16ae35d3316",
+      "category": "public application",
+      "imports": [
+        "react",
+        "react-dom",
+        "lucide-react",
+        "../game/chapter2ContentRegistry",
+        "./usePhoneBack",
+        "./contact-export-viewer.css"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/FamilyPhotoReplies.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "c260242d9cfb23df5e626ef99fb3af0010faed106e8465579ff3fe229089e0ad",
+      "category": "public application",
+      "imports": [
+        "react",
+        "../content/storyPhotos",
+        "../game/store"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/FinaleCallOverlay.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "05a70afb5a60a2de8158f0254f46ccd54aed1e2cb7f81fbf945830fb98d69bbf",
+      "category": "public application",
+      "imports": [
+        "../game/store",
+        "./PhoneCallScreen"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/GuidanceDot.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "35665a35702dd6eaf66c19cfa78766ebceb27559f76ce08da0720c4642b78d80",
+      "category": "public application",
+      "imports": [
+        "../game/guidance",
+        "../game/menuPreferences",
+        "../game/types",
+        "./guidance-dot.css"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Read-only matching of guidance target and motion preference."
+    },
+    {
+      "path": "src/ui/HomeScreen.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "563d0232502ac8de8391d2962484732683bd03779bb6fc371752bde3befeeb8c",
+      "category": "public application",
+      "imports": [
+        "../game/store",
+        "./GuidanceDot",
+        "../game/guidance",
+        "../game/menuPreferences",
+        "react",
+        "lucide-react",
+        "../content/phone",
+        "./AppIcon",
+        "../game/trace",
+        "../content/scene04Final",
+        "./bulletin-widget.css",
+        "./Chapter3Trace",
+        "./MasterScene10"
+      ],
+      "proseCount": 6,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/InventoryFinaleV2.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "60ed63e1a093d3fe5ac4fdc528e5082a5bf1ba1dad68db80e94fcc0915425c03",
+      "category": "public application",
+      "imports": [
+        "react",
+        "lucide-react",
+        "../content/inventoryFinaleV2",
+        "../game/inventoryFinaleV2",
+        "../game/store",
+        "./PhoneCallScreen",
+        "./useCallSubtitleReady",
+        "./version-history.css",
+        "./phone-call.css"
+      ],
+      "proseCount": 11,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/InventorySheet.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "f863deaf8d6b0b7860810c8160156cf11a940550ee0b5cecc94cee9b6c4668ed",
+      "category": "public application",
+      "imports": [
+        "./sceneMarkers",
+        "./SceneStartMarker",
+        "react",
+        "lucide-react",
+        "../content/scene10Final",
+        "../content/scene09Final",
+        "./inventoryReference",
+        "../game/sourceInvestigation",
+        "../game/scene10Config",
+        "../game/scene01",
+        "../game/store",
+        "./CaseNavigation",
+        "./version-history.css",
+        "./inventory-sheet.css"
+      ],
+      "proseCount": 42,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/LastCheckInV2.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "84167925d6f4ffdcd3d8400aca27b150ce9c60555b2edfc8a352cee164484d11",
+      "category": "public application",
+      "imports": [
+        "lucide-react",
+        "../content/lastCheckInV2",
+        "../game/store",
+        "./usePacedSceneLines",
+        "./version-history.css"
+      ],
+      "proseCount": 7,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/LockScreen.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "3205c2a23ee62f217a19984fda2957fb208193c975d985448832714d4b1f52d4",
+      "category": "public application",
+      "imports": [
+        "react",
+        "lucide-react"
+      ],
+      "proseCount": 3,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/LucasPhotoChat.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "34d73ae67c2e0e6abfd1d1598821f3c9ec348627a65451a406ae17074cd5941f",
+      "category": "public application",
+      "imports": [
+        "./V8PrivateChat",
+        "lucide-react",
+        "react",
+        "./PrivateChatTimeline",
+        "../game/chapter2ContentRegistry",
+        "../game/chapter2Discussion",
+        "../game/lucasPhoto",
+        "../content/lucasPhoto",
+        "../content/storyPhotos",
+        "../game/store",
+        "./CharacterAvatar",
+        "./NpcPhotoMessage",
+        "./photoTranscript",
+        "./opening.css",
+        "./opening-v4.css"
+      ],
+      "proseCount": 4,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MainMenu.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "6f847dc5ed186eec1615a47b7a7006e3b201d52fb0087b76a2365213b59d2a57",
+      "category": "media reference",
+      "imports": [
+        "react",
+        "../backend/chapterAccess",
+        "../backend/cloudRegistration",
+        "../game/chapter3",
+        "../game/campaign",
+        "../game/development",
+        "../game/save",
+        "react",
+        "lucide-react",
+        "./PhoneShell",
+        "../content/masterChapterMetadata",
+        "../game/sceneLibrary",
+        "../game/menuPreferences",
+        "./usePhoneAudio",
+        "../game/types",
+        "../game/save",
+        "../game/masterScene04"
+      ],
+      "proseCount": 17,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/images/investigation-room-poster.jpg",
+        "/videos/investigation-room.mp4"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MapsApp.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "c4cd3119f04b233adb7b89740d61cbd8928d34cb669fb0878f640decd5a18d1b",
+      "category": "public application",
+      "imports": [
+        "react",
+        "lucide-react",
+        "../content/phone",
+        "../game/store"
+      ],
+      "proseCount": 6,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MasterCaseFile.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "979ab60cfff40a36485ba5b50d768393457c1ab3140298e07b0bf544262c4cb6",
+      "category": "public application",
+      "imports": [
+        "./MasterScene08Evidence",
+        "../content/masterScene08",
+        "../game/store",
+        "../game/masterCaseFile",
+        "lucide-react",
+        "react",
+        "../game/masterCaseFile",
+        "./ChatPhotoViewer",
+        "./master-case-file.css"
+      ],
+      "proseCount": 8,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MasterScene05Conversation.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "4eabe1e6616f09fd26fb2ae8f64c51e42c45b19afd3748888187d75bab4c76ef",
+      "category": "public application",
+      "imports": [
+        "../content/masterScene05",
+        "./CipherDocumentViewer",
+        "../content/campaignRecoveryDialogue",
+        "react",
+        "../content/digitalArchiveDiscussion",
+        "../game/digitalArchiveFlow",
+        "./MasterScene06Conversation",
+        "../game/masterScene05",
+        "../game/store",
+        "./CaseNavigation",
+        "./UnknownTypingBubble"
+      ],
+      "proseCount": 16,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MasterScene06Conversation.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "89f0c4d494a8fcabb362f0fe58a569920b23dbbedd81f1f9068fe25174fcfeb0",
+      "category": "public application",
+      "imports": [
+        "react",
+        "../content/campaignRecoveryDialogue",
+        "./CipherDocumentViewer",
+        "../game/store",
+        "../game/masterScene06",
+        "./UnknownTypingBubble"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MasterScene07Call.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "3d0afed8e244ed72de8c63dc038530d90151ddc5588df996b7e9b4b92145955b",
+      "category": "public application",
+      "imports": [
+        "react",
+        "../content/masterScene07",
+        "../content/masterScene07Ver1",
+        "../content/scene07SubtitleCues.json",
+        "../game/store",
+        "./PhoneCallScreen",
+        "./usePhoneAudio"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MasterScene07Evidence.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "84a5528b85d6b5bba2b7e6ccb72040cb6cdef0be9be4e8d9750eeb628b525913",
+      "category": "public application",
+      "imports": [
+        "react",
+        "lucide-react",
+        "../content/masterScene07",
+        "../game/store",
+        "./ContactExportViewer"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MasterScene08Chat.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "b293c41929f7be394f739ec513393e68d783e2a2260544420d4146aa334e0bcc",
+      "category": "public application",
+      "imports": [
+        "./V8PrivateChat",
+        "react",
+        "lucide-react",
+        "../game/chapter2Finale",
+        "./Chapter2ActChat",
+        "../content/mayaConversationV3",
+        "../content/storyPhotos",
+        "../game/masterScene08",
+        "../game/masterScene09",
+        "../game/mayaConversationV3",
+        "../game/store",
+        "./CharacterAvatar",
+        "./ChatPhotoViewer",
+        "./NpcPhotoMessage",
+        "./PrivateChatTimeline",
+        "./photoTranscript",
+        "./MasterScene09Evidence",
+        "./MasterScene08Evidence",
+        "./opening.css",
+        "./opening-v4.css",
+        "./master-scene08.css"
+      ],
+      "proseCount": 3,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MasterScene08Evidence.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "5963bf0f86f10ca7ffb0384e36dca280f3e193dd874b82e24c3eabdd9563af40",
+      "category": "public application",
+      "imports": [
+        "../content/mayaConversationV3"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MasterScene09Conversation.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "4480158ee8f62caf2a352e5938fb03ef67fad3d84f6480caad68b41ef8d19987",
+      "category": "public application",
+      "imports": [
+        "../content/mayaConversationV3",
+        "../game/store",
+        "./PrivateChatTimeline"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MasterScene09Evidence.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "a1a2415b5b87caedc13f2320ebdc6858613625b2ec3a3750e24215ec0fa50945",
+      "category": "public application",
+      "imports": [
+        "../content/masterScene09",
+        "./NpcPhotoMessage"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MasterScene10.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "192ac330945b508d7b5b5a87bcdf2ed4d035709ee4fb00b375c332cb8bee1659",
+      "category": "public application",
+      "imports": [
+        "react",
+        "../backend/chapterAccess",
+        "react",
+        "../content/masterScene10",
+        "../content/masterScene09",
+        "../game/masterCaseFile",
+        "../game/masterScene10",
+        "../game/store",
+        "./PhoneCallScreen",
+        "./SoftLaunchComplete",
+        "./MasterScene10Media",
+        "./MasterCaseFile",
+        "./master-scene10-inventory.css"
+      ],
+      "proseCount": 25,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MasterScene10Media.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "f7de51d56b8c222aa5b5e5fa9257f6c2f7a3aecd49a854b28072430761c478de",
+      "category": "media reference",
+      "imports": [
+        "react",
+        "../content/masterScene10Media",
+        "../content/sophieScene10Call",
+        "./CallMusicBed",
+        "../content/masterScene10",
+        "../game/store",
+        "./PhoneCallScreen",
+        "./usePhoneAudio",
+        "./scene10-media.css"
+      ],
+      "proseCount": 5,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "leberch-suspense-586318.mp3",
+        "2.mp4"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MasterTimeline.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "c07c12340a79addf1acb5fca5265832e5798403bf9f716f3d039336fb241acca",
+      "category": "public application",
+      "imports": [
+        "react",
+        "../content/masterScene06",
+        "../game/store",
+        "./CaseNavigation",
+        "./master-timeline.css"
+      ],
+      "proseCount": 6,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MasterTrace.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "1c537b4df1c0c5c65cc7d1a67ca2b4524d5fa27d9b51daf489f5e14bcf3e3b6a",
+      "category": "public application",
+      "imports": [
+        "./Chapter3Trace",
+        "../game/campaignRecovery",
+        "../game/chapter3",
+        "../game/chapter2Recovery",
+        "../game/chapter2ContentRegistry",
+        "./CampaignRecoveryMissions",
+        "./Chapter2TraceFinale",
+        "./Chapter2TraceRecovery",
+        "lucide-react",
+        "react",
+        "../content/masterScene05",
+        "../content/digitalArchive",
+        "../content/masterScene04",
+        "../game/masterScene06",
+        "../game/masterScene05",
+        "../game/store",
+        "./MasterTimeline",
+        "./MasterCaseFile",
+        "./NpcPhotoMessage",
+        "./usePhoneBack",
+        "./master-trace-workspace.css"
+      ],
+      "proseCount": 18,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MasterUnknownConversation.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "f80aedd7e922daf2d9cc52dac21bf7060c31b2ce1b6a0b9f1722a93ce82542ca",
+      "category": "later episode references",
+      "imports": [
+        "../game/cipherIdentity",
+        "../game/chapter2Finale",
+        "./Chapter2ActChat",
+        "../game/chapter2Recovery",
+        "./MasterScene09Conversation",
+        "./Episode2DocumentViewer",
+        "./PrivateChatTimeline",
+        "./CaseNavigation",
+        "react",
+        "lucide-react",
+        "../content/masterScene04",
+        "../game/masterScene04",
+        "../game/store",
+        "./CharacterAvatar",
+        "../game/menuPreferences",
+        "./MasterScene05Conversation",
+        "./TraceInstallation",
+        "./opening.css",
+        "./opening-v4.css"
+      ],
+      "proseCount": 17,
+      "overlap": [],
+      "protectedReferences": [
+        "TA-S14-EARLIER-EXPORT",
+        "TA-S15-RECORD-FRAGMENTS"
+      ],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of later episode references and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/Messenger.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "56c0eec52e4a743f507832717476d4eeeed91ddd74fe31ddbed856b2b5fa125d",
+      "category": "later episode references",
+      "imports": [
+        "lucide-react",
+        "./Chapter3Chat",
+        "../game/cipherIdentity",
+        "../game/chapter3",
+        "../content/chapter3Screenplay",
+        "./V8PrivateChat",
+        "../game/campaign",
+        "../game/lucasPhoto",
+        "../game/groupTitle",
+        "../game/traceBridge",
+        "./SourceInvestigation",
+        "./CorrectionsDesk",
+        "./GuidanceDot",
+        "./usePhoneBack",
+        "./VersionHistoryConversation",
+        "../game/chapter2Finale",
+        "./Chapter2ActChat",
+        "./MasterUnknownConversation",
+        "./MasterScene08Chat",
+        "./LucasPhotoChat",
+        "./sceneMarkers",
+        "./SceneStartMarker",
+        "./Chapter1Investigation",
+        "./Chapter2Reunion",
+        "../game/chapter2Reunion",
+        "./Chapter2Access",
+        "../game/phonePresentation",
+        "./Scene01Chat",
+        "./CharacterAvatar",
+        "react",
+        "lucide-react",
+        "../game/fixture",
+        "./SophieConversation",
+        "./OpeningV4Chat",
+        "./CharacterFollowupChat",
+        "../game/characterFollowups",
+        "../content/characterFollowups",
+        "./OpeningPrologue",
+        "../game/store",
+        "./CaseNavigation",
+        "../game/mayaMessages",
+        "../game/types",
+        "../content/e01Phase03b"
+      ],
+      "proseCount": 13,
+      "overlap": [],
+      "protectedReferences": [
+        "chapter3Screenplay"
+      ],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of later episode references and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MirrorEvidenceBoard.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "830a33a08d0fa60d010c64d41473576572d67b498dc3f6be226a20371f886a02",
+      "category": "public application",
+      "imports": [
+        "./CharacterAvatar",
+        "./MirrorMediaViewer",
+        "../content/galleryMedia",
+        "../game/mirror",
+        "react",
+        "../content/mirror",
+        "../game/mirror",
+        "../game/store"
+      ],
+      "proseCount": 5,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MirrorMediaViewer.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "41f6e1b5f0a5b74f4b64f77d6859a87b7d82d96969ac78110d077992b9a828e1",
+      "category": "public application",
+      "imports": [
+        "react-dom",
+        "react",
+        "lucide-react",
+        "../content/mirror",
+        "../content/galleryMedia"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MirrorRecordActions.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "0644d65ddebdc95195aaca13f146351acb1b82bf21bd76a9064e65cff8957693",
+      "category": "public application",
+      "imports": [
+        "react",
+        "lucide-react",
+        "../content/mirror",
+        "../content/mirrorPresentation",
+        "../game/mirror",
+        "../game/store"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/MirrorRecordView.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "256e07254f87c6ecb552237d72d3dd1d4e7bb357ffcdf062c0cce8c32a18bd40",
+      "category": "public application",
+      "imports": [
+        "./CharacterAvatar",
+        "./RecoveredThumbnail",
+        "../content/galleryMedia",
+        "../content/mirrorPresentation",
+        "lucide-react",
+        "../content/mirror"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/NaturalConversationActions.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "bd7517c1a412fdf788ff3355babf885bc754c44a30800824613d9ff892e1e772",
+      "category": "public application",
+      "imports": [
+        "../game/types",
+        "../content/naturalConversation",
+        "../game/investigationAccess",
+        "../game/store",
+        "./CaseNavigation",
+        "./GuidanceDot",
+        "../game/traceBridge"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/NaturalDesk.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "3986f0e8b69b56a91a400ef26b82f9e5fa12589b00d7b18c2a6cba1b3099e685",
+      "category": "public application",
+      "imports": [
+        "lucide-react",
+        "../game/investigationAccess",
+        "../game/store",
+        "./CaseNavigation",
+        "./GuidanceDot"
+      ],
+      "proseCount": 6,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/NaturalInquiryForm.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "78394a54f87d5ef87a8fba5bf470e540f7721d7537d235e7e4dd125b8110f14c",
+      "category": "public application",
+      "imports": [
+        "./GuidanceDot",
+        "../content/naturalConversation",
+        "../content/versionHistoryConversationData",
+        "../game/investigationAccess",
+        "../game/store",
+        "./CaseNavigation"
+      ],
+      "proseCount": 4,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/NpcPhotoMessage.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "660816d385925947e0d3782bd2ea63cdcc0a37982028eb923eac23c6b138e584",
+      "category": "public application",
+      "imports": [
+        "react",
+        "./ChatPhotoViewer",
+        "./npc-photo-message.css"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Photo button and retry fallback use supplied image props only."
+    },
+    {
+      "path": "src/ui/OpeningPrologue.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "6a14bdcb497e9255df43a8b383bbabc09f82245586c4c6e605d9e209172fce36",
+      "category": "public application",
+      "imports": [
+        "./sceneMarkers",
+        "./SceneStartMarker",
+        "./CharacterAvatar",
+        "react",
+        "lucide-react",
+        "../content/opening",
+        "./DanielNoteContent",
+        "../game/opening",
+        "../game/store",
+        "./DanielMirror",
+        "./opening.css"
+      ],
+      "proseCount": 10,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/OpeningV4Chat.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "dfdbb4e0a9f12a317a17dffae0b274e2dcc51512e6b6f55dce9d99aa1d3dc285",
+      "category": "public application",
+      "imports": [
+        "./sceneMarkers",
+        "./SceneStartMarker",
+        "react",
+        "lucide-react",
+        "../game/store",
+        "../game/opening",
+        "../game/characterFollowups",
+        "./CharacterAvatar",
+        "./ChatPhotoViewer",
+        "../game/phonePresentation",
+        "./CaseNavigation",
+        "./opening.css",
+        "./opening-v4.css"
+      ],
+      "proseCount": 4,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/PhoneCallScreen.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "0fb5b39bfb331cad5ce13884e6e623d3cd7c47b70173d630e8e6b16acca08693",
+      "category": "public application",
+      "imports": [
+        "react",
+        "lucide-react",
+        "./CharacterAvatar",
+        "./usePhoneAudio",
+        "../game/inventoryFinaleV2",
+        "./phone-call.css"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/PhoneHistory.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "cb84f08ac18cad8fbceb113815040c9657522346aa38c3c594ea21e29ba90624",
+      "category": "public application",
+      "imports": [
+        "lucide-react",
+        "../game/phoneHistory",
+        "../game/store",
+        "./CaseNavigation",
+        "./CharacterAvatar",
+        "./Chapter3Voice",
+        "./phone-history.css"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/PhoneNotifications.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "3eef02f1062e95765ece92a1d6a45a937a3ae355145f02f5cc477b26ef126708",
+      "category": "public application",
+      "imports": [
+        "react",
+        "lucide-react",
+        "../game/types",
+        "../game/phonePresentation",
+        "./CharacterAvatar"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/PhoneShell.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "fdc8637201bde7b17fd5e8e307e0e6f137fb99b5c2de15ee304787a8bf6ed9b2",
+      "category": "public application",
+      "imports": [
+        "react",
+        "@capacitor/core",
+        "lucide-react"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/PrivateChatTimeline.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "70a60287647d79b8278f3d7b38787b67b716e7d6092b3bd956a3bd9292fdb719",
+      "category": "public application",
+      "imports": [
+        "../game/types",
+        "react",
+        "./CharacterAvatar",
+        "./private-chat-timeline.css"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/PublicStory.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "75afdc0621400bbd5c35adff5d97eef12b22fb731cc206d17800a366f4b03ced",
+      "category": "public application",
+      "imports": [
+        "../game/investigationAccess",
+        "./GuidanceDot",
+        "./PublicationReference",
+        "react",
+        "lucide-react",
+        "../content/scene04Final",
+        "../game/scene01",
+        "../game/store",
+        "./CaseNavigation",
+        "./public-story.css"
+      ],
+      "proseCount": 11,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/PublicationReference.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "1ddf73a6d7cc03c438fa250ade77fa6bb75a83c0f1c74557aa055979732dc1c5",
+      "category": "public application",
+      "imports": [
+        "./NaturalInquiryForm",
+        "../game/investigationAccess",
+        "./GuidanceDot",
+        "./CaseNavigation",
+        "../content/scene04Final",
+        "../content/scene05Final",
+        "../content/versionHistoryConversationData",
+        "../game/store"
+      ],
+      "proseCount": 17,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/RecoveredThumbnail.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "4f78532d2ae73ac9863f96e3270a89c8ca9874f0f34de50a632a1378c2d969cb",
+      "category": "public application",
+      "imports": [
+        "react"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/RecoverySequence.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "af5ed8a01f14804b1a85317915f82036d9c0192635f1157c6b3fe2484942000b",
+      "category": "public application",
+      "imports": [
+        "react",
+        "lucide-react",
+        "../content/recoverySequence",
+        "../game/recoverySequence",
+        "../game/store",
+        "./CharacterAvatar",
+        "./CaseNavigation",
+        "./recovery-sequence.css"
+      ],
+      "proseCount": 5,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/Scene01Chat.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "7f91916cb26ecbf2fbae2bffa49d170001ace19c44ebe891586cb041361ac495",
+      "category": "public application",
+      "imports": [
+        "../backend/accountScope",
+        "./BulletinBrowser",
+        "./V8PrivateChat",
+        "../game/campaign",
+        "../game/groupTitle",
+        "./GuidanceDot",
+        "../content/storyPhotos",
+        "../content/laterStoryPhotos",
+        "./NpcPhotoMessage",
+        "./photoTranscript",
+        "./FamilyPhotoReplies",
+        "./PrivateChatTimeline",
+        "./MasterScene07Call",
+        "./MasterScene07Evidence",
+        "./SophiePrivacyConversation",
+        "./sceneMarkers",
+        "./SceneStartMarker",
+        "../game/sourceInvestigation",
+        "../content/scene04Final",
+        "./Chapter1Investigation",
+        "./ChatProfile",
+        "./chatGrouping",
+        "react",
+        "lucide-react",
+        "../game/store",
+        "../game/scene01",
+        "../content/actIRegistry",
+        "../game/phonePresentation",
+        "./CharacterAvatar",
+        "./ChatPhotoViewer",
+        "../content/chatMedia",
+        "./CaseNavigation",
+        "./opening.css",
+        "./opening-v4.css",
+        "./Chapter2ActChat",
+        "../game/chapter2Discussion",
+        "../game/chapter2WarningContent"
+      ],
+      "proseCount": 18,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/SecondaryCardV2.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "bb548f194fda66d60025f239afad131eae5c40b8d3037d90932b722db9805006",
+      "category": "public application",
+      "imports": [
+        "lucide-react",
+        "../content/secondaryCardV2",
+        "../game/store",
+        "./usePacedSceneLines",
+        "./version-history.css"
+      ],
+      "proseCount": 10,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/SoftLaunchComplete.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "4d007833a24b87ab80c04880f3aace7dd09d956b48bca9a40fe6c219a010bcd8",
+      "category": "public application",
+      "imports": [
+        "react",
+        "../backend/cloudRegistration"
+      ],
+      "proseCount": 9,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/SophieConversation.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "d0cdbb938900428c397df597bb97429f1faae62ed4d97bf9e92b4a9e31c5972a",
+      "category": "public application",
+      "imports": [
+        "./sceneMarkers",
+        "./SceneStartMarker",
+        "react",
+        "lucide-react",
+        "./CharacterAvatar",
+        "./ChatPhotoViewer",
+        "../game/store",
+        "./opening.css"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/SophiePrivacyConversation.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "f00cc758228680481cd2b0686f9889b97d980dc704f45c8b1e38814419cca327",
+      "category": "public application",
+      "imports": [
+        "../game/sophieScene07Chat",
+        "lucide-react",
+        "../content/masterScene07",
+        "../game/store",
+        "./CharacterAvatar",
+        "./chatGrouping"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/SourceInvestigation.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "ca7bd0d004995700fdb4d51a349a17d423d9cac4c8f7840c9d855405f253d496",
+      "category": "public application",
+      "imports": [
+        "../content/scene0607Revision",
+        "./sceneMarkers",
+        "./SceneStartMarker",
+        "react",
+        "lucide-react",
+        "../content/sourceInvestigations",
+        "../content/scene04Final",
+        "../game/sourceInvestigation",
+        "../game/scene01",
+        "../game/store",
+        "./CaseNavigation",
+        "./version-history.css"
+      ],
+      "proseCount": 30,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/StarredNumberV2.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "79419f8a5f2feae4424956eaad45b887cd89548a5724657fd7d026ba825e866b",
+      "category": "public application",
+      "imports": [
+        "lucide-react",
+        "../content/starredNumberV2",
+        "../game/store",
+        "./usePacedSceneLines",
+        "./version-history.css"
+      ],
+      "proseCount": 7,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/SupportSettings.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "e25762397391c8d889ace32adaee4fd67f86e84eb030ead1fc045ec482da1ad4",
+      "category": "public application",
+      "imports": [
+        "./supportLink",
+        "react",
+        "../backend/cloudRegistration",
+        "../game/sceneLibrary",
+        "../game/types"
+      ],
+      "proseCount": 6,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/TraceApp.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "11f814878e502ad3fd8238afc142305148d8e3ed48728c3ac045a7c33685d803",
+      "category": "public application",
+      "imports": [
+        "../game/investigationAccess",
+        "./GuidanceDot",
+        "../game/guidance",
+        "react",
+        "lucide-react",
+        "../content/versionHistoryConversation",
+        "../content/traceReference",
+        "../game/store",
+        "../game/trace",
+        "../game/traceTools",
+        "../game/menuPreferences",
+        "./CaseNavigation",
+        "./usePhoneBack",
+        "../game/traceBridge",
+        "./TraceBridgeFindings",
+        "./useTraceScan",
+        "./trace-app.css"
+      ],
+      "proseCount": 23,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/TraceBridgeFindings.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "fb1999002a358c05c72b16e8afad17539f710726d852cad6d2201ec35d6a34c5",
+      "category": "public application",
+      "imports": [
+        "react",
+        "../content/scene04Final",
+        "../content/versionHistoryConversation",
+        "../game/traceBridge",
+        "../game/store",
+        "./GuidanceDot"
+      ],
+      "proseCount": 6,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/TraceInstallation.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "377c0d31e2207745d0e92f3a891fc0ff26658b60611531d19f3719ea9e47e46b",
+      "category": "public application",
+      "imports": [
+        "react",
+        "../game/traceInstallation",
+        "./trace-installation.css"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/TraceRecoveryPreview.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "458a5e2bf1fbc60e7a717ec91eefb5fd75ef30262b5184188a7afb12d184d2d5",
+      "category": "public application",
+      "imports": [
+        "react",
+        "../game/recoveryPuzzle",
+        "../game/campaignRecovery",
+        "./trace-recovery-puzzle.css"
+      ],
+      "proseCount": 4,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/TransferRegister.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "5f3e552e831afccb01c37d70b836b945f102177e047ec2bec91ee7c288a566a4",
+      "category": "public application",
+      "imports": [
+        "./sceneMarkers",
+        "./SceneStartMarker",
+        "react",
+        "lucide-react",
+        "../content/scene09Final",
+        "../game/sourceInvestigation",
+        "../game/scene01",
+        "../game/store",
+        "./CaseNavigation",
+        "./version-history.css"
+      ],
+      "proseCount": 36,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/UnknownTypingBubble.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "79f3ef0823a7f435188bb823207e5169ef867ae45242fe4221bd80ff57ff186e",
+      "category": "public application",
+      "imports": [
+        "../game/cipherIdentity",
+        "../game/store",
+        "./CharacterAvatar"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Typing dots and existing identity selector only. No caller identity data embedded."
+    },
+    {
+      "path": "src/ui/UtilityApps.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "fed7b7db926557b878bbf2c41149e7c3ab2289b2213e40f5704cc4f377ee2b9c",
+      "category": "later episode references",
+      "imports": [
+        "../game/menuPreferences",
+        "../game/development",
+        "react",
+        "lucide-react",
+        "../content/phone",
+        "../game/save",
+        "../game/store",
+        "../game/masterScene04",
+        "../game/masterCaseFile",
+        "./Chapter3V13Document",
+        "../game/chapterContentRegistry",
+        "./Episode2DocumentViewer",
+        "./RecoveredAudioPlayer",
+        "../game/chapter2ContentRegistry",
+        "./CipherDocumentViewer",
+        "./ContactExportViewer",
+        "./useAppearance",
+        "./usePhoneAudio",
+        "./MapsApp",
+        "../content/e01Phase03b",
+        "../content/gcroExport",
+        "../game/devTelemetry",
+        "./CaseBoardApp",
+        "./DanielMirror",
+        "./ChatProfile",
+        "../game/groupTitle",
+        "../game/lucasPhoto",
+        "./CharacterAvatar",
+        "../game/characterFollowups",
+        "../content/characterFollowups",
+        "./ChatPhotoViewer",
+        "./CaseNavigation",
+        "./PhoneHistory",
+        "./SupportSettings",
+        "./opening.css"
+      ],
+      "proseCount": 36,
+      "overlap": [],
+      "protectedReferences": [
+        "TA-S19-RECOVERED-AUDIO"
+      ],
+      "media": [
+        "/greyhaven-phone-wallpaper.png"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of later episode references and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/V11Trace.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "bcc554b408ac40eee2d77bf2caf2934dbe65ad835f9ef71ade99caf323172e52",
+      "category": "public application",
+      "imports": [
+        "react",
+        "../game/campaignRecovery",
+        "../game/playtest",
+        "../game/recoveryPuzzle",
+        "../game/store",
+        "./CaseNavigation",
+        "./MasterTrace",
+        "./TraceRecoveryPreview",
+        "./usePhoneBack",
+        "./v11-trace.css"
+      ],
+      "proseCount": 6,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/V8PrivateChat.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "fd5e09dd80bfee6fcf7028bc90fbdb4c128426161b84a611f8aa2af5950d95f7",
+      "category": "public application",
+      "imports": [
+        "react",
+        "lucide-react",
+        "../game/openingPrivateV8",
+        "../game/store",
+        "./CharacterAvatar",
+        "./NpcPhotoMessage",
+        "./PrivateChatTimeline"
+      ],
+      "proseCount": 3,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/VersionHistory.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "017272aea1cf075177184a04f28d4c700cfc1a8ba9ab962336ff4ee7255fe9e2",
+      "category": "public application",
+      "imports": [
+        "react",
+        "lucide-react",
+        "../content/scene04Final",
+        "../content/scene05Final",
+        "../game/scene05",
+        "../game/store",
+        "./CaseNavigation",
+        "./public-story.css",
+        "./version-history.css"
+      ],
+      "proseCount": 29,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/VersionHistoryConversation.tsx",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "2dd23d611c226777c278f8a8c1d110a9a6e123d168c295e2af25d1edd182c905",
+      "category": "public application",
+      "imports": [
+        "./NaturalConversationActions",
+        "../game/investigationAccess",
+        "./GuidanceDot",
+        "react",
+        "lucide-react",
+        "../content/actIRegistry",
+        "./TraceApp",
+        "../content/scene04Final",
+        "../game/scene01",
+        "../content/traceBridgeV3",
+        "../game/traceBridge",
+        "../game/archiveOrigin",
+        "../game/store",
+        "./CharacterAvatar",
+        "./chatGrouping",
+        "./CaseNavigation",
+        "./SceneStartMarker",
+        "./sceneMarkers",
+        "./version-history.css"
+      ],
+      "proseCount": 12,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/inventoryReference.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "b7ef9f8c02bc06d7a1a91a940f0081ec5bfb77e4035d983e807c7e5cfd1f322a",
+      "category": "public application",
+      "imports": [
+        "../content/sourceInvestigations"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/photoTranscript.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "19bc8d1291a4a8486a9990400c4253f7b07457eadc3d5f4e70216424f33dd450",
+      "category": "public application",
+      "imports": [],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/sceneMarkers.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "a46b071d2b9acb1bd2e77c4085c7f51d5a68cebf3bc8871ee7e8f06a03af2958",
+      "category": "public application",
+      "imports": [
+        "../content/chatScenes"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/usePhoneAudio.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "3f37d471ef94daec54cc1f7553c4631a0d3d984faab1c4f526404459c080ecc8",
+      "category": "public application",
+      "imports": [
+        "react"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/ui/useTraceScan.ts",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "sha256": "412f3ad8be331d0542095dea2965bc04d40524c157e029120a57feff9fa18201",
+      "category": "public application",
+      "imports": [
+        "react",
+        "@capacitor/app",
+        "@capacitor/core",
+        "../content/traceReference",
+        "../game/store",
+        "../game/trace"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Chapter 1 visibility and elapsed timer checkpoints only. No narrative, paid grant or QA entry."
+    },
+    {
+      "path": "src/content/actIFinal.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "bee60591967cfc4191de584ad28ef29bae528533f180c1624a50dc6e2595c154",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01"
+      ],
+      "proseCount": 580,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/actIRegistry.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "3e2ea09b9ba2c28b8331040eb515ef752a5c9a6680428073bd06ba8a2d9c67f9",
+      "category": "narrative or metadata",
+      "imports": [
+        "./masterSceneV8",
+        "./masterScene01V4",
+        "./masterSceneV7",
+        "./masterScene02Eli",
+        "./masterScene02Friends",
+        "./masterScene02V3",
+        "./masterScene02V2",
+        "./masterScene01V3",
+        "./masterScene01V2",
+        "./masterScene01",
+        "./masterScene02",
+        "./masterScene03",
+        "./traceBridgeV3",
+        "./scene0607Revision",
+        "./naturalConversation",
+        "./scene01",
+        "./versionHistoryConversation",
+        "./sourceInvestigations",
+        "./scene06Final",
+        "./scene05Final",
+        "./scene04Final",
+        "./actIFinal",
+        "./scene02DinnerRevision",
+        "./scene01",
+        "../game/types"
+      ],
+      "proseCount": 74,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/articleReplyTones.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "4b483716bd4248f7c92721b675018c997f4f7c96ae90e744ab0a30e347f8c378",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01"
+      ],
+      "proseCount": 34,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/bulletinConversation.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "78dd67444d1a3d9375a658ddd15f4f8252102e0a5492c8953fe0c27f246ec272",
+      "category": "narrative or metadata",
+      "imports": [
+        "./openingV8Script"
+      ],
+      "proseCount": 34,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/campaignRecoveryDialogue.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "8805144da8833c2dfb3487a2e70ae774519f79ea5d280179670234133028169e",
+      "category": "narrative or metadata",
+      "imports": [
+        "./masterScene05"
+      ],
+      "proseCount": 113,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/chapter1Investigation.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "6e8eda1cf7dd4df2edbabd7059cb25fa4c3544e8514d481ae3b26fbbf92aed8d",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene04Final",
+        "./e01Slice",
+        "./opening"
+      ],
+      "proseCount": 62,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/characters.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "11bbf712254d3f7a825760c098d58cde6eef295306dea6400ad59fa78898d68f",
+      "category": "media reference",
+      "imports": [],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/media/portraits/daniel-avatar.webp",
+        "/media/portraits/daniel.webp",
+        "/media/portraits/sophie-avatar.webp",
+        "/media/portraits/sophie.webp",
+        "/media/portraits/maya-avatar.webp",
+        "/media/portraits/maya.webp",
+        "/media/portraits/lucas-avatar.webp",
+        "/media/portraits/lucas.webp",
+        "/media/portraits/eli-avatar.webp",
+        "/media/portraits/eli.webp",
+        "/media/portraits/nora-avatar.webp",
+        "/media/portraits/nora.webp",
+        "/media/portraits/noah-avatar.webp",
+        "/media/portraits/noah.webp",
+        "/media/portraits/ana-avatar.webp",
+        "/media/portraits/ana.webp"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/cipherV10.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "ffc9a537d26b0868624e9e1a57908c3442181f93714eb3942260a067defc98de",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 45,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/cipherV13.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "ed52a827b07a27a76eadbad49fd7e9672ca4d75eceb6347f02ff703eeee6308d",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 24,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/digitalArchiveDiscussion.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "2786a4b71d592118514f1d1437b2cca6f352fc5590095a827141ec56125be5c3",
+      "category": "narrative or metadata",
+      "imports": [
+        "../game/digitalArchiveFlow"
+      ],
+      "proseCount": 71,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/galleryMedia.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "bf08542930f288203353768344f2a11dc78f7716b4831c779f7fece8122b8345",
+      "category": "media reference",
+      "imports": [],
+      "proseCount": 6,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/media/gallery/01-shelf-photo.png",
+        "/media/gallery/01-shelf-photo-thumb.webp",
+        "/media/gallery/02-message-crop.png",
+        "/media/gallery/02-message-crop-thumb.webp",
+        "/media/gallery/03-index-crop-1.png",
+        "/media/gallery/03-index-crop-1-thumb.webp",
+        "/media/gallery/04-index-crop-2.png",
+        "/media/gallery/04-index-crop-2-thumb.webp",
+        "/media/gallery/05-notice-board-photo.png",
+        "/media/gallery/05-notice-board-photo-thumb.webp",
+        "/media/gallery/06-map-screenshot.png",
+        "/media/gallery/06-map-screenshot-thumb.webp"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/groupV4.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "c96a7a1e1ce8baebd4d07cbe316f683e0f8228d362d9afc037dc9a03f908910c",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 11,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/inventoryFinaleV2.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "aba48b6e099fb4bbf10c6835daac703c317c7df6c4fd61d89ba4fc92de4f4abc",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 9,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/lastCheckInV2.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "baa670ff35e3aaef5eb38a1316acac21d1542e9e5d0bba7c795700cd7684d9cc",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 14,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene01.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "a9b7144d4fa562d8b3ee62246e48c6cf3760b93de8c10f56f3a84e9d899832df",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01"
+      ],
+      "proseCount": 67,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene01V2.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "05e4471983094c08d040fdea19b74b4ca65eccca1d17165de06e658f2cd1c0f6",
+      "category": "media reference",
+      "imports": [
+        "./scene01"
+      ],
+      "proseCount": 69,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/media/chat/sophie-birthday-owner.png"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene01V3.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "f7bf5e2012aadc2f89ced0c144d783cd449f915de066906287fa0368a64f57e8",
+      "category": "media reference",
+      "imports": [
+        "./scene01"
+      ],
+      "proseCount": 71,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/media/chat/sophie-birthday-owner.png"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene01V4.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "c9a407352244b5a6e6ba4cd9483f29bbbe452f39ceccfc08cbb4cf2e53672e9b",
+      "category": "media reference",
+      "imports": [
+        "./scene01"
+      ],
+      "proseCount": 72,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/media/chat/sophie-birthday-owner.png"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene02.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "3cd36a8c1f08f925d5528d003aec19b68e46f0fa722cd63545d6073c82a2cb51",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01"
+      ],
+      "proseCount": 77,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene02Eli.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "ca66f184bbfd0212a8b015f980e7d3bd8ee899d7bc6b25b46591b4de5f0704b9",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01",
+        "./masterScene02",
+        "../game/types"
+      ],
+      "proseCount": 165,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene02Friends.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "8a762133d60f82c43f716f72a0863c24ee93291e1c7c46737418b4187d5c7861",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01",
+        "./masterScene02",
+        "../game/types"
+      ],
+      "proseCount": 107,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene02V2.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "3359540c9f6447ccf4163c84266a5aea1c6d136cb6e67f0941aa7cf407b37efd",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01",
+        "./masterScene02"
+      ],
+      "proseCount": 7,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene02V3.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "5631734f6d28adaf03e1b74bf5ebfe5f9abc34c6834e4cbb3b896c172c3e9de6",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01",
+        "./masterScene02"
+      ],
+      "proseCount": 23,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene03.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "6c52d66fac44e4eb1519c38c8fbb592901128d4ca3ba4a93555cba4207fa20f0",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01"
+      ],
+      "proseCount": 74,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene04.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "7d1ee452520b5cb5af3a8de2b65d410807e7f10d12a3caa52e60cacc42887e7a",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 44,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene04Cinematic.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "cd553ff96879090c9a125f2c37e3401c54c8331eb4af5b344d0fb7f82a45d6b2",
+      "category": "overlap with protected source",
+      "imports": [],
+      "proseCount": 62,
+      "overlap": [
+        {
+          "sha256": "5324d29dc7f7d98238fbaa828b2f84b2bddc1fbfd0359dc92467bc0a5d581367",
+          "file": "src/content/chapter5Screenplay.ts"
+        }
+      ],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of overlap with protected source and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene04V5.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "17ebe9e16d01617ed8b5bbc2c1deac09e443c5dabbe99d5ce07434582d05fd08",
+      "category": "overlap with protected source",
+      "imports": [],
+      "proseCount": 94,
+      "overlap": [
+        {
+          "sha256": "4787dfb17401f2310decc3ca75396de91a83b7eb5ea3a7ba611eb6480d31a4a3",
+          "file": "src/content/chapter5Screenplay.ts"
+        }
+      ],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of overlap with protected source and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene05.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "48d2af1c20ba15886ef1f20c9d1e7a32a5fce44d139a224c114a3da201332ae6",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 75,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene05ArchiveConversation.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "a48c6298e5f19ce30199fb2afbb00dbb0c1cb788ff594543e6639758b37343aa",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 40,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene05V3.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "532408b85fa5d7e00eaa90fef4e10fa076d655ef96029eae6a89168ffa6538cb",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 79,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene06.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "5f3cb647d185330f515011f5627c3862efb70a8c68166bfdb01fe18186b9b575",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 105,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene06V3.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "0793cc8ec5194f909d6596c95d1047b53d5fe4ae14f125b1ff55f6c8a86f59d8",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 81,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene07.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "4cefbfcdf89c933b20b57787c732cd8b7ebe14f5ce34d9ee2eaa2e2161b0e5d2",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 84,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene07Ver1.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "680643caef4cbbba3894a32e9556d23a26f0dad563bef816451f5427f6876ed9",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 41,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene08.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "542018cb0e118fc642b6d97d889fd7d6dc2cacd079e2b635f0037172101333ac",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 144,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene09.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "b2e1e56fa111af86fc212ae7e0be9904624c3455cf1acfd985514e60a28a16b6",
+      "category": "media reference",
+      "imports": [],
+      "proseCount": 62,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/media/evidence/secondary-reference-card.png"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterSceneAssessments.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "012855e01ba8b6320620f63a7aa97a519a0b4e94dbbc2b2e394fe2c2e9a641a8",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 15,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterSceneV7.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "3c7f0f0bcfe8742d91c456b595273590f84b6819b7744da572d5d0f6c48e8045",
+      "category": "media reference",
+      "imports": [
+        "./scene01",
+        "./scene01V7Data",
+        "./scene02V7Data",
+        "./masterScene02Eli",
+        "../game/types"
+      ],
+      "proseCount": 18,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/media/chat/sophie-birthday-owner.png"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterSceneV8.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "b33c71555734d5aeab6d0cb0c44f927a97851a342e5e1572ab5fe6b8932d0307",
+      "category": "narrative or metadata",
+      "imports": [
+        "./masterSceneV7",
+        "./openingV8Script",
+        "./scene01"
+      ],
+      "proseCount": 16,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterTraceFirst.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "60efff83502d3687dae45f5a9f6b604aaeb214fdd2790d378d7c78eea0d53fcd",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 87,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/mayaConversationV3.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "0e53aa3f2daeda8d5aa639966ce1af4b14ae795037a634e326494d3e33520896",
+      "category": "narrative or metadata",
+      "imports": [
+        "./masterScene08",
+        "./masterScene09",
+        "./storyPhotos"
+      ],
+      "proseCount": 46,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/mirror.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "3a78424385eaaf411bb98e397bada04a603e74a1ba0b902a4e7e7e0171ea293d",
+      "category": "media reference",
+      "imports": [
+        "./galleryMedia",
+        "./opening"
+      ],
+      "proseCount": 15,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/greyhaven-phone-wallpaper.png"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/naturalConversation.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "08214173881976e8c60b80844cb90a9361a7e0dd3077093258af19870915fadd",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01",
+        "./versionHistoryConversationData"
+      ],
+      "proseCount": 95,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/opening.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "530ab5c27ca200baf036e9a52fc833e14c3d6ea361bbde27952a6748ab5cec07",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 93,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/openingV4.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "1040091dd9195d82beea96444e290ae33e28113fe446a45c15da5d1b5a2f34f7",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 24,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/openingV8Script.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "f9aa582a962e64514f743885f21947ce26b3954bf822cde450bf1cc8bcea2685",
+      "category": "media reference",
+      "imports": [
+        "../game/types"
+      ],
+      "proseCount": 275,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/media/chat/v6/same-old-chaos.webp",
+        "/media/chat/v6/maya-dinner.webp"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/recoverySequence.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "9190e1cbac8915f45196d6b03eb9e831f757783bca3b6f9951f9f58a494d6981",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 142,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene01.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "32b929d7116502be6758b4795b94d6ccaf46ec3e382b5511fadcaa8b553267e9",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01Script",
+        "./scene02",
+        "./scene03",
+        "../game/types"
+      ],
+      "proseCount": 2,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene01Script.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "2c68a4b6308a45b0ee3a0996e14e0c47a0a5578eff1ad789910962e54a330979",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 126,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene01V7Data.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "a2d3b8466d4fcd1a4748d1e155e2661bfe923a0f0f41323b62442fee42a5bd5c",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 79,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene02.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "b1a005a7244a5b8b9eb88d5a1ef34c833c81ef313eecafd3b685054206b5e085",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01",
+        "./scene02ContinuationScript"
+      ],
+      "proseCount": 74,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene02ContinuationScript.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "5154d350cf4decbe74615e39fca7312a9706654f6229dfc0eca1d025bab6e90e",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 43,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene02DinnerRevision.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "fabb19680869bbca4ec6b399d80ebd5e5b395272a3eae91211ce1192ebef2ee9",
+      "category": "media reference",
+      "imports": [
+        "./scene01"
+      ],
+      "proseCount": 12,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/sophie-dinner.png"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene02V7Data.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "c8e78a2a5bef6c8d76b24da9fdcedf6337d986115f286a6e8bad9749f1adb6ac",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 26,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene03.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "a22cbf2cc07ddaee82413acb4c0d87086e71cf60445dedfae676038f611da3c1",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01",
+        "./scene03Script"
+      ],
+      "proseCount": 14,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene03Script.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "1fd4c8adc88c583e3cc9d59676459dba1b44f2e5bf27e184287fc5de51a45d48",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 293,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene04Final.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "0942f4abb2a392ab0309faa24451dbefda2bc0168915e17c7b59b5c5bcd63dd7",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01"
+      ],
+      "proseCount": 215,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene04SideBeats.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "3974bea0a53727ce6b89e011ba268446ff2ab7b1b9bb07fb836b8f17b6d0a495",
+      "category": "media reference",
+      "imports": [
+        "./openingV8Script"
+      ],
+      "proseCount": 28,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/media/chat/v6/ana-waterfront.webp"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene04V8.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "10ed38614a4e487e9f6996052ed1c336dff66eae151e1aae97acc2ae19ab7687",
+      "category": "overlap with protected source",
+      "imports": [],
+      "proseCount": 92,
+      "overlap": [
+        {
+          "sha256": "edfd1aefe1732f76d0bdd3da3f858e523fbf40fa8ab57f011e58225848152eda",
+          "file": "src/content/chapter2Access.ts"
+        }
+      ],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of overlap with protected source and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene05Final.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "7ab9ccce9ec3ab5b7da1db031480bc94854d2ff4a5403f833903cdbc6bc404da",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01"
+      ],
+      "proseCount": 70,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene05V8.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "7c2692556bcd4f1ed9a275158dde02b85eb11596ed7bc76764177fb906945cbf",
+      "category": "overlap with protected source",
+      "imports": [],
+      "proseCount": 71,
+      "overlap": [
+        {
+          "sha256": "cb61b11b788e460565e478397fca25b3d4c55a3f95e23259058fb85bc576ea5b",
+          "file": "src/content/chapter2Recovery.ts"
+        }
+      ],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of overlap with protected source and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene0607Revision.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "6c59c0e2a3b016c03df3bc22c94a2c4525e8a3c09dfbaa30770db7fd91c6fe18",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01"
+      ],
+      "proseCount": 95,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene06Final.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "71dbd45e03f3626b8197695ccb408083d177dacf596baa402e2f3e0243b82588",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01"
+      ],
+      "proseCount": 117,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene06V8.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "67e35daace88b6d7962cdcab43a3c958f5708d6c57ec9bcc0f47d887e164ea6d",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 86,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/scene09Final.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "f6246cee747f74cf7f325763a6ee3a44c9e588f8eea575b4ee4bc296e36fdfa6",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01"
+      ],
+      "proseCount": 152,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/secondaryCardV2.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "c9bf64e8d1a466a9ef7e8b46f0c1d9768ec53a043b30f1e9d9dc338a5fb228d8",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 17,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/socialOpening.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "e88b0105a3684a6eead22074e863191d94781fe32a6c155bddd238ce5619e9f5",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 36,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/sourceInvestigations.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "2e0a31e0108536b0a416d7993a9a7cf0187efa0001a973595491b22ff037474e",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01",
+        "./scene09Final",
+        "./scene10Final"
+      ],
+      "proseCount": 290,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/starredNumberV2.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "9adfc275dea5db49c85525a0841e626fb6ff8102c97213de81972919ce36f45d",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 23,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/storyPhotos.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "2f72e885b9bda5d9c50a54902661bba19a15aa2cba6d3b198591b6f6cd153d64",
+      "category": "media reference",
+      "imports": [],
+      "proseCount": 14,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/media/chat/sophie-biscuits.png",
+        "/media/chat/maya-mugs.png",
+        "/media/chat/sophie-birthday-owner.png",
+        "/media/chat/lucas-cafe-owner.png"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/traceBridgeV3.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "e0acbcc4b34f29a19f6b9591dfd6a2bd634f2361c5795b6128fd62634fe1b4c3",
+      "category": "narrative or metadata",
+      "imports": [
+        "./scene01"
+      ],
+      "proseCount": 88,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/traceReference.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "c575f8bfd40cc928efea9c6f2a84b57b88f1a707b047107e234de13ae0f32364",
+      "category": "narrative or metadata",
+      "imports": [
+        "./versionHistoryConversation",
+        "./scene04Final"
+      ],
+      "proseCount": 15,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/unknownV9.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "04a05d64a68548f1d6246d6f4079a3ec4f6654be8b53d408feb82c12a21a15d4",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 30,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/versionHistoryConversation.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "0864f1844d659fcb0a742c60e6b070a41c5b5d24d48533703ac0c29791b7df95",
+      "category": "media reference",
+      "imports": [
+        "./scene01",
+        "./articleReplyTones",
+        "./scene04Final",
+        "./versionHistoryConversationData"
+      ],
+      "proseCount": 75,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "/sophie-sticky-note.png"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/versionHistoryConversationData.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "a008154c9d55424f9037ed7f1d4d0aa03dced8d1241d1e47f07459a8850fc8ec",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 134,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/archiveOrigin.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "79b18ade3d2d8cae50a2f56a1f3277af26ca723e54c6630822ddbbedca29f58b",
+      "category": "shared engine",
+      "imports": [
+        "../content/naturalConversation",
+        "./investigationAccess",
+        "./naturalConversation",
+        "../content/traceBridgeV3",
+        "./traceBridge",
+        "./scene06",
+        "../content/actIRegistry",
+        "./types",
+        "../content/scene01",
+        "../content/versionHistoryConversation",
+        "../content/versionHistoryConversationData",
+        "./scene01",
+        "./scene04",
+        "./scene05"
+      ],
+      "proseCount": 6,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/campaign.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "5c01d8f98bd1934874979b70afc2da5fa08a452e665dd3fde2613ed40a7b4d27",
+      "category": "shared engine",
+      "imports": [
+        "../content/masterChapterMetadata",
+        "./types",
+        "./development"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/cardDisclosure.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "c636643752de8c85b1a6676ad9693cce75a2bd00e9faf718464c1cad78f97a61",
+      "category": "shared engine",
+      "imports": [
+        "../content/mayaConversationV3",
+        "./mayaConversationV3",
+        "./types"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/chapter1.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "241533bff7a41a9c027a04f7cf053b02209a26063ae9d49160f792b18b6ced52",
+      "category": "shared engine",
+      "imports": [
+        "./archiveOrigin",
+        "./trace",
+        "./sourceInvestigation",
+        "./scene06",
+        "./starredNumberV2",
+        "./lastCheckInV2",
+        "./secondaryCardV2",
+        "./inventoryFinaleV2",
+        "./scene05",
+        "./scene04",
+        "../content/chapter1Investigation",
+        "./types"
+      ],
+      "proseCount": 35,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/chapter3.public.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "3d06fdd5f8fe2db08ce7d4905d347b0ece461d81039288bc74a8f31e30400b3b",
+      "category": "shared engine",
+      "imports": [
+        "./cipherIdentity",
+        "./types"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/digitalArchiveDiscussion.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "6c2878ebfe8659b5b18d8da51e715e364c9536f8de97d7b0fd2ee9b26a210789",
+      "category": "shared engine",
+      "imports": [
+        "../content/digitalArchiveDiscussion",
+        "./digitalArchiveFlow"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/groupTitle.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "d7bd72f53cb4b5f8617522dc8e8c2f7fd3852775052b522bdc591afc35e03281",
+      "category": "shared engine",
+      "imports": [
+        "./types"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/inventoryFinaleV2.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "6d4ef151391958b1d3f3a7078a081ddb56e1f78186ddd7cd8ef52feb7083afe5",
+      "category": "shared engine",
+      "imports": [
+        "../content/inventoryFinaleV2",
+        "../content/starredNumberV2",
+        "./types"
+      ],
+      "proseCount": 7,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/investigationAccess.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "1b5e2135369da2e833c50ed09bd6929f851c145057bb6b0737fc4d1f2c11a54b",
+      "category": "shared engine",
+      "imports": [
+        "../content/naturalConversation",
+        "./types"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/lastCheckInV2.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "8eae12a072cd7d2dc6bce67a008dc885dd05ec6262ddec1d8af1b88d71287f66",
+      "category": "shared engine",
+      "imports": [
+        "../content/lastCheckInV2",
+        "./types"
+      ],
+      "proseCount": 7,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/masterCaseFile.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "24b805468543e4eda0e20f4fbdedffee863c45f94171f14fdfd46dbf19fa2dc9",
+      "category": "later episode references",
+      "imports": [
+        "./chapter2BoardContent",
+        "./chapter3",
+        "./masterScene07",
+        "../content/masterScene05",
+        "../content/characters",
+        "../content/digitalArchive",
+        "../content/masterScene06",
+        "../content/masterScene08",
+        "../content/masterScene09",
+        "../content/storyPhotos",
+        "../content/masterSceneAssessments",
+        "./types",
+        "./masterInvestigationGuidance"
+      ],
+      "proseCount": 61,
+      "overlap": [],
+      "protectedReferences": [
+        "TA-S13-BACKUP-REQUEST"
+      ],
+      "media": [
+        "/media/chat/sophie-daniel-family.png",
+        "/media/chat/lucas-daniel-friends.png"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of later episode references and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/masterInvestigationGuidance.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "6ca7ac16409f051601f6e311bd7fcffb9c622a9048e0d209cbf738f48749e4ec",
+      "category": "shared engine",
+      "imports": [
+        "./types"
+      ],
+      "proseCount": 45,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/masterScene04.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "7637beb3d4882d0b88f119941e311c465d6fd7618ebc67df3935f6c92fbd92aa",
+      "category": "shared engine",
+      "imports": [
+        "../content/cipherV13",
+        "../content/cipherV10",
+        "./cipherIdentity",
+        "../content/unknownV9",
+        "../content/scene04V8",
+        "../content/masterScene04V5",
+        "../content/masterScene04Cinematic",
+        "../content/masterScene04",
+        "../content/masterTraceFirst",
+        "./npcDelivery",
+        "./traceInstallation",
+        "./types"
+      ],
+      "proseCount": 12,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/masterScene05.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "0dbac8fb4f3033f0d49041efeb36db8291f108e477bb76181ee69e3bc8c816ea",
+      "category": "shared engine",
+      "imports": [
+        "../content/cipherV13",
+        "../content/campaignRecoveryDialogue",
+        "../content/scene05V8",
+        "./masterScene04",
+        "../content/masterScene05",
+        "./types",
+        "./npcDelivery",
+        "./masterCaseFile",
+        "./masterScene04",
+        "./digitalArchiveDiscussion",
+        "../content/masterScene05V3",
+        "../content/masterScene05ArchiveConversation"
+      ],
+      "proseCount": 31,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/masterScene06.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "d92fd969d916e64d8e4a094e9f646f4b9da9dbebe9c6fe80d9bf5016c8e8adbe",
+      "category": "shared engine",
+      "imports": [
+        "../content/cipherV13",
+        "../content/campaignRecoveryDialogue",
+        "../content/scene06V8",
+        "../content/masterScene06",
+        "../content/masterScene06V3",
+        "../content/masterScene05",
+        "./types",
+        "./npcDelivery"
+      ],
+      "proseCount": 20,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/masterScene07.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "cfa57416cb729f4328df118c51a0c1cd5388e7487646060fcd34c50e7d7d09f5",
+      "category": "shared engine",
+      "imports": [
+        "../content/masterScene07",
+        "../content/masterScene07Ver1",
+        "../content/masterSceneAssessments",
+        "./sophieScene07Chat",
+        "./types",
+        "./npcDelivery"
+      ],
+      "proseCount": 3,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/masterScene08.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "5de88d345bf98fa183b2d40d5773f03950da2f93798e9ae1bad72c49932c0e49",
+      "category": "shared engine",
+      "imports": [
+        "../content/masterScene08",
+        "../content/mayaConversationV3",
+        "./mayaConversationV3",
+        "./types",
+        "../content/storyPhotos",
+        "../content/masterSceneAssessments"
+      ],
+      "proseCount": 3,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/masterScene09.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "3658a0ee42c8bcd90e87ee0ad40e7dbfe749812c6478417b269b64e80a30075c",
+      "category": "shared engine",
+      "imports": [
+        "../content/masterScene09",
+        "../content/mayaConversationV3",
+        "./mayaConversationV3",
+        "./cardDisclosure",
+        "./types",
+        "../content/masterSceneAssessments"
+      ],
+      "proseCount": 3,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/mayaConversationV3.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "571ca503c52960969448d42e483615ca6b61401d5b239e4cafdb2e0481cca0a4",
+      "category": "shared engine",
+      "imports": [
+        "../content/masterScene08",
+        "../content/masterScene09",
+        "../content/storyPhotos",
+        "../content/mayaConversationV3",
+        "./types"
+      ],
+      "proseCount": 2,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/mirror.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "48e25f4066823d401f9c640e451d3a748ab78875b7f0f02d6203f6750b251077",
+      "category": "shared engine",
+      "imports": [
+        "../content/mirror",
+        "./types"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/naturalConversation.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "3e499476dc2f9fe2426b82d1e16edd8cdba82ac4e01ce0eab80a418fa1f6a906",
+      "category": "shared engine",
+      "imports": [
+        "../content/naturalConversation",
+        "../content/versionHistoryConversationData",
+        "../content/versionHistoryConversation",
+        "./types",
+        "../content/scene01",
+        "./investigationAccess",
+        "./archiveOrigin",
+        "./scene06",
+        "./scene05",
+        "./scene01",
+        "../content/traceBridgeV3",
+        "./traceBridge"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/opening.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "572af6e0e23699398801a9cb692c290e01a5cada2976f2fe408d1c475c7fd610",
+      "category": "shared engine",
+      "imports": [
+        "./mirror",
+        "./scene01",
+        "../content/recoverySequence",
+        "./recoverySequence",
+        "../content/mirror",
+        "../content/opening",
+        "../content/socialOpening",
+        "../content/openingV4",
+        "../content/groupV4",
+        "./npcDelivery",
+        "./slice",
+        "./types"
+      ],
+      "proseCount": 12,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/openingPrivateV8.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "1e17f595c36c48954855218e1797cffe01abb4c66be166446a78b03524c467d4",
+      "category": "shared engine",
+      "imports": [
+        "../content/bulletinConversation",
+        "../content/scene04SideBeats",
+        "../content/openingV8Script",
+        "./masterScene04",
+        "./npcDelivery",
+        "./playerDialogue",
+        "./types"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/playerDialogue.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "b799df8939680f6d2548ab3fa2b90a43971b69fea0436ecb8401fe75284de62e",
+      "category": "shared engine",
+      "imports": [
+        "./types"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/recoverySequence.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "2524602c898809ed46de4b1e83532edd97796a46e373e3a490d00131815b10bf",
+      "category": "shared engine",
+      "imports": [
+        "../content/recoverySequence",
+        "./npcDelivery",
+        "./types"
+      ],
+      "proseCount": 5,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/scene01.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "ac33c2b0e0e39e707443109442cbfc4d631e86b78bd694eb33f9b6d7c0900a3c",
+      "category": "shared engine",
+      "imports": [
+        "../content/masterSceneV8",
+        "./openingPrivateV8",
+        "../content/masterScene02Eli",
+        "../content/masterScene02Friends",
+        "./groupTitle",
+        "../content/masterScene02V3",
+        "./naturalConversation",
+        "../content/traceBridgeV3",
+        "./traceBridge",
+        "./archiveOrigin",
+        "./sourceInvestigation",
+        "./scene06",
+        "../content/scene01",
+        "../content/scene02",
+        "../content/scene03",
+        "./npcDelivery",
+        "./menuPreferences",
+        "./types",
+        "../content/actIRegistry",
+        "../content/actIFinal",
+        "./chapter1",
+        "./scene04",
+        "./scene05",
+        "../content/scene04Final",
+        "../content/masterScene02V2",
+        "../content/masterScene03",
+        "../content/storyPhotos",
+        "./playerDialogue",
+        "../content/masterSceneV7"
+      ],
+      "proseCount": 4,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/scene04.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "3261668f8e7145784943714aa4a6f73ab5a73d889259468c8802e0ef5450bcfb",
+      "category": "shared engine",
+      "imports": [
+        "./archiveOrigin",
+        "./types",
+        "../content/scene01",
+        "../content/scene04Final"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/scene05.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "37698643d22d38b46948f4983ff16c733dd68feebb1917ca596dae3a663c51e5",
+      "category": "shared engine",
+      "imports": [
+        "./naturalConversation",
+        "./archiveOrigin",
+        "../content/versionHistoryConversationData",
+        "../content/versionHistoryConversation",
+        "./types",
+        "../content/scene01",
+        "../content/scene05Final",
+        "./scene01"
+      ],
+      "proseCount": 7,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/scene06.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "969e2dd117953725ec149dda42f291c193109ef30fdf4b7303b7ffda732d9f9e",
+      "category": "shared engine",
+      "imports": [
+        "./investigationAccess",
+        "./naturalConversation",
+        "../content/naturalConversation",
+        "../content/scene0607Revision",
+        "./sourceInvestigation",
+        "./types",
+        "../content/scene01",
+        "../content/scene06Final",
+        "./scene01"
+      ],
+      "proseCount": 8,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/scene09Config.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "b7480249875681b4a46d22cc28f7b14847a11289ce482504b1de012a9b6c8185",
+      "category": "shared engine",
+      "imports": [
+        "./types"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/scene10Config.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "ce72a3f8364c9e8ba573df09d5adcc7caa5548db0533ce25995387be1999b814",
+      "category": "shared engine",
+      "imports": [
+        "./types",
+        "../content/scene10Final",
+        "./sourceInvestigation",
+        "./scene01"
+      ],
+      "proseCount": 4,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/secondaryCardV2.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "a18ffd3ef689c9a00ec423ac35110ee723550b464ee0d7e806b90227a8b538b2",
+      "category": "shared engine",
+      "imports": [
+        "../content/secondaryCardV2",
+        "./types"
+      ],
+      "proseCount": 4,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/slice.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "629616a02a1c88142fad39c00a3d9af458be0cad0445f3f6c30ce9511dd89e1e",
+      "category": "shared engine",
+      "imports": [
+        "../content/e01Slice",
+        "./npcDelivery",
+        "./types"
+      ],
+      "proseCount": 7,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/sophieScene07Chat.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "34083eaa16dd83c3e475073272135ab67766a6f7798592ad5020f634e79d2674",
+      "category": "shared engine",
+      "imports": [
+        "../content/masterScene07",
+        "./npcDelivery",
+        "./masterScene07",
+        "./types"
+      ],
+      "proseCount": 4,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/sourceInvestigation.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "90d4b6993062ec1173d30e4d1536ee036aebcb0e76e30ab425f0a65632112e51",
+      "category": "shared engine",
+      "imports": [
+        "../content/scene0607Revision",
+        "./scene10Config",
+        "./scene09Config",
+        "./types",
+        "../content/scene01",
+        "../content/sourceInvestigations",
+        "./scene01"
+      ],
+      "proseCount": 28,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/starredNumberV2.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "0238557961f0bd5c55527513e9d4aa79cf53c0c19bc1e5368d15f0880853ac9c",
+      "category": "shared engine",
+      "imports": [
+        "../content/starredNumberV2",
+        "./types"
+      ],
+      "proseCount": 5,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/trace.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "ebfed116ae63539b3ed8905d193a6d72972b4b455dea84c89b4e11cd9a4ad43e",
+      "category": "shared engine",
+      "imports": [
+        "./naturalConversation",
+        "../content/traceReference",
+        "./archiveOrigin",
+        "./scene05",
+        "./scene04",
+        "./types",
+        "./traceBridge"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/traceBridge.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "a9e5d105a9329507782e37949a024f22cd2545575aa8fc94011862027ba88808",
+      "category": "shared engine",
+      "imports": [
+        "../content/traceBridgeV3",
+        "./investigationAccess",
+        "./types"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/traceInstallation.ts",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "sha256": "48f47c042b8ee5b5a0f4f5117b37baaede32f44860d551d42e54c150600a2d00",
+      "category": "shared engine",
+      "imports": [],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/backend/playerBackend.ts",
+      "files": [
+        "assets/playerBackend-Bfk5WJqe.js"
+      ],
+      "sha256": "e953ead0f591b40b2e5ecd90030ecac957c38803bbd979741f37e3f710d0e812",
+      "category": "public application",
+      "imports": [
+        "./accountScope",
+        "@supabase/supabase-js",
+        "./config",
+        "./resilientAuthFetch"
+      ],
+      "proseCount": 5,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of public application and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "\u0000rolldown/runtime.js",
+      "files": [
+        "assets/rolldown-runtime-hePW80VL.js"
+      ],
+      "category": "bundler runtime",
+      "blocker": "Virtual source needs generated-code review and a pinned bundler identity."
+    },
+    {
+      "path": "src/content/characterFollowups.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "f5b35e323ee6ee9f58ae97f98c49f5e94cf224425928f5102f6d67c36958843d",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 26,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/lucasPhoto.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "f43e68a2abf79a861b31adf34c7b46ce093168f6ed75382d01b81f09820940d3",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 37,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene10.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "37ef4caa81892752d252461acc06faa84d7717caf41df75fe9acfe8a56c04326",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 50,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/masterScene10Media.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "5e85dedc3917531a8b9e36e8c9d931931248950136c9e00fb025cc77fe6518ec",
+      "category": "media reference",
+      "imports": [],
+      "proseCount": 81,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "SOP10_VC_01.mp3",
+        "SOP10_VC_02.mp3",
+        "SOP10_VC_03.mp3",
+        "SOP10_VC_04.mp3",
+        "SOP10_VC_05.mp3",
+        "SOP10_VC_06.mp3",
+        "SOP10_VD_01.mp3",
+        "SOP10_VD_02.mp3",
+        "SOP10_VD_03.mp3",
+        "SOP10_VD_04.mp3",
+        "SOP10_VD_05.mp3",
+        "SOP10_VD_06.mp3"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/sophieScene10Call.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "4c5d285bc22b797f2ee42c2a2783efd1b9c641b79dc1028f05fc86fc54aa5005",
+      "category": "media reference",
+      "imports": [],
+      "proseCount": 10,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [
+        "ch01_s10_sophie_call_01.mp3",
+        "ch01_s10_sophie_call_02.mp3",
+        "ch01_s10_sophie_call_03.mp3",
+        "ch01_s10_sophie_call_04.mp3"
+      ],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of media reference and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/PrivateChapterEngines.public.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "878860342971e41b5c831a6c789395736c94216f16b657d28929fca8f7dfb92c",
+      "category": "later episode references",
+      "imports": [
+        "./types"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [
+        "TA-S13-BACKUP-REQUEST",
+        "TA-S13-BACKUP-ATTACHMENT",
+        "TA-S14-EARLIER-EXPORT",
+        "TA-S14-STARRED-DISCREPANCY",
+        "TA-S15-RECORD-FRAGMENTS",
+        "TA-S17-EXPORT-MODIFICATION",
+        "TA-S18-INDEPENDENT-ASSESSMENT",
+        "TA-S19-RECOVERED-AUDIO",
+        "TA-S20-LOCKED-REVISION"
+      ],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of later episode references and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/campaignRecovery.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "7f9181b286742c942398ffe3b2612c0cb69c3ec07b1d8a9370384bf03fcb85cb",
+      "category": "shared engine",
+      "imports": [
+        "./recoveryPuzzle",
+        "./recoveryPuzzle",
+        "./types"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/characterFollowups.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "88c328b2029d7ba3cc2846837e6f7c229441761c064ff689a2a0a93e3c846ef6",
+      "category": "shared engine",
+      "imports": [
+        "../content/characterFollowups",
+        "./npcDelivery",
+        "./types"
+      ],
+      "proseCount": 9,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/engine.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "81d61561c4d303fe9562f8ff453a631136a24cdcfa4ee4ee82dba91c34505e5b",
+      "category": "shared engine",
+      "imports": [
+        "./chapter3",
+        "./campaignRecovery",
+        "./storyDate",
+        "./chapter1",
+        "./traceBridge",
+        "../content/mirror",
+        "./chapter2Access",
+        "../content/actIRegistry",
+        "./masterScene04",
+        "./masterScene05",
+        "./masterCaseFile",
+        "./masterScene06",
+        "./masterScene07",
+        "./masterScene08",
+        "./masterScene09",
+        "./chapter2Finale",
+        "./chapter2Recovery",
+        "./chapter2Discussion",
+        "./chapter2Warning",
+        "./masterScene10",
+        "./lucasPhoto",
+        "./opening",
+        "./fixture",
+        "../content/episodes",
+        "./types",
+        "./slice",
+        "./phase03b",
+        "./characterFollowups"
+      ],
+      "proseCount": 8,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/lucasPhoto.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "041d22780934664f8366c49ae10e9831606a82932554fd33c4546357d4740e72",
+      "category": "shared engine",
+      "imports": [
+        "../content/lucasPhoto",
+        "../content/storyPhotos",
+        "./types"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/masterScene10.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "a68bb4341a684c0929022a50fa5ae657c3450cf1126d67a1285600f972c6828a",
+      "category": "shared engine",
+      "imports": [
+        "../content/sophieScene10Call",
+        "../content/masterScene10",
+        "./types",
+        "../content/masterScene10Media",
+        "./masterCaseFile"
+      ],
+      "proseCount": 6,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/phase03b.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "ed6ad1385fc1dc9e5f6aaa1d1395db2ee3a2d875ede5788edfd00dc373c4b657",
+      "category": "shared engine",
+      "imports": [
+        "../content/e01Phase03b",
+        "./slice",
+        "../content/e01Slice",
+        "../content/gcroExport",
+        "./types",
+        "./npcDelivery"
+      ],
+      "proseCount": 2,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/recoveryPatterns.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "4e6685f3ea36661d543ed4e7165e0755bc2d5e9de73915714431e2186a493cf8",
+      "category": "shared engine",
+      "imports": [],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/recoveryPuzzle.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "cc7d10eded1669201213f5e01d9943f8cfe7d7f4cb97f1b49bc9ec690a2a5bd7",
+      "category": "shared engine",
+      "imports": [
+        "./recoveryPatterns"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/save.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "a870c153cddeea1cd8b5940929aacf7a5b24314ac5e8d8072b5e12e490f18e38",
+      "category": "shared engine",
+      "imports": [
+        "./campaign",
+        "../backend/accountScope",
+        "idb",
+        "lz-string",
+        "./types",
+        "./engine"
+      ],
+      "proseCount": 10,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/types.ts",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "sha256": "aea164cc77d98c0dbfde5673f61b0979910ca590e90e079a9f01fbb09f8d145a",
+      "category": "shared engine",
+      "imports": [
+        "./storyDate",
+        "./openingPrivateV8",
+        "../content/recoverySequence",
+        "../content/recoverySequence",
+        "./chapter3",
+        "./chapter3",
+        "./chapter3",
+        "./campaignRecovery",
+        "./masterScene04",
+        "./masterScene05",
+        "./masterScene06",
+        "./masterScene10",
+        "./masterScene04",
+        "./masterScene05",
+        "./masterCaseFile",
+        "./masterScene06",
+        "./masterScene07",
+        "./masterScene08",
+        "./masterScene09",
+        "./chapter2Finale",
+        "./chapter2Recovery",
+        "./chapter2Discussion",
+        "./chapter2Warning",
+        "./masterScene10",
+        "./lucasPhoto",
+        "./chapter1",
+        "./chapter2Access"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/chapter1Plan.ts",
+      "files": [
+        "assets/sceneLibrary-9xvhb9co.js"
+      ],
+      "sha256": "d0c662d7a93c9ea01598ed654142ed20fa3c900395a6d2f66ced0175aa2af5e2",
+      "category": "narrative or metadata",
+      "imports": [],
+      "proseCount": 111,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/content/chapter1V2.ts",
+      "files": [
+        "assets/sceneLibrary-9xvhb9co.js"
+      ],
+      "sha256": "914f7f275a3177f8ddef18d0aca3309acfb9f6e04bef873ecd1f58da842226ad",
+      "category": "narrative or metadata",
+      "imports": [
+        "./chapter1Plan"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of narrative or metadata and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/sceneLibrary.ts",
+      "files": [
+        "assets/sceneLibrary-9xvhb9co.js"
+      ],
+      "sha256": "4fac6bffae4bae1762098fc602f0ada3a46f5d0b250936bfeb986f2679c25e7b",
+      "category": "shared engine",
+      "imports": [
+        "./opening",
+        "./campaign",
+        "../content/masterChapterMetadata",
+        "./masterScene07",
+        "./masterScene08",
+        "./masterScene09",
+        "./investigationAccess",
+        "../content/chapter1Plan",
+        "../content/chapter1V2",
+        "../content/sourceInvestigations",
+        "../content/versionHistoryConversation",
+        "./types",
+        "./masterScene04",
+        "./masterScene05",
+        "./masterScene06",
+        "./scene01"
+      ],
+      "proseCount": 4,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/board.ts",
+      "files": [
+        "assets/store-BXcp5C_-.js"
+      ],
+      "sha256": "33fea838bbe4f74b0f7b2b39ed94f8a3ec861bed6bdfa34b5f75fb5d3c1c3c80",
+      "category": "shared engine",
+      "imports": [
+        "./types"
+      ],
+      "proseCount": 9,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/cloudTelemetry.ts",
+      "files": [
+        "assets/store-BXcp5C_-.js"
+      ],
+      "sha256": "c2c5828a6f1991b32d26f45877951dbc40809c61af937842582862b6f9f30bb8",
+      "category": "shared engine",
+      "imports": [
+        "./types",
+        "./campaignRecovery",
+        "./sceneLibrary"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/familyPhoto.ts",
+      "files": [
+        "assets/store-BXcp5C_-.js"
+      ],
+      "sha256": "033b4686093f612533d76a5d257c7c0895ea8911032ea98310d94266794a70d6",
+      "category": "shared engine",
+      "imports": [
+        "../content/storyPhotos",
+        "./types"
+      ],
+      "proseCount": 0,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/masterContinuations.ts",
+      "files": [
+        "assets/store-BXcp5C_-.js"
+      ],
+      "sha256": "54b0d8d8906e15579571700a9b16c32c9c5566659b2d61505001eeb96131bcac",
+      "category": "shared engine",
+      "imports": [
+        "./chapter3",
+        "./types",
+        "./campaignRecovery",
+        "./masterScene05",
+        "./masterScene06",
+        "./masterScene07",
+        "./masterScene08",
+        "./masterScene09",
+        "./chapter2Finale",
+        "./chapter2Recovery",
+        "./chapter2Discussion",
+        "./chapter2Warning",
+        "../content/masterScene10",
+        "./masterScene10"
+      ],
+      "proseCount": 1,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/phonePresentation.ts",
+      "files": [
+        "assets/store-BXcp5C_-.js"
+      ],
+      "sha256": "ee5e7b154d25518228cd57ca55ea9b5a79b1c3b322c7e3f256ebe4155cd4226a",
+      "category": "later episode references",
+      "imports": [
+        "./cipherIdentity",
+        "./chapter3",
+        "./chapter2Finale",
+        "./groupTitle",
+        "./traceBridge",
+        "./investigationAccess",
+        "./sourceInvestigation",
+        "./types"
+      ],
+      "proseCount": 4,
+      "overlap": [],
+      "protectedReferences": [
+        "TA-S13-OPEN-1",
+        "TA-S14-LINE-1",
+        "TA-S20-TRACE-REFERENCE",
+        "TA-S12-OPEN-1",
+        "TA-S20-group-NPC-1",
+        "TA-S11-COMPLETE"
+      ],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of later episode references and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/store.ts",
+      "files": [
+        "assets/store-BXcp5C_-.js"
+      ],
+      "sha256": "759c2145b32bf3bf587f9fe0807113524e2bf8ea122359a3443efaef9731b69a",
+      "category": "shared engine",
+      "imports": [
+        "./v13Migration",
+        "./cloudTelemetry",
+        "./phonePresentation",
+        "./chapter3",
+        "./campaignRecovery",
+        "./storyDate",
+        "./openingPrivateV8",
+        "./campaign",
+        "./development",
+        "./archiveOrigin",
+        "./trace",
+        "./sourceInvestigation",
+        "./scene06",
+        "./starredNumberV2",
+        "./lastCheckInV2",
+        "./secondaryCardV2",
+        "./inventoryFinaleV2",
+        "./scene05",
+        "./chapter1",
+        "./masterScene04",
+        "./masterScene05",
+        "./masterCaseFile",
+        "./masterScene06",
+        "./masterScene07",
+        "./masterScene08",
+        "./masterScene09",
+        "./chapter2Finale",
+        "./chapter2Recovery",
+        "./chapter2Discussion",
+        "./chapter2Warning",
+        "./masterScene10",
+        "./masterContinuations",
+        "./familyPhoto",
+        "./lucasPhoto",
+        "./playtest",
+        "./chapter2Reunion",
+        "./mirror",
+        "./chapter2Access",
+        "./scene01",
+        "./recoverySequence",
+        "./opening",
+        "../content/opening",
+        "zustand",
+        "./engine",
+        "./save",
+        "./types",
+        "./board",
+        "./slice",
+        "./phase03b",
+        "./phase03b",
+        "./phase03b",
+        "./phase03b",
+        "./characterFollowups",
+        "../content/characterFollowups",
+        "./sceneLibrary",
+        "./engine"
+      ],
+      "proseCount": 9,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    },
+    {
+      "path": "src/game/v13Migration.ts",
+      "files": [
+        "assets/store-BXcp5C_-.js"
+      ],
+      "sha256": "9c182fe86fe9a716d9ac2952477820d697c2f810ba3c106263f9fbd8251aeb82",
+      "category": "shared engine",
+      "imports": [
+        "../content/cipherV13",
+        "../content/mayaConversationV3",
+        "./mayaConversationV3",
+        "./types"
+      ],
+      "proseCount": 2,
+      "overlap": [],
+      "protectedReferences": [],
+      "media": [],
+      "qa": false,
+      "privileged": false,
+      "disposition": "Blocked pending exact review of shared engine and dependencies. Static indicators do not establish runtime disclosure."
+    }
+  ]
+}

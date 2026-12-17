@@ -1,0 +1,72 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { decompressFromUTF16 } from 'lz-string'
+import { openDB } from 'idb'
+import { scopedKey } from '../backend/accountScope'
+import { episodeOf } from './episode'
+import type { GameSave } from '../game/types'
+import type { prepare } from './episodeRuntime'
+
+export type Runtime = Awaited<ReturnType<typeof prepare>>
+
+export async function localSummary() {
+  const db = await openDB(scopedKey('the-archive-reboot'),1,{
+    upgrade(connection){connection.createObjectStore('saves')}
+  })
+  try {
+    let save:GameSave|undefined = await db.get('saves','primary')
+    const pending = sessionStorage.getItem(scopedKey('the-archive-reboot:pending-save:v1'))
+    if (pending) {
+      try {
+        const journal = JSON.parse(pending.startsWith('LZ1:') ? decompressFromUTF16(pending.slice(4)) : pending)
+        if (journal.save?.saveRevision > (save?.saveRevision??0)) save=journal.save
+      } catch { /* The runtime handles recovery. Never discard the original journal here. */ }
+    }
+    return {chapter:episodeOf(save), empty:!save && !pending,
+      started:!!(save?.masterOpening && save.saveRevision || save?.prologue || save?.player || save?.chapter1 || save?.chapter2Access || save?.e01)}
+  } finally {db.close()}
+}
+
+export async function authorizedBytes(api:SupabaseClient,owner:string,chapter:number,asset:string) {
+  const session = (await api.auth.getSession()).data.session
+  if (!session || session.user.id!==owner) throw Error('Account changed')
+  const ticket = await fetch('/api/protected-content',{
+    method:'POST',cache:'no-store',redirect:'error',
+    headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},
+    body:JSON.stringify({story:'greyhaven',chapter,asset})
+  })
+  if (!ticket.ok) throw Error(ticket.status===403?'Access pending':'Delivery unavailable')
+  const {url,sha256} = await ticket.json()
+  const signed = new URL(url)
+  const project = new URL(import.meta.env.VITE_SUPABASE_URL)
+  const runtime = asset==='runtime-'+chapter
+  const prefix = '/storage/v1/object/sign/chapter-0'+chapter+'/'+(runtime?'runtime':'media')+'/'+sha256
+  if (project.protocol!=='https:' || signed.origin!==project.origin || signed.username || signed.password ||
+      signed.hash || !signed.searchParams.get('token') || !/^[0-9a-f]{64}$/.test(sha256) ||
+      !(runtime?['.json']:['.png','.mp3','.mp4']).some(ext=>signed.pathname===prefix+ext))
+    throw Error('Invalid asset ticket')
+  const response = await fetch(signed,{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'})
+  if (!response.ok) throw Error('Download failed')
+  const bytes = await response.arrayBuffer()
+  const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')
+  if (hash!==sha256 || (await api.auth.getSession()).data.session?.user.id!==owner) throw Error('Content verification failed')
+  return bytes
+}
+
+export async function loadRuntime(api:SupabaseClient,owner:string,name:string,chapter:number) {
+  const data = await authorizedBytes(api,owner,chapter,'runtime-'+chapter)
+  const packet = JSON.parse(new TextDecoder().decode(data))
+  if (packet.chapter!==chapter || packet.story!=='greyhaven' || typeof packet.code!=='string' ||
+    typeof packet.css!=='string' || !packet.media) throw Error('Incorrect runtime')
+  const url = URL.createObjectURL(new Blob([packet.code],{type:'text/javascript'}))
+  try {
+    const module: {prepare:typeof prepare} = await import(/* @vite-ignore */ url)
+    const runtime = await module.prepare(api,owner,name,packet.media,async asset=>{
+      const n=Number(/^(?:paid|runtime)-([1-5])-[a-f0-9]{24}$/.exec(asset)?.[1])
+      if (!n || n>chapter) throw Error('Incorrect media')
+      const bytes=await authorizedBytes(api,owner,n,asset)
+      const type=n===5?'video/mp4':Object.keys(packet.media).some(k=>packet.media[k]===asset&&k.endsWith('.png'))?'image/png':'audio/mpeg'
+      return new Blob([bytes],{type})
+    })
+    return {...runtime,css:packet.css as string,chapter}
+  } finally {URL.revokeObjectURL(url)}
+}

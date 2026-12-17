@@ -61,7 +61,7 @@ export function MasterUnknownConversation({onBack}:{onBack:()=>void}) {
       {!recoveryChoices.deliveredEvents.includes('TA-V13-CAMPAIGN')&&p.complete&&usesScene04Install(p)&&!p.traceInstalled&&p.traceInstallStartedAt===undefined&&<article className="scene01-invitation" aria-label="TRACE setup"><strong>TRACE setup is available</strong><p>Local simulated interface · source and safety unverified · no contacts or location access. No archive will be opened and no recovery will start.</p><button className="opening-primary" onClick={()=>act({type:'begin-trace-install'})}>INSTALL TRACE</button></article>}
       {(p.revision==='v10'?!!scene05:p.complete&&(!usesScene04Install(p)||p.traceInstalled))&&<MasterScene05Conversation/>}
       <MasterCardDisclosure/>
-      {recovery&&<PrivateChatTimeline character="unknown" lines={recovery.lines} typing={!!recovery.queue.length} renderContent={line=>{
+      {(import.meta.env.MODE!=='public-soft-launch'||Number(import.meta.env.VITE_RUNTIME_EPISODE)>=2)&&recovery&&<PrivateChatTimeline character="unknown" lines={recovery.lines} typing={!!recovery.queue.length} renderContent={line=>{
         const id=recovery.narrativeV13&&line.text==='Earlier Contact Export'?'TA-S14-EARLIER-EXPORT':recovery.narrativeV13&&line.text==='Daniel’s record fragments'?'TA-S15-RECORD-FRAGMENTS':undefined
         return id?<button className="opening-choice" onClick={()=>setEpisode2Document(id)}>Open {line.text}</button>:undefined
       }}/>} 

@@ -1,0 +1,33 @@
+.archive-library {
+  height:100dvh; overflow:auto; color:#e9eee8; background:radial-gradient(ellipse at top right,#183633,transparent 65%),#091211;
+  font:16px/1.5 system-ui,sans-serif; padding:clamp(16px,4vw,48px);
+}
+.archive-library section {text-align:left}
+.archive-library header,.archive-library section {max-width:1024px;margin:auto}
+.archive-library header {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1px solid #ffffff26;padding-bottom:14px}
+.archive-library strong {letter-spacing:.22em}
+.archive-library button {background:transparent;color:#becfc9;border:0;padding:12px;cursor:pointer;min-height:44px;font:inherit}
+.archive-library button[aria-current] {color:#baf9df;box-shadow:inset 0 -2px #91cfb9}
+.archive-library h1,.archive-library h2 {font:normal clamp(30px,4vw,46px)/1.08 Georgia,serif;margin:10px 0 24px}
+.archive-library small,.archive-motto {color:#acd5c5;letter-spacing:.13em;text-transform:uppercase;font-size:12px}
+.archive-motto {margin-top:clamp(24px,5vw,52px)}
+.archive-library article {position:relative;isolation:isolate;overflow:hidden;border:1px solid #ffffff26;border-radius:14px;padding:clamp(20px,4vw,48px)}
+.archive-feature img,.archive-feature:before {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.archive-feature:before {content:"";background:linear-gradient(90deg,#071110fa,#071110cb 42%,transparent);z-index:-1}
+.archive-feature div {max-width:400px}
+.archive-feature h2 {font-size:clamp(44px,6vw,76px);margin-bottom:14px}
+.archive-feature button,.archive-library .archive-profile button {background:#b3e0cc;color:#10231f;border-radius:7px;font-weight:600;padding:12px 20px;transition:background .2s}
+.archive-feature button:hover {background:#dcf8eb}
+.archive-upcoming {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.archive-upcoming article {background:repeating-linear-gradient(115deg,#172522,#172522 6px,#192a26 7px)}
+.archive-upcoming article+article {background:radial-gradient(circle at 95% 120%,#455243,#192122 68%)}
+.archive-upcoming h2 {font-size:clamp(20px,3vw,30px);margin-bottom:0}
+.archive-profile {max-width:580px;overflow-wrap:anywhere}
+.archive-profile button {margin:4px}
+.archive-profile img {border-radius:50%}
+@media(max-width:600px){
+ .archive-feature {padding-top:130px!important}
+ .archive-feature:before {background:linear-gradient(transparent,#071110ed 42%,#071110)}
+ .archive-upcoming {grid-template-columns:1fr}
+ .archive-library nav {width:100%;display:flex;justify-content:space-between}
+}

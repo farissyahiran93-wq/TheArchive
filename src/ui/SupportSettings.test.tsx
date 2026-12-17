@@ -2,7 +2,8 @@ import '@testing-library/jest-dom/vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import type { GameSave } from '../game/types'
-import { SupportSettings, supportLink } from './SupportSettings'
+import { SupportSettings } from './SupportSettings'
+import { supportLink } from './supportLink'
 vi.mock('../backend/cloudRegistration', () => ({ getSupportProfile: vi.fn().mockResolvedValue({ public_player_id: 'GH-TEST', display_name: 'Alex' }) }))
 vi.mock('../game/sceneLibrary', () => ({ resumeLabel: () => 'Chapter 1 · Scene 03' }))
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })

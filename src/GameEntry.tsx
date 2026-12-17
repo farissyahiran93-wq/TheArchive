@@ -10,12 +10,15 @@ import { flushGameWrites, resumeRuntime, startSceneReplay, suspendRuntime, useGa
 import { MainMenu, type MenuPage } from './ui/MainMenu'
 import './ui/main-menu.css'
 
-export default function GameEntry() {
+export default function GameEntry({startEpisode}:{startEpisode?:number}={}) {
   const { save, ready, recoveryRequired, hydrate, saveError } = useGameStore()
   const legacy = isLegacyOpeningFixture()
   const gameplayTest = compatibilityFixturesEnabled && new URLSearchParams(location.search).has('gameplaytest')
   const [playing,setPlaying]=useState(legacy || gameplayTest)
   const [page,setPage]=useState<MenuPage>('main')
+  useEffect(() => {
+    if (page === 'chapters') window.dispatchEvent(new Event('account-refresh'))
+  }, [page])
   const [session,setSession]=useState(0)
   const [error,setError]=useState('')
   const [cloudNameWarning,setCloudNameWarning]=useState('')
@@ -48,7 +51,7 @@ export default function GameEntry() {
     return()=>{window.removeEventListener('online', retry);window.clearInterval(timer)}
   },[ready,recoveryRequired,save.cloudRegistrationRequest])
   useEffect(()=>{
-    if (!cloudRegistrationEnabled || !ready || recoveryRequired || !save.cloudRegistrationRequest || !save.player?.name) return
+    if (import.meta.env.MODE === 'public-soft-launch' || !cloudRegistrationEnabled || !ready || recoveryRequired || !save.cloudRegistrationRequest || !save.player?.name) return
     const requestId=save.cloudRegistrationRequest, name=save.player.name
     const retry=()=>{void (async()=>{
       await flushGameWrites()
@@ -106,6 +109,22 @@ export default function GameEntry() {
     return()=>{window.removeEventListener('keydown',key);window.removeEventListener('popstate',back)}
   },[playing])
   const enter=()=>{if(!compatibilityFixturesEnabled&&!canContinueCampaign(useGameStore.getState().save))return;setStartScene(undefined);resumeRuntime();const current=useGameStore.getState().save;if(cloudRegistrationEnabled&&!current.cloudRegistrationRequest&&!current.cloudSyncSuspended)useGameStore.getState().attachCloudRegistration(crypto.randomUUID());setSession(s=>s+1);setPlaying(true)}
+  const started=useRef(false)
+  useEffect(()=>{
+    if (!ready || recoveryRequired || !startEpisode || started.current || import.meta.env.MODE!=='public-soft-launch') return
+    started.current=true
+    const store=useGameStore.getState()
+    const before=store.save
+    if (startEpisode===2) store.startV13Episode2()
+    if (startEpisode===3) store.chapter3Action({type:'start-private-v13'})
+    if (startEpisode===4) store.chapter4Action({type:'start-private-v13'})
+    if (startEpisode===5) store.chapter5Action({type:'start-private-v13'})
+    const startedEpisode=useGameStore.getState().save!==before
+    void flushGameWrites().then(()=>{
+      if (!startedEpisode) setError('Finish the previous episode on this investigation first.')
+      else { resumeRuntime(); setPlaying(true) }
+    })
+  },[ready,recoveryRequired,startEpisode])
   const leave=()=>{suspendRuntime();setPage('main');setPlaying(false)}
   const exitDialog=exitPrompt&&<div className="native-exit-backdrop" role="dialog" aria-modal="true" aria-labelledby="native-exit-title"><div><h2 id="native-exit-title">Do you want to leave the game?</h2><p>Your progress is saved on this device.</p><button onClick={()=>setExitPrompt(false)}>CANCEL</button><button onClick={()=>{void flushGameWrites().finally(()=>NativeApp.exitApp())}}>LEAVE GAME</button></div></div>
   // Reuse the existing recoverable-save screen, preserving its backup controls.

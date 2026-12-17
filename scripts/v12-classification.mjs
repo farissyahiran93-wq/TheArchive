@@ -45,6 +45,19 @@ const reviewedUtilities=new Map([
  ['src/game/playtest.ts','5dafda04deee61d8a1ee2e9bc3a8889d62a820bb8eaa1ec5978a17a9413f0a5f'],
 ])
 const reviewedSharedLeaves = new Map([
+ ["src/ui/CallMusicBed.tsx",["957283e3a56aae78b26a0891d08856753de93ac281caf1e8f5ceef55a195bfd2","Volume control with caller-supplied file. Audio element suppressed in public mode."]],
+ ["src/ui/Chapter3V13Document.tsx",["ddd9533e712ea694faccec0915596e66052f8b1dfb7537050e236885af58b357","Generic portal and close controls. Document text comes from separately gated registry, never inline."]],
+ ["src/ui/CharacterAvatar.tsx",["4fd66a2068bf4a57786de77596ecf8ff7926c4826ecd9882af6318254eaa697d","Fingerprint icon, fallback and image rendering from separately classified character registry."]],
+ ["src/ui/ChatPhotoViewer.tsx",["b2442c05ac0dbc4b83cd674a011127dc256d6f4080ce09d96a287d8ea6ff22dc","Focus trap, pan and zoom over supplied children or chatPhotoSource. No embedded photo."]],
+ ["src/ui/GuidanceDot.tsx",["35665a35702dd6eaf66c19cfa78766ebceb27559f76ce08da0720c4642b78d80","Read-only matching of guidance target and motion preference."]],
+ ["src/ui/NpcPhotoMessage.tsx",["660816d385925947e0d3782bd2ea63cdcc0a37982028eb923eac23c6b138e584","Photo button and retry fallback use supplied image props only."]],
+ ["src/ui/UnknownTypingBubble.tsx",["79f3ef0823a7f435188bb823207e5169ef867ae45242fe4221bd80ff57ff186e","Typing dots and existing identity selector only. No caller identity data embedded."]],
+ ["src/ui/useTraceScan.ts",["412f3ad8be331d0542095dea2965bc04d40524c157e029120a57feff9fa18201","Chapter 1 visibility and elapsed timer checkpoints only. No narrative, paid grant or QA entry."]],
+ ["src/backend/syncJournal.ts", ["1fe693a5dad028b0445eb01387b37262fea0f71d9090febcf292a1056f0cc692", "Account-scoped IDB staging, retry identity and revision checks over opaque snapshots."]],
+ ["src/platform/stories.ts", ["a0f4f7a06d8e53295473f1bd77b9d4a2fb612ca9450ffcb4b22d55d9168e7907", "Safe Episode 1 premise and catalog, poster reference and account-scoped key helper only."]],
+ ["src/backend/accountScope.ts", ["d7ff6892c82bcf483f56d63b7ed760716d56c5d3dfc3a7c60b296e34f6c8e5c6", "In-memory owner binding and key separation with no embedded credentials or payloads."]],
+ ["src/backend/chapterAccess.ts", ["ae2dc7b01da2a4b884a449dc393bdca002bb12a132a7f4e26109806f087ffd11", "Empty React context for entitlement display only."]],
+ ["src/ui/supportLink.ts", ["254b30e1d872bee63ccb0a5055160c8fdcb10f80c76de49cc06c059f6abcf03b", "Encodes a manually reviewed string and validates a supplied number. No embedded recipient or transmission."]],
  ['src/ui/chatGrouping.ts', ['ad6d6bf78c83f0cce6b036d5d87fab89d6b74b9dc9e84f7ad3d6b2e19e0d2559', 'Groups adjacent sender values and returns presentation classes.']],
  ['src/ui/useCallSubtitleReady.ts', ['740d7695f99091fcfcd7a4083582f3d411388c632be0c1413055dae309fce1e5', 'React clock updates for caller-supplied subtitle timestamps. Later-scene import is type-only.']],
  ['src/ui/usePhoneBack.ts', ['21ea26ef43f1fef8c29da99839a8f5862da030ca7d8218ef4843714671f71bc2', 'React hook stack for Back handlers.']],
@@ -57,6 +70,14 @@ const reviewedSharedLeaves = new Map([
  ['src/backend/config.ts', ['2cd29e1739fb0462bdf73dbddb46c745ca73ae2593ab0a58c6a00e45ecba53f3', 'Validates supplied browser backend settings and rejects privileged keys. Contains no configured keys.']],
 ])
 const reviewedPublicSubstitutes = new Map([
+ ['src/content/chatScenes.public.ts',['2d2747da22e88669ef4c76b5e9cd3e8dc816a36723fddfee1eaaab6ae559f5bf','Episode 1 event-to-scene lookup and legacy ID normalization only. The ch02_scene05_version_history identifier belongs to the historical Chapter 1 path.']],
+ ["index.html", ["37e7ac6245aa25d0af328d19cc5282c352b96ef626de006dd8d1723459161dbc", "Platform metadata and mount only. Dependencies have separate release checks."]],
+ ["src/backend/resilientAuthFetch.ts", ["23d065450816fff6700c3ca59a69c6ccb7b37ae553d4dae422f60db8fb4f757d", "Wraps fetch with bounded same-origin token refresh retry delay. No embedded secret."]],
+ ["src/main.public.tsx", ["88458fe5f449760a75a41f02f98d57fdafede02143ff93451483ebe24f8cdd04", "Mounts the account gate in StrictMode. Game content stays in a separate lazy import."]],
+ ["src/platform/Library.tsx", ["839f990f39ca58c5a952e007d5609320e9e14f79c7eea3c23f1ffc3840053aa6", "Catalog UI and two non-interactive slots. Reads safe metadata and position from props."]],
+ ["src/platform/library.css", ["3f295d2fd39944bffcce3183964d1d8bdb73fc67a1df7061d268b87f2a408114", "Catalog presentation only. No external resources or story copy."]],
+ ["src/account.css", ["99291fbbd10c3e5f7147fd336d1352890313c3ad2a4c0608dd6bf9858c7b52a8", "Account styling. Only resource is the existing investigation room poster."]],
+ ["src/Account.tsx", ["5a10fd2077af204a1368838bcebed5c8b0f9196f21c2f107d9f4a3f0e167dc4a", "Google PKCE, scoped session, own profile RPC and owner restore. No privileged key or embedded chapter content. Lazy dependencies require independent review."]],
  ['src/game/fixture.public.ts', ['b060020155a6e328eb7a8ee58e4d08a0a63e7767bf2d7112c2a5a3f9dfdc051c', 'Empty choices and empty line function for the excluded development conversation.']],
  ['src/content/digitalArchive.public.ts', ['f652f1cfbc34b391aa9dc5b84d2bd1ac36726c2380905759499e3ba513c56e44', 'Type-only historical schema and empty recovered conversation and note collections.']],
  ['src/game/PrivateChapterAccess.public.ts', ['b9440b3f0e9b2a178eba54a5a1b1eb4b674ff38514e5311deee5f7e82bd1b95d', 'Type-only imports and inert access functions. Invalid later state is rejected.']],
@@ -93,6 +114,8 @@ export function classifyReviewedShared(path,hash,publicModules,privateModules){
  return undefined
 }
 export function classifyReviewedArtifact(path,hash,privateHash){
+ if(path==='index.html' && hash==='036af8889156e72f174bd0aa1ac306cb86d5b6dbbd273147ac44fb1633c45f21')
+  return {classification:'PUBLIC',review:'HASH_REVIEWED_HTML',reason:'Reviewed TheArchive HTML mount, favicon and local script, preload and CSS references. Linked artifacts require separate approval.'}
  if(path==='assets/index-Devg2atP.css' && hash==='6eb8a31dfc16590b0de69ba0dcd1219fd61b2378f6e76533f29ce000f2a606d0')
   return {classification:'PUBLIC',review:'HASH_REVIEWED_CSS',reason:'Inspected emitted stylesheet content declarations and asset URLs. Only UI counters, glyphs and two Greyhaven wallpapers are rendered or loaded. No CSS imports or attribute-generated text.'}
  if(path==='assets/web-B1A1uwmE.js' && hash==='d8a0891d7b162dce53c035ca6ca0738b8b1af5cf55dd3c774481793c8d804bb8')

@@ -3,6 +3,14 @@ import { createProtectedDelivery } from '../../server/protectedDelivery.mjs'
 const options={projectUrl:'https://example.supabase.co',publicKey:'public',serviceKey:'secret',manifest:{scene:{chapter:2,path:'story/scene.json'}},progressionCheck:async()=>true}
 const response=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{'content-type':'application/json'}})
 describe('protected content delivery',()=>{
+ it('rejects cross-story requests and mismatched manifest entries before signing',async()=>{
+  const fetcher=vi.fn()
+  const request={authorization:'Bearer test',asset:'scene',chapter:2}
+  expect((await createProtectedDelivery({...options,fetcher})({...request,story:'synthetic'})).status).toBe(404)
+  const manifest={scene:{...options.manifest.scene,story:'synthetic'}}
+  expect((await createProtectedDelivery({...options,manifest,fetcher})(request)).status).toBe(404)
+  expect(fetcher).not.toHaveBeenCalled()
+ })
  it('denies absent sessions, unlisted assets and path traversal before signing',async()=>{
   const fetcher=vi.fn(); const deliver=createProtectedDelivery({...options,fetcher})
   expect((await deliver({chapter:2,asset:'scene'})).status).toBe(401)
@@ -57,8 +65,8 @@ describe('protected content delivery',()=>{
   expect((await deliver(request)).status).toBe(403)
   expect((await deliver(request)).status).toBe(503)
   expect(await deliver(request)).toEqual({status:200,body:{url:'https://example.supabase.co/storage/v1/object/sign/chapter-04/media/scene.mp4?token=test',expiresIn:60}})
-  expect(fetcher.mock.calls[1][0].pathname).toBe('/rest/v1/rpc/v13_paid_delivery_access')
-  expect(JSON.parse(fetcher.mock.calls[1][1].body)).toEqual({p_chapter:4})
+  expect(fetcher.mock.calls[1][0].pathname).toBe('/rest/v1/rpc/v15_delivery')
+  expect(JSON.parse(fetcher.mock.calls[1][1].body)).toEqual({p_story:'greyhaven',p_chapter:4})
  })
 })
 

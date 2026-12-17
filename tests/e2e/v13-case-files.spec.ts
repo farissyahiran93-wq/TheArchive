@@ -3,7 +3,7 @@ import { playV8Opening } from './chapter1-v8-opening'
 import { readPrimarySave } from './scene01-helper'
 
 async function inspectFiles(page:Page) {
- await page.getByRole('button',{name:'Show home page 2'}).click()
+ await page.getByRole('button',{name:'Show home page 1'}).click()
  await page.getByRole('button',{name:'Open Files',exact:true}).click()
  const files=page.getByRole('region',{name:'Case Files'})
  await expect(files.getByRole('button',{name:"Open Daniel's Notes"})).toHaveCount(1)

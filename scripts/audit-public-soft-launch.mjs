@@ -2,10 +2,18 @@ import { readdir, readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { verifyBoundary } from './verify-v151.mjs'
 import { classifications, classifyReviewedArtifact, unauthorizedModules } from './v12-classification.mjs'
 
 // Detection is a release gate, not proof that an incomplete inventory is safe.
 const markers = [
+  'v14_qa_entry',
+  'QA Testing Mode',
+  'Play From This Chapter',
+  'gh-qa-restart',
+  'gh-qa-run',
+  'gh-qa-chapter',
+  '/owner-entry/',
   "But I can't stop thinking about that card.",
   'There may be another version.',
   'There might be something I should have told you earlier.',
@@ -41,6 +49,10 @@ export function verifyLucideModules(modules, sourceHashes, family, installed, lo
   }).map(path => `${path}: unauthorized or unclassified Lucide module`)
 }
 
+export function incompleteInventory(entries) {
+  return entries.some(entry=>entry.classification==='UNCLASSIFIED')
+}
+
 export async function audit(directory) {
   const root = resolve(directory)
   const failures = []
@@ -48,7 +60,7 @@ export async function audit(directory) {
   // Filename hints are only candidates; unresolved inventory still fails below.
   const inventory = JSON.parse(await readFile(new URL('../docs/V12_MEDIA_INVENTORY.json', import.meta.url), 'utf8'))
   if (!Array.isArray(inventory.entries)) throw new Error('Media inventory is invalid')
-  const contentInventory = JSON.parse(await readFile(new URL('../docs/V12_CONTENT_INVENTORY.json', import.meta.url), 'utf8'))
+  const contentInventory = JSON.parse(await readFile(new URL('../docs/V15_1_INVENTORY.json', import.meta.url), 'utf8'))
   if (!Array.isArray(contentInventory.entries)) throw new Error('Content inventory is invalid')
   const knownSources = new Map(contentInventory.entries.map(entry => [entry.source, entry.sha256]))
   if(knownSources.size!==contentInventory.entries.length)failures.push('Duplicate content inventory paths')
@@ -66,19 +78,21 @@ export async function audit(directory) {
     }
   }
   await Promise.all(['src','public','api','server','docs/sources','docs/narrative'].map(dir=>checkSourceInventory(resolve(dir))))
-  for(const name of ['index.html','vite.config.ts','package.json','package-lock.json','tsconfig.json','tsconfig.app.json','tsconfig.node.json','scripts/audit-public-soft-launch.mjs','scripts/inventory-v12-content.mjs','scripts/v12-classification.mjs','scripts/v12-private-module-graph.mjs','scripts/report-v12-content.mjs']){
+  for(const name of ['index.html','vite.config.ts','package.json','package-lock.json','tsconfig.json','tsconfig.app.json','tsconfig.node.json','scripts/audit-public-soft-launch.mjs','scripts/inventory-v12-content.mjs','scripts/v12-classification.mjs','scripts/v12-private-module-graph.mjs','scripts/report-v12-content.mjs','scripts/inventory-v151.mjs','scripts/package-v15-private.mjs','scripts/package-v151.mjs','scripts/verify-v151.mjs']){
     seenSources.add(name)
     const hash=createHash('sha256').update(await readFile(name)).digest('hex')
     if(knownSources.get(name)!==hash)failures.push(`${name}: missing or changed in content inventory`)
   }
   for(const name of knownSources.keys())if(!seenSources.has(name))failures.push(`${name}: inventoried source is missing`)
-  if(contentInventory.entries.some(entry=>entry.classification==='UNCLASSIFIED'))failures.push('Content inventory contains unclassified entries')
+  if(incompleteInventory(contentInventory.entries))failures.push('Content inventory contains unclassified entries')
   if(!Array.isArray(contentInventory.artifactEntries))failures.push('Public artifact inventory is missing')
   else if(contentInventory.artifactEntries.some(entry=>!['PUBLIC','SHARED'].includes(entry.classification)))failures.push('Public artifact inventory contains unauthorized, invalid or unclassified entries')
   const artifactInventory=new Map((contentInventory.artifactEntries??[]).map(entry=>[entry.path,entry]))
   if(artifactInventory.size!==(contentInventory.artifactEntries??[]).length)failures.push('Duplicate public artifact inventory paths')
   const seenArtifacts=new Set()
   const graphChunks=new Set()
+  const outputHashes=new Set(), publicText=[]
+  let shellGraph
   try {
     const privateGraph=JSON.parse(await readFile('artifacts/v12-inventory/private-module-graph.json','utf8'))
     for(const entry of contentInventory.entries.filter(entry=>entry.source.startsWith('src/')&&entry.classification==='SHARED')){
@@ -86,7 +100,8 @@ export async function audit(directory) {
     }
   } catch { failures.push('Private module graph missing or invalid') }
   try {
-    const graph=JSON.parse(await readFile('artifacts/v12-inventory/public-module-graph.json','utf8'))
+    const graph=JSON.parse(await readFile('artifacts/v151-inventory/public-module-graph.json','utf8'))
+    shellGraph=graph
     if(graph.version!==3 || !Array.isArray(graph.chunks)||!graph.chunks.length)throw new Error('invalid graph')
     const emittedLucide = new Set()
     for(const chunk of graph.chunks){
@@ -95,7 +110,8 @@ export async function audit(directory) {
       graphChunks.add(chunk.file)
       const digest=createHash('sha256').update(await readFile(join(root,chunk.file))).digest('hex')
       if(digest!==chunk.sha256)failures.push(`${chunk.file}: public module graph does not match artifact`)
-      for(const source of unauthorizedModules(chunk.modules,contentInventory.entries))failures.push(`${source}: unauthorized or unclassified public module`)
+      const virtual=(contentInventory.virtualModules??[]).filter(x=>x.source.startsWith('\0')&&x.file===chunk.file&&x.sha256===digest&&x.hashScope==='emitted containing chunk')
+      for(const source of unauthorizedModules(chunk.modules,[...contentInventory.entries,...virtual]))failures.push(`${source}: unauthorized or unclassified public module`)
       for(const path of chunk.lucideModules) emittedLucide.add(path)
     }
     const observedLucide = Object.keys(graph.importers).filter(path => lucideModule.test(path))
@@ -128,6 +144,7 @@ export async function audit(directory) {
       if (media.test(name)) failures.push(`${name}: later-chapter media`)
       const bytes = await readFile(path)
       const digest = createHash('sha256').update(bytes).digest('hex')
+      outputHashes.add(digest)
       if(artifactInventory.get(name)?.sha256!==digest)failures.push(`${name}: missing or changed in public artifact inventory`)
       if(artifactInventory.get(name)?.review==='DUAL_BUILD_ARTIFACT'){
         let privateHash
@@ -139,6 +156,7 @@ export async function audit(directory) {
         failures.push(`${name}: media path or content is not on the reviewed public allowlist`)
       if (/\.(?:js|mjs|cjs|html|json|css|txt|svg)$/i.test(name)) {
         const data = bytes.toString('utf8')
+        publicText.push(data)
         if (/sourceMappingURL\s*=\s*data:/i.test(data)) failures.push(`${name}: inline source map`)
         if (/\/media\/chapter-0[2-5]-cover\./i.test(data)) failures.push(`${name}: restricted later-episode cover reference`)
         if (/\/(?:media|videos)\/(?:[^\s"'\x60/]+\/)*ch0[2-5]_s\d+[^\s"'\x60]*\.(?:png|jpe?g|webp|mp3|wav|ogg|m4a|mp4|webm)\b/i.test(data))
@@ -163,10 +181,12 @@ export async function audit(directory) {
     }
   }
   await visit(root)
+  if (!seenArtifacts.size || !artifactInventory.size || seenArtifacts.size!==artifactInventory.size)
+    failures.push('Public artifact inventory is empty or has a different file count')
   for(const name of artifactInventory.keys())if(!seenArtifacts.has(name))failures.push(`${name}: inventoried public artifact is missing`)
-  // The existing inventory is explicitly incomplete; an explicit, reviewed complete
-  // inventory and dependency graph are prerequisites to declaring this build safe.
-  failures.push('No complete, reviewed chapters 2–5 content and media inventory is available')
+  try {
+    failures.push(...verifyBoundary(contentInventory,shellGraph,publicText,outputHashes))
+  } catch (error) { failures.push('Unable to verify protected inventory and dependency graph: '+error.message) }
   return failures
 }
 if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {

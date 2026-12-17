@@ -52,7 +52,7 @@ export function advanceMasterContinuations(save:GameSave, now=Date.now()):GameSa
    next=masterScene10Action(masterScene10Action(next,{type:'query',value:inventoryCode},now),{type:'search'},now)
  if(!next.deliveredEvents.includes('TA-V13-CAMPAIGN')&&next.traceCampaign&&next.masterScene10?.phase==='return')
    next=masterScene10Action(next,{type:'home'},now)
- if(import.meta.env.MODE==='public-soft-launch')return next
+ if(import.meta.env.MODE==='public-soft-launch' && !(Number(import.meta.env.VITE_RUNTIME_EPISODE)>=2))return next
  next = advanceChapter2Warning(next, now)
  return advanceChapter2Finale(advanceChapter2Recovery(advanceChapter2Discussion(next, now), now), now)
 }

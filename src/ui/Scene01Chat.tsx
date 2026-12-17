@@ -1,3 +1,4 @@
+import { detectiveName } from '../backend/accountScope'
 import { BulletinLink } from './BulletinBrowser'
 import { V8PrivateComposer } from './V8PrivateChat'
 import { compatibilityFixturesEnabled } from '../game/campaign'
@@ -61,7 +62,7 @@ export function Scene01Chat({ thread, onBack }: { thread: 'sophie' | 'group'; on
   },[thread,historyEnabled,actI,pausePrivate])
   const navigation = useCaseNavigation()
   const [selected, setSelected] = useState<string | null>(null)
-  const [name, setName] = useState(scene?.groupNameDraft ?? save.player?.name ?? '')
+  const [name, setName] = useState(scene?.groupNameDraft ?? (detectiveName || save.player?.name || ''))
   const [error, setError] = useState('')
   const [photo,setPhoto]=useState<string|null>(null)
   const [invitationMembers, setInvitationMembers] = useState(false)

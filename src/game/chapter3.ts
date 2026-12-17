@@ -35,7 +35,7 @@ export const canStartChapter4=(save:GameSave)=>!save.chapter4&&save.chapter3?.co
   &&save.deliveredEvents.includes('TA-CH03-COMPLETE')&&save.deliveredEvents.includes('TA-CH04-ELIGIBLE')
 export const canStartChapter5=(save:GameSave)=>!save.chapter5&&save.chapter4?.complete===true&&!save.chapter4.narrativeV13
   &&save.deliveredEvents.includes('TA-CH04-COMPLETE')&&save.deliveredEvents.includes('TA-CH05-ELIGIBLE')
-export const canStartV13Episode5=(save:GameSave)=>import.meta.env.MODE!=='public-soft-launch'&&chapter5V13Screenplay.length===10
+export const canStartV13Episode5=(save:GameSave)=>(import.meta.env.MODE!=='public-soft-launch'||Number(import.meta.env.VITE_RUNTIME_EPISODE)===5)&&chapter5V13Screenplay.length===10
   &&!save.chapter5&&save.chapter4?.narrativeV13===true&&save.chapter4.complete&&save.chapter4.scene===40
   &&['TA-V13-CAMPAIGN','TA-V13-EP04-PRIVATE-START','TA-S40-COMPLETE','TA-CH04-COMPLETE','TA-CH05-ELIGIBLE']
     .every(id=>save.deliveredEvents.includes(id))
@@ -170,11 +170,11 @@ function campaignAction(save:GameSave,stage:Stage,a:Chapter3Action,now:number):G
       return enter({...save,deliveredEvents},stage,41,now)
     }
     if(stage==='chapter4'){
-      if(import.meta.env.MODE==='public-soft-launch'||save.chapter4||!save.chapter3?.narrativeV13||!save.chapter3.complete||!save.deliveredEvents.includes('TA-V13-CAMPAIGN')||!save.deliveredEvents.includes('TA-V13-EP03-PRIVATE-START')||!save.deliveredEvents.includes('TA-V13-S20-REFERENCE-DELIVERED')||!save.deliveredEvents.includes('TA-S30-COMPLETE')||!save.deliveredEvents.includes('TA-CH03-COMPLETE')||!save.deliveredEvents.includes('TA-CH04-ELIGIBLE'))return save
+      if((import.meta.env.MODE==='public-soft-launch'&&!(Number(import.meta.env.VITE_RUNTIME_EPISODE)>=4))||save.chapter4||!save.chapter3?.narrativeV13||!save.chapter3.complete||!save.deliveredEvents.includes('TA-V13-CAMPAIGN')||!save.deliveredEvents.includes('TA-V13-EP03-PRIVATE-START')||!save.deliveredEvents.includes('TA-V13-S20-REFERENCE-DELIVERED')||!save.deliveredEvents.includes('TA-S30-COMPLETE')||!save.deliveredEvents.includes('TA-CH03-COMPLETE')||!save.deliveredEvents.includes('TA-CH04-ELIGIBLE'))return save
       const prepared={...save,deliveredEvents:[...new Set([...save.deliveredEvents,'TA-V13-EP04-PRIVATE-START'])]}
       return canStartChapter4(prepared)?enter(prepared,'chapter4',31,now):save
     }
-    if(import.meta.env.MODE==='public-soft-launch'||stage!=='chapter3'||save.chapter3||!save.deliveredEvents.includes('TA-V13-CAMPAIGN')||!save.deliveredEvents.includes('TA-CH02-COMPLETE')||!save.deliveredEvents.includes('TA-CH03-ELIGIBLE')||!save.deliveredEvents.includes('TA-V13-S20-REFERENCE-DELIVERED')||!save.chapter2Finale?.revision)return save
+    if((import.meta.env.MODE==='public-soft-launch'&&!(Number(import.meta.env.VITE_RUNTIME_EPISODE)>=3))||stage!=='chapter3'||save.chapter3||!save.deliveredEvents.includes('TA-V13-CAMPAIGN')||!save.deliveredEvents.includes('TA-CH02-COMPLETE')||!save.deliveredEvents.includes('TA-CH03-ELIGIBLE')||!save.deliveredEvents.includes('TA-V13-S20-REFERENCE-DELIVERED')||!save.chapter2Finale?.revision)return save
     const prepared={...save,deliveredEvents:[...new Set([...save.deliveredEvents,'TA-V13-EP03-PRIVATE-START'])]}
     return canStartChapter3(prepared)?enter(prepared,'chapter3',21,now):save
   }

@@ -2,11 +2,12 @@
 export function createAdminOverview({ projectUrl, publicKey, serviceKey, fetcher = fetch }) {
  const root = new URL(projectUrl)
  if (root.protocol !== 'https:' || root.username || root.password || root.search || root.hash || !publicKey || !serviceKey) throw new Error('Invalid configuration')
+ const request=(url,options)=>fetcher(url,{...options,cache:'no-store',redirect:'error'})
  const privileged={apikey:serviceKey,authorization:`Bearer ${serviceKey}`}
  return async ({authorization})=>{
   if (!/^Bearer [A-Za-z0-9._-]+$/.test(authorization ?? '')) return {status:401,body:{error:'Authentication required'}}
   try {
-   const auth=await fetcher(new URL('/auth/v1/user',root),{headers:{apikey:publicKey,authorization}})
+   const auth=await request(new URL('/auth/v1/user',root),{headers:{apikey:publicKey,authorization}})
    if(!auth.ok)return {status:401,body:{error:'Invalid session'}}
    const user=await auth.json()
    if(typeof user.id!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(user.id)||user.is_anonymous!==false)return {status:403,body:{error:'Administrator access required'}}
@@ -15,7 +16,7 @@ export function createAdminOverview({ projectUrl, publicKey, serviceKey, fetcher
    if(claims.sub!==user.id || claims.aal!=='aal2' || claims.is_anonymous!==false)return {status:403,body:{error:'Administrator MFA required'}}
    const membership=new URL('/rest/v1/admin_users',root)
    membership.search=new URLSearchParams({select:'role',user_id:`eq.${user.id}`,active:'eq.true',limit:'1'}).toString()
-   const memberResponse=await fetcher(membership,{headers:privileged})
+   const memberResponse=await request(membership,{headers:privileged})
    if(!memberResponse.ok)return {status:503,body:{error:'Administration unavailable'}}
    const members=await memberResponse.json()
    if(!Array.isArray(members)||members.length!==1||!['ADMIN','SUPER_ADMIN','ANALYST'].includes(members[0].role))return {status:403,body:{error:'Administrator access required'}}
@@ -23,7 +24,7 @@ export function createAdminOverview({ projectUrl, publicKey, serviceKey, fetcher
    // marked as a test account. Fail closed if this bounded query is incomplete.
    const testersUrl=new URL('/rest/v1/player_entitlements',root)
    testersUrl.search=new URLSearchParams({select:'player_id',kind:'eq.TESTER',revoked_at:'is.null',limit:'101'}).toString()
-   const testerResponse=await fetcher(testersUrl,{headers:privileged})
+   const testerResponse=await request(testersUrl,{headers:privileged})
    if(!testerResponse.ok)throw new Error('Tester list unavailable')
    const testers=await testerResponse.json()
    if(!Array.isArray(testers)||testers.length>100)throw new Error('Tester exclusion unavailable')
@@ -32,7 +33,7 @@ export function createAdminOverview({ projectUrl, publicKey, serviceKey, fetcher
    const exclusion=testerIds.length ? `not.in.(${testerIds.join(',')})` : undefined
    async function count(path,parameters){
     const url=new URL(`/rest/v1/${path}`,root);url.search=new URLSearchParams(parameters).toString()
-    const response=await fetcher(url,{method:'HEAD',headers:{...privileged,Prefer:'count=exact'}})
+    const response=await request(url,{method:'HEAD',headers:{...privileged,Prefer:'count=exact'}})
     if(!response.ok)throw new Error('Count unavailable')
     const match=/\/(\d+)$/.exec(response.headers.get('content-range')??'')
     if(!match)throw new Error('Count unavailable')

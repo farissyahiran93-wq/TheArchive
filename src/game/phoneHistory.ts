@@ -12,7 +12,7 @@ const offers: {id:Chapter3CallId;event:string;name:string;scene:string}[]=[
 export function phoneHistory(save:GameSave):PhoneHistoryEntry[] {
  const history:PhoneHistoryEntry[]=[]
  const c=save.chapter3
- if(c?.voiceRevision){
+ if(import.meta.env.MODE!=='public-soft-launch'&&c?.voiceRevision||Number(import.meta.env.VITE_RUNTIME_EPISODE)>=3&&c?.voiceRevision){
   for(const offer of offers){
    const line=c.lines.find(item=>item.id===offer.event)
    if(!line)continue
@@ -34,6 +34,7 @@ export function phoneHistory(save:GameSave):PhoneHistoryEntry[] {
   const at=master.media?.connectedAt??master.lines.find(line=>line.id==='TA-S10-SOP-01')?.at??0
   history.push({id:'TA-S10-CALL',name:'Sophie Mercer',character:'sophie',thread:'sophie',scene:'Chapter 1 · Scene 10',at,label:master.phase==='ringing'?'Incoming call':master.phase==='missed'?'Missed or declined incoming call':'Voice call'})
  }
+ if(import.meta.env.MODE!=='public-soft-launch'||Number(import.meta.env.VITE_RUNTIME_EPISODE)>=4){
  const chapter4=save.chapter4?.lines.find(line=>line.thread==='unknown-number'&&(/^TA-S40-C4-NEXT/.test(line.id)||/^TA-S40-C5-NEXT/.test(line.id)))
  if(chapter4)history.push({id:'TA-S40-CALL',name:campaignContactName(save,'unknown-number'),character:'unknown',thread:'unknown-number',scene:'Chapter 4 · Scene 40',at:chapter4.at,label:(save.chapter4?.turn??0)<5?'Incoming call':'Voice call'})
  const legacyDaniel=save.chapter5 && !save.chapter5.cinematicRescue && save.chapter5.lines.find(line=>line.id==='TA-S49-C2-NEXT-0'&&line.thread==='daniel')
@@ -44,6 +45,7 @@ export function phoneHistory(save:GameSave):PhoneHistoryEntry[] {
   if(!line)continue
   const outcome=save.chapter5?.cinematicCalls?.[id]
   history.push({id,name:who==='noah'?'Noah Reed':'Daniel Mercer',character:who,thread:line.thread,scene:`Chapter 5 · Scene ${scene}`,at:line.at,label:outcome==='accepted'?'Answered video call':outcome==='declined'?'Declined video call':'Incoming video call'})
+ }
  }
  const earlier=save.prologue?.scene01?.messages.find(line=>line.id==='TA-S07-CALL-HISTORY')
  const earlierCall=save.deliveredEvents.includes('TA-S07-CALL-HISTORY')?save.masterScene07?.lines.find(line=>line.id==='TA-S07-CALL-S11'):undefined

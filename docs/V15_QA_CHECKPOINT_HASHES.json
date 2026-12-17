@@ -1,0 +1,32 @@
+[
+  {
+    "chapter": 1,
+    "sha256": "2b594983eebc52a7710738d96850752152ee5fdb0e7562f239248e9ce8d1e892",
+    "events": 6,
+    "evidence": 0
+  },
+  {
+    "chapter": 2,
+    "sha256": "7e5b713a5d3b8c2249528dfcf88d4572ac4e6d7f25da116cd4f785a024c8a47b",
+    "events": 700,
+    "evidence": 5
+  },
+  {
+    "chapter": 3,
+    "sha256": "c3b14555237d5514df151e9d6357deaad1eb5c6c2036e68fa55e251173427469",
+    "events": 1080,
+    "evidence": 12
+  },
+  {
+    "chapter": 4,
+    "sha256": "74fe879b7d948ab44bc187ffd4fe4a474beb231a7bfd9ace41d63bc7ded5ec60",
+    "events": 1505,
+    "evidence": 21
+  },
+  {
+    "chapter": 5,
+    "sha256": "1d3d1663e91f69b06bfdd72062f44b8066bb6add28e2ac0b70e6ef588d9896c7",
+    "events": 1775,
+    "evidence": 30
+  }
+]

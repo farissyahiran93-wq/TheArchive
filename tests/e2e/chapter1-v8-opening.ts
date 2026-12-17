@@ -1,3 +1,4 @@
+import { captureEntry } from './qaCapture'
 import { expect,type Page } from '@playwright/test'
 import { beginScene01 } from '../../src/game/scene01'
 import { newGame } from '../../src/game/types'
@@ -7,7 +8,7 @@ export async function playV8Opening(page:Page, readArticle = false, flow: 'v10' 
  if (flow === 'v10') {
   const save = {...newGame(), chapter1Edition:'ch01-v2-10' as const, masterOpening:true as const}
   await seedScene(page,beginScene01(save,sceneNow(save)),{release:true})
- } else {
+ } else if (!process.env.ARCHIVE_QA_CODE) {
   await page.clock.install()
   await page.goto('/',{waitUntil:'domcontentloaded',timeout:60000})
   await page.getByRole('button',{name:'NEW GAME',exact:true}).click()
@@ -16,6 +17,7 @@ export async function playV8Opening(page:Page, readArticle = false, flow: 'v10' 
  await page.clock.runFor(30000)
  await page.getByRole('button',{name:'Open Messages',exact:true}).first().click()
  await page.getByRole('button',{name:'Open Sophie conversation',exact:true}).click()
+ if(flow==='v13') await captureEntry(page,1)
  await page.clock.runFor(210000)
  await page.getByRole('textbox',{name:'Your name',exact:true}).fill('Alex')
  await page.getByRole('button',{name:'Send',exact:true}).click()

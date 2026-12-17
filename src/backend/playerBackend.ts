@@ -1,3 +1,4 @@
+import { accountClient } from './accountScope'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { publicBackendConfig } from './config'
 import { resilientAuthFetch } from './resilientAuthFetch'
@@ -9,6 +10,10 @@ export type RemoteSave = { save_version: number; revision: number; save_data: un
 
 /** Explicitly opt in with public project settings; callers must never pass a service key. */
 export function createPlayerBackend(url: string, anonKey: string) {
+  if (import.meta.env.MODE === 'public-soft-launch') {
+    if (!accountClient) throw new Error('Sign in required')
+    return new PlayerBackend(accountClient)
+  }
   const config = publicBackendConfig(url, anonKey)
   if (!config) throw new Error('Supabase configuration is missing')
   const client = createClient(config.url, config.publishableKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }, global: { fetch: resilientAuthFetch(config.url) } })
@@ -31,7 +36,7 @@ export class PlayerBackend {
     const { data, error } = await this.client.auth.getSession()
     if (error) throw error
     if (data.session) return
-    if (!allowCreate) throw new Error('Existing anonymous session unavailable; recovery is required')
+    if (import.meta.env.MODE === 'public-soft-launch' || !allowCreate) throw new Error('Existing anonymous session unavailable; recovery is required')
     const result = await this.client.auth.signInAnonymously()
     if (result.error) throw result.error
     if (!result.data.session) throw new Error('Anonymous session unavailable')

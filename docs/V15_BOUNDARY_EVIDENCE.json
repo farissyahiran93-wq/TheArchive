@@ -1,0 +1,2818 @@
+{
+  "manifest": "0bc2f7cc50b3e1a64c86bee7a8517b2c5ad9feb14dae370bc52584906f53bb27",
+  "assets": 50,
+  "uniqueProse": 1938,
+  "hits": [
+    {
+      "chunk": "assets/GameEntry-OUkdBlWw.js",
+      "sha256": "e5b8b9aa5597cf78d834efd259893a3f8d47d84ac17f2dc40bf5ac3b45338cc9",
+      "episodes": [
+        2
+      ]
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "sha256": "58a3ab255ae4fd258a86eea1c3931fff053ed06f6d2439f56b600a716ab18eb7",
+      "episodes": [
+        5
+      ]
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "sha256": "cda3fa1f50d5e519a6d700739cc4ba6e4b665d80d04b1afa7dec80c5876517c9",
+      "episodes": [
+        5
+      ]
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "sha256": "5f343e829704fb7060f871c3188e612a1c6709c6c97825ec9db47f4aa10d2135",
+      "episodes": [
+        5
+      ]
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "sha256": "4787dfb17401f2310decc3ca75396de91a83b7eb5ea3a7ba611eb6480d31a4a3",
+      "episodes": [
+        5
+      ]
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "sha256": "393f7f9c7c01eea6e427fe75c9c8180ff0c23b3fb5b227a0f1739f1fcdccd5c9",
+      "episodes": [
+        4
+      ]
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "sha256": "6373be041541cd15bcc3f71c83adbca40a61da2017f02ae55ffb92b36e23c29c",
+      "episodes": [
+        2
+      ]
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "sha256": "831779730b4f927fa63d72a0454e42b26cc74083dc31fa6230ede37b5cad4e78",
+      "episodes": [
+        5
+      ]
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "sha256": "a29f14295a3f8f241b1aec412075049464eedf5594fa9408d3b1c3b0949a4530",
+      "episodes": [
+        2
+      ]
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "sha256": "7efc961906de9871b223c3a79a78dee4840d02fd65e9f22c09a06aca9c05d37d",
+      "episodes": [
+        5
+      ]
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "sha256": "e75af861413d2ab040929ffd2fd76db3c2b938ad9a82414696ffb27d46d3887b",
+      "episodes": [
+        2
+      ]
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "sha256": "70be48c59d3173666dde366919faf75d189e239ee043e35264b415648532b1f0",
+      "episodes": [
+        4
+      ]
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "sha256": "f96a2f9d952bbfa223749e1e86a621b2b4e4dbeef4e81375e2d1139ac8b19d0d",
+      "episodes": [
+        5
+      ]
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "sha256": "d925d6b355ae94ca13ef2482d6d0f9540dd829222cbe4557663896b0b0e219a5",
+      "episodes": [
+        3
+      ]
+    },
+    {
+      "chunk": "assets/masterScene06-DoLpyFmb.js",
+      "sha256": "192394e6f5de03b580ecaf2011782fcc4cd19e6b7807984ba9f4c77fa90cedc0",
+      "episodes": [
+        3
+      ]
+    },
+    {
+      "chunk": "assets/save-p7obTqoB.js",
+      "sha256": "2d76709843d7beb4616be507b769eff88c4d0d85b285ae81ce1b7359c77b6d27",
+      "episodes": [
+        2
+      ]
+    }
+  ],
+  "mediaHits": [],
+  "blockers": [
+    {
+      "path": "\u0000vite/modulepreload-polyfill.js",
+      "category": "bundler runtime",
+      "files": [
+        "assets/index-CMTW82OG.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Inspect generated runtime and pin toolchain and emitted identity"
+    },
+    {
+      "path": "\u0000vite/preload-helper.js",
+      "category": "bundler runtime",
+      "files": [
+        "assets/index-CMTW82OG.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Inspect generated runtime and pin toolchain and emitted identity"
+    },
+    {
+      "path": "src/App.tsx",
+      "category": "public application",
+      "sha256": "5098a641d37690e9c183a0488b65c08be4b7e3658d36ee5d86b161f0afa80ffa",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/GameEntry.tsx",
+      "category": "public application",
+      "sha256": "5f833089bb79f4ab926422fc080bbb1dac9a4c8e07969b8589472eff32b3e6b8",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/backend/cloudRegistration.ts",
+      "category": "public application",
+      "sha256": "cd6a7aa2f8d4353c9eedb123b1c6329ab1a94df66bc21dc51cecc9fb44663904",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/backend/registrationQueue.ts",
+      "category": "public application",
+      "sha256": "edda60b22aa6cda6a98f5dcf456bb7adb49e3c7c2c5aa75628faa57a83eba392",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/bulletin.ts",
+      "category": "media reference",
+      "sha256": "469e087beba8d73520e37fe8c7c2b8b39afe0191ff9154f05f6708b90be8d530",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/chatMedia.ts",
+      "category": "media reference",
+      "sha256": "aade0e0a075e9533798fe11a352aa7160f1d8457dce92cd9933e4e45188fe358",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/chatScenes.public.ts",
+      "category": "narrative or metadata",
+      "sha256": "2d2747da22e88669ef4c76b5e9cd3e8dc816a36723fddfee1eaaab6ae559f5bf",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/content/contactProfiles.ts",
+      "category": "narrative or metadata",
+      "sha256": "1a95e56d696904ba815c966ac54efe926f7ec253d57227f56b38ede9c2ccfd27",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/mirrorPresentation.ts",
+      "category": "narrative or metadata",
+      "sha256": "19db479cf89d28f072f8392c39ef393551710a1cd0c9016259934c6eb2f867bf",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/content/phone.ts",
+      "category": "narrative or metadata",
+      "sha256": "453651251b0046a50607fd1e7d76fd84231df19e7bcfa98c2688acf42edeeac5",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/traceTools.ts",
+      "category": "narrative or metadata",
+      "sha256": "a417b3802006fdada418fe1a131086f7a1d82b45c885f259948493e5dfdbbce8",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/guidance.ts",
+      "category": "shared engine",
+      "sha256": "9de3f8e2bcb13bce0a8bec324b12cff141af26e7c90a57125d9f5f88cb289ad0",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/mayaMessages.ts",
+      "category": "shared engine",
+      "sha256": "0b33ca1ff0ec68b46054f86a346782b49fa2ee7e0e1f1ff07ec5063d59ae64f0",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/phoneHistory.ts",
+      "category": "later episode references",
+      "sha256": "c6c96ebec66226eda63d34b72fa613bc6026b96bbeaf8a5a09389c8215c96eed",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Isolate later episode identifiers or establish type-only removal"
+    },
+    {
+      "path": "src/game/traceTools.ts",
+      "category": "shared engine",
+      "sha256": "6a9ba33958d58dc970817cf4109b43ce216d71cb89fc71a1511e7cb05e52dfb9",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/AppIcon.tsx",
+      "category": "public application",
+      "sha256": "163ca42090106ad728b5a758b2d96cd044a6271f34b22af46e42913db165ef5c",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/BulletinBrowser.tsx",
+      "category": "public application",
+      "sha256": "9f3896e1bb676ca790ebbc43d041965301dcaab2764c69e677cb09ad642ea130",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/CampaignRecoveryMissions.tsx",
+      "category": "public application",
+      "sha256": "5c47b57df9f0cd25edabb4e8d425bfae25b82580fe9be2b9141c92af9682229a",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/CaseBoardApp.tsx",
+      "category": "public application",
+      "sha256": "a63095b5fb985863ca5f345ed9cb70b2978f71f542fa5b3830e715bf528a8dd6",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/CaseNavigation.tsx",
+      "category": "later episode references",
+      "sha256": "7fe2344033435e2ab0db46e5ff5749a781bb059ec0d01fca761d3e3406bb239d",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Isolate later episode identifiers or establish type-only removal"
+    },
+    {
+      "path": "src/ui/Chapter1Investigation.tsx",
+      "category": "public application",
+      "sha256": "1c194998bd643b0591a532f6e5cdd30d24953cb6175e5b9e8c573fa9f54d912e",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/Chapter1V2Hub.tsx",
+      "category": "public application",
+      "sha256": "4a6402861ba1dd5ac5dcf5e1bf992a14f590fd75413c68b7b4a11d767a26e7b4",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/CharacterFollowupChat.tsx",
+      "category": "public application",
+      "sha256": "45186d83a4c397eca4b0cb372bf7ee889473d18f99ef9aa0e0980ad27343c94f",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/ChatProfile.tsx",
+      "category": "public application",
+      "sha256": "b9da41018664184714487af980b1e124a20ded8327c8aef22063ad0c594f04de",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/CipherDocumentViewer.tsx",
+      "category": "public application",
+      "sha256": "d52e9343bf6ff41adecd3a82b379a5a6d57bd01506779644ffb00d684c4eb2f3",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/ContactExportViewer.tsx",
+      "category": "public application",
+      "sha256": "d762b19808933975d9b4f232093c5c79e9bd2166f311c58f8bafd1f71182cefe",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/CorrectionsDesk.tsx",
+      "category": "public application",
+      "sha256": "072c07c43cf99ea9503ea4e1843b2a9a58fb8d86c912a9f99b1f0eccd118cb1b",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/DanielMirror.tsx",
+      "category": "public application",
+      "sha256": "a7b40157fe07870c9995abcfe294026cad341901c76e2e51ec7295dd0870b4fa",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/DanielNoteContent.tsx",
+      "category": "public application",
+      "sha256": "e89b0a2e9aee0837688da7a71cf1d702575041e3d089bb3c9ca9f8a2b196b6ca",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/Episode2DocumentViewer.tsx",
+      "category": "public application",
+      "sha256": "c0257cece943f2338b8aad58cf1606947750dcf7180d56423a07f16ae35d3316",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/FamilyPhotoReplies.tsx",
+      "category": "public application",
+      "sha256": "c260242d9cfb23df5e626ef99fb3af0010faed106e8465579ff3fe229089e0ad",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/FinaleCallOverlay.tsx",
+      "category": "public application",
+      "sha256": "05a70afb5a60a2de8158f0254f46ccd54aed1e2cb7f81fbf945830fb98d69bbf",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/HomeScreen.tsx",
+      "category": "public application",
+      "sha256": "563d0232502ac8de8391d2962484732683bd03779bb6fc371752bde3befeeb8c",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/InventoryFinaleV2.tsx",
+      "category": "public application",
+      "sha256": "60ed63e1a093d3fe5ac4fdc528e5082a5bf1ba1dad68db80e94fcc0915425c03",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/InventorySheet.tsx",
+      "category": "public application",
+      "sha256": "f863deaf8d6b0b7860810c8160156cf11a940550ee0b5cecc94cee9b6c4668ed",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/LastCheckInV2.tsx",
+      "category": "public application",
+      "sha256": "84167925d6f4ffdcd3d8400aca27b150ce9c60555b2edfc8a352cee164484d11",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/LockScreen.tsx",
+      "category": "public application",
+      "sha256": "3205c2a23ee62f217a19984fda2957fb208193c975d985448832714d4b1f52d4",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/LucasPhotoChat.tsx",
+      "category": "public application",
+      "sha256": "34d73ae67c2e0e6abfd1d1598821f3c9ec348627a65451a406ae17074cd5941f",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/MainMenu.tsx",
+      "category": "media reference",
+      "sha256": "6f847dc5ed186eec1615a47b7a7006e3b201d52fb0087b76a2365213b59d2a57",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/ui/MapsApp.tsx",
+      "category": "public application",
+      "sha256": "c4cd3119f04b233adb7b89740d61cbd8928d34cb669fb0878f640decd5a18d1b",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/MasterCaseFile.tsx",
+      "category": "public application",
+      "sha256": "979ab60cfff40a36485ba5b50d768393457c1ab3140298e07b0bf544262c4cb6",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/MasterScene05Conversation.tsx",
+      "category": "public application",
+      "sha256": "4eabe1e6616f09fd26fb2ae8f64c51e42c45b19afd3748888187d75bab4c76ef",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/MasterScene06Conversation.tsx",
+      "category": "public application",
+      "sha256": "89f0c4d494a8fcabb362f0fe58a569920b23dbbedd81f1f9068fe25174fcfeb0",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/MasterScene07Call.tsx",
+      "category": "public application",
+      "sha256": "3d0afed8e244ed72de8c63dc038530d90151ddc5588df996b7e9b4b92145955b",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/MasterScene07Evidence.tsx",
+      "category": "public application",
+      "sha256": "84a5528b85d6b5bba2b7e6ccb72040cb6cdef0be9be4e8d9750eeb628b525913",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/MasterScene08Chat.tsx",
+      "category": "public application",
+      "sha256": "b293c41929f7be394f739ec513393e68d783e2a2260544420d4146aa334e0bcc",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/MasterScene08Evidence.tsx",
+      "category": "public application",
+      "sha256": "5963bf0f86f10ca7ffb0384e36dca280f3e193dd874b82e24c3eabdd9563af40",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/MasterScene09Conversation.tsx",
+      "category": "public application",
+      "sha256": "4480158ee8f62caf2a352e5938fb03ef67fad3d84f6480caad68b41ef8d19987",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/MasterScene09Evidence.tsx",
+      "category": "public application",
+      "sha256": "a1a2415b5b87caedc13f2320ebdc6858613625b2ec3a3750e24215ec0fa50945",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/MasterScene10.tsx",
+      "category": "public application",
+      "sha256": "192ac330945b508d7b5b5a87bcdf2ed4d035709ee4fb00b375c332cb8bee1659",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/MasterScene10Media.tsx",
+      "category": "media reference",
+      "sha256": "f7de51d56b8c222aa5b5e5fa9257f6c2f7a3aecd49a854b28072430761c478de",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/ui/MasterTimeline.tsx",
+      "category": "public application",
+      "sha256": "c07c12340a79addf1acb5fca5265832e5798403bf9f716f3d039336fb241acca",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/MasterTrace.tsx",
+      "category": "public application",
+      "sha256": "1c537b4df1c0c5c65cc7d1a67ca2b4524d5fa27d9b51daf489f5e14bcf3e3b6a",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/MasterUnknownConversation.tsx",
+      "category": "later episode references",
+      "sha256": "f80aedd7e922daf2d9cc52dac21bf7060c31b2ce1b6a0b9f1722a93ce82542ca",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [
+        "e5b8b9aa5597cf78d834efd259893a3f8d47d84ac17f2dc40bf5ac3b45338cc9"
+      ],
+      "shipped": [
+        "e5b8b9aa5597cf78d834efd259893a3f8d47d84ac17f2dc40bf5ac3b45338cc9"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/ui/Messenger.tsx",
+      "category": "later episode references",
+      "sha256": "56c0eec52e4a743f507832717476d4eeeed91ddd74fe31ddbed856b2b5fa125d",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Isolate later episode identifiers or establish type-only removal"
+    },
+    {
+      "path": "src/ui/MirrorEvidenceBoard.tsx",
+      "category": "public application",
+      "sha256": "830a33a08d0fa60d010c64d41473576572d67b498dc3f6be226a20371f886a02",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/MirrorMediaViewer.tsx",
+      "category": "public application",
+      "sha256": "41f6e1b5f0a5b74f4b64f77d6859a87b7d82d96969ac78110d077992b9a828e1",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/MirrorRecordActions.tsx",
+      "category": "public application",
+      "sha256": "0644d65ddebdc95195aaca13f146351acb1b82bf21bd76a9064e65cff8957693",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/MirrorRecordView.tsx",
+      "category": "public application",
+      "sha256": "256e07254f87c6ecb552237d72d3dd1d4e7bb357ffcdf062c0cce8c32a18bd40",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/NaturalConversationActions.tsx",
+      "category": "public application",
+      "sha256": "bd7517c1a412fdf788ff3355babf885bc754c44a30800824613d9ff892e1e772",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/NaturalDesk.tsx",
+      "category": "public application",
+      "sha256": "3986f0e8b69b56a91a400ef26b82f9e5fa12589b00d7b18c2a6cba1b3099e685",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/NaturalInquiryForm.tsx",
+      "category": "public application",
+      "sha256": "78394a54f87d5ef87a8fba5bf470e540f7721d7537d235e7e4dd125b8110f14c",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/OpeningPrologue.tsx",
+      "category": "public application",
+      "sha256": "6a14bdcb497e9255df43a8b383bbabc09f82245586c4c6e605d9e209172fce36",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/OpeningV4Chat.tsx",
+      "category": "public application",
+      "sha256": "dfdbb4e0a9f12a317a17dffae0b274e2dcc51512e6b6f55dce9d99aa1d3dc285",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/PhoneCallScreen.tsx",
+      "category": "public application",
+      "sha256": "0fb5b39bfb331cad5ce13884e6e623d3cd7c47b70173d630e8e6b16acca08693",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/PhoneHistory.tsx",
+      "category": "public application",
+      "sha256": "cb84f08ac18cad8fbceb113815040c9657522346aa38c3c594ea21e29ba90624",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/PhoneNotifications.tsx",
+      "category": "public application",
+      "sha256": "3eef02f1062e95765ece92a1d6a45a937a3ae355145f02f5cc477b26ef126708",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/PhoneShell.tsx",
+      "category": "public application",
+      "sha256": "fdc8637201bde7b17fd5e8e307e0e6f137fb99b5c2de15ee304787a8bf6ed9b2",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/PrivateChatTimeline.tsx",
+      "category": "public application",
+      "sha256": "70a60287647d79b8278f3d7b38787b67b716e7d6092b3bd956a3bd9292fdb719",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/PublicStory.tsx",
+      "category": "public application",
+      "sha256": "75afdc0621400bbd5c35adff5d97eef12b22fb731cc206d17800a366f4b03ced",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/PublicationReference.tsx",
+      "category": "public application",
+      "sha256": "1ddf73a6d7cc03c438fa250ade77fa6bb75a83c0f1c74557aa055979732dc1c5",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/RecoveredThumbnail.tsx",
+      "category": "public application",
+      "sha256": "4f78532d2ae73ac9863f96e3270a89c8ca9874f0f34de50a632a1378c2d969cb",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/RecoverySequence.tsx",
+      "category": "public application",
+      "sha256": "af5ed8a01f14804b1a85317915f82036d9c0192635f1157c6b3fe2484942000b",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/Scene01Chat.tsx",
+      "category": "public application",
+      "sha256": "7f91916cb26ecbf2fbae2bffa49d170001ace19c44ebe891586cb041361ac495",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/SecondaryCardV2.tsx",
+      "category": "public application",
+      "sha256": "bb548f194fda66d60025f239afad131eae5c40b8d3037d90932b722db9805006",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/SoftLaunchComplete.tsx",
+      "category": "public application",
+      "sha256": "4d007833a24b87ab80c04880f3aace7dd09d956b48bca9a40fe6c219a010bcd8",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/SophieConversation.tsx",
+      "category": "public application",
+      "sha256": "d0cdbb938900428c397df597bb97429f1faae62ed4d97bf9e92b4a9e31c5972a",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/SophiePrivacyConversation.tsx",
+      "category": "public application",
+      "sha256": "f00cc758228680481cd2b0686f9889b97d980dc704f45c8b1e38814419cca327",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/SourceInvestigation.tsx",
+      "category": "public application",
+      "sha256": "ca7bd0d004995700fdb4d51a349a17d423d9cac4c8f7840c9d855405f253d496",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/StarredNumberV2.tsx",
+      "category": "public application",
+      "sha256": "79419f8a5f2feae4424956eaad45b887cd89548a5724657fd7d026ba825e866b",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/SupportSettings.tsx",
+      "category": "public application",
+      "sha256": "e25762397391c8d889ace32adaee4fd67f86e84eb030ead1fc045ec482da1ad4",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/TraceApp.tsx",
+      "category": "public application",
+      "sha256": "11f814878e502ad3fd8238afc142305148d8e3ed48728c3ac045a7c33685d803",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/TraceBridgeFindings.tsx",
+      "category": "public application",
+      "sha256": "fb1999002a358c05c72b16e8afad17539f710726d852cad6d2201ec35d6a34c5",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/TraceInstallation.tsx",
+      "category": "public application",
+      "sha256": "377c0d31e2207745d0e92f3a891fc0ff26658b60611531d19f3719ea9e47e46b",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/TraceRecoveryPreview.tsx",
+      "category": "public application",
+      "sha256": "458a5e2bf1fbc60e7a717ec91eefb5fd75ef30262b5184188a7afb12d184d2d5",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/TransferRegister.tsx",
+      "category": "public application",
+      "sha256": "5f3e552e831afccb01c37d70b836b945f102177e047ec2bec91ee7c288a566a4",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/UtilityApps.tsx",
+      "category": "later episode references",
+      "sha256": "fed7b7db926557b878bbf2c41149e7c3ab2289b2213e40f5704cc4f377ee2b9c",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Isolate later episode identifiers or establish type-only removal"
+    },
+    {
+      "path": "src/ui/V11Trace.tsx",
+      "category": "public application",
+      "sha256": "bcc554b408ac40eee2d77bf2caf2934dbe65ad835f9ef71ade99caf323172e52",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/V8PrivateChat.tsx",
+      "category": "public application",
+      "sha256": "fd5e09dd80bfee6fcf7028bc90fbdb4c128426161b84a611f8aa2af5950d95f7",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/VersionHistory.tsx",
+      "category": "public application",
+      "sha256": "017272aea1cf075177184a04f28d4c700cfc1a8ba9ab962336ff4ee7255fe9e2",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/VersionHistoryConversation.tsx",
+      "category": "public application",
+      "sha256": "2dd23d611c226777c278f8a8c1d110a9a6e123d168c295e2af25d1edd182c905",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/ui/inventoryReference.ts",
+      "category": "public application",
+      "sha256": "b7ef9f8c02bc06d7a1a91a940f0081ec5bfb77e4035d983e807c7e5cfd1f322a",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/photoTranscript.ts",
+      "category": "public application",
+      "sha256": "19bc8d1291a4a8486a9990400c4253f7b07457eadc3d5f4e70216424f33dd450",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/sceneMarkers.ts",
+      "category": "public application",
+      "sha256": "a46b071d2b9acb1bd2e77c4085c7f51d5a68cebf3bc8871ee7e8f06a03af2958",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/ui/usePhoneAudio.ts",
+      "category": "public application",
+      "sha256": "3f37d471ef94daec54cc1f7553c4631a0d3d984faab1c4f526404459c080ecc8",
+      "files": [
+        "assets/GameEntry-OUkdBlWw.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/content/actIFinal.ts",
+      "category": "narrative or metadata",
+      "sha256": "bee60591967cfc4191de584ad28ef29bae528533f180c1624a50dc6e2595c154",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [
+        "70be48c59d3173666dde366919faf75d189e239ee043e35264b415648532b1f0"
+      ],
+      "shipped": [
+        "70be48c59d3173666dde366919faf75d189e239ee043e35264b415648532b1f0"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/content/actIRegistry.ts",
+      "category": "narrative or metadata",
+      "sha256": "3e2ea09b9ba2c28b8331040eb515ef752a5c9a6680428073bd06ba8a2d9c67f9",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/articleReplyTones.ts",
+      "category": "narrative or metadata",
+      "sha256": "4b483716bd4248f7c92721b675018c997f4f7c96ae90e744ab0a30e347f8c378",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/bulletinConversation.ts",
+      "category": "narrative or metadata",
+      "sha256": "78dd67444d1a3d9375a658ddd15f4f8252102e0a5492c8953fe0c27f246ec272",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/campaignRecoveryDialogue.ts",
+      "category": "narrative or metadata",
+      "sha256": "8805144da8833c2dfb3487a2e70ae774519f79ea5d280179670234133028169e",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/chapter1Investigation.ts",
+      "category": "narrative or metadata",
+      "sha256": "6e8eda1cf7dd4df2edbabd7059cb25fa4c3544e8514d481ae3b26fbbf92aed8d",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/characters.ts",
+      "category": "media reference",
+      "sha256": "11bbf712254d3f7a825760c098d58cde6eef295306dea6400ad59fa78898d68f",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/cipherV10.ts",
+      "category": "narrative or metadata",
+      "sha256": "ffc9a537d26b0868624e9e1a57908c3442181f93714eb3942260a067defc98de",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/cipherV13.ts",
+      "category": "narrative or metadata",
+      "sha256": "ed52a827b07a27a76eadbad49fd7e9672ca4d75eceb6347f02ff703eeee6308d",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/digitalArchiveDiscussion.ts",
+      "category": "narrative or metadata",
+      "sha256": "2786a4b71d592118514f1d1437b2cca6f352fc5590095a827141ec56125be5c3",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/galleryMedia.ts",
+      "category": "media reference",
+      "sha256": "bf08542930f288203353768344f2a11dc78f7716b4831c779f7fece8122b8345",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/groupV4.ts",
+      "category": "narrative or metadata",
+      "sha256": "c96a7a1e1ce8baebd4d07cbe316f683e0f8228d362d9afc037dc9a03f908910c",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/inventoryFinaleV2.ts",
+      "category": "narrative or metadata",
+      "sha256": "aba48b6e099fb4bbf10c6835daac703c317c7df6c4fd61d89ba4fc92de4f4abc",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/lastCheckInV2.ts",
+      "category": "narrative or metadata",
+      "sha256": "baa670ff35e3aaef5eb38a1316acac21d1542e9e5d0bba7c795700cd7684d9cc",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [
+        "d925d6b355ae94ca13ef2482d6d0f9540dd829222cbe4557663896b0b0e219a5"
+      ],
+      "shipped": [
+        "d925d6b355ae94ca13ef2482d6d0f9540dd829222cbe4557663896b0b0e219a5"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/content/masterScene01.ts",
+      "category": "narrative or metadata",
+      "sha256": "a9b7144d4fa562d8b3ee62246e48c6cf3760b93de8c10f56f3a84e9d899832df",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene01V2.ts",
+      "category": "media reference",
+      "sha256": "05e4471983094c08d040fdea19b74b4ca65eccca1d17165de06e658f2cd1c0f6",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/masterScene01V3.ts",
+      "category": "media reference",
+      "sha256": "f7bf5e2012aadc2f89ced0c144d783cd449f915de066906287fa0368a64f57e8",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/masterScene01V4.ts",
+      "category": "media reference",
+      "sha256": "c9a407352244b5a6e6ba4cd9483f29bbbe452f39ceccfc08cbb4cf2e53672e9b",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/masterScene02.ts",
+      "category": "narrative or metadata",
+      "sha256": "3cd36a8c1f08f925d5528d003aec19b68e46f0fa722cd63545d6073c82a2cb51",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene02Eli.ts",
+      "category": "narrative or metadata",
+      "sha256": "ca66f184bbfd0212a8b015f980e7d3bd8ee899d7bc6b25b46591b4de5f0704b9",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene02Friends.ts",
+      "category": "narrative or metadata",
+      "sha256": "8a762133d60f82c43f716f72a0863c24ee93291e1c7c46737418b4187d5c7861",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene02V2.ts",
+      "category": "narrative or metadata",
+      "sha256": "3359540c9f6447ccf4163c84266a5aea1c6d136cb6e67f0941aa7cf407b37efd",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene02V3.ts",
+      "category": "narrative or metadata",
+      "sha256": "5631734f6d28adaf03e1b74bf5ebfe5f9abc34c6834e4cbb3b896c172c3e9de6",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene03.ts",
+      "category": "narrative or metadata",
+      "sha256": "6c52d66fac44e4eb1519c38c8fbb592901128d4ca3ba4a93555cba4207fa20f0",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene04.ts",
+      "category": "narrative or metadata",
+      "sha256": "7d1ee452520b5cb5af3a8de2b65d410807e7f10d12a3caa52e60cacc42887e7a",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene04Cinematic.ts",
+      "category": "overlap with protected source",
+      "sha256": "cd553ff96879090c9a125f2c37e3401c54c8331eb4af5b344d0fb7f82a45d6b2",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [
+        "cda3fa1f50d5e519a6d700739cc4ba6e4b665d80d04b1afa7dec80c5876517c9",
+        "393f7f9c7c01eea6e427fe75c9c8180ff0c23b3fb5b227a0f1739f1fcdccd5c9",
+        "6373be041541cd15bcc3f71c83adbca40a61da2017f02ae55ffb92b36e23c29c"
+      ],
+      "shipped": [
+        "cda3fa1f50d5e519a6d700739cc4ba6e4b665d80d04b1afa7dec80c5876517c9",
+        "393f7f9c7c01eea6e427fe75c9c8180ff0c23b3fb5b227a0f1739f1fcdccd5c9",
+        "6373be041541cd15bcc3f71c83adbca40a61da2017f02ae55ffb92b36e23c29c"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/content/masterScene04V5.ts",
+      "category": "overlap with protected source",
+      "sha256": "17ebe9e16d01617ed8b5bbc2c1deac09e443c5dabbe99d5ce07434582d05fd08",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [
+        "4787dfb17401f2310decc3ca75396de91a83b7eb5ea3a7ba611eb6480d31a4a3"
+      ],
+      "shipped": [
+        "4787dfb17401f2310decc3ca75396de91a83b7eb5ea3a7ba611eb6480d31a4a3"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/content/masterScene05.ts",
+      "category": "narrative or metadata",
+      "sha256": "48d2af1c20ba15886ef1f20c9d1e7a32a5fce44d139a224c114a3da201332ae6",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene05ArchiveConversation.ts",
+      "category": "narrative or metadata",
+      "sha256": "a48c6298e5f19ce30199fb2afbb00dbb0c1cb788ff594543e6639758b37343aa",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene05V3.ts",
+      "category": "narrative or metadata",
+      "sha256": "532408b85fa5d7e00eaa90fef4e10fa076d655ef96029eae6a89168ffa6538cb",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene06.ts",
+      "category": "narrative or metadata",
+      "sha256": "5f3cb647d185330f515011f5627c3862efb70a8c68166bfdb01fe18186b9b575",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene06V3.ts",
+      "category": "narrative or metadata",
+      "sha256": "0793cc8ec5194f909d6596c95d1047b53d5fe4ae14f125b1ff55f6c8a86f59d8",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene07.ts",
+      "category": "narrative or metadata",
+      "sha256": "4cefbfcdf89c933b20b57787c732cd8b7ebe14f5ce34d9ee2eaa2e2161b0e5d2",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [
+        "192394e6f5de03b580ecaf2011782fcc4cd19e6b7807984ba9f4c77fa90cedc0"
+      ],
+      "shipped": [
+        "192394e6f5de03b580ecaf2011782fcc4cd19e6b7807984ba9f4c77fa90cedc0"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/content/masterScene07Ver1.ts",
+      "category": "narrative or metadata",
+      "sha256": "680643caef4cbbba3894a32e9556d23a26f0dad563bef816451f5427f6876ed9",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene08.ts",
+      "category": "narrative or metadata",
+      "sha256": "542018cb0e118fc642b6d97d889fd7d6dc2cacd079e2b635f0037172101333ac",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene09.ts",
+      "category": "media reference",
+      "sha256": "b2e1e56fa111af86fc212ae7e0be9904624c3455cf1acfd985514e60a28a16b6",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/masterSceneAssessments.ts",
+      "category": "narrative or metadata",
+      "sha256": "012855e01ba8b6320620f63a7aa97a519a0b4e94dbbc2b2e394fe2c2e9a641a8",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterSceneV7.ts",
+      "category": "media reference",
+      "sha256": "3c7f0f0bcfe8742d91c456b595273590f84b6819b7744da572d5d0f6c48e8045",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/masterSceneV8.ts",
+      "category": "narrative or metadata",
+      "sha256": "b33c71555734d5aeab6d0cb0c44f927a97851a342e5e1572ab5fe6b8932d0307",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterTraceFirst.ts",
+      "category": "narrative or metadata",
+      "sha256": "60efff83502d3687dae45f5a9f6b604aaeb214fdd2790d378d7c78eea0d53fcd",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [
+        "831779730b4f927fa63d72a0454e42b26cc74083dc31fa6230ede37b5cad4e78"
+      ],
+      "shipped": [
+        "831779730b4f927fa63d72a0454e42b26cc74083dc31fa6230ede37b5cad4e78"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/content/mayaConversationV3.ts",
+      "category": "narrative or metadata",
+      "sha256": "0e53aa3f2daeda8d5aa639966ce1af4b14ae795037a634e326494d3e33520896",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/mirror.ts",
+      "category": "media reference",
+      "sha256": "3a78424385eaaf411bb98e397bada04a603e74a1ba0b902a4e7e7e0171ea293d",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/naturalConversation.ts",
+      "category": "narrative or metadata",
+      "sha256": "08214173881976e8c60b80844cb90a9361a7e0dd3077093258af19870915fadd",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/opening.ts",
+      "category": "narrative or metadata",
+      "sha256": "530ab5c27ca200baf036e9a52fc833e14c3d6ea361bbde27952a6748ab5cec07",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/openingV4.ts",
+      "category": "narrative or metadata",
+      "sha256": "1040091dd9195d82beea96444e290ae33e28113fe446a45c15da5d1b5a2f34f7",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/openingV8Script.ts",
+      "category": "media reference",
+      "sha256": "f9aa582a962e64514f743885f21947ce26b3954bf822cde450bf1cc8bcea2685",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/recoverySequence.ts",
+      "category": "narrative or metadata",
+      "sha256": "9190e1cbac8915f45196d6b03eb9e831f757783bca3b6f9951f9f58a494d6981",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/scene01.ts",
+      "category": "narrative or metadata",
+      "sha256": "32b929d7116502be6758b4795b94d6ccaf46ec3e382b5511fadcaa8b553267e9",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/scene01Script.ts",
+      "category": "narrative or metadata",
+      "sha256": "2c68a4b6308a45b0ee3a0996e14e0c47a0a5578eff1ad789910962e54a330979",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [
+        "cda3fa1f50d5e519a6d700739cc4ba6e4b665d80d04b1afa7dec80c5876517c9"
+      ],
+      "shipped": [
+        "cda3fa1f50d5e519a6d700739cc4ba6e4b665d80d04b1afa7dec80c5876517c9"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/content/scene01V7Data.ts",
+      "category": "narrative or metadata",
+      "sha256": "a2d3b8466d4fcd1a4748d1e155e2661bfe923a0f0f41323b62442fee42a5bd5c",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [
+        "58a3ab255ae4fd258a86eea1c3931fff053ed06f6d2439f56b600a716ab18eb7"
+      ],
+      "shipped": [
+        "58a3ab255ae4fd258a86eea1c3931fff053ed06f6d2439f56b600a716ab18eb7"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/content/scene02.ts",
+      "category": "narrative or metadata",
+      "sha256": "b1a005a7244a5b8b9eb88d5a1ef34c833c81ef313eecafd3b685054206b5e085",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/scene02ContinuationScript.ts",
+      "category": "narrative or metadata",
+      "sha256": "5154d350cf4decbe74615e39fca7312a9706654f6229dfc0eca1d025bab6e90e",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/scene02DinnerRevision.ts",
+      "category": "media reference",
+      "sha256": "fabb19680869bbca4ec6b399d80ebd5e5b395272a3eae91211ce1192ebef2ee9",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/scene02V7Data.ts",
+      "category": "narrative or metadata",
+      "sha256": "c8e78a2a5bef6c8d76b24da9fdcedf6337d986115f286a6e8bad9749f1adb6ac",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [
+        "cda3fa1f50d5e519a6d700739cc4ba6e4b665d80d04b1afa7dec80c5876517c9"
+      ],
+      "shipped": [
+        "cda3fa1f50d5e519a6d700739cc4ba6e4b665d80d04b1afa7dec80c5876517c9"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/content/scene03.ts",
+      "category": "narrative or metadata",
+      "sha256": "a22cbf2cc07ddaee82413acb4c0d87086e71cf60445dedfae676038f611da3c1",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/scene03Script.ts",
+      "category": "narrative or metadata",
+      "sha256": "1fd4c8adc88c583e3cc9d59676459dba1b44f2e5bf27e184287fc5de51a45d48",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [
+        "f96a2f9d952bbfa223749e1e86a621b2b4e4dbeef4e81375e2d1139ac8b19d0d"
+      ],
+      "shipped": [
+        "f96a2f9d952bbfa223749e1e86a621b2b4e4dbeef4e81375e2d1139ac8b19d0d"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/content/scene04Final.ts",
+      "category": "narrative or metadata",
+      "sha256": "0942f4abb2a392ab0309faa24451dbefda2bc0168915e17c7b59b5c5bcd63dd7",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/scene04SideBeats.ts",
+      "category": "media reference",
+      "sha256": "3974bea0a53727ce6b89e011ba268446ff2ab7b1b9bb07fb836b8f17b6d0a495",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/scene04V8.ts",
+      "category": "overlap with protected source",
+      "sha256": "10ed38614a4e487e9f6996052ed1c336dff66eae151e1aae97acc2ae19ab7687",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [
+        "5f343e829704fb7060f871c3188e612a1c6709c6c97825ec9db47f4aa10d2135"
+      ],
+      "shipped": [
+        "5f343e829704fb7060f871c3188e612a1c6709c6c97825ec9db47f4aa10d2135"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/content/scene05Final.ts",
+      "category": "narrative or metadata",
+      "sha256": "7ab9ccce9ec3ab5b7da1db031480bc94854d2ff4a5403f833903cdbc6bc404da",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/scene05V8.ts",
+      "category": "overlap with protected source",
+      "sha256": "7c2692556bcd4f1ed9a275158dde02b85eb11596ed7bc76764177fb906945cbf",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/scene0607Revision.ts",
+      "category": "narrative or metadata",
+      "sha256": "6c59c0e2a3b016c03df3bc22c94a2c4525e8a3c09dfbaa30770db7fd91c6fe18",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/scene06Final.ts",
+      "category": "narrative or metadata",
+      "sha256": "71dbd45e03f3626b8197695ccb408083d177dacf596baa402e2f3e0243b82588",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/scene06V8.ts",
+      "category": "narrative or metadata",
+      "sha256": "67e35daace88b6d7962cdcab43a3c958f5708d6c57ec9bcc0f47d887e164ea6d",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/scene09Final.ts",
+      "category": "narrative or metadata",
+      "sha256": "f6246cee747f74cf7f325763a6ee3a44c9e588f8eea575b4ee4bc296e36fdfa6",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [
+        "7efc961906de9871b223c3a79a78dee4840d02fd65e9f22c09a06aca9c05d37d"
+      ],
+      "shipped": [
+        "7efc961906de9871b223c3a79a78dee4840d02fd65e9f22c09a06aca9c05d37d"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/content/secondaryCardV2.ts",
+      "category": "narrative or metadata",
+      "sha256": "c9bf64e8d1a466a9ef7e8b46f0c1d9768ec53a043b30f1e9d9dc338a5fb228d8",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/socialOpening.ts",
+      "category": "narrative or metadata",
+      "sha256": "e88b0105a3684a6eead22074e863191d94781fe32a6c155bddd238ce5619e9f5",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/sourceInvestigations.ts",
+      "category": "narrative or metadata",
+      "sha256": "2e0a31e0108536b0a416d7993a9a7cf0187efa0001a973595491b22ff037474e",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/starredNumberV2.ts",
+      "category": "narrative or metadata",
+      "sha256": "9adfc275dea5db49c85525a0841e626fb6ff8102c97213de81972919ce36f45d",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/storyPhotos.ts",
+      "category": "media reference",
+      "sha256": "2f72e885b9bda5d9c50a54902661bba19a15aa2cba6d3b198591b6f6cd153d64",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/traceBridgeV3.ts",
+      "category": "narrative or metadata",
+      "sha256": "e0acbcc4b34f29a19f6b9591dfd6a2bd634f2361c5795b6128fd62634fe1b4c3",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/traceReference.ts",
+      "category": "narrative or metadata",
+      "sha256": "c575f8bfd40cc928efea9c6f2a84b57b88f1a707b047107e234de13ae0f32364",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/unknownV9.ts",
+      "category": "narrative or metadata",
+      "sha256": "04a05d64a68548f1d6246d6f4079a3ec4f6654be8b53d408feb82c12a21a15d4",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/versionHistoryConversation.ts",
+      "category": "media reference",
+      "sha256": "0864f1844d659fcb0a742c60e6b070a41c5b5d24d48533703ac0c29791b7df95",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/versionHistoryConversationData.ts",
+      "category": "narrative or metadata",
+      "sha256": "a008154c9d55424f9037ed7f1d4d0aa03dced8d1241d1e47f07459a8850fc8ec",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [
+        "a29f14295a3f8f241b1aec412075049464eedf5594fa9408d3b1c3b0949a4530",
+        "7efc961906de9871b223c3a79a78dee4840d02fd65e9f22c09a06aca9c05d37d"
+      ],
+      "shipped": [
+        "a29f14295a3f8f241b1aec412075049464eedf5594fa9408d3b1c3b0949a4530",
+        "7efc961906de9871b223c3a79a78dee4840d02fd65e9f22c09a06aca9c05d37d"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/game/archiveOrigin.ts",
+      "category": "shared engine",
+      "sha256": "79b18ade3d2d8cae50a2f56a1f3277af26ca723e54c6630822ddbbedca29f58b",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/campaign.ts",
+      "category": "shared engine",
+      "sha256": "5c01d8f98bd1934874979b70afc2da5fa08a452e665dd3fde2613ed40a7b4d27",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/cardDisclosure.ts",
+      "category": "shared engine",
+      "sha256": "c636643752de8c85b1a6676ad9693cce75a2bd00e9faf718464c1cad78f97a61",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/chapter1.ts",
+      "category": "shared engine",
+      "sha256": "241533bff7a41a9c027a04f7cf053b02209a26063ae9d49160f792b18b6ced52",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/chapter3.public.ts",
+      "category": "shared engine",
+      "sha256": "3d06fdd5f8fe2db08ce7d4905d347b0ece461d81039288bc74a8f31e30400b3b",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/digitalArchiveDiscussion.ts",
+      "category": "shared engine",
+      "sha256": "6c2878ebfe8659b5b18d8da51e715e364c9536f8de97d7b0fd2ee9b26a210789",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/groupTitle.ts",
+      "category": "shared engine",
+      "sha256": "d7bd72f53cb4b5f8617522dc8e8c2f7fd3852775052b522bdc591afc35e03281",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/inventoryFinaleV2.ts",
+      "category": "shared engine",
+      "sha256": "6d4ef151391958b1d3f3a7078a081ddb56e1f78186ddd7cd8ef52feb7083afe5",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/investigationAccess.ts",
+      "category": "shared engine",
+      "sha256": "1b5e2135369da2e833c50ed09bd6929f851c145057bb6b0737fc4d1f2c11a54b",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/lastCheckInV2.ts",
+      "category": "shared engine",
+      "sha256": "8eae12a072cd7d2dc6bce67a008dc885dd05ec6262ddec1d8af1b88d71287f66",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/masterCaseFile.ts",
+      "category": "later episode references",
+      "sha256": "24b805468543e4eda0e20f4fbdedffee863c45f94171f14fdfd46dbf19fa2dc9",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Isolate later episode identifiers or establish type-only removal"
+    },
+    {
+      "path": "src/game/masterInvestigationGuidance.ts",
+      "category": "shared engine",
+      "sha256": "6ca7ac16409f051601f6e311bd7fcffb9c622a9048e0d209cbf738f48749e4ec",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/masterScene04.ts",
+      "category": "shared engine",
+      "sha256": "7637beb3d4882d0b88f119941e311c465d6fd7618ebc67df3935f6c92fbd92aa",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/masterScene05.ts",
+      "category": "shared engine",
+      "sha256": "0dbac8fb4f3033f0d49041efeb36db8291f108e477bb76181ee69e3bc8c816ea",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/masterScene06.ts",
+      "category": "shared engine",
+      "sha256": "d92fd969d916e64d8e4a094e9f646f4b9da9dbebe9c6fe80d9bf5016c8e8adbe",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/masterScene07.ts",
+      "category": "shared engine",
+      "sha256": "cfa57416cb729f4328df118c51a0c1cd5388e7487646060fcd34c50e7d7d09f5",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/masterScene08.ts",
+      "category": "shared engine",
+      "sha256": "5de88d345bf98fa183b2d40d5773f03950da2f93798e9ae1bad72c49932c0e49",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/masterScene09.ts",
+      "category": "shared engine",
+      "sha256": "3658a0ee42c8bcd90e87ee0ad40e7dbfe749812c6478417b269b64e80a30075c",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/mayaConversationV3.ts",
+      "category": "shared engine",
+      "sha256": "571ca503c52960969448d42e483615ca6b61401d5b239e4cafdb2e0481cca0a4",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/mirror.ts",
+      "category": "shared engine",
+      "sha256": "48e25f4066823d401f9c640e451d3a748ab78875b7f0f02d6203f6750b251077",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/naturalConversation.ts",
+      "category": "shared engine",
+      "sha256": "3e499476dc2f9fe2426b82d1e16edd8cdba82ac4e01ce0eab80a418fa1f6a906",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/opening.ts",
+      "category": "shared engine",
+      "sha256": "572af6e0e23699398801a9cb692c290e01a5cada2976f2fe408d1c475c7fd610",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/openingPrivateV8.ts",
+      "category": "shared engine",
+      "sha256": "1e17f595c36c48954855218e1797cffe01abb4c66be166446a78b03524c467d4",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/playerDialogue.ts",
+      "category": "shared engine",
+      "sha256": "b799df8939680f6d2548ab3fa2b90a43971b69fea0436ecb8401fe75284de62e",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/recoverySequence.ts",
+      "category": "shared engine",
+      "sha256": "2524602c898809ed46de4b1e83532edd97796a46e373e3a490d00131815b10bf",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/scene01.ts",
+      "category": "shared engine",
+      "sha256": "ac33c2b0e0e39e707443109442cbfc4d631e86b78bd694eb33f9b6d7c0900a3c",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/scene04.ts",
+      "category": "shared engine",
+      "sha256": "3261668f8e7145784943714aa4a6f73ab5a73d889259468c8802e0ef5450bcfb",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/scene05.ts",
+      "category": "shared engine",
+      "sha256": "37698643d22d38b46948f4983ff16c733dd68feebb1917ca596dae3a663c51e5",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/scene06.ts",
+      "category": "shared engine",
+      "sha256": "969e2dd117953725ec149dda42f291c193109ef30fdf4b7303b7ffda732d9f9e",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/scene09Config.ts",
+      "category": "shared engine",
+      "sha256": "b7480249875681b4a46d22cc28f7b14847a11289ce482504b1de012a9b6c8185",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/scene10Config.ts",
+      "category": "shared engine",
+      "sha256": "ce72a3f8364c9e8ba573df09d5adcc7caa5548db0533ce25995387be1999b814",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/secondaryCardV2.ts",
+      "category": "shared engine",
+      "sha256": "a18ffd3ef689c9a00ec423ac35110ee723550b464ee0d7e806b90227a8b538b2",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/slice.ts",
+      "category": "shared engine",
+      "sha256": "629616a02a1c88142fad39c00a3d9af458be0cad0445f3f6c30ce9511dd89e1e",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/sophieScene07Chat.ts",
+      "category": "shared engine",
+      "sha256": "34083eaa16dd83c3e475073272135ab67766a6f7798592ad5020f634e79d2674",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/sourceInvestigation.ts",
+      "category": "shared engine",
+      "sha256": "90d4b6993062ec1173d30e4d1536ee036aebcb0e76e30ab425f0a65632112e51",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [
+        "e75af861413d2ab040929ffd2fd76db3c2b938ad9a82414696ffb27d46d3887b"
+      ],
+      "shipped": [
+        "e75af861413d2ab040929ffd2fd76db3c2b938ad9a82414696ffb27d46d3887b"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/game/starredNumberV2.ts",
+      "category": "shared engine",
+      "sha256": "0238557961f0bd5c55527513e9d4aa79cf53c0c19bc1e5368d15f0880853ac9c",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/trace.ts",
+      "category": "shared engine",
+      "sha256": "ebfed116ae63539b3ed8905d193a6d72972b4b455dea84c89b4e11cd9a4ad43e",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/traceBridge.ts",
+      "category": "shared engine",
+      "sha256": "a9e5d105a9329507782e37949a024f22cd2545575aa8fc94011862027ba88808",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/traceInstallation.ts",
+      "category": "shared engine",
+      "sha256": "48f47c042b8ee5b5a0f4f5117b37baaede32f44860d551d42e54c150600a2d00",
+      "files": [
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/backend/playerBackend.ts",
+      "category": "public application",
+      "sha256": "e953ead0f591b40b2e5ecd90030ecac957c38803bbd979741f37e3f710d0e812",
+      "files": [
+        "assets/playerBackend-Bfk5WJqe.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "\u0000rolldown/runtime.js",
+      "category": "bundler runtime",
+      "files": [
+        "assets/rolldown-runtime-hePW80VL.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Inspect generated runtime and pin toolchain and emitted identity"
+    },
+    {
+      "path": "src/content/characterFollowups.ts",
+      "category": "narrative or metadata",
+      "sha256": "f5b35e323ee6ee9f58ae97f98c49f5e94cf224425928f5102f6d67c36958843d",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/lucasPhoto.ts",
+      "category": "narrative or metadata",
+      "sha256": "f43e68a2abf79a861b31adf34c7b46ce093168f6ed75382d01b81f09820940d3",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [
+        "2d76709843d7beb4616be507b769eff88c4d0d85b285ae81ce1b7359c77b6d27"
+      ],
+      "shipped": [
+        "2d76709843d7beb4616be507b769eff88c4d0d85b285ae81ce1b7359c77b6d27"
+      ],
+      "remediation": "Resolve matching emitted dialogue against free episode authorship before approval"
+    },
+    {
+      "path": "src/content/masterScene10.ts",
+      "category": "narrative or metadata",
+      "sha256": "37ef4caa81892752d252461acc06faa84d7717caf41df75fe9acfe8a56c04326",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/masterScene10Media.ts",
+      "category": "media reference",
+      "sha256": "5e85dedc3917531a8b9e36e8c9d931931248950136c9e00fb025cc77fe6518ec",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/content/sophieScene10Call.ts",
+      "category": "media reference",
+      "sha256": "4c5d285bc22b797f2ee42c2a2783efd1b9c641b79dc1028f05fc86fc54aa5005",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify referenced media against approved public bytes and delivery paths"
+    },
+    {
+      "path": "src/game/PrivateChapterEngines.public.ts",
+      "category": "later episode references",
+      "sha256": "878860342971e41b5c831a6c789395736c94216f16b657d28929fca8f7dfb92c",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Isolate later episode identifiers or establish type-only removal"
+    },
+    {
+      "path": "src/game/campaignRecovery.ts",
+      "category": "shared engine",
+      "sha256": "7f9181b286742c942398ffe3b2612c0cb69c3ec07b1d8a9370384bf03fcb85cb",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/characterFollowups.ts",
+      "category": "shared engine",
+      "sha256": "88c328b2029d7ba3cc2846837e6f7c229441761c064ff689a2a0a93e3c846ef6",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/engine.ts",
+      "category": "shared engine",
+      "sha256": "81d61561c4d303fe9562f8ff453a631136a24cdcfa4ee4ee82dba91c34505e5b",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/lucasPhoto.ts",
+      "category": "shared engine",
+      "sha256": "041d22780934664f8366c49ae10e9831606a82932554fd33c4546357d4740e72",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/masterScene10.ts",
+      "category": "shared engine",
+      "sha256": "a68bb4341a684c0929022a50fa5ae657c3450cf1126d67a1285600f972c6828a",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/phase03b.ts",
+      "category": "shared engine",
+      "sha256": "ed6ad1385fc1dc9e5f6aaa1d1395db2ee3a2d875ede5788edfd00dc373c4b657",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/recoveryPatterns.ts",
+      "category": "shared engine",
+      "sha256": "4e6685f3ea36661d543ed4e7165e0755bc2d5e9de73915714431e2186a493cf8",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/recoveryPuzzle.ts",
+      "category": "shared engine",
+      "sha256": "cc7d10eded1669201213f5e01d9943f8cfe7d7f4cb97f1b49bc9ec690a2a5bd7",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/save.ts",
+      "category": "shared engine",
+      "sha256": "a870c153cddeea1cd8b5940929aacf7a5b24314ac5e8d8072b5e12e490f18e38",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/types.ts",
+      "category": "shared engine",
+      "sha256": "aea164cc77d98c0dbfde5673f61b0979910ca590e90e079a9f01fbb09f8d145a",
+      "files": [
+        "assets/save-p7obTqoB.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/content/chapter1Plan.ts",
+      "category": "narrative or metadata",
+      "sha256": "d0c662d7a93c9ea01598ed654142ed20fa3c900395a6d2f66ced0175aa2af5e2",
+      "files": [
+        "assets/sceneLibrary-9xvhb9co.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/content/chapter1V2.ts",
+      "category": "narrative or metadata",
+      "sha256": "914f7f275a3177f8ddef18d0aca3309acfb9f6e04bef873ecd1f58da842226ad",
+      "files": [
+        "assets/sceneLibrary-9xvhb9co.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/sceneLibrary.ts",
+      "category": "shared engine",
+      "sha256": "4fac6bffae4bae1762098fc602f0ada3a46f5d0b250936bfeb986f2679c25e7b",
+      "files": [
+        "assets/sceneLibrary-9xvhb9co.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/board.ts",
+      "category": "shared engine",
+      "sha256": "33fea838bbe4f74b0f7b2b39ed94f8a3ec861bed6bdfa34b5f75fb5d3c1c3c80",
+      "files": [
+        "assets/store-BXcp5C_-.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/cloudTelemetry.ts",
+      "category": "shared engine",
+      "sha256": "c2c5828a6f1991b32d26f45877951dbc40809c61af937842582862b6f9f30bb8",
+      "files": [
+        "assets/store-BXcp5C_-.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/familyPhoto.ts",
+      "category": "shared engine",
+      "sha256": "033b4686093f612533d76a5d257c7c0895ea8911032ea98310d94266794a70d6",
+      "files": [
+        "assets/store-BXcp5C_-.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Verify imports, dynamic values and runtime privileges before pinning exact source hash"
+    },
+    {
+      "path": "src/game/masterContinuations.ts",
+      "category": "shared engine",
+      "sha256": "54b0d8d8906e15579571700a9b16c32c9c5566659b2d61505001eeb96131bcac",
+      "files": [
+        "assets/store-BXcp5C_-.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/phonePresentation.ts",
+      "category": "later episode references",
+      "sha256": "ee5e7b154d25518228cd57ca55ea9b5a79b1c3b322c7e3f256ebe4155cd4226a",
+      "files": [
+        "assets/store-BXcp5C_-.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Isolate later episode identifiers or establish type-only removal"
+    },
+    {
+      "path": "src/game/store.ts",
+      "category": "shared engine",
+      "sha256": "759c2145b32bf3bf587f9fe0807113524e2bf8ea122359a3443efaef9731b69a",
+      "files": [
+        "assets/store-BXcp5C_-.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    },
+    {
+      "path": "src/game/v13Migration.ts",
+      "category": "shared engine",
+      "sha256": "9c182fe86fe9a716d9ac2952477820d697c2f810ba3c106263f9fbd8251aeb82",
+      "files": [
+        "assets/store-BXcp5C_-.js"
+      ],
+      "overlaps": [],
+      "shipped": [],
+      "remediation": "Review remaining dialogue, including fragments and dynamic joins, against Episode 1 sources"
+    }
+  ]
+}

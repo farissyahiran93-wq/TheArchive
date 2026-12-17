@@ -140,11 +140,12 @@ export function completeSophieConversation(save:GameSave):GameSave {
 }
 
 export async function readPrimarySave(page: Page): Promise<GameSave> {
-  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('the-archive-reboot:pending-save:v1') === null),
+  await expect.poll(() => page.evaluate(() => !Object.keys(sessionStorage).some(key=>key.startsWith('the-archive-reboot:pending-save:v1'))),
     { message: 'Wait for the primary save to finish writing' }).toBe(true)
   return page.evaluate(async () => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const request = indexedDB.open('the-archive-reboot', 1)
+      const run = sessionStorage.getItem('gh-qa-run') ?? JSON.parse(localStorage.getItem('greyhaven-google-v14')??'null')?.user?.id
+      const request = indexedDB.open(run?'the-archive-reboot:'+run:'the-archive-reboot', 1)
       request.onsuccess = () => resolve(request.result)
       request.onerror = () => reject(request.error)
     })

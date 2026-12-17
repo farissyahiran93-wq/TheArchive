@@ -1,0 +1,268 @@
+import { createClient } from '@supabase/supabase-js'
+import { useEffect, useRef, useState } from 'react'
+import { publicBackendConfig } from './backend/config'
+import { bindAccount } from './backend/accountScope'
+import { loadRuntime, localSummary } from './platform/runtime'
+import { episodeOf, episodeTitles } from './platform/episode'
+import { Library } from './platform/Library'
+import './account.css'
+
+type Game = Awaited<ReturnType<typeof loadRuntime>>
+function Investigation({game,chapters,start}:{game:Game;chapters:number[];start:boolean}) {
+  const host=useRef<HTMLDivElement>(null)
+  const initial=useRef(chapters)
+  useEffect(()=>game.mount(host.current!,initial.current,start),[game,start])
+  return <><style>{game.css}</style><div ref={host}/></>
+}
+function configure() {
+  try {
+    const config = publicBackendConfig(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
+    if (config) return createClient(config.url, config.publishableKey, {
+      auth: { flowType: 'pkce', persistSession:true, autoRefreshToken:true, storageKey: 'greyhaven-google-v14', detectSessionInUrl: true }
+    })
+  } catch { return undefined }
+}
+const client = configure()
+type Profile = {
+  name: string | null
+  id: string
+  chapters: number[]
+  catalog?:{id:string;status:string;sort_order:number}[]
+  registered?:string
+  active?:string
+  progress?: { scene: number; chapter: number; saved?: string }
+}
+
+export default function Account() {
+  const [playing,setPlaying] = useState<{game:Game;start:boolean}>()
+  const running = useRef<Game | undefined>(undefined)
+  const accountId = useRef('')
+  const [selected,select] = useState(0)
+  const [localPosition,setPosition] = useState<string>()
+  const [profile,setProfile] = useState<Profile>()
+  const [ready,setReady] = useState(false)
+  const [editing,setEditing] = useState(false)
+  const [notice,setNotice] = useState('')
+  const [avatar,setAvatar] = useState('')
+  const [suggestion,setSuggestion] = useState('')
+  const [restore,setRestore] = useState(false)
+  const [busy,setBusy] = useState(false)
+
+  useEffect(() => {
+    if (!client) return
+    const api = client
+    let active = true
+    let owner = ''
+    let sequence = 0
+    let previousProfile = false
+    let previous = ''
+    async function refresh() {
+      const request = ++sequence
+      try {
+        const {data} = await api.auth.getSession()
+        if (!data.session) {
+          if (owner) { location.reload(); return }
+          if (active) {
+            setReady(true)
+            if (/[?#&]error(?:_code|_description)?=/.test(location.href)) setNotice('Google sign-in cancelled. Please try again.')
+          }
+          return
+        }
+        const {data:{user}} = await api.auth.getUser()
+        if (!user || user.is_anonymous || user.app_metadata.provider !== 'google') throw Error()
+        if (user.id !== data.session.user.id || (owner && user.id !== owner)) {
+          location.reload()
+          return
+        }
+        const {data:record,error} = await api.rpc('v15_profile')
+        const current = await api.auth.getSession()
+        if (current.data.session?.user.id !== user.id) {
+          location.reload()
+          return
+        }
+        if (!active || request !== sequence) return
+        if (error || !record?.id || record.story !== 'greyhaven') throw Error()
+        owner = user.id
+        accountId.current = owner
+        if (running.current && Array.from({length:running.current.chapter-1},(_,i)=>i+2).some(n=>!record.chapters.includes(n))) {
+          select(running.current.chapter)
+          running.current=undefined
+          setPlaying(undefined)
+        }
+        bindAccount(api,owner,record.name ?? '')
+        const photo = String(user.user_metadata.avatar_url ?? '')
+        setAvatar(/^https:\/\/lh[0-9]+\.googleusercontent\.com\//.test(photo) ? photo : '')
+        setSuggestion(String(user.user_metadata.full_name ?? '').slice(0,40))
+        const access = JSON.stringify(record.chapters)
+        if (previous && previous !== access) {
+          setNotice('Your chapter access has been updated.')
+          window.setTimeout(()=>setNotice(current=>current==='Your chapter access has been updated.'?'':current),4500)
+        }
+        previous = access
+        if (!previousProfile && record.name) {
+          const local = await localSummary()
+          if (!active || request !== sequence) return
+          if (local.empty && record.progress?.saved && import.meta.env.VITE_CLOUD_REGISTRATION_ENABLED === 'true') setRestore(true)
+          if (local.started) setPosition('Episode '+local.chapter)
+        }
+        previousProfile = true
+        setProfile(record)
+        setReady(true)
+      } catch {
+        if (active && request === sequence) {
+          setNotice('Unable to verify account. Check your connection and retry.')
+          setReady(true)
+          running.current=undefined
+          setPlaying(undefined)
+          setProfile(undefined)
+        }
+      }
+    }
+    const subscription = api.auth.onAuthStateChange((event,session) => {
+      if (event === 'SIGNED_OUT' || (owner && session?.user.id !== owner)) location.reload()
+    })
+    async function returnHome() {
+      try {setPosition(await running.current?.flush())}
+      catch {window.alert('Resolve the save warning first.');return}
+      running.current=undefined
+      select(0)
+      setPlaying(undefined)
+      void refresh()
+    }
+    window.addEventListener('archive-home',returnHome)
+    function openAccess(event:Event) {
+      const episode = (event as CustomEvent).detail
+      select([2,3,4,5].includes(episode)?episode:2)
+      void refresh()
+    }
+    window.addEventListener('chapter-access',openAccess)
+    void refresh()
+    window.addEventListener('focus',refresh)
+    window.addEventListener('account-refresh',refresh)
+    const timer = window.setInterval(refresh,60000)
+    return () => {
+      window.removeEventListener('archive-home',returnHome)
+      active = false
+      window.removeEventListener('chapter-access',openAccess)
+      subscription.data.subscription.unsubscribe()
+      window.removeEventListener('focus',refresh)
+      window.removeEventListener('account-refresh',refresh)
+      clearInterval(timer)
+    }
+  },[])
+
+  if (!client) return <main className="gh-account">THEARCHIVE · Google sign-in is unavailable. Contact support.</main>
+  if (!ready) return <main className="gh-account">THEARCHIVE · Checking account…</main>
+  const api = client
+  async function run(action: () => Promise<void>) {
+    setBusy(true)
+    setNotice('')
+    try { await action() } catch { setNotice('Action failed. Please retry.') }
+    finally { setBusy(false) }
+  }
+  const feedback = <p role="status">{notice}</p>
+  if (!profile) return <main className="gh-account archive-login"><h1>THEARCHIVE</h1><p>Every Story Hides a Truth.</p>
+    <button disabled={busy} onClick={()=>void run(async()=>{
+      const {error} = await api.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/',queryParams:{prompt:'select_account'}}})
+      if (error) throw error
+    })}>Continue with Google</button>{feedback}
+    {notice && <button onClick={()=>location.reload()}>Retry</button>}</main>
+  const progress = profile.progress
+  const logout = <button disabled={busy} onClick={()=>void run(async()=>{
+    await running.current?.flush()
+    const {error} = await api.auth.signOut({scope:'local'})
+    if (error) throw error
+  })}>Sign out</button>
+  if (!profile.name || editing) return <main className="gh-account">
+    <strong>THEARCHIVE</strong><h1>{profile.name ? 'Edit name' : 'Welcome, Detective.'}</h1>
+    <form onSubmit={event=>{
+      event.preventDefault()
+      const name = String(new FormData(event.currentTarget).get('name')).trim().normalize('NFC')
+      if (!name || /[<>\p{Cc}\p{Cf}]/u.test(name)) return setNotice('Choose a valid display name.')
+      void run(async()=>{
+        const {error} = await api.rpc('v14_profile',{p_name:name})
+        if (error) throw error
+        location.reload()
+      })
+    }}><label>In-game name <input required name="name" maxLength={40} defaultValue={profile.name ?? suggestion}/></label>
+    <button disabled={busy}>Save name</button></form>{feedback}{logout}</main>
+  if (restore) return <main className="gh-account"><h1>Cloud save found</h1>
+    <progress aria-label="Story position" max={50} value={progress?.scene ?? 0}/>
+    <p>Last saved · {progress?.saved}</p>
+    <button disabled={busy} onClick={()=>void run(async()=>{
+      const {PlayerBackend} = await import('./backend/playerBackend')
+      const backend = new PlayerBackend(api)
+      const runs = await backend.playthroughs()
+      const latest = runs.sort((a,b)=>Date.parse(b.last_active_at)-Date.parse(a.last_active_at))[0]
+      const remote = await backend.readSave(latest.playthrough_id)
+      if (!remote || !progress?.saved || Date.parse(remote.updated_at) !== Date.parse(progress.saved)) throw Error()
+      const snapshot = remote.save_data as {cloudRegistrationRequest?:string;saveRevision?:number}
+      if (!snapshot?.cloudRegistrationRequest) throw Error()
+      const identity = await backend.profile()
+      if (!identity) throw Error()
+      const {restoreEmptyDevice}=await loadRuntime(api,accountId.current,profile.name!,episodeOf(snapshot))
+      const {SyncJournal} = await import('./backend/syncJournal')
+      await new SyncJournal().attach(identity.player_id,latest.playthrough_id,remote.revision,snapshot.saveRevision ?? 0)
+      await restoreEmptyDevice(remote.save_data)
+      location.reload()
+    })}>Restore cloud save</button>
+    <button disabled={busy} onClick={()=>setRestore(false)}>Open menu</button>{feedback}{logout}</main>
+  const account = <div className="archive-profile">
+    <h2>{avatar ? <img src={avatar} referrerPolicy="no-referrer" alt="" width={36} height={36}/> : profile.name.slice(0,1).toUpperCase()} · {profile.name}</h2>
+    <button onClick={()=>setEditing(true)}>Edit name</button>
+    <p>Player ID · {profile.id}</p>
+    <button onClick={()=>void run(async()=>{await navigator.clipboard.writeText(profile.id);setNotice('ID copied.')})}>Copy Player ID</button>
+    {profile.registered && <p>Joined · {new Date(profile.registered).toLocaleDateString()}</p>}
+    {profile.active && <p>Last active · {new Date(profile.active).toLocaleString()}</p>}
+    <h3>Greyhaven</h3>
+    <p>Chapter {progress?.chapter ?? 1} · Scene {progress?.scene ?? 1} of 50</p>
+    <p>Last saved · {progress?.saved ? new Date(progress.saved).toLocaleString() : 'No cloud save'}</p>
+    <p>Chapter 1 · Free</p>
+    {[2,3,4,5].map(n=><p key={n}>Chapter {n} · {profile.chapters.includes(n)?'Unlocked':'Locked'}</p>)}
+    {[2,3,4,5].map(n=><button key={n} onClick={()=>select(n)}>Episode {n} · {episodeTitles[n]}</button>)}
+    <button onClick={()=>window.dispatchEvent(new Event('account-refresh'))}>Refresh Access</button>{logout}{feedback}
+    </div>
+  const position = localPosition ?? (progress?.scene ? 'Episode '+progress.chapter+' · Scene '+progress.scene : undefined)
+  function openStory(requested?:number) {
+    if (busy || !profile?.name) return
+    const name=profile.name
+    void run(async()=>{
+      await running.current?.flush()
+      const local=await localSummary()
+      const chapter=Math.max(requested??1,local.chapter)
+      if (chapter>1) select(chapter)
+      try {
+        const game=await loadRuntime(api,accountId.current,name,chapter)
+        if ((await api.auth.getSession()).data.session?.user.id!==accountId.current) throw Error()
+        running.current=game
+        setPlaying({game,start:chapter>local.chapter})
+        select(0)
+      } catch {
+        setNotice(chapter>1?'Access could not be verified. Check previous episode approvals, release availability and your connection. Your save is unchanged.':'Unable to load Greyhaven. Check your connection and try again.')
+      }
+    })
+  }
+  const unlocked=profile.chapters.includes(selected)
+  return <>
+    {playing ? <Investigation game={playing.game} start={playing.start} chapters={profile.chapters}/> :
+      <Library catalog={profile.catalog ?? []} position={position} profile={account} open={id=>{if(id==='greyhaven')openStory()}}/>}
+    {!!selected && <div className="gh-account episode-access" role="dialog" aria-modal="true" aria-labelledby="episode-title">
+      <section>
+        <small>GREYHAVEN · EPISODE {selected}</small>
+        <h1 id="episode-title">{episodeTitles[selected]}</h1>
+        <strong>{unlocked?'Unlocked':'Episode locked'}</strong>
+        <p>Unique Player ID · {profile.id}</p>
+        <button disabled={busy} onClick={()=>void run(async()=>{await navigator.clipboard.writeText(profile.id);setNotice('Player ID copied.')})}>Copy Player ID</button>
+        {unlocked?<><p>Previous episodes must be completed and verified.</p>
+          <button disabled={busy} onClick={()=>openStory(selected)}>Start or continue Episode {selected}</button></>:
+          <p className="payment-instructions">{import.meta.env.VITE_PAYMENT_INSTRUCTIONS?.trim() || 'Provide your Player ID to the administrator for manual access approval.'}</p>}
+        <button disabled={busy} onClick={()=>window.dispatchEvent(new Event('account-refresh'))}>Refresh Access</button>
+        <button disabled={busy} onClick={()=>{select(0);if(playing)window.dispatchEvent(new Event('archive-home'))}}>Return to story menu</button>
+        {playing&&<button disabled={busy} onClick={()=>select(0)}>Close</button>}
+        {feedback}
+      </section>
+    </div>}
+    {busy && !selected && <output className="gh-update">Checking account and story access…</output>}
+    {notice && !selected && <output className="gh-update">{notice}</output>}
+  </>
+}

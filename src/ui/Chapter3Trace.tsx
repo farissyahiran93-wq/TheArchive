@@ -1,3 +1,4 @@
+import { showAccess } from '../platform/episode'
 import { useEffect, useState } from 'react'
 import { canStartChapter3, canStartChapter4, canStartChapter5, canStartV13Episode5, chapter3Recovery } from '../game/chapter3'
 import { flushGameWrites, useGameStore } from '../game/store'
@@ -33,6 +34,10 @@ export function Chapter3HomeActions({openMessages,openMemories,openFiles,onMenu}
   const begin4=v13&&import.meta.env.MODE!=='public-soft-launch'&&!save.chapter4&&save.chapter3?.complete&&['TA-V13-CAMPAIGN','TA-V13-EP03-PRIVATE-START','TA-V13-S20-REFERENCE-DELIVERED','TA-S30-COMPLETE','TA-CH03-COMPLETE','TA-CH04-ELIGIBLE'].every(id=>save.deliveredEvents.includes(id))
     ?()=>{start4({type:'start-private-v13'});if(useGameStore.getState().save.chapter4){setEnding(undefined);openMessages()}}:
     !v13&&canStartChapter4(save)?()=>{start4({type:'start'});setEnding(undefined);openMessages()}:undefined
+  if(import.meta.env.MODE==='public-soft-launch' && save.chapter2Finale?.revision && !save.chapter5){
+    const next=save.chapter4?.complete?5:save.chapter3?.complete&&!save.chapter4?4:!save.chapter3?3:0
+    if(next)return <button className="story-home-alert" onClick={()=>showAccess(next)}>Continue to Episode 0{next}</button>
+  }
   if(save.chapter3?.complete)return <>
     {begin5&&<button className="story-home-alert" onClick={begin5}>{v13?'Continue to Episode 05':'Continue to Chapter 5'}</button>}
     {save.chapter5?.complete&&<button className="story-home-alert" onClick={()=>setEnding(5)}>Story complete · View ending</button>}

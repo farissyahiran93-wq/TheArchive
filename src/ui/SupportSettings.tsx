@@ -1,13 +1,10 @@
+import { supportLink } from './supportLink'
 import { useEffect, useState } from 'react'
 import { getSupportProfile } from '../backend/cloudRegistration'
 import { resumeLabel } from '../game/sceneLibrary'
 import type { GameSave } from '../game/types'
 
 type SupportKind = 'Chat with Admin' | 'Report a Problem' | 'Feedback & Suggestions'
-export function supportLink(number: string, message: string): string | null {
-  const digits = number.trim().replace(/^\+/, '')
-  return /^[1-9]\d{7,14}$/.test(digits) ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null
-}
 export function SupportSettings({ save }: { save: GameSave }) {
   const [loaded, setLoaded] = useState<{ requestId: string; profile: { public_player_id: string; display_name: string | null } | null } | null>(null)
   const profile = loaded && loaded.requestId === save.cloudRegistrationRequest ? loaded.profile : null

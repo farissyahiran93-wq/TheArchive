@@ -1,3 +1,4 @@
+import { scopedKey } from './accountScope'
 import { openDB } from 'idb'
 import type { PlayerBackend } from './playerBackend'
 
@@ -14,7 +15,7 @@ interface StoredOperation extends SaveOperation { sequence?: number }
 /** Separate outbox: never changes or removes the existing gameplay save. */
 export class SaveOutbox {
   private readonly databaseName: string
-  constructor(databaseName = 'the-archive-cloud-outbox') { this.databaseName = databaseName }
+  constructor(databaseName = scopedKey('the-archive-cloud-outbox')) { this.databaseName = databaseName }
 
   private db() {
     return openDB(this.databaseName, 1, { upgrade(db) {

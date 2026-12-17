@@ -2,195 +2,65 @@
   "version": 3,
   "chunks": [
     {
-      "file": "assets/index-Dh1KCbZ-.js",
+      "file": "assets/index-CMTW82OG.js",
       "modules": [
-        "\u0000rolldown/runtime.js",
         "\u0000vite/modulepreload-polyfill.js",
         "\u0000vite/preload-helper.js",
         "index.html",
+        "src/Account.tsx",
+        "src/account.css",
+        "src/backend/accountScope.ts",
+        "src/backend/chapterAccess.ts",
+        "src/backend/config.ts",
+        "src/main.public.tsx",
+        "src/platform/Library.tsx",
+        "src/platform/library.css",
+        "src/platform/stories.ts"
+      ],
+      "lucideModules": [],
+      "imports": [
+        "assets/rolldown-runtime-hePW80VL.js"
+      ],
+      "dynamicImports": [
+        "assets/GameEntry-OUkdBlWw.js",
+        "assets/save-p7obTqoB.js",
+        "assets/sceneLibrary-9xvhb9co.js",
+        "assets/store-BXcp5C_-.js",
+        "assets/playerBackend-Bfk5WJqe.js",
+        "assets/syncJournal-BFjlkdu7.js"
+      ],
+      "sha256": "0040dea9f63c3e4f6cb78277305a33683266bce202e0791d7590d12b9d4f58a7"
+    },
+    {
+      "file": "assets/GameEntry-OUkdBlWw.js",
+      "modules": [
         "src/App.css",
         "src/App.tsx",
         "src/GameEntry.tsx",
         "src/backend/cloudRegistration.ts",
-        "src/backend/config.ts",
-        "src/backend/playerBackend.ts",
         "src/backend/registrationQueue.ts",
-        "src/backend/resilientAuthFetch.ts",
         "src/backend/sameJson.ts",
-        "src/content/actIFinal.ts",
-        "src/content/actIRegistry.ts",
-        "src/content/articleReplyTones.ts",
         "src/content/bulletin.ts",
-        "src/content/bulletinConversation.ts",
-        "src/content/campaignRecoveryDialogue.ts",
-        "src/content/chapter1Investigation.ts",
-        "src/content/chapter1Plan.ts",
-        "src/content/chapter1V2.ts",
-        "src/content/characterFollowups.ts",
-        "src/content/characters.ts",
         "src/content/chatMedia.ts",
         "src/content/chatScenes.public.ts",
-        "src/content/cipherV10.ts",
-        "src/content/cipherV13.ts",
         "src/content/contactProfiles.ts",
-        "src/content/digitalArchive.public.ts",
-        "src/content/digitalArchiveDiscussion.ts",
-        "src/content/e01Phase03b.public.ts",
-        "src/content/e01Slice.public.ts",
-        "src/content/galleryMedia.ts",
-        "src/content/gcroExport.public.ts",
-        "src/content/groupV4.ts",
-        "src/content/inventoryFinaleV2.ts",
-        "src/content/lastCheckInV2.ts",
         "src/content/laterStoryPhotos.public.ts",
-        "src/content/lucasPhoto.ts",
-        "src/content/masterChapterMetadata.public.ts",
-        "src/content/masterScene01.ts",
-        "src/content/masterScene01V2.ts",
-        "src/content/masterScene01V3.ts",
-        "src/content/masterScene01V4.ts",
-        "src/content/masterScene02.ts",
-        "src/content/masterScene02Eli.ts",
-        "src/content/masterScene02Friends.ts",
-        "src/content/masterScene02V2.ts",
-        "src/content/masterScene02V3.ts",
-        "src/content/masterScene03.ts",
-        "src/content/masterScene04.ts",
-        "src/content/masterScene04Cinematic.ts",
-        "src/content/masterScene04V5.ts",
-        "src/content/masterScene05.ts",
-        "src/content/masterScene05ArchiveConversation.ts",
-        "src/content/masterScene05V3.ts",
-        "src/content/masterScene06.ts",
-        "src/content/masterScene06V3.ts",
-        "src/content/masterScene07.ts",
-        "src/content/masterScene07Ver1.ts",
-        "src/content/masterScene08.ts",
-        "src/content/masterScene09.ts",
-        "src/content/masterScene10.ts",
-        "src/content/masterScene10Media.ts",
-        "src/content/masterSceneAssessments.ts",
-        "src/content/masterSceneV7.ts",
-        "src/content/masterSceneV8.ts",
-        "src/content/masterTraceFirst.ts",
-        "src/content/mayaConversationV3.ts",
-        "src/content/mirror.ts",
         "src/content/mirrorPresentation.ts",
-        "src/content/naturalConversation.ts",
-        "src/content/opening.ts",
-        "src/content/openingV4.ts",
-        "src/content/openingV8Script.ts",
         "src/content/phone.ts",
-        "src/content/recoverySequence.ts",
-        "src/content/scene01.ts",
-        "src/content/scene01Script.ts",
-        "src/content/scene01V7Data.ts",
-        "src/content/scene02.ts",
-        "src/content/scene02ContinuationScript.ts",
-        "src/content/scene02DinnerRevision.ts",
-        "src/content/scene02V7Data.ts",
-        "src/content/scene03.ts",
-        "src/content/scene03Script.ts",
-        "src/content/scene04Final.ts",
-        "src/content/scene04SideBeats.ts",
-        "src/content/scene04V8.ts",
-        "src/content/scene05Final.ts",
-        "src/content/scene05V8.ts",
-        "src/content/scene0607Revision.ts",
-        "src/content/scene06Final.ts",
-        "src/content/scene06V8.ts",
         "src/content/scene07SubtitleCues.json",
-        "src/content/scene09Final.ts",
-        "src/content/scene10Final.public.ts",
-        "src/content/secondaryCardV2.ts",
-        "src/content/socialOpening.ts",
-        "src/content/sourceInvestigations.ts",
-        "src/content/starredNumberV2.ts",
-        "src/content/storyPhotos.ts",
-        "src/content/traceBridgeV3.ts",
-        "src/content/traceReference.ts",
         "src/content/traceTools.ts",
-        "src/content/unknownV9.ts",
-        "src/content/versionHistoryConversation.ts",
-        "src/content/versionHistoryConversationData.ts",
-        "src/game/PrivateChapterAccess.public.ts",
-        "src/game/PrivateChapterEngines.public.ts",
-        "src/game/archiveOrigin.ts",
-        "src/game/board.ts",
-        "src/game/campaign.ts",
-        "src/game/campaignRecovery.ts",
-        "src/game/cardDisclosure.ts",
-        "src/game/chapter1.ts",
-        "src/game/chapter2BoardContent.public.ts",
         "src/game/chapter2ContentRegistry.public.ts",
-        "src/game/chapter2Warning.public.ts",
         "src/game/chapter2WarningContent.public.ts",
-        "src/game/chapter3.public.ts",
         "src/game/chapterContentRegistry.public.ts",
-        "src/game/characterFollowups.ts",
-        "src/game/cipherIdentity.public.ts",
-        "src/game/cloudTelemetry.ts",
-        "src/game/digitalArchiveDiscussion.ts",
-        "src/game/engine.ts",
-        "src/game/familyPhoto.ts",
-        "src/game/groupTitle.ts",
         "src/game/guidance.ts",
-        "src/game/inventoryFinaleV2.ts",
-        "src/game/investigationAccess.ts",
-        "src/game/lastCheckInV2.ts",
-        "src/game/lucasPhoto.ts",
-        "src/game/masterCaseFile.ts",
-        "src/game/masterContinuations.ts",
-        "src/game/masterInvestigationGuidance.ts",
-        "src/game/masterScene04.ts",
-        "src/game/masterScene05.ts",
-        "src/game/masterScene06.ts",
-        "src/game/masterScene07.ts",
-        "src/game/masterScene08.ts",
-        "src/game/masterScene09.ts",
-        "src/game/masterScene10.ts",
-        "src/game/mayaConversationV3.ts",
         "src/game/mayaMessages.ts",
-        "src/game/menuPreferences.ts",
-        "src/game/mirror.ts",
-        "src/game/naturalConversation.ts",
-        "src/game/npcDelivery.ts",
-        "src/game/opening.ts",
-        "src/game/openingPrivateV8.ts",
-        "src/game/phase03b.ts",
         "src/game/phoneHistory.ts",
-        "src/game/phonePresentation.ts",
-        "src/game/playerDialogue.ts",
-        "src/game/playtest.ts",
-        "src/game/recoveryPatterns.ts",
-        "src/game/recoveryPuzzle.ts",
-        "src/game/recoverySequence.ts",
-        "src/game/save.ts",
-        "src/game/scene01.ts",
-        "src/game/scene04.ts",
-        "src/game/scene05.ts",
-        "src/game/scene06.ts",
-        "src/game/scene09Config.ts",
-        "src/game/scene10Config.ts",
-        "src/game/sceneLibrary.ts",
-        "src/game/secondaryCardV2.ts",
-        "src/game/slice.ts",
-        "src/game/sophieScene07Chat.ts",
-        "src/game/sourceInvestigation.ts",
-        "src/game/starredNumberV2.ts",
-        "src/game/store.ts",
-        "src/game/storyDate.ts",
         "src/game/storyTimer.ts",
-        "src/game/trace.ts",
-        "src/game/traceBridge.ts",
-        "src/game/traceInstallation.ts",
         "src/game/traceTools.ts",
-        "src/game/types.ts",
-        "src/game/v13Migration.ts",
-        "src/main.public.tsx",
         "src/ui/AppIcon.tsx",
         "src/ui/BulletinBrowser.tsx",
         "src/ui/BulletinSlice.public.tsx",
+        "src/ui/CallMusicBed.tsx",
         "src/ui/CampaignRecoveryMissions.tsx",
         "src/ui/CaseBoardApp.tsx",
         "src/ui/CaseNavigation.tsx",
@@ -305,6 +175,7 @@
         "src/ui/scene10-media.css",
         "src/ui/sceneMarkers.ts",
         "src/ui/settings-polish.css",
+        "src/ui/supportLink.ts",
         "src/ui/trace-app.css",
         "src/ui/trace-installation.css",
         "src/ui/trace-recovery-puzzle.css",
@@ -414,35 +285,282 @@
         "node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs",
         "node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs"
       ],
-      "imports": [],
-      "dynamicImports": [
-        "assets/syncJournal-DhPE6BOb.js",
-        "assets/index-Dh1KCbZ-.js",
-        "assets/web-BxKMAH2g.js"
+      "imports": [
+        "assets/rolldown-runtime-hePW80VL.js",
+        "assets/index-CMTW82OG.js",
+        "assets/save-p7obTqoB.js",
+        "assets/playerBackend-Bfk5WJqe.js",
+        "assets/build-upVQYa_o.js",
+        "assets/masterScene06-DoLpyFmb.js",
+        "assets/sceneLibrary-9xvhb9co.js",
+        "assets/store-BXcp5C_-.js"
       ],
-      "sha256": "954e398a3876ce0a331e00a8e66bb68a1117fc94e2a82ef2bb1306d6c4dc0a87"
+      "dynamicImports": [
+        "assets/syncJournal-BFjlkdu7.js",
+        "assets/sceneLibrary-9xvhb9co.js",
+        "assets/save-p7obTqoB.js",
+        "assets/index-CMTW82OG.js",
+        "assets/web-D6tC-RCf.js"
+      ],
+      "sha256": "62a1318a9354f9544d841e387f9459143e8518fa69d378bee97d863d743f22f4"
     },
     {
-      "file": "assets/syncJournal-DhPE6BOb.js",
+      "file": "assets/build-upVQYa_o.js",
+      "modules": [],
+      "lucideModules": [],
+      "imports": [],
+      "dynamicImports": [],
+      "sha256": "f2b6c0b0ea4cccef9de6554659e8fad7ced33651e75c0612350045e41f267844"
+    },
+    {
+      "file": "assets/masterScene06-DoLpyFmb.js",
+      "modules": [
+        "src/content/actIFinal.ts",
+        "src/content/actIRegistry.ts",
+        "src/content/articleReplyTones.ts",
+        "src/content/bulletinConversation.ts",
+        "src/content/campaignRecoveryDialogue.ts",
+        "src/content/chapter1Investigation.ts",
+        "src/content/characters.ts",
+        "src/content/cipherV10.ts",
+        "src/content/cipherV13.ts",
+        "src/content/digitalArchive.public.ts",
+        "src/content/digitalArchiveDiscussion.ts",
+        "src/content/e01Slice.public.ts",
+        "src/content/galleryMedia.ts",
+        "src/content/groupV4.ts",
+        "src/content/inventoryFinaleV2.ts",
+        "src/content/lastCheckInV2.ts",
+        "src/content/masterChapterMetadata.public.ts",
+        "src/content/masterScene01.ts",
+        "src/content/masterScene01V2.ts",
+        "src/content/masterScene01V3.ts",
+        "src/content/masterScene01V4.ts",
+        "src/content/masterScene02.ts",
+        "src/content/masterScene02Eli.ts",
+        "src/content/masterScene02Friends.ts",
+        "src/content/masterScene02V2.ts",
+        "src/content/masterScene02V3.ts",
+        "src/content/masterScene03.ts",
+        "src/content/masterScene04.ts",
+        "src/content/masterScene04Cinematic.ts",
+        "src/content/masterScene04V5.ts",
+        "src/content/masterScene05.ts",
+        "src/content/masterScene05ArchiveConversation.ts",
+        "src/content/masterScene05V3.ts",
+        "src/content/masterScene06.ts",
+        "src/content/masterScene06V3.ts",
+        "src/content/masterScene07.ts",
+        "src/content/masterScene07Ver1.ts",
+        "src/content/masterScene08.ts",
+        "src/content/masterScene09.ts",
+        "src/content/masterSceneAssessments.ts",
+        "src/content/masterSceneV7.ts",
+        "src/content/masterSceneV8.ts",
+        "src/content/masterTraceFirst.ts",
+        "src/content/mayaConversationV3.ts",
+        "src/content/mirror.ts",
+        "src/content/naturalConversation.ts",
+        "src/content/opening.ts",
+        "src/content/openingV4.ts",
+        "src/content/openingV8Script.ts",
+        "src/content/recoverySequence.ts",
+        "src/content/scene01.ts",
+        "src/content/scene01Script.ts",
+        "src/content/scene01V7Data.ts",
+        "src/content/scene02.ts",
+        "src/content/scene02ContinuationScript.ts",
+        "src/content/scene02DinnerRevision.ts",
+        "src/content/scene02V7Data.ts",
+        "src/content/scene03.ts",
+        "src/content/scene03Script.ts",
+        "src/content/scene04Final.ts",
+        "src/content/scene04SideBeats.ts",
+        "src/content/scene04V8.ts",
+        "src/content/scene05Final.ts",
+        "src/content/scene05V8.ts",
+        "src/content/scene0607Revision.ts",
+        "src/content/scene06Final.ts",
+        "src/content/scene06V8.ts",
+        "src/content/scene09Final.ts",
+        "src/content/scene10Final.public.ts",
+        "src/content/secondaryCardV2.ts",
+        "src/content/socialOpening.ts",
+        "src/content/sourceInvestigations.ts",
+        "src/content/starredNumberV2.ts",
+        "src/content/storyPhotos.ts",
+        "src/content/traceBridgeV3.ts",
+        "src/content/traceReference.ts",
+        "src/content/unknownV9.ts",
+        "src/content/versionHistoryConversation.ts",
+        "src/content/versionHistoryConversationData.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/campaign.ts",
+        "src/game/cardDisclosure.ts",
+        "src/game/chapter1.ts",
+        "src/game/chapter2BoardContent.public.ts",
+        "src/game/chapter3.public.ts",
+        "src/game/cipherIdentity.public.ts",
+        "src/game/digitalArchiveDiscussion.ts",
+        "src/game/groupTitle.ts",
+        "src/game/inventoryFinaleV2.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/lastCheckInV2.ts",
+        "src/game/masterCaseFile.ts",
+        "src/game/masterInvestigationGuidance.ts",
+        "src/game/masterScene04.ts",
+        "src/game/masterScene05.ts",
+        "src/game/masterScene06.ts",
+        "src/game/masterScene07.ts",
+        "src/game/masterScene08.ts",
+        "src/game/masterScene09.ts",
+        "src/game/mayaConversationV3.ts",
+        "src/game/menuPreferences.ts",
+        "src/game/mirror.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/npcDelivery.ts",
+        "src/game/opening.ts",
+        "src/game/openingPrivateV8.ts",
+        "src/game/playerDialogue.ts",
+        "src/game/recoverySequence.ts",
+        "src/game/scene01.ts",
+        "src/game/scene04.ts",
+        "src/game/scene05.ts",
+        "src/game/scene06.ts",
+        "src/game/scene09Config.ts",
+        "src/game/scene10Config.ts",
+        "src/game/secondaryCardV2.ts",
+        "src/game/slice.ts",
+        "src/game/sophieScene07Chat.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/game/starredNumberV2.ts",
+        "src/game/trace.ts",
+        "src/game/traceBridge.ts",
+        "src/game/traceInstallation.ts"
+      ],
+      "lucideModules": [],
+      "imports": [],
+      "dynamicImports": [],
+      "sha256": "2d40815732be312e258e9fbc7a61d52acf46900bed9a46e4710354c69e6d5d56"
+    },
+    {
+      "file": "assets/playerBackend-Bfk5WJqe.js",
+      "modules": [
+        "src/backend/playerBackend.ts"
+      ],
+      "lucideModules": [],
+      "imports": [
+        "assets/rolldown-runtime-hePW80VL.js",
+        "assets/index-CMTW82OG.js"
+      ],
+      "dynamicImports": [],
+      "sha256": "00cbaf3a07c17fee72b995e10a9b11d091dc1ca088e6aecb6d7536e1d2e97db2"
+    },
+    {
+      "file": "assets/rolldown-runtime-hePW80VL.js",
+      "modules": [
+        "\u0000rolldown/runtime.js"
+      ],
+      "lucideModules": [],
+      "imports": [],
+      "dynamicImports": [],
+      "sha256": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021"
+    },
+    {
+      "file": "assets/save-p7obTqoB.js",
+      "modules": [
+        "src/content/characterFollowups.ts",
+        "src/content/e01Phase03b.public.ts",
+        "src/content/gcroExport.public.ts",
+        "src/content/lucasPhoto.ts",
+        "src/content/masterScene10.ts",
+        "src/content/masterScene10Media.ts",
+        "src/content/sophieScene10Call.ts",
+        "src/game/PrivateChapterAccess.public.ts",
+        "src/game/PrivateChapterEngines.public.ts",
+        "src/game/campaignRecovery.ts",
+        "src/game/chapter2Warning.public.ts",
+        "src/game/characterFollowups.ts",
+        "src/game/engine.ts",
+        "src/game/lucasPhoto.ts",
+        "src/game/masterScene10.ts",
+        "src/game/phase03b.ts",
+        "src/game/recoveryPatterns.ts",
+        "src/game/recoveryPuzzle.ts",
+        "src/game/save.ts",
+        "src/game/storyDate.ts",
+        "src/game/types.ts"
+      ],
+      "lucideModules": [],
+      "imports": [
+        "assets/rolldown-runtime-hePW80VL.js",
+        "assets/index-CMTW82OG.js",
+        "assets/build-upVQYa_o.js",
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "dynamicImports": [],
+      "sha256": "e9584e1d7e22dd024b7dcfad925f4f333d3319117a454a56f99d80861d9c5b80"
+    },
+    {
+      "file": "assets/sceneLibrary-9xvhb9co.js",
+      "modules": [
+        "src/content/chapter1Plan.ts",
+        "src/content/chapter1V2.ts",
+        "src/game/sceneLibrary.ts"
+      ],
+      "lucideModules": [],
+      "imports": [
+        "assets/rolldown-runtime-hePW80VL.js",
+        "assets/masterScene06-DoLpyFmb.js"
+      ],
+      "dynamicImports": [],
+      "sha256": "a65692f363b5a04decdfb2db0d2f9b55de0e7e7a52bb5ab211b68e00f5dee6bb"
+    },
+    {
+      "file": "assets/store-BXcp5C_-.js",
+      "modules": [
+        "src/game/board.ts",
+        "src/game/cloudTelemetry.ts",
+        "src/game/familyPhoto.ts",
+        "src/game/masterContinuations.ts",
+        "src/game/phonePresentation.ts",
+        "src/game/playtest.ts",
+        "src/game/store.ts",
+        "src/game/v13Migration.ts"
+      ],
+      "lucideModules": [],
+      "imports": [
+        "assets/rolldown-runtime-hePW80VL.js",
+        "assets/index-CMTW82OG.js",
+        "assets/save-p7obTqoB.js",
+        "assets/masterScene06-DoLpyFmb.js",
+        "assets/sceneLibrary-9xvhb9co.js"
+      ],
+      "dynamicImports": [],
+      "sha256": "9d278948cb8256e622d510fafc622f7b90e7ef47906290c7cf73553c0e539733"
+    },
+    {
+      "file": "assets/syncJournal-BFjlkdu7.js",
       "modules": [
         "src/backend/syncJournal.ts"
       ],
       "lucideModules": [],
       "imports": [
-        "assets/index-Dh1KCbZ-.js"
+        "assets/index-CMTW82OG.js",
+        "assets/build-upVQYa_o.js"
       ],
       "dynamicImports": [],
-      "sha256": "0c578ec71e63ef004898128d9accfa9522bac1c4e095bc66ca22523c5897f240"
+      "sha256": "8e1a987e2d1e49d34edf074afbe13d0dcbd27b84ad1aebbc591e65773eb8fba3"
     },
     {
-      "file": "assets/web-BxKMAH2g.js",
+      "file": "assets/web-D6tC-RCf.js",
       "modules": [],
       "lucideModules": [],
       "imports": [
-        "assets/index-Dh1KCbZ-.js"
+        "assets/GameEntry-OUkdBlWw.js"
       ],
       "dynamicImports": [],
-      "sha256": "6998ae35a1817bed5e71e4cd81d4cf7ee27417cae4df2ba881d9938a15d68acf"
+      "sha256": "fab04a949fdbeb82f67eb028af59238fdb77b1440f3f05e6883bf183011bf6a0"
     }
   ],
   "importers": {
@@ -466,9 +584,13 @@
         "node_modules/react-dom/cjs/react-dom-client.production.js",
         "node_modules/react-dom/cjs/react-dom.production.js",
         "node_modules/zustand/esm/react.mjs",
+        "src/Account.tsx",
         "src/App.tsx",
         "src/GameEntry.tsx",
+        "src/backend/chapterAccess.ts",
         "src/main.public.tsx",
+        "src/platform/Library.tsx",
+        "src/ui/CallMusicBed.tsx",
         "src/ui/CampaignRecoveryMissions.tsx",
         "src/ui/CaseBoardApp.tsx",
         "src/ui/CaseNavigation.tsx",
@@ -578,145 +700,6 @@
     "node_modules/react-dom/client.js": {
       "static": [
         "src/main.public.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/recoveryPatterns.ts": {
-      "static": [
-        "src/game/recoveryPuzzle.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/recoveryPuzzle.ts": {
-      "static": [
-        "src/game/campaignRecovery.ts",
-        "src/ui/CampaignRecoveryMissions.tsx",
-        "src/ui/TraceRecoveryPreview.tsx",
-        "src/ui/V11Trace.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/campaignRecovery.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/masterContinuations.ts",
-        "src/game/store.ts",
-        "src/ui/CampaignRecoveryMissions.tsx",
-        "src/ui/MasterTrace.tsx",
-        "src/ui/TraceRecoveryPreview.tsx",
-        "src/ui/V11Trace.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/ui/trace-recovery-puzzle.css": {
-      "static": [
-        "src/ui/TraceRecoveryPreview.tsx"
-      ],
-      "dynamic": []
-    },
-    "node_modules/react/cjs/react-jsx-runtime.production.js": {
-      "static": [
-        "node_modules/react/jsx-runtime.js"
-      ],
-      "dynamic": []
-    },
-    "node_modules/react/jsx-runtime.js": {
-      "static": [
-        "src/App.tsx",
-        "src/GameEntry.tsx",
-        "src/main.public.tsx",
-        "src/ui/AppIcon.tsx",
-        "src/ui/BulletinBrowser.tsx",
-        "src/ui/BulletinSlice.public.tsx",
-        "src/ui/CampaignRecoveryMissions.tsx",
-        "src/ui/CaseBoardApp.tsx",
-        "src/ui/Chapter1Investigation.tsx",
-        "src/ui/Chapter1V2Hub.tsx",
-        "src/ui/Chapter3V13Document.tsx",
-        "src/ui/CharacterAvatar.tsx",
-        "src/ui/CharacterFollowupChat.tsx",
-        "src/ui/ChatPhotoViewer.tsx",
-        "src/ui/ChatProfile.tsx",
-        "src/ui/CipherDocumentViewer.tsx",
-        "src/ui/ContactExportViewer.tsx",
-        "src/ui/CorrectionsDesk.tsx",
-        "src/ui/DanielMirror.tsx",
-        "src/ui/DanielNoteContent.tsx",
-        "src/ui/Episode2DocumentViewer.tsx",
-        "src/ui/FamilyPhotoReplies.tsx",
-        "src/ui/FinaleCallOverlay.tsx",
-        "src/ui/GuidanceDot.tsx",
-        "src/ui/HomeScreen.tsx",
-        "src/ui/InventoryFinaleV2.tsx",
-        "src/ui/InventorySheet.tsx",
-        "src/ui/LastCheckInV2.tsx",
-        "src/ui/LockScreen.tsx",
-        "src/ui/LucasPhotoChat.tsx",
-        "src/ui/MainMenu.tsx",
-        "src/ui/MapsApp.tsx",
-        "src/ui/MasterCaseFile.tsx",
-        "src/ui/MasterScene05Conversation.tsx",
-        "src/ui/MasterScene06Conversation.tsx",
-        "src/ui/MasterScene07Call.tsx",
-        "src/ui/MasterScene07Evidence.tsx",
-        "src/ui/MasterScene08Chat.tsx",
-        "src/ui/MasterScene08Evidence.tsx",
-        "src/ui/MasterScene09Conversation.tsx",
-        "src/ui/MasterScene09Evidence.tsx",
-        "src/ui/MasterScene10.tsx",
-        "src/ui/MasterScene10Media.tsx",
-        "src/ui/MasterTimeline.tsx",
-        "src/ui/MasterTrace.tsx",
-        "src/ui/MasterUnknownConversation.tsx",
-        "src/ui/Messenger.tsx",
-        "src/ui/MirrorEvidenceBoard.tsx",
-        "src/ui/MirrorMediaViewer.tsx",
-        "src/ui/MirrorRecordActions.tsx",
-        "src/ui/MirrorRecordView.tsx",
-        "src/ui/NaturalConversationActions.tsx",
-        "src/ui/NaturalDesk.tsx",
-        "src/ui/NaturalInquiryForm.tsx",
-        "src/ui/NpcPhotoMessage.tsx",
-        "src/ui/OpeningPrologue.tsx",
-        "src/ui/OpeningV4Chat.tsx",
-        "src/ui/PhoneCallScreen.tsx",
-        "src/ui/PhoneHistory.tsx",
-        "src/ui/PhoneNotifications.tsx",
-        "src/ui/PhoneShell.tsx",
-        "src/ui/PrivateChapterScreens.public.tsx",
-        "src/ui/PrivateChatTimeline.tsx",
-        "src/ui/PublicStory.tsx",
-        "src/ui/PublicationReference.tsx",
-        "src/ui/RecoveredThumbnail.tsx",
-        "src/ui/RecoverySequence.tsx",
-        "src/ui/Scene01Chat.tsx",
-        "src/ui/SceneStartMarker.tsx",
-        "src/ui/SecondaryCardV2.tsx",
-        "src/ui/SoftLaunchComplete.tsx",
-        "src/ui/SophieConversation.tsx",
-        "src/ui/SophiePrivacyConversation.tsx",
-        "src/ui/SourceInvestigation.tsx",
-        "src/ui/StarredNumberV2.tsx",
-        "src/ui/SupportSettings.tsx",
-        "src/ui/TraceApp.tsx",
-        "src/ui/TraceBridgeFindings.tsx",
-        "src/ui/TraceInstallation.tsx",
-        "src/ui/TraceRecoveryPreview.tsx",
-        "src/ui/TransferRegister.tsx",
-        "src/ui/UnknownTypingBubble.tsx",
-        "src/ui/UtilityApps.tsx",
-        "src/ui/V11Trace.tsx",
-        "src/ui/V8PrivateChat.tsx",
-        "src/ui/VersionHistory.tsx",
-        "src/ui/VersionHistoryConversation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/ui/TraceRecoveryPreview.tsx": {
-      "static": [
-        "src/GameEntry.tsx",
-        "src/ui/CampaignRecoveryMissions.tsx",
-        "src/ui/V11Trace.tsx"
       ],
       "dynamic": []
     },
@@ -1001,33 +984,211 @@
     },
     "node_modules/@supabase/supabase-js/dist/index.mjs": {
       "static": [
+        "src/Account.tsx",
         "src/backend/playerBackend.ts"
       ],
       "dynamic": []
     },
     "src/backend/config.ts": {
       "static": [
+        "src/Account.tsx",
         "src/backend/playerBackend.ts"
       ],
       "dynamic": []
     },
-    "src/backend/resilientAuthFetch.ts": {
+    "src/platform/stories.ts": {
       "static": [
-        "src/backend/playerBackend.ts"
+        "src/backend/accountScope.ts",
+        "src/platform/Library.tsx"
       ],
       "dynamic": []
     },
-    "src/backend/playerBackend.ts": {
+    "src/backend/accountScope.ts": {
       "static": [
+        "src/Account.tsx",
+        "src/backend/playerBackend.ts",
+        "src/backend/registrationQueue.ts",
+        "src/backend/syncJournal.ts",
+        "src/game/save.ts",
+        "src/ui/Scene01Chat.tsx"
+      ],
+      "dynamic": [
+        "src/backend/cloudRegistration.ts"
+      ]
+    },
+    "src/backend/chapterAccess.ts": {
+      "static": [
+        "src/Account.tsx",
+        "src/ui/MainMenu.tsx",
+        "src/ui/MasterScene10.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/platform/library.css": {
+      "static": [
+        "src/platform/Library.tsx"
+      ],
+      "dynamic": []
+    },
+    "node_modules/react/cjs/react-jsx-runtime.production.js": {
+      "static": [
+        "node_modules/react/jsx-runtime.js"
+      ],
+      "dynamic": []
+    },
+    "node_modules/react/jsx-runtime.js": {
+      "static": [
+        "src/Account.tsx",
+        "src/App.tsx",
+        "src/GameEntry.tsx",
+        "src/main.public.tsx",
+        "src/platform/Library.tsx",
+        "src/ui/AppIcon.tsx",
+        "src/ui/BulletinBrowser.tsx",
+        "src/ui/BulletinSlice.public.tsx",
+        "src/ui/CallMusicBed.tsx",
+        "src/ui/CampaignRecoveryMissions.tsx",
+        "src/ui/CaseBoardApp.tsx",
+        "src/ui/Chapter1Investigation.tsx",
+        "src/ui/Chapter1V2Hub.tsx",
+        "src/ui/Chapter3V13Document.tsx",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/CharacterFollowupChat.tsx",
+        "src/ui/ChatPhotoViewer.tsx",
+        "src/ui/ChatProfile.tsx",
+        "src/ui/CipherDocumentViewer.tsx",
+        "src/ui/ContactExportViewer.tsx",
+        "src/ui/CorrectionsDesk.tsx",
+        "src/ui/DanielMirror.tsx",
+        "src/ui/DanielNoteContent.tsx",
+        "src/ui/Episode2DocumentViewer.tsx",
+        "src/ui/FamilyPhotoReplies.tsx",
+        "src/ui/FinaleCallOverlay.tsx",
+        "src/ui/GuidanceDot.tsx",
+        "src/ui/HomeScreen.tsx",
+        "src/ui/InventoryFinaleV2.tsx",
+        "src/ui/InventorySheet.tsx",
+        "src/ui/LastCheckInV2.tsx",
+        "src/ui/LockScreen.tsx",
+        "src/ui/LucasPhotoChat.tsx",
+        "src/ui/MainMenu.tsx",
+        "src/ui/MapsApp.tsx",
+        "src/ui/MasterCaseFile.tsx",
+        "src/ui/MasterScene05Conversation.tsx",
+        "src/ui/MasterScene06Conversation.tsx",
+        "src/ui/MasterScene07Call.tsx",
+        "src/ui/MasterScene07Evidence.tsx",
+        "src/ui/MasterScene08Chat.tsx",
+        "src/ui/MasterScene08Evidence.tsx",
+        "src/ui/MasterScene09Conversation.tsx",
+        "src/ui/MasterScene09Evidence.tsx",
+        "src/ui/MasterScene10.tsx",
+        "src/ui/MasterScene10Media.tsx",
+        "src/ui/MasterTimeline.tsx",
+        "src/ui/MasterTrace.tsx",
+        "src/ui/MasterUnknownConversation.tsx",
+        "src/ui/Messenger.tsx",
+        "src/ui/MirrorEvidenceBoard.tsx",
+        "src/ui/MirrorMediaViewer.tsx",
+        "src/ui/MirrorRecordActions.tsx",
+        "src/ui/MirrorRecordView.tsx",
+        "src/ui/NaturalConversationActions.tsx",
+        "src/ui/NaturalDesk.tsx",
+        "src/ui/NaturalInquiryForm.tsx",
+        "src/ui/NpcPhotoMessage.tsx",
+        "src/ui/OpeningPrologue.tsx",
+        "src/ui/OpeningV4Chat.tsx",
+        "src/ui/PhoneCallScreen.tsx",
+        "src/ui/PhoneHistory.tsx",
+        "src/ui/PhoneNotifications.tsx",
+        "src/ui/PhoneShell.tsx",
+        "src/ui/PrivateChapterScreens.public.tsx",
+        "src/ui/PrivateChatTimeline.tsx",
+        "src/ui/PublicStory.tsx",
+        "src/ui/PublicationReference.tsx",
+        "src/ui/RecoveredThumbnail.tsx",
+        "src/ui/RecoverySequence.tsx",
+        "src/ui/Scene01Chat.tsx",
+        "src/ui/SceneStartMarker.tsx",
+        "src/ui/SecondaryCardV2.tsx",
+        "src/ui/SoftLaunchComplete.tsx",
+        "src/ui/SophieConversation.tsx",
+        "src/ui/SophiePrivacyConversation.tsx",
+        "src/ui/SourceInvestigation.tsx",
+        "src/ui/StarredNumberV2.tsx",
+        "src/ui/SupportSettings.tsx",
+        "src/ui/TraceApp.tsx",
+        "src/ui/TraceBridgeFindings.tsx",
+        "src/ui/TraceInstallation.tsx",
+        "src/ui/TraceRecoveryPreview.tsx",
+        "src/ui/TransferRegister.tsx",
+        "src/ui/UnknownTypingBubble.tsx",
+        "src/ui/UtilityApps.tsx",
+        "src/ui/V11Trace.tsx",
+        "src/ui/V8PrivateChat.tsx",
+        "src/ui/VersionHistory.tsx",
+        "src/ui/VersionHistoryConversation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/platform/Library.tsx": {
+      "static": [
+        "src/Account.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/account.css": {
+      "static": [
+        "src/Account.tsx"
+      ],
+      "dynamic": []
+    },
+    "\u0000vite/preload-helper.js": {
+      "static": [
+        "node_modules/@capacitor/app/dist/esm/index.js",
+        "src/Account.tsx",
         "src/backend/cloudRegistration.ts"
       ],
       "dynamic": []
     },
-    "node_modules/idb/build/index.js": {
+    "src/Account.tsx": {
       "static": [
-        "src/backend/registrationQueue.ts",
-        "src/backend/syncJournal.ts",
-        "src/game/save.ts"
+        "src/main.public.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/main.public.tsx": {
+      "static": [
+        "index.html"
+      ],
+      "dynamic": []
+    },
+    "index.html": {
+      "static": [],
+      "dynamic": []
+    },
+    "node_modules/@capacitor/core/dist/index.js": {
+      "static": [
+        "node_modules/@capacitor/app/dist/esm/index.js",
+        "node_modules/@capacitor/app/dist/esm/web.js",
+        "src/App.tsx",
+        "src/GameEntry.tsx",
+        "src/ui/PhoneShell.tsx",
+        "src/ui/useTraceScan.ts"
+      ],
+      "dynamic": []
+    },
+    "src/ui/trace-recovery-puzzle.css": {
+      "static": [
+        "src/ui/TraceRecoveryPreview.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/ui/TraceRecoveryPreview.tsx": {
+      "static": [
+        "src/GameEntry.tsx",
+        "src/ui/CampaignRecoveryMissions.tsx",
+        "src/ui/V11Trace.tsx"
       ],
       "dynamic": []
     },
@@ -1043,13 +1204,6 @@
       ],
       "dynamic": []
     },
-    "\u0000vite/preload-helper.js": {
-      "static": [
-        "node_modules/@capacitor/app/dist/esm/index.js",
-        "src/backend/cloudRegistration.ts"
-      ],
-      "dynamic": []
-    },
     "src/backend/cloudRegistration.ts": {
       "static": [
         "src/GameEntry.tsx",
@@ -1059,1425 +1213,10 @@
       ],
       "dynamic": []
     },
-    "src/content/masterChapterMetadata.public.ts": {
-      "static": [
-        "src/game/campaign.ts",
-        "src/game/sceneLibrary.ts",
-        "src/ui/MainMenu.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/campaign.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/GameEntry.tsx",
-        "src/game/save.ts",
-        "src/game/sceneLibrary.ts",
-        "src/game/store.ts",
-        "src/ui/MainMenu.tsx",
-        "src/ui/Messenger.tsx",
-        "src/ui/Scene01Chat.tsx"
-      ],
-      "dynamic": []
-    },
-    "node_modules/@capacitor/core/dist/index.js": {
-      "static": [
-        "node_modules/@capacitor/app/dist/esm/index.js",
-        "node_modules/@capacitor/app/dist/esm/web.js",
-        "src/App.tsx",
-        "src/GameEntry.tsx",
-        "src/ui/PhoneShell.tsx",
-        "src/ui/useTraceScan.ts"
-      ],
-      "dynamic": []
-    },
     "node_modules/@capacitor/app/dist/esm/index.js": {
       "static": [
         "src/App.tsx",
         "src/GameEntry.tsx",
-        "src/ui/useTraceScan.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/playtest.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/game/store.ts",
-        "src/ui/CampaignRecoveryMissions.tsx",
-        "src/ui/V11Trace.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/cipherV13.ts": {
-      "static": [
-        "src/game/masterScene04.ts",
-        "src/game/masterScene05.ts",
-        "src/game/masterScene06.ts",
-        "src/game/v13Migration.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene08.ts": {
-      "static": [
-        "src/content/mayaConversationV3.ts",
-        "src/game/masterCaseFile.ts",
-        "src/game/masterScene08.ts",
-        "src/game/mayaConversationV3.ts",
-        "src/ui/MasterCaseFile.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene09.ts": {
-      "static": [
-        "src/content/mayaConversationV3.ts",
-        "src/game/masterCaseFile.ts",
-        "src/game/masterScene09.ts",
-        "src/game/mayaConversationV3.ts",
-        "src/ui/MasterScene09Evidence.tsx",
-        "src/ui/MasterScene10.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/storyPhotos.ts": {
-      "static": [
-        "src/content/mayaConversationV3.ts",
-        "src/game/familyPhoto.ts",
-        "src/game/lucasPhoto.ts",
-        "src/game/masterCaseFile.ts",
-        "src/game/masterScene08.ts",
-        "src/game/mayaConversationV3.ts",
-        "src/game/scene01.ts",
-        "src/ui/FamilyPhotoReplies.tsx",
-        "src/ui/LucasPhotoChat.tsx",
-        "src/ui/MasterScene08Chat.tsx",
-        "src/ui/Scene01Chat.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/mayaConversationV3.ts": {
-      "static": [
-        "src/game/cardDisclosure.ts",
-        "src/game/masterScene08.ts",
-        "src/game/masterScene09.ts",
-        "src/game/mayaConversationV3.ts",
-        "src/game/v13Migration.ts",
-        "src/ui/MasterScene08Chat.tsx",
-        "src/ui/MasterScene08Evidence.tsx",
-        "src/ui/MasterScene09Conversation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/mayaConversationV3.ts": {
-      "static": [
-        "src/game/cardDisclosure.ts",
-        "src/game/masterScene08.ts",
-        "src/game/masterScene09.ts",
-        "src/game/v13Migration.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/v13Migration.ts": {
-      "static": [
-        "src/game/store.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/galleryMedia.ts": {
-      "static": [
-        "src/content/mirror.ts",
-        "src/ui/DanielMirror.tsx",
-        "src/ui/MirrorEvidenceBoard.tsx",
-        "src/ui/MirrorMediaViewer.tsx",
-        "src/ui/MirrorRecordView.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/opening.ts": {
-      "static": [
-        "src/content/chapter1Investigation.ts",
-        "src/content/mirror.ts",
-        "src/game/opening.ts",
-        "src/ui/DanielMirror.tsx",
-        "src/ui/DanielNoteContent.tsx",
-        "src/ui/OpeningPrologue.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/mirror.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/mirror.ts",
-        "src/game/opening.ts",
-        "src/ui/DanielMirror.tsx",
-        "src/ui/MirrorEvidenceBoard.tsx",
-        "src/ui/MirrorRecordActions.tsx",
-        "src/ui/MirrorRecordView.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/mirror.ts": {
-      "static": [
-        "src/game/opening.ts",
-        "src/game/store.ts",
-        "src/ui/DanielMirror.tsx",
-        "src/ui/MirrorEvidenceBoard.tsx",
-        "src/ui/MirrorRecordActions.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene01V7Data.ts": {
-      "static": [
-        "src/content/masterSceneV7.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene02V7Data.ts": {
-      "static": [
-        "src/content/masterSceneV7.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene02.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/content/masterScene02Eli.ts",
-        "src/content/masterScene02Friends.ts",
-        "src/content/masterScene02V2.ts",
-        "src/content/masterScene02V3.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene02Eli.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/content/masterSceneV7.ts",
-        "src/game/scene01.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterSceneV7.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/content/masterSceneV8.ts",
-        "src/game/scene01.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/openingV8Script.ts": {
-      "static": [
-        "src/content/masterSceneV8.ts",
-        "src/game/openingPrivateV8.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterSceneV8.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/game/scene01.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/bulletinConversation.ts": {
-      "static": [
-        "src/game/openingPrivateV8.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene04SideBeats.ts": {
-      "static": [
-        "src/game/openingPrivateV8.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/cipherV10.ts": {
-      "static": [
-        "src/game/masterScene04.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/cipherIdentity.public.ts": {
-      "static": [
-        "src/game/chapter3.public.ts",
-        "src/game/masterScene04.ts",
-        "src/game/phonePresentation.ts",
-        "src/ui/MasterUnknownConversation.tsx",
-        "src/ui/Messenger.tsx",
-        "src/ui/UnknownTypingBubble.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/unknownV9.ts": {
-      "static": [
-        "src/game/masterScene04.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene04V8.ts": {
-      "static": [
-        "src/game/masterScene04.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene04V5.ts": {
-      "static": [
-        "src/game/masterScene04.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene04Cinematic.ts": {
-      "static": [
-        "src/game/masterScene04.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene04.ts": {
-      "static": [
-        "src/game/masterScene04.ts",
-        "src/ui/MasterTrace.tsx",
-        "src/ui/MasterUnknownConversation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterTraceFirst.ts": {
-      "static": [
-        "src/game/masterScene04.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/menuPreferences.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/game/npcDelivery.ts",
-        "src/game/scene01.ts",
-        "src/ui/GuidanceDot.tsx",
-        "src/ui/HomeScreen.tsx",
-        "src/ui/MainMenu.tsx",
-        "src/ui/MasterUnknownConversation.tsx",
-        "src/ui/TraceApp.tsx",
-        "src/ui/UtilityApps.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/npcDelivery.ts": {
-      "static": [
-        "src/game/characterFollowups.ts",
-        "src/game/masterScene04.ts",
-        "src/game/masterScene05.ts",
-        "src/game/masterScene06.ts",
-        "src/game/masterScene07.ts",
-        "src/game/opening.ts",
-        "src/game/openingPrivateV8.ts",
-        "src/game/phase03b.ts",
-        "src/game/recoverySequence.ts",
-        "src/game/scene01.ts",
-        "src/game/slice.ts",
-        "src/game/sophieScene07Chat.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/traceInstallation.ts": {
-      "static": [
-        "src/game/masterScene04.ts",
-        "src/ui/TraceInstallation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/masterScene04.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/masterScene05.ts",
-        "src/game/openingPrivateV8.ts",
-        "src/game/sceneLibrary.ts",
-        "src/game/store.ts",
-        "src/ui/MainMenu.tsx",
-        "src/ui/MasterUnknownConversation.tsx",
-        "src/ui/UtilityApps.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/playerDialogue.ts": {
-      "static": [
-        "src/game/openingPrivateV8.ts",
-        "src/game/scene01.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/openingPrivateV8.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/game/scene01.ts",
-        "src/game/store.ts",
-        "src/ui/V8PrivateChat.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene02Friends.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/game/scene01.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/groupTitle.ts": {
-      "static": [
-        "src/game/phonePresentation.ts",
-        "src/game/scene01.ts",
-        "src/ui/ChatProfile.tsx",
-        "src/ui/Messenger.tsx",
-        "src/ui/Scene01Chat.tsx",
-        "src/ui/UtilityApps.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene02V3.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/game/scene01.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/versionHistoryConversationData.ts": {
-      "static": [
-        "src/content/naturalConversation.ts",
-        "src/content/versionHistoryConversation.ts",
-        "src/game/archiveOrigin.ts",
-        "src/game/naturalConversation.ts",
-        "src/game/scene05.ts",
-        "src/ui/NaturalInquiryForm.tsx",
-        "src/ui/PublicationReference.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/naturalConversation.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/game/archiveOrigin.ts",
-        "src/game/guidance.ts",
-        "src/game/investigationAccess.ts",
-        "src/game/naturalConversation.ts",
-        "src/game/scene06.ts",
-        "src/ui/NaturalConversationActions.tsx",
-        "src/ui/NaturalInquiryForm.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/articleReplyTones.ts": {
-      "static": [
-        "src/content/versionHistoryConversation.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene04Final.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/content/chapter1Investigation.ts",
-        "src/content/traceReference.ts",
-        "src/content/versionHistoryConversation.ts",
-        "src/game/scene01.ts",
-        "src/game/scene04.ts",
-        "src/ui/ChatProfile.tsx",
-        "src/ui/CorrectionsDesk.tsx",
-        "src/ui/HomeScreen.tsx",
-        "src/ui/PublicStory.tsx",
-        "src/ui/PublicationReference.tsx",
-        "src/ui/Scene01Chat.tsx",
-        "src/ui/SourceInvestigation.tsx",
-        "src/ui/TraceBridgeFindings.tsx",
-        "src/ui/VersionHistory.tsx",
-        "src/ui/VersionHistoryConversation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/versionHistoryConversation.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/content/traceReference.ts",
-        "src/game/archiveOrigin.ts",
-        "src/game/naturalConversation.ts",
-        "src/game/scene05.ts",
-        "src/game/sceneLibrary.ts",
-        "src/ui/TraceApp.tsx",
-        "src/ui/TraceBridgeFindings.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/investigationAccess.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/game/archiveOrigin.ts",
-        "src/game/guidance.ts",
-        "src/game/naturalConversation.ts",
-        "src/game/phonePresentation.ts",
-        "src/game/scene06.ts",
-        "src/game/sceneLibrary.ts",
-        "src/game/traceBridge.ts",
-        "src/ui/CorrectionsDesk.tsx",
-        "src/ui/NaturalConversationActions.tsx",
-        "src/ui/NaturalDesk.tsx",
-        "src/ui/NaturalInquiryForm.tsx",
-        "src/ui/PublicStory.tsx",
-        "src/ui/PublicationReference.tsx",
-        "src/ui/TraceApp.tsx",
-        "src/ui/VersionHistoryConversation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/traceBridgeV3.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/game/archiveOrigin.ts",
-        "src/game/guidance.ts",
-        "src/game/naturalConversation.ts",
-        "src/game/scene01.ts",
-        "src/game/traceBridge.ts",
-        "src/ui/VersionHistoryConversation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/traceBridge.ts": {
-      "static": [
-        "src/game/archiveOrigin.ts",
-        "src/game/engine.ts",
-        "src/game/guidance.ts",
-        "src/game/naturalConversation.ts",
-        "src/game/phonePresentation.ts",
-        "src/game/scene01.ts",
-        "src/game/trace.ts",
-        "src/ui/Messenger.tsx",
-        "src/ui/NaturalConversationActions.tsx",
-        "src/ui/TraceApp.tsx",
-        "src/ui/TraceBridgeFindings.tsx",
-        "src/ui/VersionHistoryConversation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene0607Revision.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/game/scene06.ts",
-        "src/game/sourceInvestigation.ts",
-        "src/ui/CorrectionsDesk.tsx",
-        "src/ui/SourceInvestigation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene10Final.public.ts": {
-      "static": [
-        "src/content/sourceInvestigations.ts",
-        "src/game/scene10Config.ts",
-        "src/ui/InventorySheet.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/scene10Config.ts": {
-      "static": [
-        "src/game/sourceInvestigation.ts",
-        "src/ui/InventorySheet.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/scene09Config.ts": {
-      "static": [
-        "src/game/sourceInvestigation.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene09Final.ts": {
-      "static": [
-        "src/content/sourceInvestigations.ts",
-        "src/ui/InventorySheet.tsx",
-        "src/ui/TransferRegister.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/sourceInvestigations.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/game/sceneLibrary.ts",
-        "src/game/sourceInvestigation.ts",
-        "src/ui/SourceInvestigation.tsx",
-        "src/ui/inventoryReference.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/sourceInvestigation.ts": {
-      "static": [
-        "src/game/chapter1.ts",
-        "src/game/guidance.ts",
-        "src/game/phonePresentation.ts",
-        "src/game/scene01.ts",
-        "src/game/scene06.ts",
-        "src/game/scene10Config.ts",
-        "src/game/store.ts",
-        "src/ui/Chapter1Investigation.tsx",
-        "src/ui/InventorySheet.tsx",
-        "src/ui/Scene01Chat.tsx",
-        "src/ui/SourceInvestigation.tsx",
-        "src/ui/TransferRegister.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene06Final.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/game/scene06.ts",
-        "src/ui/CorrectionsDesk.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/scene06.ts": {
-      "static": [
-        "src/game/archiveOrigin.ts",
-        "src/game/chapter1.ts",
-        "src/game/guidance.ts",
-        "src/game/naturalConversation.ts",
-        "src/game/scene01.ts",
-        "src/game/store.ts",
-        "src/ui/CorrectionsDesk.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene01V4.ts": {
-      "static": [
-        "src/content/actIRegistry.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene02V2.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/game/scene01.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene01V3.ts": {
-      "static": [
-        "src/content/actIRegistry.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene01V2.ts": {
-      "static": [
-        "src/content/actIRegistry.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene01.ts": {
-      "static": [
-        "src/content/actIRegistry.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene03.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/game/scene01.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene05Final.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/game/scene05.ts",
-        "src/ui/PublicationReference.tsx",
-        "src/ui/VersionHistory.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/actIFinal.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/game/scene01.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene02DinnerRevision.ts": {
-      "static": [
-        "src/content/actIRegistry.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene01Script.ts": {
-      "static": [
-        "src/content/scene01.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene02ContinuationScript.ts": {
-      "static": [
-        "src/content/scene02.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene02.ts": {
-      "static": [
-        "src/content/scene01.ts",
-        "src/game/scene01.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene03Script.ts": {
-      "static": [
-        "src/content/scene03.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene03.ts": {
-      "static": [
-        "src/content/scene01.ts",
-        "src/game/scene01.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene01.ts": {
-      "static": [
-        "src/content/actIRegistry.ts",
-        "src/game/scene01.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/actIRegistry.ts": {
-      "static": [
-        "src/game/archiveOrigin.ts",
-        "src/game/engine.ts",
-        "src/game/guidance.ts",
-        "src/game/scene01.ts",
-        "src/ui/Scene01Chat.tsx",
-        "src/ui/VersionHistoryConversation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/scene04.ts": {
-      "static": [
-        "src/game/archiveOrigin.ts",
-        "src/game/chapter1.ts",
-        "src/game/scene01.ts",
-        "src/game/trace.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/scene05.ts": {
-      "static": [
-        "src/game/archiveOrigin.ts",
-        "src/game/chapter1.ts",
-        "src/game/naturalConversation.ts",
-        "src/game/scene01.ts",
-        "src/game/store.ts",
-        "src/game/trace.ts",
-        "src/ui/VersionHistory.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/archiveOrigin.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/game/chapter1.ts",
-        "src/game/guidance.ts",
-        "src/game/naturalConversation.ts",
-        "src/game/scene01.ts",
-        "src/game/scene04.ts",
-        "src/game/scene05.ts",
-        "src/game/store.ts",
-        "src/game/trace.ts",
-        "src/game/traceTools.ts",
-        "src/ui/VersionHistoryConversation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/naturalConversation.ts": {
-      "static": [
-        "src/game/archiveOrigin.ts",
-        "src/game/scene01.ts",
-        "src/game/scene05.ts",
-        "src/game/scene06.ts",
-        "src/game/trace.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/traceReference.ts": {
-      "static": [
-        "src/game/trace.ts",
-        "src/ui/TraceApp.tsx",
-        "src/ui/useTraceScan.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/trace.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/game/chapter1.ts",
-        "src/game/store.ts",
-        "src/ui/HomeScreen.tsx",
-        "src/ui/TraceApp.tsx",
-        "src/ui/useTraceScan.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/starredNumberV2.ts": {
-      "static": [
-        "src/game/inventoryFinaleV2.ts",
-        "src/game/starredNumberV2.ts",
-        "src/ui/StarredNumberV2.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/starredNumberV2.ts": {
-      "static": [
-        "src/game/chapter1.ts",
-        "src/game/store.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/lastCheckInV2.ts": {
-      "static": [
-        "src/game/lastCheckInV2.ts",
-        "src/ui/LastCheckInV2.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/lastCheckInV2.ts": {
-      "static": [
-        "src/game/chapter1.ts",
-        "src/game/store.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/secondaryCardV2.ts": {
-      "static": [
-        "src/game/secondaryCardV2.ts",
-        "src/ui/SecondaryCardV2.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/secondaryCardV2.ts": {
-      "static": [
-        "src/game/chapter1.ts",
-        "src/game/store.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/inventoryFinaleV2.ts": {
-      "static": [
-        "src/game/inventoryFinaleV2.ts",
-        "src/ui/InventoryFinaleV2.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/inventoryFinaleV2.ts": {
-      "static": [
-        "src/game/chapter1.ts",
-        "src/game/store.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/e01Slice.public.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/content/chapter1Investigation.ts",
-        "src/game/phase03b.ts",
-        "src/game/slice.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/chapter1Investigation.ts": {
-      "static": [
-        "src/game/chapter1.ts",
-        "src/ui/Chapter1Investigation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/chapter1.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/game/engine.ts",
-        "src/game/scene01.ts",
-        "src/game/store.ts",
-        "src/ui/Chapter1Investigation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/scene01.ts": {
-      "static": [
-        "src/game/archiveOrigin.ts",
-        "src/game/naturalConversation.ts",
-        "src/game/opening.ts",
-        "src/game/scene05.ts",
-        "src/game/scene06.ts",
-        "src/game/scene10Config.ts",
-        "src/game/sceneLibrary.ts",
-        "src/game/sourceInvestigation.ts",
-        "src/game/store.ts",
-        "src/ui/CorrectionsDesk.tsx",
-        "src/ui/InventorySheet.tsx",
-        "src/ui/PublicStory.tsx",
-        "src/ui/Scene01Chat.tsx",
-        "src/ui/SourceInvestigation.tsx",
-        "src/ui/TransferRegister.tsx",
-        "src/ui/VersionHistoryConversation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/recoverySequence.ts": {
-      "static": [
-        "src/game/opening.ts",
-        "src/game/recoverySequence.ts",
-        "src/ui/RecoverySequence.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/recoverySequence.ts": {
-      "static": [
-        "src/game/opening.ts",
-        "src/game/store.ts",
-        "src/ui/RecoverySequence.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/socialOpening.ts": {
-      "static": [
-        "src/game/opening.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/openingV4.ts": {
-      "static": [
-        "src/game/opening.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/groupV4.ts": {
-      "static": [
-        "src/game/opening.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/slice.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/opening.ts",
-        "src/game/phase03b.ts",
-        "src/game/store.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/opening.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/sceneLibrary.ts",
-        "src/game/store.ts",
-        "src/ui/OpeningPrologue.tsx",
-        "src/ui/OpeningV4Chat.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene07.ts": {
-      "static": [
-        "src/game/masterScene07.ts",
-        "src/game/sophieScene07Chat.ts",
-        "src/ui/MasterScene07Call.tsx",
-        "src/ui/MasterScene07Evidence.tsx",
-        "src/ui/SophiePrivacyConversation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene07Ver1.ts": {
-      "static": [
-        "src/game/masterScene07.ts",
-        "src/ui/MasterScene07Call.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterSceneAssessments.ts": {
-      "static": [
-        "src/game/masterCaseFile.ts",
-        "src/game/masterScene07.ts",
-        "src/game/masterScene08.ts",
-        "src/game/masterScene09.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/sophieScene07Chat.ts": {
-      "static": [
-        "src/game/masterScene07.ts",
-        "src/ui/SophiePrivacyConversation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/masterScene07.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/masterCaseFile.ts",
-        "src/game/masterContinuations.ts",
-        "src/game/sceneLibrary.ts",
-        "src/game/store.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/masterScene08.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/masterContinuations.ts",
-        "src/game/sceneLibrary.ts",
-        "src/game/store.ts",
-        "src/ui/MasterScene08Chat.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/cardDisclosure.ts": {
-      "static": [
-        "src/game/masterScene09.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/masterScene09.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/masterContinuations.ts",
-        "src/game/sceneLibrary.ts",
-        "src/game/store.ts",
-        "src/ui/MasterScene08Chat.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/chapter1Plan.ts": {
-      "static": [
-        "src/content/chapter1V2.ts",
-        "src/content/chatScenes.public.ts",
-        "src/game/sceneLibrary.ts",
-        "src/ui/Chapter1Investigation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/chapter1V2.ts": {
-      "static": [
-        "src/game/sceneLibrary.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene05.ts": {
-      "static": [
-        "src/content/campaignRecoveryDialogue.ts",
-        "src/game/masterCaseFile.ts",
-        "src/game/masterScene05.ts",
-        "src/game/masterScene06.ts",
-        "src/ui/MasterScene05Conversation.tsx",
-        "src/ui/MasterTrace.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/campaignRecoveryDialogue.ts": {
-      "static": [
-        "src/game/masterScene05.ts",
-        "src/game/masterScene06.ts",
-        "src/ui/MasterScene05Conversation.tsx",
-        "src/ui/MasterScene06Conversation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene05V8.ts": {
-      "static": [
-        "src/game/masterScene05.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/chapter2BoardContent.public.ts": {
-      "static": [
-        "src/game/masterCaseFile.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/chapter3.public.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/game/engine.ts",
-        "src/game/masterCaseFile.ts",
-        "src/game/masterContinuations.ts",
-        "src/game/phoneHistory.ts",
-        "src/game/phonePresentation.ts",
-        "src/game/store.ts",
-        "src/ui/MainMenu.tsx",
-        "src/ui/MasterTrace.tsx",
-        "src/ui/Messenger.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/characters.ts": {
-      "static": [
-        "src/game/masterCaseFile.ts",
-        "src/ui/CharacterAvatar.tsx",
-        "src/ui/ChatProfile.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/digitalArchive.public.ts": {
-      "static": [
-        "src/game/masterCaseFile.ts",
-        "src/ui/MasterTrace.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene06.ts": {
-      "static": [
-        "src/game/masterCaseFile.ts",
-        "src/game/masterScene06.ts",
-        "src/ui/MasterTimeline.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/masterInvestigationGuidance.ts": {
-      "static": [
-        "src/game/masterCaseFile.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/masterCaseFile.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/game/engine.ts",
-        "src/game/masterScene05.ts",
-        "src/game/masterScene10.ts",
-        "src/game/store.ts",
-        "src/ui/MasterCaseFile.tsx",
-        "src/ui/MasterScene10.tsx",
-        "src/ui/UtilityApps.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/digitalArchiveDiscussion.ts": {
-      "static": [
-        "src/game/digitalArchiveDiscussion.ts",
-        "src/ui/MasterScene05Conversation.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/digitalArchiveDiscussion.ts": {
-      "static": [
-        "src/game/masterScene05.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene05V3.ts": {
-      "static": [
-        "src/game/masterScene05.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene05ArchiveConversation.ts": {
-      "static": [
-        "src/game/masterScene05.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/masterScene05.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/masterContinuations.ts",
-        "src/game/sceneLibrary.ts",
-        "src/game/store.ts",
-        "src/ui/MasterScene05Conversation.tsx",
-        "src/ui/MasterTrace.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/scene06V8.ts": {
-      "static": [
-        "src/game/masterScene06.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene06V3.ts": {
-      "static": [
-        "src/game/masterScene06.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/masterScene06.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/masterContinuations.ts",
-        "src/game/sceneLibrary.ts",
-        "src/game/store.ts",
-        "src/ui/MasterScene06Conversation.tsx",
-        "src/ui/MasterTrace.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/sceneLibrary.ts": {
-      "static": [
-        "src/game/cloudTelemetry.ts",
-        "src/game/store.ts",
-        "src/ui/MainMenu.tsx",
-        "src/ui/SupportSettings.tsx"
-      ],
-      "dynamic": [
-        "src/backend/cloudRegistration.ts"
-      ]
-    },
-    "src/game/cloudTelemetry.ts": {
-      "static": [
-        "src/game/store.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/PrivateChapterEngines.public.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/game/engine.ts",
-        "src/game/masterContinuations.ts",
-        "src/game/phonePresentation.ts",
-        "src/game/store.ts",
-        "src/ui/LucasPhotoChat.tsx",
-        "src/ui/MasterScene08Chat.tsx",
-        "src/ui/MasterTrace.tsx",
-        "src/ui/MasterUnknownConversation.tsx",
-        "src/ui/Messenger.tsx",
-        "src/ui/Scene01Chat.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/phonePresentation.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/game/store.ts",
-        "src/ui/ChatProfile.tsx",
-        "src/ui/Messenger.tsx",
-        "src/ui/OpeningV4Chat.tsx",
-        "src/ui/PhoneNotifications.tsx",
-        "src/ui/Scene01Chat.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/storyDate.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/store.ts",
-        "src/ui/BulletinBrowser.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/chapter2Warning.public.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/masterContinuations.ts",
-        "src/game/store.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene10.ts": {
-      "static": [
-        "src/game/masterContinuations.ts",
-        "src/game/masterScene10.ts",
-        "src/ui/MasterScene10.tsx",
-        "src/ui/MasterScene10Media.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/masterScene10Media.ts": {
-      "static": [
-        "src/game/masterScene10.ts",
-        "src/ui/MasterScene10Media.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/masterScene10.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/masterContinuations.ts",
-        "src/game/store.ts",
-        "src/ui/MasterScene10.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/masterContinuations.ts": {
-      "static": [
-        "src/game/store.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/familyPhoto.ts": {
-      "static": [
-        "src/game/store.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/lucasPhoto.ts": {
-      "static": [
-        "src/game/lucasPhoto.ts",
-        "src/ui/LucasPhotoChat.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/lucasPhoto.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/store.ts",
-        "src/ui/LucasPhotoChat.tsx",
-        "src/ui/Messenger.tsx",
-        "src/ui/UtilityApps.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/PrivateChapterAccess.public.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/game/engine.ts",
-        "src/game/guidance.ts",
-        "src/game/store.ts",
-        "src/game/traceTools.ts"
-      ],
-      "dynamic": []
-    },
-    "node_modules/zustand/esm/vanilla.mjs": {
-      "static": [
-        "node_modules/zustand/esm/index.mjs",
-        "node_modules/zustand/esm/react.mjs"
-      ],
-      "dynamic": []
-    },
-    "node_modules/zustand/esm/react.mjs": {
-      "static": [
-        "node_modules/zustand/esm/index.mjs"
-      ],
-      "dynamic": []
-    },
-    "src/game/types.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/save.ts",
-        "src/game/store.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/e01Phase03b.public.ts": {
-      "static": [
-        "src/game/phase03b.ts",
-        "src/ui/Messenger.tsx",
-        "src/ui/UtilityApps.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/content/gcroExport.public.ts": {
-      "static": [
-        "src/game/phase03b.ts",
-        "src/ui/UtilityApps.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/phase03b.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/store.ts"
-      ],
-      "dynamic": []
-    },
-    "src/content/characterFollowups.ts": {
-      "static": [
-        "src/game/characterFollowups.ts",
-        "src/ui/CharacterFollowupChat.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/characterFollowups.ts": {
-      "static": [
-        "src/game/engine.ts",
-        "src/game/store.ts",
-        "src/ui/CharacterFollowupChat.tsx",
-        "src/ui/Messenger.tsx",
-        "src/ui/OpeningV4Chat.tsx",
-        "src/ui/UtilityApps.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/engine.ts": {
-      "static": [
-        "src/game/save.ts",
-        "src/game/store.ts"
-      ],
-      "dynamic": []
-    },
-    "node_modules/lz-string/libs/lz-string.js": {
-      "static": [
-        "src/game/save.ts"
-      ],
-      "dynamic": []
-    },
-    "src/game/save.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/game/store.ts",
-        "src/ui/MainMenu.tsx",
-        "src/ui/UtilityApps.tsx"
-      ],
-      "dynamic": [
-        "src/backend/cloudRegistration.ts"
-      ]
-    },
-    "src/game/board.ts": {
-      "static": [
-        "src/game/store.ts",
-        "src/ui/CaseBoardApp.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/game/store.ts": {
-      "static": [
-        "src/App.tsx",
-        "src/GameEntry.tsx",
-        "src/ui/CampaignRecoveryMissions.tsx",
-        "src/ui/CaseBoardApp.tsx",
-        "src/ui/Chapter1Investigation.tsx",
-        "src/ui/Chapter1V2Hub.tsx",
-        "src/ui/CharacterFollowupChat.tsx",
-        "src/ui/ChatProfile.tsx",
-        "src/ui/CorrectionsDesk.tsx",
-        "src/ui/DanielMirror.tsx",
-        "src/ui/FamilyPhotoReplies.tsx",
-        "src/ui/FinaleCallOverlay.tsx",
-        "src/ui/HomeScreen.tsx",
-        "src/ui/InventoryFinaleV2.tsx",
-        "src/ui/InventorySheet.tsx",
-        "src/ui/LastCheckInV2.tsx",
-        "src/ui/LucasPhotoChat.tsx",
-        "src/ui/MapsApp.tsx",
-        "src/ui/MasterCaseFile.tsx",
-        "src/ui/MasterScene05Conversation.tsx",
-        "src/ui/MasterScene06Conversation.tsx",
-        "src/ui/MasterScene07Call.tsx",
-        "src/ui/MasterScene07Evidence.tsx",
-        "src/ui/MasterScene08Chat.tsx",
-        "src/ui/MasterScene09Conversation.tsx",
-        "src/ui/MasterScene10.tsx",
-        "src/ui/MasterScene10Media.tsx",
-        "src/ui/MasterTimeline.tsx",
-        "src/ui/MasterTrace.tsx",
-        "src/ui/MasterUnknownConversation.tsx",
-        "src/ui/Messenger.tsx",
-        "src/ui/MirrorEvidenceBoard.tsx",
-        "src/ui/MirrorRecordActions.tsx",
-        "src/ui/NaturalConversationActions.tsx",
-        "src/ui/NaturalDesk.tsx",
-        "src/ui/NaturalInquiryForm.tsx",
-        "src/ui/OpeningPrologue.tsx",
-        "src/ui/OpeningV4Chat.tsx",
-        "src/ui/PhoneHistory.tsx",
-        "src/ui/PublicStory.tsx",
-        "src/ui/PublicationReference.tsx",
-        "src/ui/RecoverySequence.tsx",
-        "src/ui/Scene01Chat.tsx",
-        "src/ui/SecondaryCardV2.tsx",
-        "src/ui/SophieConversation.tsx",
-        "src/ui/SophiePrivacyConversation.tsx",
-        "src/ui/SourceInvestigation.tsx",
-        "src/ui/StarredNumberV2.tsx",
-        "src/ui/TraceApp.tsx",
-        "src/ui/TraceBridgeFindings.tsx",
-        "src/ui/TransferRegister.tsx",
-        "src/ui/UnknownTypingBubble.tsx",
-        "src/ui/UtilityApps.tsx",
-        "src/ui/V11Trace.tsx",
-        "src/ui/V8PrivateChat.tsx",
-        "src/ui/VersionHistory.tsx",
-        "src/ui/VersionHistoryConversation.tsx",
         "src/ui/useTraceScan.ts"
       ],
       "dynamic": []
@@ -5478,6 +4217,7 @@
     "src/ui/usePhoneAudio.ts": {
       "static": [
         "src/App.tsx",
+        "src/ui/CallMusicBed.tsx",
         "src/ui/MainMenu.tsx",
         "src/ui/MasterScene07Call.tsx",
         "src/ui/MasterScene10Media.tsx",
@@ -5590,6 +4330,12 @@
     "src/ui/SoftLaunchComplete.tsx": {
       "static": [
         "src/ui/MasterScene10.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/ui/CallMusicBed.tsx": {
+      "static": [
+        "src/ui/MasterScene10Media.tsx"
       ],
       "dynamic": []
     },
@@ -6005,6 +4751,12 @@
       ],
       "dynamic": []
     },
+    "src/ui/supportLink.ts": {
+      "static": [
+        "src/ui/SupportSettings.tsx"
+      ],
+      "dynamic": []
+    },
     "src/ui/SupportSettings.tsx": {
       "static": [
         "src/ui/UtilityApps.tsx"
@@ -6078,24 +4830,1473 @@
       "dynamic": []
     },
     "src/GameEntry.tsx": {
-      "static": [
-        "src/main.public.tsx"
-      ],
-      "dynamic": []
-    },
-    "src/main.public.tsx": {
-      "static": [
-        "index.html"
-      ],
-      "dynamic": []
-    },
-    "index.html": {
       "static": [],
+      "dynamic": [
+        "src/Account.tsx"
+      ]
+    },
+    "node_modules/idb/build/index.js": {
+      "static": [
+        "src/backend/registrationQueue.ts",
+        "src/backend/syncJournal.ts",
+        "src/game/save.ts"
+      ],
       "dynamic": []
+    },
+    "src/content/masterChapterMetadata.public.ts": {
+      "static": [
+        "src/game/campaign.ts",
+        "src/game/sceneLibrary.ts",
+        "src/ui/MainMenu.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/campaign.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/GameEntry.tsx",
+        "src/game/save.ts",
+        "src/game/sceneLibrary.ts",
+        "src/game/store.ts",
+        "src/ui/MainMenu.tsx",
+        "src/ui/Messenger.tsx",
+        "src/ui/Scene01Chat.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/cipherV13.ts": {
+      "static": [
+        "src/game/masterScene04.ts",
+        "src/game/masterScene05.ts",
+        "src/game/masterScene06.ts",
+        "src/game/v13Migration.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene08.ts": {
+      "static": [
+        "src/content/mayaConversationV3.ts",
+        "src/game/masterCaseFile.ts",
+        "src/game/masterScene08.ts",
+        "src/game/mayaConversationV3.ts",
+        "src/ui/MasterCaseFile.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene09.ts": {
+      "static": [
+        "src/content/mayaConversationV3.ts",
+        "src/game/masterCaseFile.ts",
+        "src/game/masterScene09.ts",
+        "src/game/mayaConversationV3.ts",
+        "src/ui/MasterScene09Evidence.tsx",
+        "src/ui/MasterScene10.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/storyPhotos.ts": {
+      "static": [
+        "src/content/mayaConversationV3.ts",
+        "src/game/familyPhoto.ts",
+        "src/game/lucasPhoto.ts",
+        "src/game/masterCaseFile.ts",
+        "src/game/masterScene08.ts",
+        "src/game/mayaConversationV3.ts",
+        "src/game/scene01.ts",
+        "src/ui/FamilyPhotoReplies.tsx",
+        "src/ui/LucasPhotoChat.tsx",
+        "src/ui/MasterScene08Chat.tsx",
+        "src/ui/Scene01Chat.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/mayaConversationV3.ts": {
+      "static": [
+        "src/game/cardDisclosure.ts",
+        "src/game/masterScene08.ts",
+        "src/game/masterScene09.ts",
+        "src/game/mayaConversationV3.ts",
+        "src/game/v13Migration.ts",
+        "src/ui/MasterScene08Chat.tsx",
+        "src/ui/MasterScene08Evidence.tsx",
+        "src/ui/MasterScene09Conversation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/mayaConversationV3.ts": {
+      "static": [
+        "src/game/cardDisclosure.ts",
+        "src/game/masterScene08.ts",
+        "src/game/masterScene09.ts",
+        "src/game/v13Migration.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/galleryMedia.ts": {
+      "static": [
+        "src/content/mirror.ts",
+        "src/ui/DanielMirror.tsx",
+        "src/ui/MirrorEvidenceBoard.tsx",
+        "src/ui/MirrorMediaViewer.tsx",
+        "src/ui/MirrorRecordView.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/opening.ts": {
+      "static": [
+        "src/content/chapter1Investigation.ts",
+        "src/content/mirror.ts",
+        "src/game/opening.ts",
+        "src/ui/DanielMirror.tsx",
+        "src/ui/DanielNoteContent.tsx",
+        "src/ui/OpeningPrologue.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/mirror.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/mirror.ts",
+        "src/game/opening.ts",
+        "src/ui/DanielMirror.tsx",
+        "src/ui/MirrorEvidenceBoard.tsx",
+        "src/ui/MirrorRecordActions.tsx",
+        "src/ui/MirrorRecordView.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/mirror.ts": {
+      "static": [
+        "src/game/opening.ts",
+        "src/game/store.ts",
+        "src/ui/DanielMirror.tsx",
+        "src/ui/MirrorEvidenceBoard.tsx",
+        "src/ui/MirrorRecordActions.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene01V7Data.ts": {
+      "static": [
+        "src/content/masterSceneV7.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene02V7Data.ts": {
+      "static": [
+        "src/content/masterSceneV7.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene02.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/content/masterScene02Eli.ts",
+        "src/content/masterScene02Friends.ts",
+        "src/content/masterScene02V2.ts",
+        "src/content/masterScene02V3.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene02Eli.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/content/masterSceneV7.ts",
+        "src/game/scene01.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterSceneV7.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/content/masterSceneV8.ts",
+        "src/game/scene01.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/openingV8Script.ts": {
+      "static": [
+        "src/content/masterSceneV8.ts",
+        "src/game/openingPrivateV8.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterSceneV8.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/game/scene01.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/bulletinConversation.ts": {
+      "static": [
+        "src/game/openingPrivateV8.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene04SideBeats.ts": {
+      "static": [
+        "src/game/openingPrivateV8.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/cipherV10.ts": {
+      "static": [
+        "src/game/masterScene04.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/cipherIdentity.public.ts": {
+      "static": [
+        "src/game/chapter3.public.ts",
+        "src/game/masterScene04.ts",
+        "src/game/phonePresentation.ts",
+        "src/ui/MasterUnknownConversation.tsx",
+        "src/ui/Messenger.tsx",
+        "src/ui/UnknownTypingBubble.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/unknownV9.ts": {
+      "static": [
+        "src/game/masterScene04.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene04V8.ts": {
+      "static": [
+        "src/game/masterScene04.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene04V5.ts": {
+      "static": [
+        "src/game/masterScene04.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene04Cinematic.ts": {
+      "static": [
+        "src/game/masterScene04.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene04.ts": {
+      "static": [
+        "src/game/masterScene04.ts",
+        "src/ui/MasterTrace.tsx",
+        "src/ui/MasterUnknownConversation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterTraceFirst.ts": {
+      "static": [
+        "src/game/masterScene04.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/menuPreferences.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/game/npcDelivery.ts",
+        "src/game/scene01.ts",
+        "src/ui/GuidanceDot.tsx",
+        "src/ui/HomeScreen.tsx",
+        "src/ui/MainMenu.tsx",
+        "src/ui/MasterUnknownConversation.tsx",
+        "src/ui/TraceApp.tsx",
+        "src/ui/UtilityApps.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/npcDelivery.ts": {
+      "static": [
+        "src/game/characterFollowups.ts",
+        "src/game/masterScene04.ts",
+        "src/game/masterScene05.ts",
+        "src/game/masterScene06.ts",
+        "src/game/masterScene07.ts",
+        "src/game/opening.ts",
+        "src/game/openingPrivateV8.ts",
+        "src/game/phase03b.ts",
+        "src/game/recoverySequence.ts",
+        "src/game/scene01.ts",
+        "src/game/slice.ts",
+        "src/game/sophieScene07Chat.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/traceInstallation.ts": {
+      "static": [
+        "src/game/masterScene04.ts",
+        "src/ui/TraceInstallation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/masterScene04.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/masterScene05.ts",
+        "src/game/openingPrivateV8.ts",
+        "src/game/sceneLibrary.ts",
+        "src/game/store.ts",
+        "src/ui/MainMenu.tsx",
+        "src/ui/MasterUnknownConversation.tsx",
+        "src/ui/UtilityApps.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/playerDialogue.ts": {
+      "static": [
+        "src/game/openingPrivateV8.ts",
+        "src/game/scene01.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/openingPrivateV8.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/game/scene01.ts",
+        "src/game/store.ts",
+        "src/ui/V8PrivateChat.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene02Friends.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/game/scene01.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/groupTitle.ts": {
+      "static": [
+        "src/game/phonePresentation.ts",
+        "src/game/scene01.ts",
+        "src/ui/ChatProfile.tsx",
+        "src/ui/Messenger.tsx",
+        "src/ui/Scene01Chat.tsx",
+        "src/ui/UtilityApps.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene02V3.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/game/scene01.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/versionHistoryConversationData.ts": {
+      "static": [
+        "src/content/naturalConversation.ts",
+        "src/content/versionHistoryConversation.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/scene05.ts",
+        "src/ui/NaturalInquiryForm.tsx",
+        "src/ui/PublicationReference.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/naturalConversation.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/guidance.ts",
+        "src/game/investigationAccess.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/scene06.ts",
+        "src/ui/NaturalConversationActions.tsx",
+        "src/ui/NaturalInquiryForm.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/articleReplyTones.ts": {
+      "static": [
+        "src/content/versionHistoryConversation.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene04Final.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/content/chapter1Investigation.ts",
+        "src/content/traceReference.ts",
+        "src/content/versionHistoryConversation.ts",
+        "src/game/scene01.ts",
+        "src/game/scene04.ts",
+        "src/ui/ChatProfile.tsx",
+        "src/ui/CorrectionsDesk.tsx",
+        "src/ui/HomeScreen.tsx",
+        "src/ui/PublicStory.tsx",
+        "src/ui/PublicationReference.tsx",
+        "src/ui/Scene01Chat.tsx",
+        "src/ui/SourceInvestigation.tsx",
+        "src/ui/TraceBridgeFindings.tsx",
+        "src/ui/VersionHistory.tsx",
+        "src/ui/VersionHistoryConversation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/versionHistoryConversation.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/content/traceReference.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/scene05.ts",
+        "src/game/sceneLibrary.ts",
+        "src/ui/TraceApp.tsx",
+        "src/ui/TraceBridgeFindings.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/investigationAccess.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/game/archiveOrigin.ts",
+        "src/game/guidance.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/phonePresentation.ts",
+        "src/game/scene06.ts",
+        "src/game/sceneLibrary.ts",
+        "src/game/traceBridge.ts",
+        "src/ui/CorrectionsDesk.tsx",
+        "src/ui/NaturalConversationActions.tsx",
+        "src/ui/NaturalDesk.tsx",
+        "src/ui/NaturalInquiryForm.tsx",
+        "src/ui/PublicStory.tsx",
+        "src/ui/PublicationReference.tsx",
+        "src/ui/TraceApp.tsx",
+        "src/ui/VersionHistoryConversation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/traceBridgeV3.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/game/archiveOrigin.ts",
+        "src/game/guidance.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/scene01.ts",
+        "src/game/traceBridge.ts",
+        "src/ui/VersionHistoryConversation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/traceBridge.ts": {
+      "static": [
+        "src/game/archiveOrigin.ts",
+        "src/game/engine.ts",
+        "src/game/guidance.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/phonePresentation.ts",
+        "src/game/scene01.ts",
+        "src/game/trace.ts",
+        "src/ui/Messenger.tsx",
+        "src/ui/NaturalConversationActions.tsx",
+        "src/ui/TraceApp.tsx",
+        "src/ui/TraceBridgeFindings.tsx",
+        "src/ui/VersionHistoryConversation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene0607Revision.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/game/scene06.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/ui/CorrectionsDesk.tsx",
+        "src/ui/SourceInvestigation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene10Final.public.ts": {
+      "static": [
+        "src/content/sourceInvestigations.ts",
+        "src/game/scene10Config.ts",
+        "src/ui/InventorySheet.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/scene10Config.ts": {
+      "static": [
+        "src/game/sourceInvestigation.ts",
+        "src/ui/InventorySheet.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/scene09Config.ts": {
+      "static": [
+        "src/game/sourceInvestigation.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene09Final.ts": {
+      "static": [
+        "src/content/sourceInvestigations.ts",
+        "src/ui/InventorySheet.tsx",
+        "src/ui/TransferRegister.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/sourceInvestigations.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/game/sceneLibrary.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/ui/SourceInvestigation.tsx",
+        "src/ui/inventoryReference.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/sourceInvestigation.ts": {
+      "static": [
+        "src/game/chapter1.ts",
+        "src/game/guidance.ts",
+        "src/game/phonePresentation.ts",
+        "src/game/scene01.ts",
+        "src/game/scene06.ts",
+        "src/game/scene10Config.ts",
+        "src/game/store.ts",
+        "src/ui/Chapter1Investigation.tsx",
+        "src/ui/InventorySheet.tsx",
+        "src/ui/Scene01Chat.tsx",
+        "src/ui/SourceInvestigation.tsx",
+        "src/ui/TransferRegister.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene06Final.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/game/scene06.ts",
+        "src/ui/CorrectionsDesk.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/scene06.ts": {
+      "static": [
+        "src/game/archiveOrigin.ts",
+        "src/game/chapter1.ts",
+        "src/game/guidance.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/scene01.ts",
+        "src/game/store.ts",
+        "src/ui/CorrectionsDesk.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene01V4.ts": {
+      "static": [
+        "src/content/actIRegistry.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene02V2.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/game/scene01.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene01V3.ts": {
+      "static": [
+        "src/content/actIRegistry.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene01V2.ts": {
+      "static": [
+        "src/content/actIRegistry.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene01.ts": {
+      "static": [
+        "src/content/actIRegistry.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene03.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/game/scene01.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene05Final.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/game/scene05.ts",
+        "src/ui/PublicationReference.tsx",
+        "src/ui/VersionHistory.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/actIFinal.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/game/scene01.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene02DinnerRevision.ts": {
+      "static": [
+        "src/content/actIRegistry.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene01Script.ts": {
+      "static": [
+        "src/content/scene01.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene02ContinuationScript.ts": {
+      "static": [
+        "src/content/scene02.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene02.ts": {
+      "static": [
+        "src/content/scene01.ts",
+        "src/game/scene01.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene03Script.ts": {
+      "static": [
+        "src/content/scene03.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene03.ts": {
+      "static": [
+        "src/content/scene01.ts",
+        "src/game/scene01.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene01.ts": {
+      "static": [
+        "src/content/actIRegistry.ts",
+        "src/game/scene01.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/actIRegistry.ts": {
+      "static": [
+        "src/game/archiveOrigin.ts",
+        "src/game/engine.ts",
+        "src/game/guidance.ts",
+        "src/game/scene01.ts",
+        "src/ui/Scene01Chat.tsx",
+        "src/ui/VersionHistoryConversation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/scene04.ts": {
+      "static": [
+        "src/game/archiveOrigin.ts",
+        "src/game/chapter1.ts",
+        "src/game/scene01.ts",
+        "src/game/trace.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/scene05.ts": {
+      "static": [
+        "src/game/archiveOrigin.ts",
+        "src/game/chapter1.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/scene01.ts",
+        "src/game/store.ts",
+        "src/game/trace.ts",
+        "src/ui/VersionHistory.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/archiveOrigin.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/game/chapter1.ts",
+        "src/game/guidance.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/scene01.ts",
+        "src/game/scene04.ts",
+        "src/game/scene05.ts",
+        "src/game/store.ts",
+        "src/game/trace.ts",
+        "src/game/traceTools.ts",
+        "src/ui/VersionHistoryConversation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/naturalConversation.ts": {
+      "static": [
+        "src/game/archiveOrigin.ts",
+        "src/game/scene01.ts",
+        "src/game/scene05.ts",
+        "src/game/scene06.ts",
+        "src/game/trace.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/traceReference.ts": {
+      "static": [
+        "src/game/trace.ts",
+        "src/ui/TraceApp.tsx",
+        "src/ui/useTraceScan.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/trace.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/game/chapter1.ts",
+        "src/game/store.ts",
+        "src/ui/HomeScreen.tsx",
+        "src/ui/TraceApp.tsx",
+        "src/ui/useTraceScan.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/starredNumberV2.ts": {
+      "static": [
+        "src/game/inventoryFinaleV2.ts",
+        "src/game/starredNumberV2.ts",
+        "src/ui/StarredNumberV2.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/starredNumberV2.ts": {
+      "static": [
+        "src/game/chapter1.ts",
+        "src/game/store.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/lastCheckInV2.ts": {
+      "static": [
+        "src/game/lastCheckInV2.ts",
+        "src/ui/LastCheckInV2.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/lastCheckInV2.ts": {
+      "static": [
+        "src/game/chapter1.ts",
+        "src/game/store.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/secondaryCardV2.ts": {
+      "static": [
+        "src/game/secondaryCardV2.ts",
+        "src/ui/SecondaryCardV2.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/secondaryCardV2.ts": {
+      "static": [
+        "src/game/chapter1.ts",
+        "src/game/store.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/inventoryFinaleV2.ts": {
+      "static": [
+        "src/game/inventoryFinaleV2.ts",
+        "src/ui/InventoryFinaleV2.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/inventoryFinaleV2.ts": {
+      "static": [
+        "src/game/chapter1.ts",
+        "src/game/store.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/e01Slice.public.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/content/chapter1Investigation.ts",
+        "src/game/phase03b.ts",
+        "src/game/slice.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/chapter1Investigation.ts": {
+      "static": [
+        "src/game/chapter1.ts",
+        "src/ui/Chapter1Investigation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/chapter1.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/game/engine.ts",
+        "src/game/scene01.ts",
+        "src/game/store.ts",
+        "src/ui/Chapter1Investigation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/scene01.ts": {
+      "static": [
+        "src/game/archiveOrigin.ts",
+        "src/game/naturalConversation.ts",
+        "src/game/opening.ts",
+        "src/game/scene05.ts",
+        "src/game/scene06.ts",
+        "src/game/scene10Config.ts",
+        "src/game/sceneLibrary.ts",
+        "src/game/sourceInvestigation.ts",
+        "src/game/store.ts",
+        "src/ui/CorrectionsDesk.tsx",
+        "src/ui/InventorySheet.tsx",
+        "src/ui/PublicStory.tsx",
+        "src/ui/Scene01Chat.tsx",
+        "src/ui/SourceInvestigation.tsx",
+        "src/ui/TransferRegister.tsx",
+        "src/ui/VersionHistoryConversation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/recoverySequence.ts": {
+      "static": [
+        "src/game/opening.ts",
+        "src/game/recoverySequence.ts",
+        "src/ui/RecoverySequence.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/recoverySequence.ts": {
+      "static": [
+        "src/game/opening.ts",
+        "src/game/store.ts",
+        "src/ui/RecoverySequence.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/socialOpening.ts": {
+      "static": [
+        "src/game/opening.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/openingV4.ts": {
+      "static": [
+        "src/game/opening.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/groupV4.ts": {
+      "static": [
+        "src/game/opening.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/slice.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/opening.ts",
+        "src/game/phase03b.ts",
+        "src/game/store.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/opening.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/sceneLibrary.ts",
+        "src/game/store.ts",
+        "src/ui/OpeningPrologue.tsx",
+        "src/ui/OpeningV4Chat.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene07.ts": {
+      "static": [
+        "src/game/masterScene07.ts",
+        "src/game/sophieScene07Chat.ts",
+        "src/ui/MasterScene07Call.tsx",
+        "src/ui/MasterScene07Evidence.tsx",
+        "src/ui/SophiePrivacyConversation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene07Ver1.ts": {
+      "static": [
+        "src/game/masterScene07.ts",
+        "src/ui/MasterScene07Call.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterSceneAssessments.ts": {
+      "static": [
+        "src/game/masterCaseFile.ts",
+        "src/game/masterScene07.ts",
+        "src/game/masterScene08.ts",
+        "src/game/masterScene09.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/sophieScene07Chat.ts": {
+      "static": [
+        "src/game/masterScene07.ts",
+        "src/ui/SophiePrivacyConversation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/masterScene07.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/masterCaseFile.ts",
+        "src/game/masterContinuations.ts",
+        "src/game/sceneLibrary.ts",
+        "src/game/store.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/masterScene08.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/masterContinuations.ts",
+        "src/game/sceneLibrary.ts",
+        "src/game/store.ts",
+        "src/ui/MasterScene08Chat.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/cardDisclosure.ts": {
+      "static": [
+        "src/game/masterScene09.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/masterScene09.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/masterContinuations.ts",
+        "src/game/sceneLibrary.ts",
+        "src/game/store.ts",
+        "src/ui/MasterScene08Chat.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene05.ts": {
+      "static": [
+        "src/content/campaignRecoveryDialogue.ts",
+        "src/game/masterCaseFile.ts",
+        "src/game/masterScene05.ts",
+        "src/game/masterScene06.ts",
+        "src/ui/MasterScene05Conversation.tsx",
+        "src/ui/MasterTrace.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/campaignRecoveryDialogue.ts": {
+      "static": [
+        "src/game/masterScene05.ts",
+        "src/game/masterScene06.ts",
+        "src/ui/MasterScene05Conversation.tsx",
+        "src/ui/MasterScene06Conversation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene05V8.ts": {
+      "static": [
+        "src/game/masterScene05.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/chapter2BoardContent.public.ts": {
+      "static": [
+        "src/game/masterCaseFile.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/chapter3.public.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/game/engine.ts",
+        "src/game/masterCaseFile.ts",
+        "src/game/masterContinuations.ts",
+        "src/game/phoneHistory.ts",
+        "src/game/phonePresentation.ts",
+        "src/game/store.ts",
+        "src/ui/MainMenu.tsx",
+        "src/ui/MasterTrace.tsx",
+        "src/ui/Messenger.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/characters.ts": {
+      "static": [
+        "src/game/masterCaseFile.ts",
+        "src/ui/CharacterAvatar.tsx",
+        "src/ui/ChatProfile.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/digitalArchive.public.ts": {
+      "static": [
+        "src/game/masterCaseFile.ts",
+        "src/ui/MasterTrace.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene06.ts": {
+      "static": [
+        "src/game/masterCaseFile.ts",
+        "src/game/masterScene06.ts",
+        "src/ui/MasterTimeline.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/masterInvestigationGuidance.ts": {
+      "static": [
+        "src/game/masterCaseFile.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/masterCaseFile.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/game/engine.ts",
+        "src/game/masterScene05.ts",
+        "src/game/masterScene10.ts",
+        "src/game/store.ts",
+        "src/ui/MasterCaseFile.tsx",
+        "src/ui/MasterScene10.tsx",
+        "src/ui/UtilityApps.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/digitalArchiveDiscussion.ts": {
+      "static": [
+        "src/game/digitalArchiveDiscussion.ts",
+        "src/ui/MasterScene05Conversation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/digitalArchiveDiscussion.ts": {
+      "static": [
+        "src/game/masterScene05.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene05V3.ts": {
+      "static": [
+        "src/game/masterScene05.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene05ArchiveConversation.ts": {
+      "static": [
+        "src/game/masterScene05.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/masterScene05.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/masterContinuations.ts",
+        "src/game/sceneLibrary.ts",
+        "src/game/store.ts",
+        "src/ui/MasterScene05Conversation.tsx",
+        "src/ui/MasterTrace.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/scene06V8.ts": {
+      "static": [
+        "src/game/masterScene06.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene06V3.ts": {
+      "static": [
+        "src/game/masterScene06.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/masterScene06.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/masterContinuations.ts",
+        "src/game/sceneLibrary.ts",
+        "src/game/store.ts",
+        "src/ui/MasterScene06Conversation.tsx",
+        "src/ui/MasterTrace.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/backend/playerBackend.ts": {
+      "static": [
+        "src/backend/cloudRegistration.ts"
+      ],
+      "dynamic": [
+        "src/Account.tsx"
+      ]
+    },
+    "src/game/recoveryPatterns.ts": {
+      "static": [
+        "src/game/recoveryPuzzle.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/recoveryPuzzle.ts": {
+      "static": [
+        "src/game/campaignRecovery.ts",
+        "src/ui/CampaignRecoveryMissions.tsx",
+        "src/ui/TraceRecoveryPreview.tsx",
+        "src/ui/V11Trace.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/campaignRecovery.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/masterContinuations.ts",
+        "src/game/store.ts",
+        "src/ui/CampaignRecoveryMissions.tsx",
+        "src/ui/MasterTrace.tsx",
+        "src/ui/TraceRecoveryPreview.tsx",
+        "src/ui/V11Trace.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/PrivateChapterEngines.public.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/game/engine.ts",
+        "src/game/masterContinuations.ts",
+        "src/game/phonePresentation.ts",
+        "src/game/store.ts",
+        "src/ui/LucasPhotoChat.tsx",
+        "src/ui/MasterScene08Chat.tsx",
+        "src/ui/MasterTrace.tsx",
+        "src/ui/MasterUnknownConversation.tsx",
+        "src/ui/Messenger.tsx",
+        "src/ui/Scene01Chat.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/storyDate.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/store.ts",
+        "src/ui/BulletinBrowser.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/chapter2Warning.public.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/masterContinuations.ts",
+        "src/game/store.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/sophieScene10Call.ts": {
+      "static": [
+        "src/game/masterScene10.ts",
+        "src/ui/MasterScene10Media.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene10.ts": {
+      "static": [
+        "src/game/masterContinuations.ts",
+        "src/game/masterScene10.ts",
+        "src/ui/MasterScene10.tsx",
+        "src/ui/MasterScene10Media.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/masterScene10Media.ts": {
+      "static": [
+        "src/game/masterScene10.ts",
+        "src/ui/MasterScene10Media.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/masterScene10.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/masterContinuations.ts",
+        "src/game/store.ts",
+        "src/ui/MasterScene10.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/lucasPhoto.ts": {
+      "static": [
+        "src/game/lucasPhoto.ts",
+        "src/ui/LucasPhotoChat.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/lucasPhoto.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/store.ts",
+        "src/ui/LucasPhotoChat.tsx",
+        "src/ui/Messenger.tsx",
+        "src/ui/UtilityApps.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/PrivateChapterAccess.public.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/game/engine.ts",
+        "src/game/guidance.ts",
+        "src/game/store.ts",
+        "src/game/traceTools.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/types.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/save.ts",
+        "src/game/store.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/e01Phase03b.public.ts": {
+      "static": [
+        "src/game/phase03b.ts",
+        "src/ui/Messenger.tsx",
+        "src/ui/UtilityApps.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/gcroExport.public.ts": {
+      "static": [
+        "src/game/phase03b.ts",
+        "src/ui/UtilityApps.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/phase03b.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/store.ts"
+      ],
+      "dynamic": []
+    },
+    "src/content/characterFollowups.ts": {
+      "static": [
+        "src/game/characterFollowups.ts",
+        "src/ui/CharacterFollowupChat.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/characterFollowups.ts": {
+      "static": [
+        "src/game/engine.ts",
+        "src/game/store.ts",
+        "src/ui/CharacterFollowupChat.tsx",
+        "src/ui/Messenger.tsx",
+        "src/ui/OpeningV4Chat.tsx",
+        "src/ui/UtilityApps.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/engine.ts": {
+      "static": [
+        "src/game/save.ts",
+        "src/game/store.ts"
+      ],
+      "dynamic": []
+    },
+    "node_modules/lz-string/libs/lz-string.js": {
+      "static": [
+        "src/game/save.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/save.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/game/store.ts",
+        "src/ui/MainMenu.tsx",
+        "src/ui/UtilityApps.tsx"
+      ],
+      "dynamic": [
+        "src/Account.tsx",
+        "src/backend/cloudRegistration.ts"
+      ]
+    },
+    "src/content/chapter1Plan.ts": {
+      "static": [
+        "src/content/chapter1V2.ts",
+        "src/content/chatScenes.public.ts",
+        "src/game/sceneLibrary.ts",
+        "src/ui/Chapter1Investigation.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/content/chapter1V2.ts": {
+      "static": [
+        "src/game/sceneLibrary.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/sceneLibrary.ts": {
+      "static": [
+        "src/game/cloudTelemetry.ts",
+        "src/game/store.ts",
+        "src/ui/MainMenu.tsx",
+        "src/ui/SupportSettings.tsx"
+      ],
+      "dynamic": [
+        "src/Account.tsx",
+        "src/backend/cloudRegistration.ts"
+      ]
+    },
+    "src/game/playtest.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/game/store.ts",
+        "src/ui/CampaignRecoveryMissions.tsx",
+        "src/ui/V11Trace.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/v13Migration.ts": {
+      "static": [
+        "src/game/store.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/cloudTelemetry.ts": {
+      "static": [
+        "src/game/store.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/phonePresentation.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/game/store.ts",
+        "src/ui/ChatProfile.tsx",
+        "src/ui/Messenger.tsx",
+        "src/ui/OpeningV4Chat.tsx",
+        "src/ui/PhoneNotifications.tsx",
+        "src/ui/Scene01Chat.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/masterContinuations.ts": {
+      "static": [
+        "src/game/store.ts"
+      ],
+      "dynamic": []
+    },
+    "src/game/familyPhoto.ts": {
+      "static": [
+        "src/game/store.ts"
+      ],
+      "dynamic": []
+    },
+    "node_modules/zustand/esm/vanilla.mjs": {
+      "static": [
+        "node_modules/zustand/esm/index.mjs",
+        "node_modules/zustand/esm/react.mjs"
+      ],
+      "dynamic": []
+    },
+    "node_modules/zustand/esm/react.mjs": {
+      "static": [
+        "node_modules/zustand/esm/index.mjs"
+      ],
+      "dynamic": []
+    },
+    "src/game/board.ts": {
+      "static": [
+        "src/game/store.ts",
+        "src/ui/CaseBoardApp.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/game/store.ts": {
+      "static": [
+        "src/App.tsx",
+        "src/GameEntry.tsx",
+        "src/ui/CampaignRecoveryMissions.tsx",
+        "src/ui/CaseBoardApp.tsx",
+        "src/ui/Chapter1Investigation.tsx",
+        "src/ui/Chapter1V2Hub.tsx",
+        "src/ui/CharacterFollowupChat.tsx",
+        "src/ui/ChatProfile.tsx",
+        "src/ui/CorrectionsDesk.tsx",
+        "src/ui/DanielMirror.tsx",
+        "src/ui/FamilyPhotoReplies.tsx",
+        "src/ui/FinaleCallOverlay.tsx",
+        "src/ui/HomeScreen.tsx",
+        "src/ui/InventoryFinaleV2.tsx",
+        "src/ui/InventorySheet.tsx",
+        "src/ui/LastCheckInV2.tsx",
+        "src/ui/LucasPhotoChat.tsx",
+        "src/ui/MapsApp.tsx",
+        "src/ui/MasterCaseFile.tsx",
+        "src/ui/MasterScene05Conversation.tsx",
+        "src/ui/MasterScene06Conversation.tsx",
+        "src/ui/MasterScene07Call.tsx",
+        "src/ui/MasterScene07Evidence.tsx",
+        "src/ui/MasterScene08Chat.tsx",
+        "src/ui/MasterScene09Conversation.tsx",
+        "src/ui/MasterScene10.tsx",
+        "src/ui/MasterScene10Media.tsx",
+        "src/ui/MasterTimeline.tsx",
+        "src/ui/MasterTrace.tsx",
+        "src/ui/MasterUnknownConversation.tsx",
+        "src/ui/Messenger.tsx",
+        "src/ui/MirrorEvidenceBoard.tsx",
+        "src/ui/MirrorRecordActions.tsx",
+        "src/ui/NaturalConversationActions.tsx",
+        "src/ui/NaturalDesk.tsx",
+        "src/ui/NaturalInquiryForm.tsx",
+        "src/ui/OpeningPrologue.tsx",
+        "src/ui/OpeningV4Chat.tsx",
+        "src/ui/PhoneHistory.tsx",
+        "src/ui/PublicStory.tsx",
+        "src/ui/PublicationReference.tsx",
+        "src/ui/RecoverySequence.tsx",
+        "src/ui/Scene01Chat.tsx",
+        "src/ui/SecondaryCardV2.tsx",
+        "src/ui/SophieConversation.tsx",
+        "src/ui/SophiePrivacyConversation.tsx",
+        "src/ui/SourceInvestigation.tsx",
+        "src/ui/StarredNumberV2.tsx",
+        "src/ui/TraceApp.tsx",
+        "src/ui/TraceBridgeFindings.tsx",
+        "src/ui/TransferRegister.tsx",
+        "src/ui/UnknownTypingBubble.tsx",
+        "src/ui/UtilityApps.tsx",
+        "src/ui/V11Trace.tsx",
+        "src/ui/V8PrivateChat.tsx",
+        "src/ui/VersionHistory.tsx",
+        "src/ui/VersionHistoryConversation.tsx",
+        "src/ui/useTraceScan.ts"
+      ],
+      "dynamic": [
+        "src/Account.tsx"
+      ]
     },
     "src/backend/syncJournal.ts": {
       "static": [],
       "dynamic": [
+        "src/Account.tsx",
         "src/backend/cloudRegistration.ts"
       ]
     },

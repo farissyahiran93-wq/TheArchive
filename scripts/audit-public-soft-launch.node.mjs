@@ -4,7 +4,7 @@ import { copyFile, mkdtemp, mkdir, readFile, rm, unlink, writeFile } from 'node:
 import { randomUUID } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { audit, verifyLucideModules } from './audit-public-soft-launch.mjs'
+import { audit, incompleteInventory, verifyLucideModules } from './audit-public-soft-launch.mjs'
 import { classifyReviewedArtifact, classifyReviewedShared, classifySource, classifications, unauthorizedModules } from './v12-classification.mjs'
 
 test('Lucide approval rejects changed bytes, unreviewed paths and mismatched package identity', async () => {
@@ -82,15 +82,14 @@ test('an empty directory cannot pass without a reviewed complete inventory', asy
  try { assert((await audit(dir)).some(x=>x.includes('inventory'))) }
  finally { await rm(dir,{recursive:true,force:true}) }
 })
-test('audit refuses an inventory with unclassified content', async () => {
- const dir=await mkdtemp(join(tmpdir(),'archive-audit-'))
- try { assert((await audit(dir)).some(x=>x.includes('unclassified entries'))) }
- finally { await rm(dir,{recursive:true,force:true}) }
+test('audit refuses an inventory with unclassified content', () => {
+ assert.equal(incompleteInventory([{classification:'PUBLIC'},{classification:'UNCLASSIFIED'}]),true)
+ assert.equal(incompleteInventory([{classification:'PRIVATE'}]),false)
 })
 test('audit detects changed and missing inventoried artifact files', async () => {
  const dir=await mkdtemp(join(tmpdir(),'archive-audit-'))
  try {
-  const snapshot=JSON.parse(await readFile('docs/V12_CONTENT_INVENTORY.json','utf8'))
+  const snapshot=JSON.parse(await readFile('docs/V15_1_INVENTORY.json','utf8'))
   const item=snapshot.artifactEntries.find(entry=>!entry.path.includes('/'))
   assert(item)
   await writeFile(join(dir,item.path),'modified fixture')

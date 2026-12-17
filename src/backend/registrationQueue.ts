@@ -1,3 +1,4 @@
+import { scopedKey } from './accountScope'
 import { openDB } from 'idb'
 import type { PlayerBackend, PlayerStart } from './playerBackend'
 
@@ -12,7 +13,7 @@ const browserLock: Lock = async fn => {
 export class RegistrationQueue {
   private readonly name: string
   private readonly lock: Lock
-  constructor(name = 'the-archive-cloud-registration', lock: Lock = browserLock) { this.name = name; this.lock = lock }
+  constructor(name = scopedKey('the-archive-cloud-registration'), lock: Lock = browserLock) { this.name = name; this.lock = lock }
   private db() {
     return openDB(this.name, 1, { upgrade(db) { db.createObjectStore('state') } })
   }

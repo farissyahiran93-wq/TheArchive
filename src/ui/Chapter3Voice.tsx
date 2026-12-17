@@ -1,3 +1,4 @@
+import { useRuntimeMedia } from '../platform/runtimeMedia'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Chapter3CallId, Chapter3CallRecord } from '../game/chapter3'
 import { chapter3VoiceScripts } from '../game/chapterContentRegistry'
@@ -12,6 +13,8 @@ const isCall=(who:VoiceName):who is Chapter3CallId=>who==='sophie'||who==='nora'
 const pauseForeground=(except?:HTMLMediaElement|null,ambient?:HTMLMediaElement|null)=>document.querySelectorAll('audio,video').forEach(other=>{if(other!==except&&other!==ambient&&other instanceof HTMLMediaElement&&!other.paused)other.pause()})
 
 export function Chapter3Voice({who,record,onCall,showTimestamp=true}:{who:VoiceName;record?:Chapter3CallRecord;showTimestamp?:boolean;onCall?:(id:Chapter3CallId,response:'answered'|'missed'|'declined'|'ended')=>void}) {
+  const source=useRuntimeMedia('/media/audio/chapter3/'+filenames[who])
+  const bed=useRuntimeMedia(who==='daniel'?'/media/audio/chapter3/telephone-ambience.mp3':undefined)
   const call=isCall(who)
   const [phase,setPhase]=useState<'idle'|'ringing'|'connected'|'ending'>('idle')
   const [connectedAt,setConnectedAt]=useState<number>()
@@ -35,10 +38,10 @@ export function Chapter3Voice({who,record,onCall,showTimestamp=true}:{who:VoiceN
   const recordCall=(response:'answered'|'missed'|'declined'|'ended')=>{if(isCall(who))onCall?.(who,response)}
   const player=<div className="chapter3-voice-player">
     <strong>{call?'Call recording':who==='eli'?'Voice message':'Daniel’s old voicemail'}</strong>
-    <audio ref={setAudio} controls preload="metadata" src={'/media/audio/chapter3/'+filenames[who]} aria-label={names[who]+' recording'}
+    <audio ref={setAudio} controls preload="metadata" src={source} aria-label={names[who]+' recording'}
       onPlay={()=>{setFailed(false);pauseForeground(audio.current,ambience.current);if(who==='daniel'&&ambience.current&&preferences.master!==false&&preferences.effects){ambience.current.volume=.035*(preferences.effectsVolume??1);void ambience.current.play().catch(()=>{})}}}
       onPause={()=>ambience.current?.pause()} onEnded={()=>ambience.current?.pause()} onError={()=>setFailed(true)}/>
-    {who==='daniel'&&<audio ref={setAmbience} src="/media/audio/chapter3/telephone-ambience.mp3" preload="none" loop aria-hidden="true"/>}
+    {who==='daniel'&&<audio ref={setAmbience} src={bed} preload="none" loop aria-hidden="true"/>}
     {failed&&<p role="alert">Recording unavailable. You can read the transcript below.</p>}
     <details><summary>View transcript</summary><p style={{whiteSpace:'pre-line'}}>{chapter3VoiceScripts[who]}</p></details>
   </div>

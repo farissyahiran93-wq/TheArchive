@@ -29,6 +29,7 @@ export function phoneNotices(save: GameSave): PhoneNotice[] {
       if(line.sender==='unknown')incoming.push({id:line.id,title:'Unknown',text:line.text,thread:'unknown',avatar:'unknown'})
     for(const line of visibleUnknownMessages(save))if(line.sender==='unknown')incoming.push({id:line.id,title:scene.scriptRevision?'Unknown Number':'Unknown Sender',text:line.id==='CH1-ARCHIVE-FIRST'&&traceBridgeV3(save)?'New message':line.text,thread:'unknown',avatar:'unknown'})
     for(const line of save.messages)if(line.id.startsWith('CH1-')&&line.sender!=='player'&&['nora','eli','maya','lucas'].includes(line.sender))incoming.push({id:line.id,title:names[line.sender],text:line.text,thread:line.sender as PhoneNotice['thread'],avatar:line.sender})
+    if(import.meta.env.MODE!=='public-soft-launch'||Number(import.meta.env.VITE_RUNTIME_EPISODE)>=2){
     for (const line of save.messages) if (line.sender === 'lucas' && line.id === 'TA-S13-OPEN-1') {
       incoming.push({ id: line.id, title: 'Lucas', text: line.text, thread: 'lucas', avatar: 'lucas' })
     }
@@ -47,6 +48,7 @@ export function phoneNotices(save: GameSave): PhoneNotice[] {
     for (const line of actNotices(save)) incoming.push({
       id: line.id, title: line.contact[0].toUpperCase() + line.contact.slice(1), text: line.text, thread: line.contact, avatar: line.contact,
     })
+    }
     incoming.push(...scene.groupMessages.filter(line => line.sender !== 'system' && line.sender !== 'player' && (!line.id.startsWith('TA-S12-') || line.id === 'TA-S12-OPEN-1') && (!line.id.startsWith('TA-S20-') || line.id === 'TA-S20-group-NPC-1')).map(line => ({ id: line.id, title: groupTitle(save), text: `${line.sender[0].toUpperCase() + line.sender.slice(1)}: ${line.text}`, thread: 'group' as const, avatar: line.sender })))
     if (scene.invitation === 'ready' || scene.invitation === 'declined') incoming.push({ id: scene.invitation === 'ready' ? 'OPEN-S01-INVITATION' : 'OPEN-S01-DECLINED', title: 'Sophie', text: `Group invitation · ${groupTitle(save)}`, thread: 'sophie', avatar: 'sophie' })
     for (const line of save.chapter2Access?.messages ?? []) if (line.sender === 'unknown') incoming.push({ id: line.id, title: 'Unknown', text: line.text, thread: 'unknown', avatar: 'unknown' })

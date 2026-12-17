@@ -9,7 +9,7 @@ it('requests a new chapter-scoped URL using the current session',async()=>{
  expect((await requestProtectedAsset({...options,fetcher})).href).toBe(url)
  expect(fetcher).toHaveBeenCalledWith('/api/protected-content',expect.objectContaining({
   cache:'no-store',redirect:'error',headers:expect.objectContaining({authorization:'Bearer stub-user-session'}),
-  body:JSON.stringify({chapter:4,asset:'paid-video'}),
+  body:JSON.stringify({story:'greyhaven',chapter:4,asset:'paid-video'}),
  }))
  expect(fetcher).toHaveBeenCalledTimes(1)
 })

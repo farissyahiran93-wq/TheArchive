@@ -3,7 +3,7 @@ import { RegistrationQueue } from './registrationQueue'
 import { sameJson } from './sameJson'
 
 /** Only enable after migrations and auth abuse protection are configured. */
-export const cloudRegistrationEnabled = import.meta.env.VITE_CLOUD_REGISTRATION_ENABLED === 'true'
+export const cloudRegistrationEnabled = import.meta.env.MODE !== 'private-qa' && import.meta.env.VITE_CLOUD_REGISTRATION_ENABLED === 'true'
   && (import.meta.env.MODE !== 'test' || import.meta.env.VITE_CLOUD_TEST_ENABLED === 'true')
 let queue: RegistrationQueue | undefined
 let backend: ReturnType<typeof createPlayerBackend> | undefined
@@ -55,7 +55,7 @@ export async function syncCloudProgress(requestId: string, save: import('../game
   backend ??= createPlayerBackend(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
   const { sceneVisited, sceneComplete } = await import('../game/sceneLibrary')
   const events: { type: string; chapter: number; scene: number | null; eventId?: string; level?: number }[] = []
-  for (let scene = 1; scene <= (import.meta.env.MODE === 'public-soft-launch' ? 10 : 50); scene++) {
+  for (let scene = 1; scene <= (import.meta.env.MODE === 'public-soft-launch' ? (Number(import.meta.env.VITE_RUNTIME_EPISODE)||1)*10 : 50); scene++) {
     const chapter = Math.ceil(scene / 10)
     if (!sceneVisited(save, scene)) continue
     if ((scene - 1) % 10 === 0) events.push({ type: 'chapter_started', chapter, scene: null })
@@ -111,6 +111,12 @@ export async function registerPlayerInterest(requestId: string, interest: 'CHAPT
 }
 /** Read an existing player's public profile without creating a session or registration. */
 export async function getSupportProfile(requestId: string): Promise<{ public_player_id: string; display_name: string | null } | null> {
+  if (import.meta.env.MODE === 'public-soft-launch') {
+    const {accountClient} = await import('./accountScope')
+    const result = await accountClient?.rpc('v14_profile')
+    if (!result?.data?.id) return null
+    return {public_player_id:result.data.id,display_name:result.data.name}
+  }
   if (!cloudRegistrationEnabled) return null
   queue ??= new RegistrationQueue()
   const registration = await queue.result(requestId)

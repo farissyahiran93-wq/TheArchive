@@ -1,3 +1,4 @@
+import { useRuntimeMedia } from '../platform/runtimeMedia'
 import { useEffect, useRef, useState } from 'react'
 import { recoveredAudio } from '../game/chapter2ContentRegistry'
 import { useGameStore } from '../game/store'
@@ -8,6 +9,7 @@ function timeLabel(seconds: number) {
 }
 
 export function RecoveredAudioPlayer() {
+  const source=useRuntimeMedia(recoveredAudio.src)
   const savedPosition = useGameStore(s => s.save.chapter2Finale?.audioSeconds ?? 0)
   const act = useGameStore(s => s.chapter2FinaleAction)
   const audio = useRef<HTMLAudioElement>(null)
@@ -57,7 +59,7 @@ export function RecoveredAudioPlayer() {
   const cue = recoveredAudio.cues.findLast(({at}) => at <= position)
   return <div className="trace-audio">
     <strong>Partially Recovered</strong>
-    <audio ref={audio} src={recoveredAudio.src} preload="metadata"
+    <audio ref={audio} src={source} preload="metadata"
       onLoadedMetadata={event => {
         const element = event.currentTarget
         element.currentTime = Math.min(initialPosition.current, element.duration)

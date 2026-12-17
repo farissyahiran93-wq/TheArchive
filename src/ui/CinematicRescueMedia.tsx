@@ -1,3 +1,4 @@
+import { useRuntimeMedia } from '../platform/runtimeMedia'
 import { useRef, useState } from 'react'
 import { CharacterAvatar } from './CharacterAvatar'
 import { NpcPhotoMessage } from './NpcPhotoMessage'
@@ -40,7 +41,8 @@ export function CinematicRescueMedia({lineId, response, callResponse, onCall, on
   const video=useRef<HTMLVideoElement>(null)
   const parts=checkpointParts[lineId]?.map(asset)
   const sequence=parts?.every(Boolean)?parts:undefined
-  const src=sequence?.[part]??(file&&(asset(file)??(file.endsWith('.webp')?asset(file.replace(/\.webp$/,'.jpg')):undefined)))
+  const path=sequence?.[part]??(file&&(asset(file)??(file.endsWith('.webp')?asset(file.replace(/\.webp$/,'.jpg')):undefined)))
+  const src=useRuntimeMedia(callResponse==='declined'?undefined:path)
   const caller=checkpoint?.caller==='noah'?'Noah Reed':checkpoint?.caller==='daniel'?'Daniel Mercer':undefined
   const label=checkpoint?.label??'Daniel · Video segment'
   if(!file)return null

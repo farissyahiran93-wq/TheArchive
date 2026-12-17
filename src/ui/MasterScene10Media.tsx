@@ -1,3 +1,4 @@
+import { useRuntimeMedia } from '../platform/runtimeMedia'
 import { useEffect, useRef, useState } from 'react'
 import { scene10Clips, scene10VoiceOnlyBeats } from '../content/masterScene10Media'
 import { sophieScene10Call } from '../content/sophieScene10Call'
@@ -18,7 +19,8 @@ export function MasterScene10Media(){
  const voiceOnly=p.investigationRevision==='narrative-v13'
  const clip=m.recordedVoice?sophieScene10Call[m.clip]:scene10Clips[m.clip]
  const textBeat=voiceOnly&&!m.recordedVoice?scene10VoiceOnlyBeats[m.clip]:undefined
- const captionsOnly=!!textBeat||m.recordedVoice&&import.meta.env.MODE==='public-soft-launch'
+ const captionsOnly=!!textBeat||m.recordedVoice&&import.meta.env.MODE==='public-soft-launch'&&!import.meta.env.VITE_RUNTIME_EPISODE
+ const source=useRuntimeMedia(m.recordedVoice&&clip?'/media/audio/v13-calls/'+clip.file:undefined)
  const video=!voiceOnly&&m.videoConsent&&m.clip>=6,choice=textBeat?.choices??('choices' in clip?clip.choices:undefined)
  const lines=m.stage==='playing'?[...p.lines,{id:`TA-S10-MEDIA-LIVE-${m.clip}`,sender:'sophie' as const,text:textBeat?.sophie??clip.sophie,at:0}]:p.lines
  const videoName=video&&m.clip<=11?`${m.clip-5}.mp4`:undefined
@@ -32,7 +34,7 @@ export function MasterScene10Media(){
   </div>}
   {m.stage==='ready'&&<button className="opening-primary" onClick={()=>{setArmed(true);act({type:'media-play'})}}>PLAY SOPHIE’S CALL</button>}
   {m.stage==='playing'&&captionsOnly&&<button className="opening-choice" onClick={()=>{setArmed(true);act({type:'media-ended'})}}>CONTINUE WITH SUBTITLES</button>}
-  {m.stage==='playing'&&!captionsOnly&&<><audio ref={audio} key={clip.file} src={`/media/audio/${m.recordedVoice?'v13-calls':'scene10-owner'}/${clip.file}`} aria-label={`Sophie ${clip.file}`} controls autoPlay={armed} muted={preferences.master===false||!preferences.effects} onEnded={()=>act({type:'media-ended'})} onError={()=>setFailedClip(m.clip)} onLoadedMetadata={e=>{e.currentTarget.volume=preferences.effectsVolume??1}}/>{!armed&&!failed&&<button className="opening-choice" onClick={()=>{setArmed(true);void audio.current?.play()}}>RESUME VOICE CLIP</button>}{failed&&<><p role="alert">Voice clip unavailable. Read the subtitle to continue.</p><button className="opening-choice" onClick={()=>act({type:'media-ended'})}>CONTINUE WITH SUBTITLES</button></>}</>}
+  {m.stage==='playing'&&!captionsOnly&&<><audio ref={audio} key={clip.file} src={m.recordedVoice?source:'/media/audio/scene10-owner/'+clip.file} aria-label={`Sophie ${clip.file}`} controls autoPlay={armed} muted={preferences.master===false||!preferences.effects} onEnded={()=>act({type:'media-ended'})} onError={()=>setFailedClip(m.clip)} onLoadedMetadata={e=>{e.currentTarget.volume=preferences.effectsVolume??1}}/>{!armed&&!failed&&<button className="opening-choice" onClick={()=>{setArmed(true);void audio.current?.play()}}>RESUME VOICE CLIP</button>}{failed&&<><p role="alert">Voice clip unavailable. Read the subtitle to continue.</p><button className="opening-choice" onClick={()=>act({type:'media-ended'})}>CONTINUE WITH SUBTITLES</button></>}</>}
   {m.stage==='waiting'&&choice&&<><p>Choose a reply</p>{choice.map((text,i)=><button className="opening-choice" key={text} aria-pressed={m.draft===i} onClick={()=>act({type:'media-draft',index:i})}>{text}</button>)}<button className="opening-primary" disabled={m.draft===undefined} onClick={()=>{setArmed(true);act({type:'media-send'})}}>Send</button>{!voiceOnly&&m.clip===5&&m.responses.some(r=>r.decision===6&&r.choice!==0)&&<p>Video remains off. You can reconsider whenever you are ready.</p>}</>}
  </PhoneCallScreen></div>
 }

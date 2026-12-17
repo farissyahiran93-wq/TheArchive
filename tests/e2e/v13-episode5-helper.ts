@@ -1,10 +1,11 @@
+import { captureEntry } from './qaCapture'
 import { expect, type Locator, type Page } from '@playwright/test'
 import { chapter5V13DecisionIds, chapter5V13Screenplay } from '../../src/content/chapter5ScreenplayV13'
 import { chapter3Names } from '../../src/game/chapter3'
 import { chapter3V13Documents, chapter5V13Deliveries } from '../../src/content/chapter3V13Documents'
 import { readPrimarySave } from './scene01-helper'
 
-export async function playV13Episode5(page:Page, inspect:boolean) {
+export async function playV13Episode5(page:Page, inspect:boolean,protectedRun=false) {
  const button=(name:string)=>page.getByRole('button',{name,exact:true})
  const dismiss=async()=>{
   for(let i=0;i<12&&await button('Dismiss notification').isVisible();i++)await button('Dismiss notification').click()
@@ -15,7 +16,8 @@ export async function playV13Episode5(page:Page, inspect:boolean) {
  }
  const paidBefore=(await readPrimarySave(page)).unlockedEpisodes
  await dismiss()
- await button('Continue to Episode 05').click()
+ if(!protectedRun&&!process.env.ARCHIVE_QA_CODE) await button('Continue to Episode 05').click()
+ await captureEntry(page,5)
  let thread=''
  let rowan=false
  const openThread=async(next:keyof typeof chapter3Names)=>{
@@ -85,11 +87,16 @@ export async function playV13Episode5(page:Page, inspect:boolean) {
     await expect(invitation).toHaveCount(0)
     if(inspect&&scene!==49){
      const video=page.getByLabel(scene===46?'The forgotten building':'Daniel is safe',{exact:true})
-     await expect(video).toHaveAttribute('src',new RegExp(`S${scene}_04_Part01`))
+     await expect(video).toHaveAttribute('src',protectedRun?/^blob:/:new RegExp(`S${scene}_04_Part01`))
+     let previous=''
      await video.evaluate((element:HTMLVideoElement)=>element.play())
      const partCount=scene===46?4:3
      for(let part=1;part<=partCount;part++){
-      await expect(video).toHaveAttribute('src',new RegExp(`S${scene}_04_Part0${part}`),{timeout:30000})
+      if (protectedRun) {
+        await expect.poll(()=>video.getAttribute('src'),{timeout:30000}).not.toBe(previous)
+        previous=(await video.getAttribute('src'))!
+        expect(previous).toMatch(/^blob:/)
+      } else await expect(video).toHaveAttribute('src',new RegExp(`S${scene}_04_Part0${part}`),{timeout:30000})
       await expect.poll(()=>video.evaluate((element:HTMLVideoElement)=>element.currentTime)).toBeGreaterThan(0)
      }
      await expect.poll(()=>video.evaluate((element:HTMLVideoElement)=>element.ended),{timeout:30000}).toBe(true)

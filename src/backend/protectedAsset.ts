@@ -9,7 +9,7 @@ export async function requestProtectedAsset({token,projectUrl,chapter,asset,fetc
   if(project.protocol!=='https:'||project.username||project.password)throw Error('Invalid project URL')
   const response=await fetcher('/api/protected-content',{
     method:'POST',headers:{authorization:`Bearer ${token}`,'content-type':'application/json'},
-    body:JSON.stringify({chapter,asset}),cache:'no-store',redirect:'error',
+    body:JSON.stringify({story:'greyhaven',chapter,asset}),cache:'no-store',redirect:'error',
   })
   if(!response.ok)throw Error(response.status===403?'Episode is unavailable':'Protected content could not be loaded')
   const payload:unknown=await response.json()

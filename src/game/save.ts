@@ -1,15 +1,17 @@
 import { canContinueCampaign, compatibilityFixturesEnabled } from './campaign'
+import { episodeOf } from '../platform/episode'
+import { scopedKey } from '../backend/accountScope'
 import { openDB } from 'idb'
 import { compressToUTF16, decompressFromUTF16 } from 'lz-string'
 import { newGame, type GameSave } from './types'
 import { normalizeSave } from './engine'
 
-export const DB_NAME = 'the-archive-reboot'
+export const DB_NAME = scopedKey('the-archive-reboot')
 const KEY = 'primary'
 const RECEIPT_KEY = 'primary:write-receipt'
 type WriteReceipt = { revision: number; token: string }
 const ARCHIVE_PREFIX = 'historical-save:'
-const PENDING_KEY = 'the-archive-reboot:pending-save:v1'
+const PENDING_KEY = scopedKey('the-archive-reboot:pending-save:v1')
 const COMPRESSED_PENDING_PREFIX = 'LZ1:'
 // The representative browser journal exceeded quota around 5.4 million
 // characters. Compress large snapshots before attempting a synchronous write.
@@ -125,7 +127,10 @@ export function discardPendingSave(): void {
 }
 
 function publicEditionRejects(...values: unknown[]): boolean {
-  return import.meta.env.MODE === 'public-soft-launch' && values.some(value=>hasLaterCampaignState(value)||hasExcludedHistoricalScene(value))
+  if (import.meta.env.MODE !== 'public-soft-launch') return false
+  const limit = Number(import.meta.env.VITE_RUNTIME_EPISODE) || 1
+  return values.some(value => hasExcludedHistoricalScene(value) ||
+    (limit === 1 ? hasLaterCampaignState(value) : episodeOf(value) > limit))
 }
 
 export class SaveConflictError extends Error {
@@ -138,6 +143,16 @@ async function database() {
       if (!db.objectStoreNames.contains('saves')) db.createObjectStore('saves')
     },
   })
+}
+
+export async function restoreEmptyDevice(raw: unknown) {
+  if (publicEditionRejects(raw, undefined)) throw new Error('Unsupported chapter')
+  const save = normalizeSave(raw)
+  const db = await database()
+  try {
+    if (readPendingJournal()) throw new SaveConflictError()
+    await db.add('saves', save, KEY)
+  } finally { db.close() }
 }
 
 export async function loadGame(): Promise<{ save: GameSave; error?: string; recoveryRequired?: boolean; raw?: unknown }> {

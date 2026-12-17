@@ -20,7 +20,7 @@ function v13Objective(save: GameSave): GuidanceObjective | undefined {
   }
   if (save.deliveredEvents.includes('TA-CH02-COMPLETE')) return undefined
   if (save.masterScene10?.phase === 'complete') {
-    if (import.meta.env.MODE === 'public-soft-launch') return undefined
+    if (import.meta.env.MODE === 'public-soft-launch' && !(Number(import.meta.env.VITE_RUNTIME_EPISODE)>=2)) return undefined
     if (!save.deliveredEvents.includes('TA-CH01-COMPLETE') || !save.deliveredEvents.includes('TA-V13-EP02-PRIVATE-START')) return undefined
     return {app:'messages',title:'Continue the investigation',detail:'Open Messages to follow the latest lead.'}
   }

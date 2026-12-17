@@ -1,3 +1,4 @@
+import { scopedKey } from './accountScope'
 import { openDB } from 'idb'
 import type { PlayerBackend } from './playerBackend'
 
@@ -11,7 +12,7 @@ export type SyncState = {
 /** Durable staged snapshots; this does not alter the game's primary IndexedDB save. */
 export class SyncJournal {
   private readonly databaseName: string
-  constructor(databaseName = 'the-archive-cloud-journal') { this.databaseName = databaseName }
+  constructor(databaseName = scopedKey('the-archive-cloud-journal')) { this.databaseName = databaseName }
   private db() {
     return openDB(this.databaseName, 1, { upgrade(db) { db.createObjectStore('runs', { keyPath: 'playthroughId' }) } })
   }

@@ -1,3 +1,4 @@
+import { useRuntimeMedia } from '../platform/runtimeMedia'
 import { missionLimit } from '../game/campaignRecovery'
 import { useCaseNavigation } from './CaseNavigation'
 import { cipherAvatar } from '../game/cipherIdentity'
@@ -78,6 +79,7 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
       : callTurn===8&&danielAudioThrough<4?Math.max(3,danielAudioThrough+1)
       : undefined
     : undefined
+  const recording=useRuntimeMedia(danielClip?`/media/audio/v13-calls/ch04_s40_daniel_call_0${danielClip}.mp3`:undefined)
   const offline=p.scene===30&&(thread==='unknown'&&p.turn>=4&&p.turn<9&&pending?.thread!=='unknown'||thread==='unknown-number'&&p.complete)
     ||p.scene===40&&p.complete&&thread==='unknown-number'||thread==='unknown-number'&&save.deliveredEvents.includes('TA-S48-C6-REPLY-1')
   const reply=options.length>0&&playing?.thread!==thread&&!(thread==='unknown-number'&&danielClip)&&<div className="opening-actions opening-v4-composer" aria-label="Choose a reply">
@@ -93,7 +95,7 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
       {recordedDaniel&&!ringing&&<CallMusicBed file="yevhenastafiev-suspenseful-suspenseful-music-629127.mp3"/>}
       {danielClip&&<audio key={danielClip} controls autoPlay
         aria-label={danielClip===4?'Unknown voice recording':'Daniel voice recording '+danielClip}
-        src={`/media/audio/v13-calls/ch04_s40_daniel_call_0${danielClip}.mp3`}
+        src={recording}
         muted={preferences.master===false||!preferences.effects}
         onLoadedMetadata={event=>{event.currentTarget.volume=preferences.effectsVolume??1}}
         onEnded={()=>setDanielAudioThrough(danielClip)} onError={()=>setDanielAudioThrough(danielClip)}/>}
