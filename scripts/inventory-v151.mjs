@@ -41,13 +41,13 @@ const virtual={
  '\0vite/preload-helper.js':'Vite dependency preloading for the two lazy restore helpers.'
 }
 const expectedArtifacts={
- 'index.html':'d3148fdb2091952901638bab485f14206246b5c840edc42886ff609bd8e2283b',
- 'assets/index-BBug_LBh.js':'c5262674b26da1bf3525fa98ab6e3ea47c183dfa29ccdc1a5284ba57fda6e466',
+ 'index.html':'774d4c923da4822f2111ad74711e4c3ce8042c9aa402f82fc823f5794b26941c',
+ 'assets/index-CdBcmtrB.js':'da54b230de8da24ec67fd06d832a9eb2467adb1f94737927fb1ad71e6a93906b',
  'assets/index-CdQb3Lst.css':'9c76010e9203d060079b71db908410f8858518e0edfa717a730298d30a92cc44',
- 'assets/playerBackend-CIgtOaf2.js':'8021afdbe3389768fa25961afdf0460d1c83aafa0db4cc6ccdba1d9b1d1987fb',
- 'assets/syncJournal-BG7zebf_.js':'ac66478387e31878ed2c87ca0a3876499e30433550f8a14373f999696d7ec51a'
+ 'assets/playerBackend-BQbNZOFW.js':'2a4dfdff2cdd4b2f8ddfbd5d97d616ddab5c429794127f9435ec5b3eb7c6867c',
+ 'assets/syncJournal-ByoGDMgc.js':'32b35ad9153ddb9626b4a9dd98efac7fa8f39f63a51c975e6208826c79b55f77'
 }
-if(hash(graphFile)!=='3a1b95acb5015e80e8c7bb8d7a6d39be7e87d93ce78318e99da0b14d04da7fb0'||
+if(hash(graphFile)!=='7f3d5bfac1542821427e99aad1e45229578d19d05a6c780059da7d1114a6d473'||
    hash('package-lock.json')!=='2b70e18b27edc08246f29fdcfe87382c3f044d47ccf7c31ceb9d197edf640129')throw Error('Review changed graph and lock')
 const packages=json('package-lock.json').packages
 const libraries=['react','react-dom','scheduler','tslib','idb','lz-string','iceberg-js','@supabase/auth-js','@supabase/functions-js','@supabase/phoenix','@supabase/postgrest-js','@supabase/realtime-js','@supabase/storage-js','@supabase/supabase-js']

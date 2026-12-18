@@ -1,6 +1,6 @@
 {
   "version": "15.1",
-  "graph": "3a1b95acb5015e80e8c7bb8d7a6d39be7e87d93ce78318e99da0b14d04da7fb0",
+  "graph": "7f3d5bfac1542821427e99aad1e45229578d19d05a6c780059da7d1114a6d473",
   "buildInputs": [
     "index.html",
     "vite.config.ts",
@@ -3105,7 +3105,7 @@
     },
     {
       "source": "scripts/inventory-v151.mjs",
-      "sha256": "2c107f4ee0b4a58125c3c2a5f75ec43cde4068345f3cca1f297835c9aaa3f05a",
+      "sha256": "7ad6a9174c3d68e49d854a452870e91639a617cb86c671e9d9cdbdd680feef0a",
       "origin": "repository",
       "classification": "EXCLUDED",
       "category": "build input or archive",
@@ -3261,7 +3261,7 @@
     },
     {
       "source": "src/Account.tsx",
-      "sha256": "b9221dfc059862f1648799174ac9e09ec002becf7af9dca39b111e3690d64e2b",
+      "sha256": "1b52209cffeb7718ee4226999cda16cc82a5326c95378c6d661eb052b8969024",
       "origin": "repository",
       "classification": "PUBLIC",
       "category": "verified public application",
@@ -13125,8 +13125,8 @@
       "sources": []
     },
     {
-      "path": "assets/index-BBug_LBh.js",
-      "sha256": "c5262674b26da1bf3525fa98ab6e3ea47c183dfa29ccdc1a5284ba57fda6e466",
+      "path": "assets/index-CdBcmtrB.js",
+      "sha256": "da54b230de8da24ec67fd06d832a9eb2467adb1f94737927fb1ad71e6a93906b",
       "classification": "PUBLIC",
       "review": "EXACT_SHELL_DIGEST",
       "sources": [
@@ -13154,8 +13154,8 @@
       "sources": []
     },
     {
-      "path": "assets/playerBackend-CIgtOaf2.js",
-      "sha256": "8021afdbe3389768fa25961afdf0460d1c83aafa0db4cc6ccdba1d9b1d1987fb",
+      "path": "assets/playerBackend-BQbNZOFW.js",
+      "sha256": "2a4dfdff2cdd4b2f8ddfbd5d97d616ddab5c429794127f9435ec5b3eb7c6867c",
       "classification": "PUBLIC",
       "review": "EXACT_SHELL_DIGEST",
       "sources": [
@@ -13163,8 +13163,8 @@
       ]
     },
     {
-      "path": "assets/syncJournal-BG7zebf_.js",
-      "sha256": "ac66478387e31878ed2c87ca0a3876499e30433550f8a14373f999696d7ec51a",
+      "path": "assets/syncJournal-ByoGDMgc.js",
+      "sha256": "32b35ad9153ddb9626b4a9dd98efac7fa8f39f63a51c975e6208826c79b55f77",
       "classification": "PUBLIC",
       "review": "EXACT_SHELL_DIGEST",
       "sources": [
@@ -13201,7 +13201,7 @@
     },
     {
       "path": "index.html",
-      "sha256": "d3148fdb2091952901638bab485f14206246b5c840edc42886ff609bd8e2283b",
+      "sha256": "774d4c923da4822f2111ad74711e4c3ce8042c9aa402f82fc823f5794b26941c",
       "classification": "PUBLIC",
       "review": "EXACT_SHELL_DIGEST",
       "sources": []
@@ -13563,8 +13563,8 @@
       "classification": "PUBLIC",
       "reason": "Bundler interoperability helpers for CommonJS and ES modules.",
       "origin": "rolldown",
-      "file": "assets/index-BBug_LBh.js",
-      "sha256": "c5262674b26da1bf3525fa98ab6e3ea47c183dfa29ccdc1a5284ba57fda6e466",
+      "file": "assets/index-CdBcmtrB.js",
+      "sha256": "da54b230de8da24ec67fd06d832a9eb2467adb1f94737927fb1ad71e6a93906b",
       "hashScope": "emitted containing chunk"
     },
     {
@@ -13572,8 +13572,8 @@
       "classification": "PUBLIC",
       "reason": "Browser module preload support for links.",
       "origin": "vite",
-      "file": "assets/index-BBug_LBh.js",
-      "sha256": "c5262674b26da1bf3525fa98ab6e3ea47c183dfa29ccdc1a5284ba57fda6e466",
+      "file": "assets/index-CdBcmtrB.js",
+      "sha256": "da54b230de8da24ec67fd06d832a9eb2467adb1f94737927fb1ad71e6a93906b",
       "hashScope": "emitted containing chunk"
     },
     {
@@ -13581,8 +13581,8 @@
       "classification": "PUBLIC",
       "reason": "Vite dependency preloading for the two lazy restore helpers.",
       "origin": "vite",
-      "file": "assets/index-BBug_LBh.js",
-      "sha256": "c5262674b26da1bf3525fa98ab6e3ea47c183dfa29ccdc1a5284ba57fda6e466",
+      "file": "assets/index-CdBcmtrB.js",
+      "sha256": "da54b230de8da24ec67fd06d832a9eb2467adb1f94737927fb1ad71e6a93906b",
       "hashScope": "emitted containing chunk"
     }
   ],
@@ -15061,7 +15061,7 @@
       ],
       "wasBlocked": true,
       "category": "generated runtime",
-      "sha256": "c5262674b26da1bf3525fa98ab6e3ea47c183dfa29ccdc1a5284ba57fda6e466",
+      "sha256": "da54b230de8da24ec67fd06d832a9eb2467adb1f94737927fb1ad71e6a93906b",
       "action": "Recheck runtime with every toolchain change.",
       "verification": "Exact emitted chunk pinned",
       "evidence": "Browser module preload support for links."
@@ -15073,7 +15073,7 @@
       ],
       "wasBlocked": true,
       "category": "generated runtime",
-      "sha256": "c5262674b26da1bf3525fa98ab6e3ea47c183dfa29ccdc1a5284ba57fda6e466",
+      "sha256": "da54b230de8da24ec67fd06d832a9eb2467adb1f94737927fb1ad71e6a93906b",
       "action": "Recheck runtime with every toolchain change.",
       "verification": "Exact emitted chunk pinned",
       "evidence": "Vite dependency preloading for the two lazy restore helpers."
@@ -15086,7 +15086,7 @@
       ],
       "wasBlocked": false,
       "category": "verified public application",
-      "sha256": "b9221dfc059862f1648799174ac9e09ec002becf7af9dca39b111e3690d64e2b",
+      "sha256": "1b52209cffeb7718ee4226999cda16cc82a5326c95378c6d661eb052b8969024",
       "action": "Re-review changes to source, dependencies or output.",
       "verification": "Matched reviewed shell graph",
       "evidence": "Google PKCE, profile, consent to restore, session checks and locked episode controls. No game import."
@@ -18010,7 +18010,7 @@
       ],
       "wasBlocked": true,
       "category": "generated runtime",
-      "sha256": "c5262674b26da1bf3525fa98ab6e3ea47c183dfa29ccdc1a5284ba57fda6e466",
+      "sha256": "da54b230de8da24ec67fd06d832a9eb2467adb1f94737927fb1ad71e6a93906b",
       "action": "Recheck runtime with every toolchain change.",
       "verification": "Exact emitted chunk pinned",
       "evidence": "Bundler interoperability helpers for CommonJS and ES modules."

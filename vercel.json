@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "node scripts/prepare-vercel-player.mjs && node scripts/package-v15-private.mjs && node scripts/package-v151.mjs && npm run build:public",
+  "outputDirectory": "dist-ssr/public-soft-launch-candidate",
+  "headers": [
+    {
+      "source": "/",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    }
+  ]
+}

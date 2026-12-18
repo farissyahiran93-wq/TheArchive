@@ -23,6 +23,8 @@ function configure() {
   } catch { return undefined }
 }
 const client = configure()
+const verificationFailed = 'Unable to verify account. Check your connection and retry.'
+const profileUnavailable = 'Google sign-in succeeded, but the player profile service is unavailable. Contact support.'
 type Profile = {
   name: string | null
   id: string
@@ -58,6 +60,7 @@ export default function Account() {
     let previous = ''
     async function refresh() {
       const request = ++sequence
+      let failureNotice = verificationFailed
       try {
         const {data} = await api.auth.getSession()
         if (!data.session) {
@@ -81,6 +84,8 @@ export default function Account() {
           return
         }
         if (!active || request !== sequence) return
+        // PostgREST could not resolve the profile RPC. Auth has already verified this Google user.
+        if (error?.code === 'PGRST202') failureNotice = profileUnavailable
         if (error || !record?.id || record.story !== 'greyhaven') throw Error()
         owner = user.id
         accountId.current = owner
@@ -106,11 +111,12 @@ export default function Account() {
           if (local.started) setPosition('Episode '+local.chapter)
         }
         previousProfile = true
+        setNotice(current => current === verificationFailed || current === profileUnavailable ? '' : current)
         setProfile(record)
         setReady(true)
       } catch {
         if (active && request === sequence) {
-          setNotice('Unable to verify account. Check your connection and retry.')
+          setNotice(failureNotice)
           setReady(true)
           running.current=undefined
           setPlaying(undefined)
