@@ -53,6 +53,7 @@ it('isolates Google accounts and requires MFA plus admin membership for changes'
     await db.exec(`reset role;
       create schema storage;
       create table storage.buckets(id text primary key,name text,public boolean);
+      insert into storage.buckets select 'chapter-0'||n,'chapter-0'||n,false from generate_series(2,5) n;
       create table storage.objects(bucket_id text);
       alter table storage.objects enable row level security;
       grant usage on schema storage to anon,authenticated;
@@ -68,6 +69,7 @@ it('isolates Google accounts and requires MFA plus admin membership for changes'
       await expect(db.exec('select v13_paid_delivery_access(3::smallint)')).rejects.toThrow()
       await db.exec('reset role')
     }
+    await db.exec("insert into storage.buckets values ('chapter-01','chapter-01',false)")
     await db.exec(await readFile('supabase/migrations/202612170002_v151_release.sql','utf8'))
     await db.exec(`insert into story_catalog values('synthetic','Fixture','test','testing',3,1,2);
       set role authenticated`)

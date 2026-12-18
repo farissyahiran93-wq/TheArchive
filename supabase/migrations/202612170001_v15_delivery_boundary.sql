@@ -10,15 +10,16 @@ language sql stable security definer set search_path='' as $$
 $$;
 revoke execute on function public.v13_paid_delivery_access(smallint) from public,anon,authenticated;
 
--- Refuse to silently adopt an exposed bucket or change its visibility.
+-- Provision missing private buckets through the Storage API before this step.
+-- Do not change existing buckets or their contents.
 do $$
 declare bucket text;
 begin
+ if not exists(select from pg_class where oid='storage.objects'::regclass and relrowsecurity)
+   then raise exception 'Storage object RLS is required'; end if;
  foreach bucket in array array['chapter-02','chapter-03','chapter-04','chapter-05'] loop
-   insert into storage.buckets(id,name,public) values(bucket,bucket,false)
-     on conflict (id) do nothing;
    if not exists(select from storage.buckets where id=bucket and name=bucket and public is false)
-     then raise exception 'Unsafe paid bucket %',bucket; end if;
+     then raise exception 'Missing or unsafe paid bucket %',bucket; end if;
  end loop;
 end $$;
 

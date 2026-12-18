@@ -69,7 +69,7 @@ test('replaying a historical Scene 2 starts V8 with a fresh roster and no old re
 
 for(const [width,height] of [[360,780],[390,844],[412,915],[320,568],[844,390],[1440,1000]])test(`cinematic menu and scrollable controls at ${width} x ${height}`,async({page})=>{
   await page.setViewportSize({width,height});await page.goto('/')
-  await expect(page).toHaveTitle('GREYHAVEN · Greyhaven Phone')
+  await expect(page).toHaveTitle('THEARCHIVE · Every Story Hides a Truth.')
   await expect(page.getByRole('heading',{name:'GREYHAVEN',exact:true})).toBeVisible()
   await expect(page.getByText('Every secret leaves a trace.',{exact:true})).toBeVisible()
   expect(await page.locator('.menu-brand').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true)

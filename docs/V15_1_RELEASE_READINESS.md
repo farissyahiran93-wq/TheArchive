@@ -1,6 +1,26 @@
 # TheArchive V15.1 release readiness
 
-17 December 2026 · Local engineering and verification · Greyhaven only
+## Release blocker register · 18 December 2026
+
+This update supersedes the earlier provider and pre-reset data status below. It records local verification only. See the [observed Google sign-in](PLAYER_LOGIN_2026-12-18.md), [post-reset baseline](PLAYER_RESET_RESULT_2026-12-18.md) and [staging and recovery procedures](SUPABASE_STAGING_REHEARSAL.md).
+
+| Gate | Evidence | Remaining action and acceptance condition |
+| --- | --- | --- |
+| Local public candidate · passed | Rebuilt with npm run build:public. The independent audit passed again and all 11 audit tests passed. The current V15.1 shell replaces the older 247-module candidate. | Retain the exact approved hashes. Repeat on the actual configured deployment output. A pass here does not certify an existing hosted deployment. |
+| Post-reset migration · locally rehearsed | Both node scripts/test-v151-preflight.mjs and its --fresh variant passed. The latter reproduces an undefined profile function before applying all six SQL files. It checks postflight, anonymous denial, two distinct stable player IDs, name persistence, account switching, free access after onboarding and denial of Episodes 2–5. | With approval, take a new post-reset backup and confirm row counts. Use an isolated staging project, provision five private buckets through Storage, run the ordered plan and verify recovery. The PGlite fixtures use substitute Auth and Storage schemas and a subset of historical V12 migrations. |
+| Hosted sign-in · blocked | Google was enabled and the observed token and user requests succeeded. The authenticated profile RPC returned PGRST202 before reset. Removing rows does not install the missing function. | Verify an approved staging Google client and exact redirect origin. Require a successful profile response, name save, stable ID, token renewal, cancellation and logout. No production migration or new Google identity was created by this verification. |
+| Paid runtime and administration · hosted verification pending | 12 targeted Chrome tests passed using the public candidate, including direct media denials, missing RPC handling, four protected resumes, simulated Google and a local two-browser restore with the separate admin console. | Exercise real Storage denial, signed link expiry, grant and revoke, cross-account rejection, payment evidence and independent completion review with MFA. Check continuity from the free ending to Episode 2 and restoration on two physical devices with a final save below the RPC limit. |
+| Regression · partial browser coverage | Typecheck, lint and 1,957 tests across 155 files passed. The older mixed-target browser run had 264 passes, 25 failures and 15 skips. It included public-only assertions against a standalone private build. The corrected Files page test passed separately. | The 12 targeted checks do not close every historical failure. Reconcile remaining compatibility and layout failures by intended target before full regression sign-off. Local logs are in dist-ssr/v15-regression.log and dist-ssr/dec18-*.log. |
+| Owner UAT · independent decision | node scripts/check-v151-handover.mjs verified all five original hashes and found zero exact decoded matches against 1,938 protected lines in the three emitted player scripts. This comparison does not cover dynamically assembled strings. | Preserve the existing launcher, saves and checkpoints. Owner review of story pacing, calls, video joins and audio timing on target hardware remains open. |
+| Publication · blocked | No deployment, hosted migration or payment activation in this update. | Require separate approval for staging writes, production changes, commercial terms and release. Keep private and admin builds off the player origin. |
+
+### Browser follow-up
+
+The compatibility rerun passed the two previously timed-out historical chapter checks. Its first pass still had seven failures while the old title and obsolete inspection action were being corrected. A separate clean rerun passed all six menu sizes and all four read-only export sizes. The tests retain the Greyhaven heading, document layout, unreadable remarks and unverified status checks, and reject a manual TRACE inspection prompt. No gameplay or QA files changed. Lint, typecheck and the public audit passed again.
+
+Outstanding from the mixed-target report are four V10/V11 opening assertions in chapter1-release-continuity, master-scene04 and v11-campaign, five historic menu/save assertions in public-chapter-boundary, and the two public chapter playthroughs. Use version-pinned fixtures for the old conversations and an authenticated player shell with local transport for public gameplay. The direct media test passed against the rebuilt shell. No aggregate pass is claimed for the 304-test historical suite.
+
+## Original record · 17 December 2026
 
 | Target | Decision | Conditions |
 | --- | --- | --- |
@@ -84,14 +104,16 @@ Browser coverage was targeted using `npm run test:e2e`. The entire historical Pl
 
 ## Hosted runbook after explicit approval
 
+**18 December 2026 update.** Follow the [staging rehearsal](SUPABASE_STAGING_REHEARSAL.md) for the current V12 baseline and six pending files. Historical players keep their existing displayed numbers. Provision private buckets through the Storage API before the delivery migrations. The offline test simulates this provisioning.
+
 **Preflight and backup.** Compare remote migration history with the repository. Start with [read-only preflight](../supabase/v151_preflight.sql) on a restored copy with the V13 prerequisites. Stop for missing prerequisites, inconsistent identity mappings, orphan saves, unsafe buckets, exposed write grants, unexpected privileged RPC access or QA functions. Do not blindly replay older tester or data migrations. Capture Auth identities and providers, roles, grants, schema, policies, profile IDs, save revisions and hashes, receipt counts, grants, verified completions, payments and audit totals. Back up Storage objects separately from the database and test a restore. See [Supabase backups](https://supabase.com/docs/guides/database/backups).
 
 **Migration order.** Confirm the V12 account, save, progress, interest and entitlement foundations, soft-launch release guard and V13 catalog and verified completion migrations. Apply only missing, reviewed migrations in order on an approved isolated staging project.
 
 1. `202612160001_v14_accounts.sql` adds permanent support IDs and MFA-protected administration.
 2. `202612160002_v15_story_platform.sql` scopes historical rows to Greyhaven, adds the catalog and separate future story stores and revokes the old direct grant RPC.
-3. `202612170001_v15_delivery_boundary.sql` checks publication and creates or validates private paid buckets and restrictive policies.
-4. `202612170002_v151_release.sql` checks bucket privacy and Storage RLS, adds private Episode 1, runtime checks, audited completion reviews and the story write guard.
+3. `202612170001_v15_delivery_boundary.sql` checks publication, pre-provisioned private paid buckets and Storage RLS, then adds a restrictive policy.
+4. `202612170002_v151_release.sql` validates all five private buckets and Storage RLS, adds the Episode 1 policy, runtime checks, audited completion reviews and the story write guard.
 
 Repeat preflight and compare the baseline. Check real anon, player A, player B, revoked user, tester, inactive administrator, admin without MFA and MFA admin. Exercise stale writes, two devices, profile uniqueness, multiple playthroughs, direct Storage paths, signed URL expiry and account switching. Keep the QA SQL off the player project. No approval to change release flags is implied. Greyhaven starts in testing. The existing V12 guard refuses public paid publication. A separately reviewed release decision is needed for catalog publication and each paid chapter status. Keep payments disabled.
 

@@ -26,6 +26,12 @@ it('returns actual aggregate counts and excludes tester identities',async()=>{
  const {run,fetcher}=setup();expect(await run({authorization:token()})).toEqual({status:200,body:{players:7,playthroughs:7,dailyActive:7,weeklyActive:7,chapterStarts:14,chapterCompletions:7,completionRate:0.5,chapter2Interest:7,fullGameInterest:7}})
  const heads=fetcher.mock.calls.filter(([,options])=>options.method==='HEAD')
  expect(heads).toHaveLength(8)
+ const progress=heads.map(([url])=>new URL(url)).filter(url=>url.pathname.endsWith('/chapter_progress'))
+ expect(progress).toHaveLength(2)
+ for(const url of progress){
+  expect(url.searchParams.get('select')).toBe('playthrough_id,playthroughs!inner(players!inner(id))')
+  expect(url.searchParams.get('playthroughs.players.is_test_player')).toBe('eq.false')
+ }
  expect(heads.every(([url])=>String(url).includes('not.in.'))).toBe(true)
 })
 it('fails closed if counts or tester exclusion cannot be verified',async()=>{

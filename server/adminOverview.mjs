@@ -40,14 +40,20 @@ export function createAdminOverview({ projectUrl, publicKey, serviceKey, fetcher
     return Number(match[1])
    }
    const linked={'players.is_test_player':'eq.false',...(exclusion?{player_id:exclusion}:{})}
+   // chapter_progress has a composite FK to playthroughs, no direct players FK.
+   const progress={
+    select:'playthrough_id,playthroughs!inner(players!inner(id))',
+    'playthroughs.players.is_test_player':'eq.false',chapter_id:'eq.1',
+    ...(exclusion?{player_id:exclusion}:{}),
+   }
    const now=Date.now(),day=new Date(now-86400000).toISOString(),week=new Date(now-7*86400000).toISOString()
    const [players,playthroughs,dailyActive,weeklyActive,chapterStarts,chapterCompletions,chapter2Interest,fullGameInterest]=await Promise.all([
     count('players',{select:'id',is_test_player:'eq.false',...(exclusion?{id:exclusion}:{})}),
     count('playthroughs',{select:'id,players!inner(id)',...linked}),
     count('players',{select:'id',is_test_player:'eq.false',last_active_at:`gte.${day}`,...(exclusion?{id:exclusion}:{})}),
     count('players',{select:'id',is_test_player:'eq.false',last_active_at:`gte.${week}`,...(exclusion?{id:exclusion}:{})}),
-    count('chapter_progress',{select:'playthrough_id,players!inner(id)',chapter_id:'eq.1',completed_at:'is.null',...linked}),
-    count('chapter_progress',{select:'playthrough_id,players!inner(id)',chapter_id:'eq.1',completed_at:'not.is.null',...linked}),
+    count('chapter_progress',{...progress,completed_at:'is.null'}),
+    count('chapter_progress',{...progress,completed_at:'not.is.null'}),
     count('player_interest',{select:'player_id,players!inner(id)',interest_type:'eq.CHAPTER_2',...linked}),
     count('player_interest',{select:'player_id,players!inner(id)',interest_type:'eq.FULL_GAME',...linked}),
    ])

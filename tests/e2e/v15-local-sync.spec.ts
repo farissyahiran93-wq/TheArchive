@@ -85,6 +85,7 @@ test('isolated browsers restore a PostgreSQL snapshot with simulated OAuth', {ta
     }
     await db.exec(`create schema storage;
       create table storage.buckets(id text primary key,name text,public boolean);
+      insert into storage.buckets select 'chapter-0'||n,'chapter-0'||n,false from generate_series(1,5) n;
       create table storage.objects(bucket_id text);
       alter table storage.objects enable row level security;`)
     await db.exec(await readFile('supabase/migrations/202612170001_v15_delivery_boundary.sql','utf8'))

@@ -1,10 +1,18 @@
 begin;
--- Preserve the numeric key used by historical clients.
+-- Fail on schema drift. Never reset an existing support_id column.
 alter table public.players add column support_id text unique;
+-- Preserve exactly what v12_start_game and v12_current_profile already returned,
+-- including identifiers longer than six digits. Backfill before installing the
+-- random generator, while the ALTER TABLE lock still excludes new writers.
+update public.players
+   set support_id = 'GH-' || lpad(public_player_id::text,
+                                greatest(6, length(public_player_id::text)), '0')
+ where support_id is null;
+alter table public.players alter column support_id set not null;
 create function public.v14_assign_id() returns trigger language plpgsql security definer set search_path='' as $$
 declare code text;
 begin
- if tg_op='UPDATE' and old.support_id is not null then
+ if tg_op='UPDATE' then
    new.support_id := old.support_id;
    return new;
  end if;
@@ -18,8 +26,6 @@ begin
 end $$;
 create trigger assign_support_id before insert or update of support_id on public.players
  for each row execute function public.v14_assign_id();
-update public.players set support_id=null;
-alter table public.players alter column support_id set not null;
 create index v14_recent on public.playthroughs(player_id,last_active_at desc);
 create index v14_players on public.players(created_at desc,id);
 

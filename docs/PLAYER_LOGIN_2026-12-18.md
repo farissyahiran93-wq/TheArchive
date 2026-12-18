@@ -1,5 +1,7 @@
 # TheArchive player sign-in investigation
 
+See the [staging rehearsal and recovery plan](SUPABASE_STAGING_REHEARSAL.md) for the subsequent read-only audit, legacy ID preservation and revised Storage prerequisites. The pending delivery SQL now requires private buckets provisioned separately.
+
 On 18 December 2026, the preview at `http://127.0.0.1:4174/` used the same Supabase project as the linked checkout. Its compiled URL and browser key matched the local settings. Supabase reported the Google provider enabled. Hosted checks were read-only.
 
 ## The observed sign-in

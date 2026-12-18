@@ -1,11 +1,10 @@
 begin;
--- Never adopt a public bucket. Storage policies apply even if another policy grants access.
-insert into storage.buckets(id,name,public) values ('chapter-01','chapter-01',false)
-on conflict (id) do nothing;
+-- The Storage API must have provisioned all five private buckets.
+-- Validate their metadata without writing to managed Storage tables.
 do $$ begin
  if (select count(*) from storage.buckets where id=name and id in
  ('chapter-01','chapter-02','chapter-03','chapter-04','chapter-05') and public is false) <> 5
- or not (select relrowsecurity from pg_class where oid='storage.objects'::regclass)
+ or not exists(select from pg_class where oid='storage.objects'::regclass and relrowsecurity)
  then raise exception 'Unsafe episode storage'; end if;
 end $$;
 create policy v151_private_free_runtime on storage.objects as restrictive
