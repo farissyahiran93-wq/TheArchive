@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { visibleStories } from './stories'
 import './library.css'
 
-export function Library({catalog,position,open,profile}:{catalog:Parameters<typeof visibleStories>[0];position?:string;open:(id:string)=>void;profile:ReactNode}) {
+export function Library({catalog,position,open,profile,restore}:{catalog:Parameters<typeof visibleStories>[0];position?:string;open:(id:string)=>void;profile:ReactNode;restore?:ReactNode}) {
   const available = visibleStories(catalog)
   const [tab,setTab] = useState('Home')
   return <main className="archive-library">
@@ -16,6 +16,7 @@ export function Library({catalog,position,open,profile}:{catalog:Parameters<type
       {tab==='Profile'?profile:<>
         {tab==='My Cases' && !position && <p>Begin an investigation from Home to see it here.</p>}
         {!available.length && <p>Greyhaven is currently unavailable.</p>}
+        {!available.length && restore}
         {available.map(story=>{
           const progress = story.id==='greyhaven'?position:undefined
           if (tab==='My Cases' && !progress) return null
@@ -25,7 +26,7 @@ export function Library({catalog,position,open,profile}:{catalog:Parameters<type
               <p>{story.description}</p>
               <p>{story.episodes.length} episodes · Episode 1 free</p>
               {progress && <p>{progress}</p>}
-              <button onClick={()=>open(story.id)}>{progress?'Continue':'Begin'} Investigation <span aria-hidden="true">→</span></button>
+              {restore || <button onClick={()=>open(story.id)}>{progress?'Continue':'Begin'} Investigation <span aria-hidden="true">→</span></button>}
             </div>
           </article>
         })}

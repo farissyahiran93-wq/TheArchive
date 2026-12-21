@@ -5,6 +5,7 @@ import { bindAccount } from './backend/accountScope'
 import { loadRuntime, localSummary } from './platform/runtime'
 import { episodeOf, episodeTitles } from './platform/episode'
 import { Library } from './platform/Library'
+import { ArchiveHome } from './platform/ArchiveHome'
 import './account.css'
 
 type Game = Awaited<ReturnType<typeof loadRuntime>>
@@ -157,8 +158,8 @@ export default function Account() {
     }
   },[])
 
-  if (!client) return <main className="gh-account">THEARCHIVE · Google sign-in is unavailable. Contact support.</main>
-  if (!ready) return <main className="gh-account">THEARCHIVE · Checking account…</main>
+  if (!client) return <ArchiveHome login={<span role="status">Google sign-in is unavailable. Contact support.</span>}/>
+  if (!ready) return <ArchiveHome login={<span role="status">Checking account…</span>}/>
   const api = client
   async function run(action: () => Promise<void>) {
     setBusy(true)
@@ -167,12 +168,12 @@ export default function Account() {
     finally { setBusy(false) }
   }
   const feedback = <p role="status">{notice}</p>
-  if (!profile) return <main className="gh-account archive-login"><h1>THEARCHIVE</h1><p>Every Story Hides a Truth.</p>
+  if (!profile) return <ArchiveHome login={
     <button disabled={busy} onClick={()=>void run(async()=>{
       const {error} = await api.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/',queryParams:{prompt:'select_account'}}})
       if (error) throw error
-    })}>Continue with Google</button>{feedback}
-    {notice && <button onClick={()=>location.reload()}>Retry</button>}</main>
+    })}>Continue with Google</button>} notice={notice && <>{feedback}
+    <button onClick={()=>location.reload()}>Retry</button></>}/>
   const progress = profile.progress
   const logout = <button disabled={busy} onClick={()=>void run(async()=>{
     await running.current?.flush()
@@ -192,7 +193,7 @@ export default function Account() {
       })
     }}><label>In-game name <input required name="name" maxLength={40} defaultValue={profile.name ?? suggestion}/></label>
     <button disabled={busy}>Save name</button></form>{feedback}{logout}</main>
-  if (restore) return <main className="gh-account"><h1>Cloud save found</h1>
+  const restorePrompt = restore && <aside className="archive-profile"><h3>Cloud save found</h3>
     <progress aria-label="Story position" max={50} value={progress?.scene ?? 0}/>
     <p>Last saved · {progress?.saved}</p>
     <button disabled={busy} onClick={()=>void run(async()=>{
@@ -212,7 +213,7 @@ export default function Account() {
       await restoreEmptyDevice(remote.save_data)
       location.reload()
     })}>Restore cloud save</button>
-    <button disabled={busy} onClick={()=>setRestore(false)}>Open menu</button>{feedback}{logout}</main>
+    <button disabled={busy} onClick={()=>setRestore(false)}>Open menu</button>{logout}</aside>
   const account = <div className="archive-profile">
     <h2>{avatar ? <img src={avatar} referrerPolicy="no-referrer" alt="" width={36} height={36}/> : profile.name.slice(0,1).toUpperCase()} · {profile.name}</h2>
     <button onClick={()=>setEditing(true)}>Edit name</button>
@@ -225,12 +226,12 @@ export default function Account() {
     <p>Last saved · {progress?.saved ? new Date(progress.saved).toLocaleString() : 'No cloud save'}</p>
     <p>Chapter 1 · Free</p>
     {[2,3,4,5].map(n=><p key={n}>Chapter {n} · {profile.chapters.includes(n)?'Unlocked':'Locked'}</p>)}
-    {[2,3,4,5].map(n=><button key={n} onClick={()=>select(n)}>Episode {n} · {episodeTitles[n]}</button>)}
+    {!restore && [2,3,4,5].map(n=><button key={n} onClick={()=>select(n)}>Episode {n} · {episodeTitles[n]}</button>)}
     <button onClick={()=>window.dispatchEvent(new Event('account-refresh'))}>Refresh Access</button>{logout}{feedback}
     </div>
   const position = localPosition ?? (progress?.scene ? 'Episode '+progress.chapter+' · Scene '+progress.scene : undefined)
   function openStory(requested?:number) {
-    if (busy || !profile?.name) return
+    if (busy || restore || !profile?.name) return
     const name=profile.name
     void run(async()=>{
       await running.current?.flush()
@@ -251,7 +252,7 @@ export default function Account() {
   const unlocked=profile.chapters.includes(selected)
   return <>
     {playing ? <Investigation game={playing.game} start={playing.start} chapters={profile.chapters}/> :
-      <Library catalog={profile.catalog ?? []} position={position} profile={account} open={id=>{if(id==='greyhaven')openStory()}}/>}
+      <Library catalog={profile.catalog ?? []} position={position} profile={account} restore={restorePrompt} open={id=>{if(id==='greyhaven'&&!restore)openStory()}}/>}
     {!!selected && <div className="gh-account episode-access" role="dialog" aria-modal="true" aria-labelledby="episode-title">
       <section>
         <small>GREYHAVEN · EPISODE {selected}</small>
