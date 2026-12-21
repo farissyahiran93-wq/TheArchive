@@ -1,20 +1,22 @@
 # TheArchive V15.1 · Semakan calon keluaran halaman utama
 
-**Status HOLD.** Projek Vercel the-archive, sasaran Production, commit tempatan 2b7fdf1d. Metadata mengesahkan kesemua 10 pemboleh ubah. SUPABASE_SECRET_KEY berjenis Sensitive. Nilai dan padanan kunci itu dengan projek belum diuji. Tiada deployment atau perubahan storan.
+**Status HOLD.** Projek Vercel the-archive, sasaran Production, asas Git 6a12f978. Metadata mengesahkan kesemua 10 pemboleh ubah. SUPABASE_SECRET_KEY berjenis Sensitive. Nilai dan padanan kunci itu dengan projek belum diuji. Tiada deployment atau perubahan storan.
 
 ## Semakan tempatan
 
 - 16 ujian persediaan Vercel dan audit lulus. Dua ujian migrasi PGlite lulus menggunakan data simulasi.
 - Dua binaan sepadan untuk 71 fail awam, 61 objek terlindung, graf modul dan kedua-dua manifest. Kesemua 919 input sepadan selepas simulasi checkout LF. Inventori mengandungi 69 kebergantungan.
 - Audit calon lulus untuk 1,901 petikan semasa dan 73 petikan sejarah. Semakan turut menolak pendedahan identiti awal dalam runtime episod 3.
-- Gunakan dist-ssr/home-pending.json, review-home-public dan final-home-review di bawah dist-ssr. Abaikan home-release-review kerana salinan skrip sementara mengubah pengekodan aksara.
-- Inventori calon masih menunggu semakan. Pin production kekal pada versi terdahulu. Perbezaan di bawah membandingkan calon dengan inventori terdahulu, termasuk kerja sedia ada.
+- Pemilik membenarkan penyelarasan inventori dan manifest. Git 6a12f978 menghasilkan 28 perbezaan dengan inventori lama. Kesemua 919 input Git sepadan selepas pemulihan akhir baris oleh preflight.
+- Inventori rasmi dan graf tempatan dikemas kini. Keempat-empat kemas kini manifest dan SHA256 Production diterima Vercel untuk build seterusnya. Commit lama tidak sepadan lagi dengan pin baharu.
+- Arahan penuh vercel.json lulus dalam salinan Windows terasing menggunakan Node 26, sijil sistem, semakan Google sebenar dan kunci pelayan simulasi. Audit awam lulus semula dengan 61 objek tempatan. Build Vercel Node 24 belum diuji semula. Salinan pakej lama di dist-ssr/before-home-6a12f978 bukan backup Supabase.
+- Perbezaan di bawah membandingkan inventori baharu dengan versi terdahulu.
 
 ## Syarat sebelum keluaran
 
 1. Sahkan backup production yang disulitkan untuk pangkalan data, Auth dan fail Storage serta keputusan ujian pemulihan dalam persekitaran terasing. Tiada titik pemulihan yang dapat disahkan melalui CLI. PITR tidak aktif.
 2. Hanya selepas syarat pemilik dipenuhi, jalankan enam migrasi dan tambah empat bucket peribadi. Semak polisi akses dan keserasian save.
-3. Semak inventori secara bebas dan ulang binaan dalam CI. Selepas kelulusan penerbitan, sahkan objek baharu pada laluan hash berasingan, kekalkan objek lama dan selaraskan pin. Uji halaman utama, pilihan Greyhaven, login dan pemulihan save dengan profil ujian berasingan.
+3. Ulang binaan dalam CI dengan inventori dan graf baharu. Selepas kelulusan penerbitan, sahkan objek baharu pada laluan hash berasingan, kekalkan objek lama dan sahkan kedua-dua pin. Uji halaman utama, pilihan Greyhaven, login dan pemulihan save dengan profil ujian berasingan.
 
 - graph SHA256 `ede4f4196af64eac5e067b0d40fe8440e2f66f5684dc543f45f5b5f009ee9966`
 - paidManifest SHA256 `db3f3b909e59aaedc7650542fcd4c6fcb6c6ad4c8a1788dd87a28a1bed3839c6`

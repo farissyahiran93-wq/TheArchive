@@ -2,7 +2,7 @@
   "version": 3,
   "chunks": [
     {
-      "file": "assets/index-BBcEXv1W.js",
+      "file": "assets/index-DLD30qIw.js",
       "modules": [
         "\u0000rolldown/runtime.js",
         "\u0000vite/modulepreload-polyfill.js",
@@ -40,34 +40,34 @@
       ],
       "imports": [],
       "dynamicImports": [
-        "assets/playerBackend-DaKqh86c.js",
-        "assets/syncJournal-BOGTIdru.js"
+        "assets/playerBackend-DeElX7eE.js",
+        "assets/syncJournal-DrXOWICV.js"
       ],
-      "sha256": "5deb665640dce62a4886fa146164e2ac5c275004d5eb241d1d4ff64e3a69ed39"
+      "sha256": "fd1dd11ce6d1f986180ce054709463b2a3b1fec731b276b5914a10c75be6bcfd"
     },
     {
-      "file": "assets/playerBackend-DaKqh86c.js",
+      "file": "assets/playerBackend-DeElX7eE.js",
       "modules": [
         "src/backend/playerBackend.ts"
       ],
       "lucideModules": [],
       "imports": [
-        "assets/index-BBcEXv1W.js"
+        "assets/index-DLD30qIw.js"
       ],
       "dynamicImports": [],
-      "sha256": "45ce6c7c6add502147d2dfc70edfde14775196e77fb2c1636b74c7c8547cd085"
+      "sha256": "df3987a7729521f29e55d0c1a29ca2b7373352aa9eb33c7fc95a80192aca2f5e"
     },
     {
-      "file": "assets/syncJournal-BOGTIdru.js",
+      "file": "assets/syncJournal-DrXOWICV.js",
       "modules": [
         "src/backend/syncJournal.ts"
       ],
       "lucideModules": [],
       "imports": [
-        "assets/index-BBcEXv1W.js"
+        "assets/index-DLD30qIw.js"
       ],
       "dynamicImports": [],
-      "sha256": "6527f9370ccac91481860a2a0caad844d648079e5ab5af0ef643d9cfa9231aae"
+      "sha256": "49a815e9e21a08614037310717334fe5d7e0a225a001f05f9cbe68c301996b14"
     }
   ],
   "importers": {
