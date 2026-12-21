@@ -78,7 +78,7 @@ export async function audit(directory) {
     }
   }
   await Promise.all(['src','public','api','server','docs/sources','docs/narrative'].map(dir=>checkSourceInventory(resolve(dir))))
-  for(const name of ['index.html','vite.config.ts','package.json','package-lock.json','tsconfig.json','tsconfig.app.json','tsconfig.node.json','scripts/audit-public-soft-launch.mjs','scripts/inventory-v12-content.mjs','scripts/v12-classification.mjs','scripts/v12-private-module-graph.mjs','scripts/report-v12-content.mjs','scripts/inventory-v151.mjs','scripts/package-v15-private.mjs','scripts/package-v151.mjs','scripts/verify-v151.mjs']){
+  for(const name of ['index.html','vite.config.ts','package.json','package-lock.json','tsconfig.json','tsconfig.app.json','tsconfig.node.json','scripts/audit-public-soft-launch.mjs','scripts/inventory-v12-content.mjs','scripts/v12-classification.mjs','scripts/v12-private-module-graph.mjs','scripts/report-v12-content.mjs','scripts/inventory-v151.mjs','scripts/package-v15-private.mjs','scripts/package-v151.mjs','scripts/verify-v151.mjs','scripts/v151-historical-fingerprints.json']){
     seenSources.add(name)
     const hash=createHash('sha256').update(await readFile(name)).digest('hex')
     if(knownSources.get(name)!==hash)failures.push(`${name}: missing or changed in content inventory`)

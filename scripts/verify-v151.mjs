@@ -5,6 +5,24 @@ import { loadPaidManifest } from '../server/v15Manifest.mjs'
 
 const read=path=>readFileSync(path,'utf8')
 const sha=path=>createHash('sha256').update(readFileSync(path)).digest('hex')
+const digest=text=>createHash('sha256').update(text).digest('hex')
+
+// Keep checking lines removed from the reviewed narrative without publishing their text.
+export function checkHistoricalLines(texts) {
+  const raw=read('scripts/v151-historical-fingerprints.json')
+  if(digest(raw)!=='3b5dec29ff6f7a880fd0adc03583fdf497b272e44e8e437ffeba90003ecf07d9')
+    throw Error('Changed historical narrative fingerprints')
+  const rows=JSON.parse(raw)
+  const prefixes=Map.groupBy(rows,row=>row[0])
+  for(const text of texts) {
+    for(let i=0;i+24<=text.length;i++){
+      const candidates=prefixes.get(digest(text.slice(i,i+24)))
+      if(candidates?.some(([,length,hash])=>digest(text.slice(i,i+length))===hash))
+        throw Error('Historical protected narrative in shell')
+    }
+  }
+  return rows.length
+}
 
 // Additional checks. Public graph, path, asset and secret detection still run independently.
 export function verifyBoundary(snapshot, graph, publicText, outputHashes) {
@@ -55,11 +73,16 @@ export function verifyBoundary(snapshot, graph, publicText, outputHashes) {
     }else{
       const expected=Object.entries(manifest).filter(([,x])=>['media','audio'].includes(x.kind)&&x.chapter<=entry.chapter)
       if(expected.length!==keys.length||expected.some(([key])=>!keys.includes(key)))errors.push(id+': runtime media mismatch')
+      if(entry.chapter===3 && /June Ellis['’]s younger sibling\.|Adrian Ellis profile/.test(payload.code))
+        errors.push(id+': early identity disclosure')
       if(!payload.code||!payload.css||/owner-entry|Play From This Chapter|v14_qa_entry|greyhaven-admin-auth|QA Testing Mode|PRIVATE QA|sb_secret_|v15_admin_change/i.test(payload.code))
         errors.push(id+': invalid or privileged runtime')
     }
   }
-  if(prose.size<1938)errors.push('Protected narrative inventory incomplete')
+  const archived=checkHistoricalLines(publicText)
+  if(prose.size+archived<1938 || archived!==73 ||
+     digest(JSON.stringify([...prose].sort()))!=='8e46c89eb80e3a7d3ab9b035cdf63715b578391787b20f53e187f5f119eac356')
+    errors.push('Protected narrative inventory incomplete or changed')
   for(const text of publicText) {
     if(/v151_verify_completion|v15_admin_change|\/owner-entry\/|greyhaven-private-qa|sourceMappingURL=/.test(text))
       errors.push('Privileged or debugging reference in shell')

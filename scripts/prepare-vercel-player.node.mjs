@@ -33,6 +33,11 @@ test('missing configuration, owner mode, mismatched content and disabled Google 
   await assert.rejects(checkPlayerConfig(env, inventory, async () => Response.json({external:{google:false}})), /Google sign-in/)
 })
 
+test('missing settings are reported together without logging any values', async () => {
+  await assert.rejects(checkPlayerConfig({...env,SUPABASE_SECRET_KEY:' ',V151_RUNTIME_MANIFEST:undefined},inventory),
+    {message:'Configure missing Vercel variables for this target: SUPABASE_SECRET_KEY, V151_RUNTIME_MANIFEST'})
+})
+
 test('Google settings check uses only the frontend key', async () => {
   await checkPlayerConfig(env, inventory, async (url, options) => {
     assert.equal(url, env.VITE_SUPABASE_URL + '/auth/v1/settings')

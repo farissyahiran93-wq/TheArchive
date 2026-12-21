@@ -20,7 +20,7 @@ const prior=new Map(original.entries.map(x=>[x.source,x]))
 const old=json('docs/V15_BOUNDARY_EVIDENCE.json').blockers
 const baseline=new Map(json('docs/V15_MODULE_REVIEW.json').rows.map(x=>[x.path,x]))
 const members=new Set(graph.chunks.flatMap(c=>c.modules))
-const notes={
+const notes={'src/platform/ArchiveHome.tsx':'Guest preview of the public Greyhaven premise and sign-in dialog only.','src/platform/home.css':'Guest presentation only.',
  'index.html':'TheArchive title, viewport, icon and app mount. Vite selects the public entry.',
  'src/main.public.tsx':'React mount imports Account only.',
  'src/Account.tsx':'Google PKCE, profile, consent to restore, session checks and locked episode controls. No game import.',
@@ -41,16 +41,16 @@ const virtual={
  '\0vite/preload-helper.js':'Vite dependency preloading for the two lazy restore helpers.'
 }
 const expectedArtifacts={
- 'index.html':'774d4c923da4822f2111ad74711e4c3ce8042c9aa402f82fc823f5794b26941c',
- 'assets/index-CdBcmtrB.js':'da54b230de8da24ec67fd06d832a9eb2467adb1f94737927fb1ad71e6a93906b',
- 'assets/index-CdQb3Lst.css':'9c76010e9203d060079b71db908410f8858518e0edfa717a730298d30a92cc44',
- 'assets/playerBackend-BQbNZOFW.js':'2a4dfdff2cdd4b2f8ddfbd5d97d616ddab5c429794127f9435ec5b3eb7c6867c',
- 'assets/syncJournal-ByoGDMgc.js':'32b35ad9153ddb9626b4a9dd98efac7fa8f39f63a51c975e6208826c79b55f77'
+ 'index.html':'01f806a93d3b3443989d1e7bad28f3f98e118953b3d4860876d23cd312de6745',
+ 'assets/index-BlTXNYUR.css':'eaad15f47827dfb129c456f22461258088ea0f25548a3f93351651a6bf625be0',
+ 'assets/index-DLD30qIw.js':'fd1dd11ce6d1f986180ce054709463b2a3b1fec731b276b5914a10c75be6bcfd',
+ 'assets/playerBackend-DeElX7eE.js':'df3987a7729521f29e55d0c1a29ca2b7373352aa9eb33c7fc95a80192aca2f5e',
+ 'assets/syncJournal-DrXOWICV.js':'49a815e9e21a08614037310717334fe5d7e0a225a001f05f9cbe68c301996b14'
 }
-if(hash(graphFile)!=='7f3d5bfac1542821427e99aad1e45229578d19d05a6c780059da7d1114a6d473'||
+if(hash(graphFile)!=='ede4f4196af64eac5e067b0d40fe8440e2f66f5684dc543f45f5b5f009ee9966'||
    hash('package-lock.json')!=='2b70e18b27edc08246f29fdcfe87382c3f044d47ccf7c31ceb9d197edf640129')throw Error('Review changed graph and lock')
 const packages=json('package-lock.json').packages
-const libraries=['react','react-dom','scheduler','tslib','idb','lz-string','iceberg-js','@supabase/auth-js','@supabase/functions-js','@supabase/phoenix','@supabase/postgrest-js','@supabase/realtime-js','@supabase/storage-js','@supabase/supabase-js']
+const libraries=['lucide-react','react','react-dom','scheduler','tslib','idb','lz-string','iceberg-js','@supabase/auth-js','@supabase/functions-js','@supabase/phoenix','@supabase/postgrest-js','@supabase/realtime-js','@supabase/storage-js','@supabase/supabase-js']
 const dependencies=Object.keys(graph.importers).filter(p=>p.startsWith('node_modules/')).sort().map(path=>{
  const pkg=path.split('/').slice(1,path.startsWith('node_modules/@')?3:2).join('/')
  const origin='node_modules/'+pkg
@@ -77,7 +77,7 @@ const protectedAssets=Object.entries({...paid,...releases}).map(([id,item])=>{
  if(hash(delivery+path)!==item.sha256||outputs.has(item.sha256))throw Error('Incorrect private bytes '+path)
  return {id,...item,object:path,verification:'Private object digest verified. Absent from public outputs.'}
 })
-const buildInputs=[...original.buildInputs,'scripts/inventory-v151.mjs','scripts/package-v15-private.mjs','scripts/package-v151.mjs','scripts/verify-v151.mjs']
+const buildInputs=[...original.buildInputs,'scripts/inventory-v151.mjs','scripts/package-v15-private.mjs','scripts/package-v151.mjs','scripts/verify-v151.mjs','scripts/v151-historical-fingerprints.json']
 const paths=[...original.scope.flatMap(files),...buildInputs].sort()
 const entries=paths.map(source=>{
  const sha256=hash(source)
@@ -100,7 +100,7 @@ const entries=paths.map(source=>{
    else if(source.startsWith('src/game/')||source.startsWith('src/backend/'))category='shared game engine'
    else if(buildInputs.includes(source)||source.startsWith('scripts/')||source.startsWith('docs/')){classification='EXCLUDED';category='build input or archive'}
    reason='Excluded from pinned shell graph and static artifact hashes. '+(previous?.sha256===sha256&&previous.classification==='PRIVATE'?previous.reason:'No permission for public distribution.')
-   if(!previous&&!/^(?:src\/platform\/(?:runtimeMedia.ts|episodeRuntime.tsx)|src\/admin\/main.tsx|src\/backend\/v151Delivery.test.js|server\/runtimeManifest.mjs|scripts\/)/.test(source))throw Error('Review new source '+source)
+   if(!previous&&!['src/game/blueBoat.test.ts','src/ui/blue-boat.css','src/ui/BlueBoatCall.tsx','src/content/scene07R2.ts','src/content/scene07R2Cues.json'].includes(source)&&!/^(?:src\/platform\/(?:runtimeMedia.ts|episodeRuntime.tsx)|src\/admin\/main.tsx|src\/backend\/v151Delivery.test.js|server\/runtimeManifest.mjs|scripts\/)/.test(source))throw Error('Review new source '+source)
  }
  return {source,sha256,origin,classification,category,reason,imports,importers:graph.importers[source],action:classification==='PUBLIC'?'Re-review changes to source, dependencies or output.':'Keep out of all public artifacts.',verification:published?'Matched reviewed shell graph':classification==='PUBLIC'?'Approved static bytes':'Absent from shell'}
 })
@@ -116,7 +116,7 @@ const findings=[...baseline].map(([path,row])=>{
  return {path,previousHash:row.sha256,previousChunks:row.files,wasBlocked:old.some(x=>x.path===path),category:entry.category??'generated runtime',sha256:entry.sha256,
    action:entry.action??'Recheck runtime with every toolchain change.',verification:entry.verification??'Exact emitted chunk pinned',evidence:entry.reason}
 })
-const report={version:'15.1',graph:hash(graphFile),buildInputs,entries,artifactEntries,virtualModules,dependencies,protectedAssets,
+const report={reviewState:'PENDING',version:'15.1',graph:hash(graphFile),buildInputs,entries,artifactEntries,virtualModules,dependencies,protectedAssets,
   paidManifest:hash(delivery+'manifest.json'),runtimeManifest:hash(delivery+'runtime-manifest.json'),findings}
 writeFileSync('dist-ssr/151-review-candidate.json',JSON.stringify(report,null,2)+'\n')
 console.log({entries:entries.length,artifacts:artifactEntries.length,dependencies:dependencies.length,protectedAssets:protectedAssets.length,previouslyBlocked:findings.filter(f=>f.wasBlocked).length})

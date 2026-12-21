@@ -9,6 +9,13 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const json = path => JSON.parse(readFileSync(path, 'utf8'))
 
 export async function checkPlayerConfig(env, inventory, request = fetch) {
+  const required = [
+    'VITE_SUPABASE_URL', 'VITE_SUPABASE_ANON_KEY', 'VITE_CLOUD_REGISTRATION_ENABLED',
+    'SUPABASE_URL', 'SUPABASE_PUBLISHABLE_KEY', 'SUPABASE_SECRET_KEY',
+    'V15_PAID_ASSET_MANIFEST', 'V15_MANIFEST_SHA256', 'V151_RUNTIME_MANIFEST', 'V151_RUNTIME_SHA256',
+  ]
+  const missing = required.filter(name => !env[name]?.trim())
+  if (missing.length) throw Error('Configure missing Vercel variables for this target: ' + missing.join(', '))
   const project = publicBackendConfig(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY)
   if (!project || !project.url.startsWith('https://') || env.VITE_CLOUD_REGISTRATION_ENABLED !== 'true')
     throw Error('Configure the public Supabase URL, publishable key and cloud registration before building TheArchive.')
@@ -52,12 +59,14 @@ export function reviewedBytes(bytes, expected, endings) {
 export function prepareCheckout(inventory) {
   const mixed = json('scripts/v151-reviewed-endings.json')
   const pending = []
+  const changed = []
   for (const {source, sha256} of inventory.entries) {
     const bytes = readFileSync(source)
     const reviewed = reviewedBytes(bytes, sha256, mixed[source])
-    if (!reviewed) throw Error('Unreviewed source change in ' + source)
-    if (reviewed !== bytes) pending.push([source, reviewed])
+    if (!reviewed) changed.push(source)
+    else if (reviewed !== bytes) pending.push([source, reviewed])
   }
+  if (changed.length) throw Error('Unreviewed source changes (' + changed.length + '): ' + changed.join(', '))
   if (pending.length && !(process.env.VERCEL === '1' && ['1','true'].includes(process.env.CI)))
     throw Error('Only a disposable Vercel CI checkout may restore reviewed line endings.')
   for (const [source, reviewed] of pending) writeFileSync(source, reviewed)
