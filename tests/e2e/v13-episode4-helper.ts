@@ -69,7 +69,8 @@ export async function playEpisode4(page:Page,inspect:boolean,protectedRun=false)
     await reveal(button('Open '+name+' conversation'));await dismiss();await button('Open '+name+' conversation').click();contact=thread
    }
    const choices=page.locator('.scene01-options button')
-   await reveal(choices.first());await dismiss()
+   const answer=scene===40&&decision===5
+   await reveal(answer?button('Answer'):choices.first());await dismiss()
    if(inspect&&scene===34&&decision===5){
     await page.getByRole('button',{name:/Open Ana's photo/}).click()
     const photo=page.getByRole('dialog',{name:'Photo viewer'})
@@ -89,7 +90,8 @@ export async function playEpisode4(page:Page,inspect:boolean,protectedRun=false)
    if(scene===37&&decision===4)await expect(page.getByRole('region',{name:'Adrian Ellis conversation'})).toBeVisible()
    if(scene===40&&decision===5)await expect(page.getByRole('region',{name:'Incoming call from Unknown Number'})).toBeVisible()
    if(scene===40&&decision===8)await expect(page.getByRole('log',{name:'Call subtitles'})).toContainText('The Blue Boat.')
-   await choices.nth(scene===37&&decision===4&&!inspect?2:index%3).click();await button(scene===40&&decision===5?'Answer':'Send').click()
+   if(!answer)await choices.nth(scene===37&&decision===4&&!inspect?2:index%3).click()
+   await button(answer?'Answer':'Send').click()
    if(scene===40&&[5,7,8].includes(decision)){
     const clips=decision===5?['Daniel voice recording 1']:decision===7?['Daniel voice recording 2']:['Daniel voice recording 3','Unknown voice recording']
     for(const label of clips){
@@ -116,6 +118,7 @@ export async function playEpisode4(page:Page,inspect:boolean,protectedRun=false)
  await page.waitForFunction(()=>!sessionStorage.getItem('the-archive-reboot:pending-save:v1'))
  const complete=await readPrimarySave(page)
  expect(complete.chapter4?.complete).toBe(true)
+ expect(complete.chapter4?.lines.at(-1)?.text).toBe('I get to be his little sister again.')
  expect(complete.evidence['TA-S35-recovered-references']).toBeDefined()
  expect(complete.evidence['TA-S39-linked-records']).toBeDefined()
  expect(complete.deliveredEvents).not.toContain('TA-S35-RECOVERY')

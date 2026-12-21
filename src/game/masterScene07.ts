@@ -1,3 +1,4 @@
+import { r2Turns } from '../content/scene07R2'
 import { callEnding, callTurns, legacyCallTurns, exportHypotheses, sophieFollowup, sophiePrivacyIntro, sophiePrivacyChoices, sophiePrivacyReplies, sophiePrivacyFinal } from '../content/masterScene07'
 import { ver1CallTurns, ver1CallEnding } from '../content/masterScene07Ver1'
 import { contactAssessments } from '../content/masterSceneAssessments'
@@ -7,7 +8,7 @@ import { npcDeliveryDelay } from './npcDelivery'
 type Line={id:string;sender:'sophie'|'player';text:string;at:number}
 type PrivacyPending={id:string;text:string;dueAt:number;remaining:{id:string;text:string}[];after:'choice'|'complete'}
 export type SophiePrivacy={stage:'intro'|'choice'|'reply'|'complete';draft?:number;messages:Line[];pending?:PrivacyPending}
-export interface MasterScene07 {version:1;conversationRevision?:'audio-v2'|'starred-v2'|'conversation-v3';chat?:SophieScene07Chat;fragmentAnalysedAt?:number;exportStatus?:'accepted'|'deferred';transferRevision?:'manual-v1';transferred?:boolean;transferredAt?:number;phase:'chat'|'ringing'|'missed'|'playing'|'waiting'|'attachment'|'complete';clip:number;playbackSeconds?:number;draft?:number;lines:Line[];privacy?:SophiePrivacy;questioned:boolean;questionDraft?:number;opened:boolean;metadata:boolean;entry:boolean;star:boolean;imported:boolean;analysis:boolean;hypothesis?:number;assessment?:typeof contactAssessments[number]['id'];saved:boolean;shareDraft?:number;shareReviewed:boolean;shareSent:boolean;shareDeclined:boolean}
+export interface MasterScene07 {version:1;recording?:'r2';conversationRevision?:'audio-v2'|'starred-v2'|'conversation-v3';chat?:SophieScene07Chat;fragmentAnalysedAt?:number;exportStatus?:'accepted'|'deferred';transferRevision?:'manual-v1';transferred?:boolean;transferredAt?:number;phase:'chat'|'ringing'|'missed'|'playing'|'waiting'|'attachment'|'complete';clip:number;playbackSeconds?:number;draft?:number;lines:Line[];privacy?:SophiePrivacy;questioned:boolean;questionDraft?:number;opened:boolean;metadata:boolean;entry:boolean;star:boolean;imported:boolean;analysis:boolean;hypothesis?:number;assessment?:typeof contactAssessments[number]['id'];saved:boolean;shareDraft?:number;shareReviewed:boolean;shareSent:boolean;shareDeclined:boolean}
 export type MasterScene07Action={type:'start'|'answer'|'decline'|'clip-ended'|'send'|'send-question'|'request-export'|'open'|'transfer'|'review-share'|'send-share'|'decline-share'|'finish'|'begin-privacy'|'privacy-send'|'chat-send'|'analyse-fragment'|'resume-chat'|'tick'}|{type:'draft'|'question-draft'|'share-draft'|'record-legacy-conclusion'|'privacy-draft'|'chat-draft';index:number}|{type:'record-assessment';id:string}|{type:'playback-checkpoint';clip:number;seconds:number}
 export const hasTransferredScene07Export=(p:MasterScene07|undefined):boolean => !!p && (!!p.transferred || p.transferRevision === undefined && p.opened)
 const choice=(n:number)=>Number.isInteger(n)&&n>=0&&n<3
@@ -39,7 +40,7 @@ export function masterScene07Action(s:GameSave,a:MasterScene07Action,now=Date.no
   const six=s.masterScene06
   const v13Ready=s.deliveredEvents.includes('TA-V13-S06-CONVERSATION-COMPLETE')
   if(p||!six?.complete||!['TA-S06-SOPHIE-EXPORT','TA-S06-COMPLETE'].every(id=>s.deliveredEvents.includes(id))||!v13Ready&&(!six.recovered||!six.saved||!s.masterScene05?.recovered||s.masterScene05.packageStatus!=='installed'))return s
-  return {...s,masterScene07:{version:1,conversationRevision:'conversation-v3',chat:beginSophieChat(s,now),transferRevision:'manual-v1',phase:'chat',clip:0,lines:[],questioned:false,opened:false,metadata:false,entry:false,star:false,imported:false,analysis:false,saved:false,shareReviewed:false,shareSent:false,shareDeclined:false}}
+  return {...s,masterScene07:{version:1,conversationRevision:'conversation-v3',...(v13Ready?{recording:'r2' as const}:{}),chat:beginSophieChat(s,now,v13Ready),transferRevision:'manual-v1',phase:'chat',clip:0,lines:[],questioned:false,opened:false,metadata:false,entry:false,star:false,imported:false,analysis:false,saved:false,shareReviewed:false,shareSent:false,shareDeclined:false}}
  }
  if(!p)return s
  if(a.type==='resume-chat')return resumeHistoricalSophieChat(s,p,now)
@@ -64,7 +65,7 @@ export function masterScene07Action(s:GameSave,a:MasterScene07Action,now=Date.no
  if(a.type==='decline'&&p.phase==='ringing')return put({...p,phase:'missed'})
  if(a.type==='answer'&&(p.phase==='ringing'||p.phase==='missed'))return put({...p,phase:'playing'})
  if(a.type==='clip-ended'&&p.phase==='playing'){
-  const clip=p.clip,id=`TA-S07-CALL-S${clip+1}`,text=acceptedAudio?(clip<10?ver1CallTurns[clip].sophie:ver1CallEnding):(clip<10?callTurns[clip].sophie:callEnding)
+  const clip=p.clip,id=`TA-S07-CALL-S${clip+1}`,text=p.recording==='r2'?r2Turns[clip].sophie:acceptedAudio?(clip<10?ver1CallTurns[clip].sophie:ver1CallEnding):(clip<10?callTurns[clip].sophie:callEnding)
   const lines=p.lines.some(l=>l.id===id)?p.lines:[...p.lines,{id,sender:'sophie' as const,text,at:now}]
   if(clip===10){
    const historyId='TA-S07-CALL-HISTORY',scene=s.prologue?.scene01
@@ -75,7 +76,7 @@ export function masterScene07Action(s:GameSave,a:MasterScene07Action,now=Date.no
  }
  if(a.type==='draft'&&p.phase==='waiting'&&choice(a.index))return put({...p,draft:a.index})
  if(a.type==='send'&&p.phase==='waiting'&&p.draft!==undefined&&p.clip<10){
-  const clip=p.clip,i=p.draft,id=`TA-S07-C${clip+1}-P-${i}`,text=(acceptedAudio?ver1CallTurns:p.conversationRevision==='audio-v2'?callTurns:legacyCallTurns)[clip].choices[i]
+  const clip=p.clip,i=p.draft,id=`TA-S07-C${clip+1}-P-${i}`,text=(p.recording==='r2'?r2Turns:acceptedAudio?ver1CallTurns:p.conversationRevision==='audio-v2'?callTurns:legacyCallTurns)[clip].choices[i]
   const disclosed=acceptedAudio?[]:clip===5&&i===0?['TA-S07-OTHER-CONTACT-DISCLOSED']:clip===5&&i===1?['TA-S07-UNKNOWN-CONTACT-DISCLOSED']:[]
   if(disclosed.length)s={...s,knowledge:{...s.knowledge,characters:{...s.knowledge.characters,sophie:[...new Set([...s.knowledge.characters.sophie,...disclosed])]}}}
   return {...s,messages:[...s.messages,{id,sender:'player',recipient:'sophie',text,at:now,delivery:'delivered',disclosedFactIds:disclosed}],deliveredEvents:[...new Set([...s.deliveredEvents,id])],masterScene07:{...p,...(acceptedAudio&&clip===9?{exportStatus:i===2?'deferred' as const:'accepted' as const}:{}),clip:clip+1,playbackSeconds:undefined,phase:'playing',draft:undefined,lines:[...p.lines,{id,sender:'player',text,at:now}]}}

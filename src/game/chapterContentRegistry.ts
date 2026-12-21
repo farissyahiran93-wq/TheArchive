@@ -11,3 +11,5 @@ export { chapter4V13Screenplay, chapter4V13OriginalScreenplay, chapter4V13Decisi
 export { chapter3V13Documents } from '../content/chapter3V13Documents'
 export { chapter5V13Screenplay, chapter5V13DecisionIds } from '../content/chapter5ScreenplayV13'
 export { chapter5V13Deliveries } from '../content/chapter3V13Documents'
+export { chapter4PreviousCall, chapter4PreviousCallIds, chapter4CallCues } from '../content/chapter4ScreenplayV13'
+export { chapter5PreviousMorning, chapter5PreviousMorningIds } from '../content/chapter5ScreenplayV13'

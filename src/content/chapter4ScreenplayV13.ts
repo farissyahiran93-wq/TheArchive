@@ -153,3 +153,46 @@ chapter4V13Screenplay[8][1][1][2][2]=[
   "Does it identify who made the change?",
   [['unknown',"No. It shows what Daniel was looking at. It doesn't tell us who changed it."]],
 ]
+
+// Keep the complete former scene for saves already inside it.
+export const chapter4PreviousCall = chapter4V13Screenplay[9]
+export const chapter4PreviousCallIds = chapter4V13DecisionIds[40]
+
+// Seconds from the start of each original MP3. The same cues form the saved transcript.
+export const chapter4CallCues: [number, Bubbles[number][0], string][][] = [
+  [[0,'daniel','Hello?'],[1.9,'daniel','Can you hear me?'],[3.6,'daniel','Sophie. Is she okay?'],
+    [6.2,'daniel',"Please, just tell me she's safe."]],
+  [[0,'daniel','The umbrella?'],[1.55,'call-status','[A small, unexpected laugh.]'],
+    [2.8,'daniel','The Blue Boat.'],[4.35,'daniel',"That's what we called it."],[5.95,'daniel','She still remembers that?']],
+  [[0,'daniel',"Listen. I don't have much time."],[2.75,'daniel',"Whatever they're telling you…"],[4.6,'daniel',"Don't believe—"]],
+  [[0,'unidentified',"That's enough."]],
+]
+
+chapter4V13DecisionIds[40] = [3,5,7,8,9]
+chapter4V13Screenplay[9] = [40, [
+  ['sophie', [], [
+    ["The unknown number offered to let me hear Daniel. How can I tell it's really him?",[]],
+    ["Someone says they'll put Daniel on the phone. We don't know if it's really him.",[]],
+    ["Someone offered to put Daniel on the phone. Can you tell Hayes?",[]],
+  ], [
+    ['sophie',"I'll tell Hayes now."],
+    ['hayes',"Sophie informed me. If the call comes through, stay calm. I'll coordinate the response.",'hayes'],
+    ['sophie','Can you do something for me?'],['sophie','If it really is him…'],
+    ['sophie','Ask him what we called our blue umbrella.'],['sophie',"Don't give him any clues."],['sophie','Please.'],
+  ]],
+  // Answer is a call control, never a player message.
+  ['unknown-number', [['unknown-number','Incoming call']], [], []],
+  ['unknown-number', [], [
+    ["She's safe. What did you two call your blue umbrella?",[]],
+    ["She's okay. She wants to know what you called that blue umbrella.",[]],
+    ["She's safe, Daniel. Do you remember the name of your blue umbrella?",[]],
+  ], []],
+  ['unknown-number', [], [
+    ['She does, Daniel.',[]],["She hasn't forgotten you.",[]],['Yeah. She misses you.',[]],
+  ], []],
+  ['sophie', [['sophie','Well?'],['sophie','What did he say?']], [
+    ['The Blue Boat.',[['sophie','Oh my God.']]],
+    ['He remembered, Soph. The Blue Boat.',[['sophie','He remembered…']]],
+    ['The Blue Boat. He even laughed a little.',[['sophie','He laughed?']]],
+  ], [['sophie',"That's my brother."],['sophie',"He's alive."],['sophie','I get to be his little sister again.']]],
+], []]

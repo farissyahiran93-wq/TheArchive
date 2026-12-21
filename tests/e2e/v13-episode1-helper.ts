@@ -2,8 +2,8 @@ import { expect, type Page } from '@playwright/test'
 import { playV8Opening } from './chapter1-v8-opening'
 import { readPrimarySave, sceneReply } from './scene01-helper'
 
-export async function playV13Episode1(page: Page, publicTarget = false) {
- await playV8Opening(page,false,'v13')
+export async function playV13Episode1(page: Page, publicTarget = false, accountReady = false) {
+ await playV8Opening(page,false,'v13',false,accountReady)
  await page.clock.runFor(30000)
  const reply=async()=>{await page.locator('.scene01-options .opening-choice').first().click();await page.getByRole('button',{name:'Send',exact:true}).click();await page.clock.runFor(40000)}
  await reply()
@@ -26,6 +26,7 @@ export async function playV13Episode1(page: Page, publicTarget = false) {
  expect(saved.masterScene04?.traceInstalled).toBeUndefined()
  await expect(page.getByText(/TRACE|recovery mission/i)).toHaveCount(0)
  await page.reload({waitUntil:'domcontentloaded'})
+ if(accountReady)await page.getByRole('button',{name:'Continue Investigation',exact:true}).click()
  await page.getByRole('button',{name:/CONTINUE GAME/}).click()
  const unlock=page.getByRole('button',{name:'Unlock phone',exact:true})
  if(await unlock.isVisible())await unlock.click()
@@ -36,8 +37,8 @@ export async function playV13Episode1(page: Page, publicTarget = false) {
  expect(reloaded.evidence['TA-V13-S06-TIMELINE-DELIVERED']).toBeDefined()
  await page.getByRole('button',{name:'Open Sophie conversation'}).click()
  await page.clock.runFor(25000)
- await expect(page.getByText("There's something I think you should hear from me.",{exact:true})).toBeVisible()
- await sceneReply(page,"Of course. What's wrong?")
+ await expect(page.getByText("Do you have a minute?",{exact:true})).toBeVisible()
+ await sceneReply(page,"Of course. What’s up?")
  await page.getByRole('button',{name:'Answer'}).click()
  for(let i=0;i<10;i++){
   await expect(page.locator('.phone-call-controls .opening-choice').first()).toBeVisible({timeout:120000})
@@ -50,8 +51,8 @@ export async function playV13Episode1(page: Page, publicTarget = false) {
  await expect(page.getByRole('dialog',{name:'Daniel contacts export document'})).toContainText('Unreadable')
  await page.getByRole('button',{name:'Close document'}).click()
  await page.clock.runFor(10000)
- await sceneReply(page,"Do you know who had access to Daniel's shared folder?")
- await sceneReply(page,"It's okay to take your time with this.")
+ await sceneReply(page,"We can come back to it another time.")
+ await sceneReply(page,"I’m with Daniel. I’d ask for some too.")
  await page.getByRole('button',{name:'Back to inbox'}).click()
  await page.getByRole('button',{name:'Open Maya Scene 8 conversation'}).click()
  await page.clock.runFor(20000)
@@ -76,6 +77,7 @@ export async function playV13Episode1(page: Page, publicTarget = false) {
  await page.waitForFunction(()=>!sessionStorage.getItem('the-archive-reboot:pending-save:v1'))
  expect((await readPrimarySave(page)).deliveredEvents).toContain('TA-CH01-COMPLETE')
  await page.reload({waitUntil:'domcontentloaded'})
+ if(accountReady)await page.getByRole('button',{name:'Continue Investigation',exact:true}).click()
  await page.getByRole('button',{name:/CONTINUE GAME/}).click()
  const unlockAgain=page.getByRole('button',{name:'Unlock phone',exact:true})
  if(await unlockAgain.isVisible())await unlockAgain.click()

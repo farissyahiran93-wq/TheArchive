@@ -1,23 +1,31 @@
 import { captureEntry } from './qaCapture'
-import { expect,type Page } from '@playwright/test'
+import { expect,test,type Page } from '@playwright/test'
 import { beginScene01 } from '../../src/game/scene01'
+import { migrateCampaignRecovery } from '../../src/game/campaignRecovery'
 import { newGame } from '../../src/game/types'
 import { sceneNow, sceneReply, seedScene } from './scene01-helper'
 
-export async function playV8Opening(page:Page, readArticle = false, flow: 'v10' | 'v11' | 'v13' = 'v11') {
- if (flow === 'v10') {
-  const save = {...newGame(), chapter1Edition:'ch01-v2-10' as const, masterOpening:true as const}
-  await seedScene(page,beginScene01(save,sceneNow(save)),{release:true})
+export async function playV8Opening(page:Page, readArticle = false, flow: 'v10' | 'v11' | 'v13' = 'v11', migrateV10 = false, accountReady = false) {
+ const historical=test.info().project.name==='trace-history'
+ if (historical || flow === 'v10' || migrateV10) {
+  const save = {...newGame(), chapter1Edition:'ch01-v2-10' as const, masterOpening:true as const,
+   ...(historical&&flow==='v11'?{traceCampaign:{flow:'v11' as const,completed:0}}:{})}
+  const opening=beginScene01(save,sceneNow(save))
+  // The history build omits both automatic migrations. Restore only the
+  // original recovery model, with no progress or completion receipts.
+  await seedScene(page,historical?migrateCampaignRecovery(opening):opening,{release:true})
  } else if (!process.env.ARCHIVE_QA_CODE) {
-  await page.clock.install()
-  await page.goto('/',{waitUntil:'domcontentloaded',timeout:60000})
+  if(!accountReady){
+   await page.clock.install()
+   await page.goto('/',{waitUntil:'domcontentloaded',timeout:60000})
+  }
   await page.getByRole('button',{name:'NEW GAME',exact:true}).click()
   await page.getByRole('button',{name:'Unlock phone',exact:true}).click()
  }
  await page.clock.runFor(30000)
  await page.getByRole('button',{name:'Open Messages',exact:true}).first().click()
  await page.getByRole('button',{name:'Open Sophie conversation',exact:true}).click()
- if(flow==='v13') await captureEntry(page,1)
+ if(flow==='v13' && !migrateV10) await captureEntry(page,1)
  await page.clock.runFor(210000)
  await page.getByRole('textbox',{name:'Your name',exact:true}).fill('Alex')
  await page.getByRole('button',{name:'Send',exact:true}).click()
@@ -44,7 +52,7 @@ export async function playV8Opening(page:Page, readArticle = false, flow: 'v10' 
    await inbox.click()
    await sophie.click()
    await page.clock.runFor(210000)
-   await expect(page.getByText("I'll add you now.",{exact:true})).toBeVisible()
+   await expect(page.getByText("Okay, adding you now.",{exact:true})).toBeVisible()
    await dismiss()
    await inbox.click()
    await expect(group.locator('.thread-meta b')).toBeVisible()
@@ -100,5 +108,10 @@ export async function playV8Opening(page:Page, readArticle = false, flow: 'v10' 
  await expect(page.locator('[aria-label="Unknown conversation"]')).toHaveCount(0)
  await page.getByRole('button',{name:'Back to inbox'}).click()
  await page.getByRole('button',{name:'Open Unknown Sender conversation',exact:true}).click()
- await expect(page.getByRole('region',{name:'Unknown Sender conversation'}).getByText(flow==='v13'?"You're the one Sophie's been talking to, right?":"You're the person Sophie contacted, aren't you?",{exact:true})).toHaveCount(1)
+ // The opening edition does not pin an unstarted Cipher conversation.
+ const cipher = page.getByRole('region',{name:'Unknown Sender conversation'})
+ const current="You're the one Sophie's been talking to, right?"
+ const legacy="You're the person Sophie contacted, aren't you?"
+ await expect(cipher.getByText(historical?legacy:current,{exact:true})).toHaveCount(1)
+ await expect(cipher.getByText(historical?current:legacy,{exact:true})).toHaveCount(0)
 }

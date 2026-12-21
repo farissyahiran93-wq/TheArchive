@@ -4,7 +4,7 @@ import { useCaseNavigation } from './CaseNavigation'
 import { cipherAvatar } from '../game/cipherIdentity'
 import { Chapter3Ending, Chapter4Ending, Chapter5Ending } from './Chapter3Trace'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ChevronRight } from 'lucide-react'
+import { ArrowLeft, ChevronRight, History } from 'lucide-react'
 import type { Chapter3Thread } from '../content/chapter3Screenplay'
 import { adrianRevealed, blueBoatTurn, campaignContactName, canStartChapter4, canStartChapter5, canStartV13Episode5, chapter3Lines, chapter3Names, chapter3Options, chapter4CallLine, cinematicCallOffers } from '../game/chapter3'
 import { Chapter3V13Document } from './Chapter3V13Document'
@@ -19,6 +19,8 @@ import { anaMemoryPhoto } from '../content/laterStoryPhotos'
 import { Chapter3Voice } from './Chapter3Voice'
 import { CinematicRescueMedia } from './CinematicRescueMedia'
 import { CallMusicBed } from './CallMusicBed'
+import { BlueBoatCall } from './BlueBoatCall'
+import { chapter4Typing } from '../game/chapter3'
 import { useAudioPreferences } from './usePhoneAudio'
 
 const anonymous=(thread:Chapter3Thread)=>thread==='hayes'
@@ -48,7 +50,7 @@ export function Chapter3Inbox({open,older,onHome}:{open:(thread:Chapter3Thread)=
   </section>
 }
 export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBack:()=>void;earlier?:()=>void}) {
-  const { openArchive, openCaseFiles } = useCaseNavigation()
+  const { openArchive, openCaseFiles, openCallThread } = useCaseNavigation()
   const save=useGameStore(s=>s.save)
   const p=save.chapter5??save.chapter4??save.chapter3!
   const act3=useGameStore(s=>s.chapter3Action)
@@ -72,7 +74,7 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
   useLayoutEffect(()=>{const node=scroll.current;if(node&&follow.current)node.scrollTop=node.scrollHeight},[thread,lines.length,pending?.id])
   const callTurn=p.scene===40?blueBoatTurn(p):0
   const ringing=callTurn===4&&!pending
-  const recordedDaniel=p.scene===40&&p.narrativeV13&&p.episode4Polished
+  const recordedDaniel=p.scene===40&&p.narrativeV13&&p.episode4Polished&&!p.blueBoat
   const danielClip=recordedDaniel
     ? callTurn===5&&danielAudioThrough<1?1
       : callTurn===7&&danielAudioThrough<2?2
@@ -89,7 +91,11 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
   </div>
   const callLines=lines.filter(chapter4CallLine)
   const callEnded=callLines.some(line=>line.text==='Call ended.')
-  if(thread==='unknown-number'&&p.scene===40&&(ringing||callTurn>=5&&callTurn<=8&&(!callEnded||danielClip))){
+  const revised=p.scene===40&&p.blueBoat
+  if(revised&&thread==='unknown-number'&&(ringing||callTurn>=6&&callTurn<=8&&(!callEnded||pending?.id==='TA-S40-C8-NEXT-0'))){
+    return <BlueBoatCall clip={p.danielClip} lines={callLines} reply={reply} onBack={onBack}/>
+  }
+  if(!revised&&thread==='unknown-number'&&p.scene===40&&(ringing||callTurn>=5&&callTurn<=8&&(!callEnded||danielClip))){
     return <PhoneCallScreen phase={ringing?'ringing':'call-first'} caller="Unknown Number" character="unknown"
       connectedAt={callLines[0]?.at} lines={danielClip?callLines.filter(line=>line.text!=='Call ended.'):callLines} speakerLabel={sender=>speakerName(sender)}>
       {recordedDaniel&&!ringing&&<CallMusicBed file="yevhenastafiev-suspenseful-suspenseful-music-629127.mp3"/>}
@@ -113,7 +119,9 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
       {!anonymous(thread)&&<CharacterAvatar character={thread==='group'?'sophie':thread==='unknown'?cipherAvatar(save):thread} fallback={revealed?'AE':'?'} className="opening-avatar"/>}
       <div><strong>{name}</strong>{offline&&<small>Offline</small>}</div>
       {revealed&&<button className="opening-choice" aria-expanded={profileOpen} onClick={()=>setProfileOpen(!profileOpen)}>Profile</button>}
-      {earlier&&<button className="opening-choice" onClick={earlier}>Earlier messages</button>}
+      {earlier&&(p.blueBoat
+        ?<button className="icon-button bare" aria-label="Earlier messages" onClick={earlier}><History size={20}/></button>
+        :<button className="opening-choice" onClick={earlier}>Earlier messages</button>)}
     </header>
     {revealed&&profileOpen&&<section aria-label="Adrian Ellis profile"><p>June Ellis’s younger sibling.</p></section>}
     {!save.chapter3?.narrativeV13&&save.traceCampaign?.flow==='v11'&&missionLimit(save)>save.traceCampaign.completed&&<button className="opening-choice" onClick={openArchive}>Open TRACE · Encrypted block ready</button>}
@@ -150,13 +158,16 @@ export function Chapter3Chat({thread,onBack,earlier}:{thread:Chapter3Thread;onBa
           if(line.id==='TA-S35-OPEN-1')return <>{bubble}<details><summary>Recovered Audio 003</summary><RecoveredAudioPlayer/></details></>
           return labelled?bubble:undefined
         }}
-        typing={pending?.thread===thread}/>
+        typing={pending?.thread===thread&&chapter4Typing(p)}/>
     </div>
     {documentId&&<Chapter3V13Document id={documentId} onClose={()=>setDocumentId(undefined)}/>}
     {reply}
+    {revised&&thread==='unknown-number'&&p.turn===0&&<button className="opening-primary" onClick={()=>openCallThread('sophie')}>Message Sophie</button>}
+    {revised&&thread==='sophie'&&ringing&&<button className="opening-primary" onClick={()=>openCallThread('unknown-number')}>Incoming call · Unknown Number</button>}
+    {revised&&thread==='unknown-number'&&callEnded&&p.turn===4&&<button className="opening-primary" onClick={()=>openCallThread('sophie')}>Message Sophie</button>}
     {thread==='sophie'&&save.chapter5?.complete&&!save.chapter5.endingSeen&&<Chapter5Ending close={()=>act5({type:'dismiss-ending'})} messages={onBack} files={openCaseFiles}/>}
-    {thread==='unknown-number'&&!save.chapter5&&p.complete&&!endingClosed&&(save.chapter4
-      ?<Chapter4Ending close={()=>{setEndingClosed(true);onBack()}} begin5={canStartV13Episode5(save)||canStartChapter5(save)?()=>{act5({type:save.chapter4?.narrativeV13?'start-private-v13':'start'});onBack()}:undefined}/>
+    {thread===(revised?'sophie':'unknown-number')&&!save.chapter5&&p.complete&&!p.endingSeen&&!endingClosed&&(save.chapter4
+      ?<Chapter4Ending close={()=>{if(revised)act4({type:'dismiss-ending'});setEndingClosed(true);onBack()}} begin5={canStartV13Episode5(save)||canStartChapter5(save)?()=>{act5({type:save.chapter4?.narrativeV13?'start-private-v13':'start'});onBack()}:undefined}/>
       :<Chapter3Ending close={()=>setEndingClosed(true)} begin4={!save.chapter3?.narrativeV13&&canStartChapter4(save)?()=>{act4({type:'start'});setEndingClosed(true);onBack()}:undefined}/>)}
   </section>
 }

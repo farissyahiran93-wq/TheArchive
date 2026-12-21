@@ -390,6 +390,160 @@
       ]
     },
     {
+      "path": "public/media/audio/scene07-r2/call-01.mp3",
+      "bytes": 130203,
+      "sha256": "0b4a2250b3120931fde0d3b7bb966cd372e1ab20ac50116e24c7f202d657cca6",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Owner-provided Scene 07 R2 Sophie call. Chapter 01 dialogue only. Original MP3 with C2PA metadata preserved.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx",
+        "src/content/scene07R2.ts",
+        "src/content/scene07R2Cues.json"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-r2/call-02.mp3",
+      "bytes": 215885,
+      "sha256": "c8c0ea0051aae6eb1a6af0460f350230684e32eb48bee54b280e27a8d83ea47b",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Owner-provided Scene 07 R2 Sophie call. Chapter 01 dialogue only. Original MP3 with C2PA metadata preserved.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx",
+        "src/content/scene07R2.ts",
+        "src/content/scene07R2Cues.json"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-r2/call-03.mp3",
+      "bytes": 149430,
+      "sha256": "c169bedd7d50a7b26c4a749b28947787eeae067ef203a726243d48de86176864",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Owner-provided Scene 07 R2 Sophie call. Chapter 01 dialogue only. Original MP3 with C2PA metadata preserved.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx",
+        "src/content/scene07R2.ts",
+        "src/content/scene07R2Cues.json"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-r2/call-04.mp3",
+      "bytes": 283594,
+      "sha256": "d778db86d72802b47ab1ef58eb7bba4eb10a9207d438298b87e0e245e9a65580",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Owner-provided Scene 07 R2 Sophie call. Chapter 01 dialogue only. Original MP3 with C2PA metadata preserved.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx",
+        "src/content/scene07R2.ts",
+        "src/content/scene07R2Cues.json"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-r2/call-05.mp3",
+      "bytes": 148176,
+      "sha256": "a0263812ec6869585f660b728dc2e83f29518c756ff9caead727e14c142de30d",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Owner-provided Scene 07 R2 Sophie call. Chapter 01 dialogue only. Original MP3 with C2PA metadata preserved.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx",
+        "src/content/scene07R2.ts",
+        "src/content/scene07R2Cues.json"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-r2/call-06.mp3",
+      "bytes": 292790,
+      "sha256": "5934f8cad4481fbc193c42f2d3d259eda6d8bd5e3495accf68fef922a2c19a3d",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Owner-provided Scene 07 R2 Sophie call. Chapter 01 dialogue only. Original MP3 with C2PA metadata preserved.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx",
+        "src/content/scene07R2.ts",
+        "src/content/scene07R2Cues.json"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-r2/call-07.mp3",
+      "bytes": 333750,
+      "sha256": "3e367d6dcd7224bf5de3c454e144dfc18e0457ac9d5891d82c4aab4ebe67fef4",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Owner-provided Scene 07 R2 Sophie call. Chapter 01 dialogue only. Original MP3 with C2PA metadata preserved.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx",
+        "src/content/scene07R2.ts",
+        "src/content/scene07R2Cues.json"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-r2/call-08.mp3",
+      "bytes": 236365,
+      "sha256": "3360137d692c84f9f337cf5fb91e5eb97acd501f31e7bec30a50bd7360fcfe41",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Owner-provided Scene 07 R2 Sophie call. Chapter 01 dialogue only. Original MP3 with C2PA metadata preserved.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx",
+        "src/content/scene07R2.ts",
+        "src/content/scene07R2Cues.json"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-r2/call-09.mp3",
+      "bytes": 237619,
+      "sha256": "b4041359f7e1dfde9ca5dd1fa63140b9a2f9c81734a4d9869c28bbda3675117b",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Owner-provided Scene 07 R2 Sophie call. Chapter 01 dialogue only. Original MP3 with C2PA metadata preserved.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx",
+        "src/content/scene07R2.ts",
+        "src/content/scene07R2Cues.json"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-r2/call-10.mp3",
+      "bytes": 168656,
+      "sha256": "8d0af16ffa133a03a1137642efb9fee988948df89721503c0b8b07347a4116f2",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Owner-provided Scene 07 R2 Sophie call. Chapter 01 dialogue only. Original MP3 with C2PA metadata preserved.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx",
+        "src/content/scene07R2.ts",
+        "src/content/scene07R2Cues.json"
+      ]
+    },
+    {
+      "path": "public/media/audio/scene07-r2/call-11.mp3",
+      "bytes": 187882,
+      "sha256": "eb748f9abd473b087c3ac621a7810791a3a17376de84b04fb037240c2478cc96",
+      "classification": "CHAPTER_01_PUBLIC",
+      "nameHint": null,
+      "lexicalReferences": [],
+      "reason": "Owner-provided Scene 07 R2 Sophie call. Chapter 01 dialogue only. Original MP3 with C2PA metadata preserved.",
+      "sourceReferences": [
+        "src/ui/MasterScene07Call.tsx",
+        "src/content/scene07R2.ts",
+        "src/content/scene07R2Cues.json"
+      ]
+    },
+    {
       "path": "public/media/audio/scene07-ver1/call-01.wav",
       "bytes": 1261304,
       "sha256": "4004eba1ddbf59c89b548c4e3d8976c8908d15f95b8a6aefb992efba0ebae3b7",

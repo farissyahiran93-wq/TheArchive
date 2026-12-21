@@ -4,7 +4,7 @@ import { readPrimarySave } from './scene01-helper'
 import { recoveryMove } from '../../src/game/recoveryPuzzle'
 
 test.use({reducedMotion:'reduce',viewport:{width:390,height:844}})
-test('V11 new game gates the first archive fragment on a real recovery mission',{tag:'@production'},async({page})=>{
+test('V11 historical opening gates the first archive fragment on a real recovery mission',{tag:'@trace-history'},async({page})=>{
  test.setTimeout(480000)
  await playV8Opening(page)
  const dismiss=async()=>{const notice=page.getByRole('button',{name:'Dismiss notification'});while(await notice.isVisible())await notice.click()}

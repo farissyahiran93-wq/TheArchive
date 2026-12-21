@@ -16,7 +16,7 @@ function useCallClock(){const [now,setNow]=useState(Date.now);useEffect(()=>{con
 function timeLabel(ms:number){const seconds=Math.max(0,Math.floor(ms/1000));return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`}
 
 /** Generated tones use Web Audio. No external sound files or device contacts are read. */
-function useCallAudio(phase:CallPhase){const {preferences}=useAudioPreferences();useEffect(()=>{
+function useCallAudio(phase:CallPhase|'silent'){const {preferences}=useAudioPreferences();useEffect(()=>{
   if(!['ringing','call-first','call-second','warning','ending'].includes(phase)||preferences.master===false||preferences.effects===false||!(callAudioGesture||navigator.userActivation?.hasBeenActive))return
   const Audio=window.AudioContext;if(!Audio)return
   let context:AudioContext
@@ -33,11 +33,18 @@ function useCallAudio(phase:CallPhase){const {preferences}=useAudioPreferences()
   return()=>{if(interval!==undefined)window.clearInterval(interval);for(const osc of tones){try{osc.stop()}catch{/**/}}void context.close().catch(()=>{})}
 },[phase,preferences.master,preferences.effects,preferences.music,preferences.effectsVolume,preferences.musicVolume])}
 
-export function PhoneCallScreen({phase,lines=[],connectedAt,endedAt,onAnswer,onDecline,children,subtitle,caller='Sophie Mercer',character='sophie',speakerLabel}:{caller?:string;character?:string;speakerLabel?:(sender:string)=>string;subtitle?:string;phase:CallPhase;lines?:CallLine[];connectedAt?:number;endedAt?:number;onAnswer?:()=>void;onDecline?:()=>void;children?:ReactNode}){
+export function PhoneCallScreen({phase,silentEnd,followSubtitles,lines=[],connectedAt,endedAt,onAnswer,onDecline,children,subtitle,caller='Sophie Mercer',character='sophie',speakerLabel}:{silentEnd?:boolean;followSubtitles?:boolean;caller?:string;character?:string;speakerLabel?:(sender:string)=>string;subtitle?:string;phase:CallPhase;lines?:CallLine[];connectedAt?:number;endedAt?:number;onAnswer?:()=>void;onDecline?:()=>void;children?:ReactNode}){
   const now=useCallClock(),scroll=useRef<HTMLDivElement>(null)
-  useCallAudio(phase)
+  useCallAudio(silentEnd&&phase==='ending'?'silent':phase)
   const visible=lines.filter(line=>line.at<=now)
-  useEffect(()=>{const element=scroll.current;if(element&&element.scrollHeight-element.scrollTop-element.clientHeight<180)element.scrollTop=element.scrollHeight},[visible.length])
+  useEffect(()=>{
+    const element=scroll.current
+    if(!element||!followSubtitles)return
+    const observer=new ResizeObserver(()=>{element.scrollTop=element.scrollHeight})
+    observer.observe(element)
+    return ()=>observer.disconnect()
+  },[followSubtitles,phase])
+  useEffect(()=>{const element=scroll.current;if(element&&(followSubtitles||element.scrollHeight-element.scrollTop-element.clientHeight<180))element.scrollTop=element.scrollHeight},[visible.length,followSubtitles])
   const ringing=phase==='ringing',ended=phase==='ending'
   return <section className={`phone-call-screen${ringing?' is-ringing':''}${ended?' is-ended':''}`} aria-label={ringing?'Incoming call from '+(character==='sophie'?'Sophie':caller):'Call with '+(character==='sophie'?'Sophie':caller)}>
     <header className="phone-call-header"><CharacterAvatar character={character} fallback={character==='sophie'?'S':'?'} className="phone-call-portrait"/><p className="phone-call-eyebrow">{ringing?'INCOMING CALL':ended?'CALL ENDED':'CONNECTED'}</p><h1>{caller}</h1><p className="phone-call-status" role="status">{ringing?'Ringing…':connectedAt?`${ended?'Call ended · ':''}${timeLabel((ended?endedAt??now:now)-connectedAt)}`:subtitle !== undefined?'Voice Call · Connected':'Connecting…'}</p></header>

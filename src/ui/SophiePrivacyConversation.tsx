@@ -15,7 +15,8 @@ export function SophiePrivacyMessages(){
 export function SophiePrivacyComposer(){
  const chat=useGameStore(s=>s.save.masterScene07?.chat)
  const privacy=useGameStore(s=>s.save.masterScene07?.privacy),act=useGameStore(s=>s.masterScene07Action)
- const choices=chat?sophieChatChoices(chat):privacy?.stage==='choice'&&!privacy.pending?sophiePrivacyChoices:[]
+ const recording=useGameStore(s=>s.save.masterScene07?.recording)
+ const choices=chat?sophieChatChoices(chat,recording):privacy?.stage==='choice'&&!privacy.pending?sophiePrivacyChoices:[]
  if(!choices.length)return null
  const draft=chat?.draft??privacy?.draft
  return <div className="opening-actions opening-v4-composer" aria-label="Reply to Sophie"><div className="opening-action-heading">Choose a reply</div><div className="scene01-options">{choices.map((text,index)=><button key={text} className={`opening-choice ${draft===index?'selected':''}`} aria-pressed={draft===index} onClick={()=>act({type:chat?'chat-draft':'privacy-draft',index})}>{text}</button>)}</div><button className="opening-primary" disabled={draft===undefined} onClick={()=>act({type:chat?'chat-send':'privacy-send'})}><Send size={17}/> Send</button></div>

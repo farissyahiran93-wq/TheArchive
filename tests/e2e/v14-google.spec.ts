@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 
 for (const width of [360,1280]) {
   test('public Google gate at '+width, {tag:'@production'},async({page,baseURL})=>{
-    test.skip(!process.env.PLAYWRIGHT_RELEASE_DIR?.includes('public-soft-launch'), 'Public candidate only')
+    test.skip(!(process.env.PLAYWRIGHT_QA_OPENING==='1'||process.env.PLAYWRIGHT_RELEASE_DIR?.includes('public-soft-launch')), 'Public candidate only')
     await page.setViewportSize({width,height:800})
     const requests:string[]=[]
     page.on('request',request=>requests.push(request.url()))
@@ -23,7 +23,7 @@ for (const width of [360,1280]) {
 }
 
 test('Google session succeeds but the profile RPC is missing', {tag:'@production'}, async({page,baseURL})=>{
-  test.skip(!process.env.PLAYWRIGHT_RELEASE_DIR?.includes('public-soft-launch'), 'Public candidate only')
+  test.skip(!(process.env.PLAYWRIGHT_QA_OPENING==='1'||process.env.PLAYWRIGHT_RELEASE_DIR?.includes('public-soft-launch')), 'Public candidate only')
   const user = {id:'11111111-1111-4111-8111-111111111111',is_anonymous:false,
     app_metadata:{provider:'google'},user_metadata:{}}
   const calls:string[]=[]

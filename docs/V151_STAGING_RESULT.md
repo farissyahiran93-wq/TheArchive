@@ -22,7 +22,19 @@ Only thearchive-staging (qtzltlqzayvcvnsgsdjw, Seoul) was modified. The linked p
 - Real anonymous requests to v15_profile, v12_write_save, v15_admin_change and v151_runtime returned 401. The admin request specified an invalid target and no grant. Auth users remained zero. No admin, Google identity, verified completion, test grant, paid release or payment was created.
 - The CLI read-only SQL transport failed. Full [after.sql](../supabase/rehearsal/after.sql) remains to be run on staging before onboarding. Require zero findings. Do not infer a hosted SQL pass from the successful CLI migration list, statistics and API checks.
 
-## Remaining gates
+## Storage verification after owner authorization
+
+The staging project qtzltlqzayvcvnsgsdjw was checked against the separate production reference. The five private buckets were empty before upload. All 61 objects in [the pinned proposal](V151_STAGING_PROPOSAL.json) were uploaded without overwrite and downloaded for byte count and SHA-256 verification. All 73,177,432 bytes matched. Chapters 01–05 received 6, 6, 8, 7 and 34 objects respectively. Public and anonymous requests for one real runtime per bucket returned HTTP 400. Anonymous listing returned no objects. The local verification log is in dist-ssr/staging-readonly/upload-results.txt.
+
+The isolated Preview package contains 60 hash-checked public files plus a server route and build configuration. Local verification accepted Preview and rejected Production. With dummy server configuration, unauthenticated runtime and paid requests returned 401 and pilot access returned 404. These checks do not establish authenticated hosted delivery.
+
+## Vercel staging Preview
+
+Deployment dpl_2ibmrwspc1mF37iFFLUyNmceZ7LD was inspected as Preview and Ready at https://the-archive-irk59uv9b-afs7.vercel.app/. Only this deployment received staging runtime variables. A fresh isolated package was generated with scripts/prepare-staging-preview.mjs. Production deployment dpl_GAP1n4xjx7LQzvGR7hktx58UnPzS remained Ready.
+
+Anonymous access redirected to Vercel (302). With authorized Preview access the homepage and main JS returned 200. The JS contained the staging reference and no production reference. POST /api/protected-content returned 401 for a runtime request without a player session and 404 for an empty object. The server helper URL returned 404. Google return to this exact Preview origin, real player access and authorized episode delivery remain unverified.
+
+## Earlier gates at initial rehearsal
 
 1. Google remained disabled. Configure a dedicated Google Web client with the staging callback https://qtzltlqzayvcvnsgsdjw.supabase.co/auth/v1/callback and a staging-only return origin. Use the Supabase dashboard for credentials. Do not reuse production secrets or the existing production preview.
 2. Staging service-role probes for six admin overview tables returned HTTP 403, SQLSTATE 42501. The proposed [column grants](../supabase/rehearsal/admin-overview-select.proposed.sql) were tested only in disposable PGlite. No extra hosted grants were made. Verify the PostgREST relationships separately. Chapter progress references playthroughs via a composite key, so the current direct players embed in server/adminOverview.mjs may require a nested join. Do not enable broad API grants.

@@ -69,7 +69,8 @@ export function Chapter3Ending({close,begin4}:{close:()=>void;begin4?:()=>void})
 
 export function Chapter4Ending({close,begin5}:{close:()=>void;begin5?:()=>void}) {
   const v13=useGameStore(s=>!!s.save.chapter4?.narrativeV13)
-  if(v13)return <div className="trace-recovery-overlay chapter4-ending" role="dialog" aria-modal="true" aria-label="Episode 4 complete"><div className="trace-recovery-panel chapter3-ending-panel"><small>THE ARCHIVE</small><h1>EPISODE 04 COMPLETE</h1><h2>The Buried Truth</h2><p>The past was never buried. It was waiting.</p><p>Progress saved.</p><p>Episode 05 · The Final Connection</p>{begin5&&<button className="trace-action" onClick={begin5}>Continue to Episode 05</button>}<button className="trace-action" onClick={close}>Return to phone</button></div></div>
+  const revised=useGameStore(s=>s.save.chapter4?.blueBoat)
+  if(v13)return <div className="trace-recovery-overlay chapter4-ending" role="dialog" aria-modal="true" aria-label="Episode 4 complete"><div className="trace-recovery-panel chapter3-ending-panel"><small>THE ARCHIVE</small><h1>EPISODE 04 COMPLETE</h1><h2>The Buried Truth</h2>{!revised&&<p>The past was never buried. It was waiting.</p>}<p>Progress saved.</p><p>Episode 05 · The Final Connection</p>{begin5&&<button className="trace-action" onClick={begin5}>Continue to Episode 05</button>}<button className="trace-action" onClick={close}>Return to phone</button></div></div>
   return <div className="trace-recovery-overlay chapter4-ending" role="dialog" aria-modal="true" aria-label="Chapter 4 complete">
     <div className="trace-recovery-panel chapter3-ending-panel">
       <small>GREYHAVEN</small><h1>Chapter 4 Complete</h1><h2>The Buried Truth</h2>

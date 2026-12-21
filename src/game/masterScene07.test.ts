@@ -223,9 +223,11 @@ describe('conversation-first Sophie call',()=>{
    s=analysed
   }
   s=sendChat(s,index)
-  expect(s.messages.some(m=>m.text==="I'm not going to send the whole export there.")).toBe(true)
+  expect(s.messages.some(m=>m.text==="I'll keep this between us.")).toBe(true)
+  expect(s.messages.some(m=>m.text==="Those last few weeks, he'd text instead.")).toBe(true)
   expect(s.masterScene07?.phase).toBe('attachment')
   s=sendChat(s,index)
+  expect(s.messages.find(m=>m.id==='TA-S07-TEXT-relay-0')?.text).toContain(['Pasta','Thanks','I hope so'][index])
   expect(s.masterScene07).toMatchObject({phase:'complete',questioned:true,saved:false,shareSent:false})
   expect(s.deliveredEvents.filter(id=>id==='TA-S07-SCENE08-UNLOCKED')).toHaveLength(1)
   expect(s.knowledge.characters.sophie).toContain('TA-S07-RELAY-MAYA-SOPHIE')
@@ -255,4 +257,63 @@ it('allows the future V13 Scene 6 narrative receipt without forging recovery',()
  expect(act(started,{type:'start'})).toBe(started)
  const missingCompletion={...narrative,deliveredEvents:narrative.deliveredEvents.filter(id=>id!=='TA-S06-COMPLETE')}
  expect(act(missingCompletion,{type:'start'})).toBe(missingCompletion)
+})
+
+import { r2Turns, r2Choices, r2Dinner } from '../content/scene07R2'
+import r2Cues from '../content/scene07R2Cues.json'
+import { sophieChatChoices } from './sophieScene07Chat'
+
+describe('V13 Sophie recording R2',()=>{
+ it('covers every spoken word in ordered, non-overlapping subtitles',()=>{
+  expect(r2Cues).toHaveLength(11)
+  expect(r2Turns.flatMap(turn=>[...turn.choices])).toHaveLength(30)
+  expect(r2Turns.filter(t=>/starred/i.test(t.sophie))).toEqual([r2Turns[2]])
+  r2Cues.forEach((clip,i)=>{
+   expect(clip.map(c=>c.text).join(' ')).toBe(r2Turns[i].sophie)
+   clip.forEach((c,j)=>{
+    expect(c.start).toBeGreaterThanOrEqual(clip[j-1]?.end??0)
+    expect(c.end).toBeGreaterThan(c.start)
+   })
+  })
+ })
+ for(const index of [0,1,2])it('restores drafts and completes R2 branch '+index,()=>{
+  const base=ready()
+  let s=settleChat(act({...base,deliveredEvents:[...base.deliveredEvents,'TA-V13-S06-CONVERSATION-COMPLETE']},{type:'start'}))
+  expect(s.masterScene07?.recording).toBe('r2')
+  const reply=(stage:keyof typeof r2Choices)=>{
+   expect(sophieChatChoices(s.masterScene07!.chat!,s.masterScene07!.recording)).toEqual(r2Choices[stage])
+   s=sendChat(s,index)
+   expect(s.messages.find(m=>m.id==='TA-S07-TEXT-'+stage+'-P-'+index)?.text).toBe(r2Choices[stage][index])
+  }
+  reply('intro')
+  s=act(act(s,{type:'decline'}),{type:'answer'})
+  for(const [clip,turn] of r2Turns.entries()){
+   expect(s.masterScene07).toMatchObject({phase:'playing',clip})
+   expect(act(s,{type:'send'})).toBe(s)
+   s=JSON.parse(JSON.stringify(act(s,{type:'playback-checkpoint',clip,seconds:2.5})))
+   validateMasterScene07(s.masterScene07)
+   expect(s.masterScene07?.playbackSeconds).toBe(2.5)
+   s=act(s,{type:'clip-ended'})
+   expect(s.masterScene07?.lines.at(-1)?.text).toBe(turn.sophie)
+   if(clip===10)break
+   expect(act(s,{type:'send'})).toBe(s)
+   s=JSON.parse(JSON.stringify(act(s,{type:'draft',index})))
+   validateMasterScene07(s.masterScene07)
+   s=act(s,{type:'send'})
+   expect(s.masterScene07?.lines.at(-1)?.text).toBe(turn.choices[index])
+  }
+  if(index===2){
+   expect(s.masterScene07?.chat?.stage).toBe('deferred')
+   expect(s.deliveredEvents).not.toContain('TA-S07-EXPORT-RECEIVED')
+   s=sendChat(s,0)
+  }
+  s=settleChat(s)
+  expect(s.deliveredEvents.filter(x=>x==='TA-S07-EXPORT-RECEIVED')).toHaveLength(1)
+  s=settleChat(act(s,{type:'open'}))
+  reply('opened')
+  reply('privacy')
+  expect(s.messages.find(m=>m.id==='TA-S07-TEXT-relay-0')?.text).toBe(r2Dinner[index])
+  expect(s.masterScene07?.phase).toBe('complete')
+  expect(s.deliveredEvents.filter(x=>x==='TA-S07-SCENE08-UNLOCKED')).toHaveLength(1)
+ })
 })

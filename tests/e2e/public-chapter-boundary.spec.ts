@@ -1,3 +1,5 @@
+import { accountBoundary } from './v151-player'
+const accountShell=(process.env.PLAYWRIGHT_QA_OPENING==='1'||process.env.PLAYWRIGHT_RELEASE_DIR?.includes('public-soft-launch'))
 import { expect, test } from '@playwright/test'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
@@ -18,7 +20,8 @@ test('direct URLs do not serve private or unapproved media', {tag:'@production'}
  }
 })
 
-test('public chapter menu keeps later chapters unavailable despite route flags', {tag:'@production'}, async ({page})=>{
+test('public chapter menu keeps later chapters unavailable despite route flags', {tag:'@production'}, async ({page,baseURL})=>{
+ if(accountShell)return accountBoundary(page,baseURL!)
  await page.goto('/?legacyopening=1&gameplaytest=1&devtools=1')
  await expect(page.getByRole('main',{name:'GREYHAVEN main menu'})).toBeVisible()
  await page.getByRole('button',{name:'CHAPTERS & SCENES'}).click()
@@ -39,9 +42,10 @@ test('finale paths do not serve private screenplay or video on the public target
  }
 })
 
-test('public build preserves a later-chapter save without opening it', {tag:'@production'}, async ({page})=>{
- await page.goto('/')
+test('public build preserves a later-chapter save without opening it', {tag:'@production'}, async ({page,baseURL})=>{
  const state={schemaVersion:1,saveRevision:13,chapter5:{scene:48},deliveredEvents:['TA-S48-COMPLETE'],marker:'retain-exactly'}
+ if(accountShell)return accountBoundary(page,baseURL!,{primary:state})
+ await page.goto('/')
  await page.evaluate(async value=>{
   const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open('the-archive-reboot',1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
   await new Promise<void>((resolve,reject)=>{const tx=db.transaction('saves','readwrite');tx.objectStore('saves').put(value,'primary');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})
@@ -58,9 +62,10 @@ test('public build preserves a later-chapter save without opening it', {tag:'@pr
  expect(persisted).toEqual(state)
 })
 
-test('public build rejects a compressed later-chapter pending journal without changing it', {tag:'@production'}, async ({page})=>{
- await page.goto('/')
+test('public build rejects a compressed later-chapter pending journal without changing it', {tag:'@production'}, async ({page,baseURL})=>{
  const raw='LZ1:'+LZString.compressToUTF16(JSON.stringify({baseRevision:0,save:{schemaVersion:1,saveRevision:1,chapter5:{scene:48}}}))
+ if(accountShell)return accountBoundary(page,baseURL!,{journal:raw})
+ await page.goto('/')
  await page.evaluate(value=>sessionStorage.setItem('the-archive-reboot:pending-save:v1',value),raw)
  await page.reload()
  await expect(page.getByRole('heading',{name:'Save needs attention'})).toBeVisible()
@@ -69,9 +74,10 @@ test('public build rejects a compressed later-chapter pending journal without ch
 })
 
 
-test('public build preserves an excluded historical Scene 10 save', {tag:'@production'}, async ({page})=>{
- await page.goto('/')
+test('public build preserves an excluded historical Scene 10 save', {tag:'@production'}, async ({page,baseURL})=>{
  const state={schemaVersion:1,saveRevision:14,chapter1:{inventorySheet:{complete:false}},marker:'retain-historical'}
+ if(accountShell)return accountBoundary(page,baseURL!,{primary:state})
+ await page.goto('/')
  await page.evaluate(async value=>{
   const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open('the-archive-reboot',1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
   await new Promise<void>((resolve,reject)=>{const tx=db.transaction('saves','readwrite');tx.objectStore('saves').put(value,'primary');tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})
@@ -88,9 +94,10 @@ test('public build preserves an excluded historical Scene 10 save', {tag:'@produ
  expect(stored).toEqual(state)
 })
 
-test('public build preserves an archived Bulletin save without replaying it', {tag:'@production'},async ({page})=>{
- await page.goto('/')
+test('public build preserves an archived Bulletin save without replaying it', {tag:'@production'},async ({page,baseURL})=>{
  const raw=JSON.stringify({baseRevision:0,save:{schemaVersion:1,saveRevision:1,e01:{sceneId:'E01-S12'}}})
+ if(accountShell)return accountBoundary(page,baseURL!,{journal:raw})
+ await page.goto('/')
  await page.evaluate(value=>sessionStorage.setItem('the-archive-reboot:pending-save:v1',value),raw)
  await page.reload()
  await expect(page.getByRole('heading',{name:'Save needs attention'})).toBeVisible()

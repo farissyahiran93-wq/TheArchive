@@ -90,3 +90,36 @@ chapter5V13Screenplay[7][1][5][2] = [
   ["I’m glad Hayes has what she needs.", [['eli',"She has copies she can check independently."]]],
   ["I think Daniel needs a break from all of this.", [['eli',"He does. It’s our turn to carry the work."]]],
 ]
+
+export const chapter5PreviousMorning = chapter5V13Screenplay[0]
+export const chapter5PreviousMorningIds = chapter5V13DecisionIds[41]
+chapter5V13DecisionIds[41] = [1,4,11,5,7,8]
+chapter5V13Screenplay[0] = [41, [
+  ['group', [
+    ['sophie','There was a call last night.'],
+    ['sophie','I wanted to know if Daniel would remember something from when we were kids.'],
+    ['sophie','He did.'],['maya',"I've been staring at those two words."],
+    ['noah',"I've made coffee. There's enough for anyone who wants some."],
+  ], [
+    ['How are you doing, Soph?',[['sophie',"I barely slept. For once I didn't mind."]]],
+    ['Maya, you still there?',[['maya','Yeah. Just give me a minute.']]],
+    ['Did you get any sleep, Noah?',[['noah','Where do you think all the coffee came from?']]],
+  ], []],
+  ['sophie', [
+    ['sophie','First thing I did this morning was open our chat.'],['sophie',"I had to check you'd really typed it."],
+    ['sophie','Can I ask you something?'],['sophie','Did he sound scared?'],
+  ], [
+    ['He sounded exhausted. He wanted to know if you were safe.',[['sophie','Of course he did. Even then.']]],
+    ['I think he was frightened, Soph.',[['sophie',"I wish I could've been there."]]],
+    ["I couldn't tell. We had so little time.",[['sophie',"I wish you'd had a little longer with him."]]],
+  ], []],
+  ['hayes', [['hayes','Can you take me through the end of the call?']], [
+    ["He said, “Whatever they're telling you… Don't believe—” Then someone else said, “That's enough.” The call cut out.",[]],
+  ], []],
+  ['hayes', [], [
+    ['I keep trying to finish that sentence.',[['hayes',"I know it's hard. Let's stick to the words you heard."]]],
+    ['Do you know who the other voice belongs to?',[['hayes',"No. I can't identify them from that."]]],
+    ['Is that enough for you to act on?',[['hayes',"Yes. We're taking the call seriously."]]],
+  ], [['hayes',"We're checking where the call came from. We still don't have a location for him."]]],
+  ...chapter5PreviousMorning[1].slice(3),
+], []]

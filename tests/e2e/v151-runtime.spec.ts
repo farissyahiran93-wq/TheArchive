@@ -8,7 +8,7 @@ import { playV13Episode5 } from './v13-episode5-helper'
 import { packages } from './v151-packages'
 
 for(const chapter of [2,3,4,5])test('Greyhaven protected resume '+chapter,{tag:'@production'},async({page})=>{
-  test.skip(!process.env.PLAYWRIGHT_RELEASE_DIR?.includes('public-soft-launch'),'Requires public candidate')
+  test.skip(!(process.env.PLAYWRIGHT_QA_OPENING==='1'||process.env.PLAYWRIGHT_RELEASE_DIR?.includes('public-soft-launch')),'Requires public candidate')
   const full=process.env.V151_FULL==='1'
   const id='11111111-1111-4111-8111-111111111111'
   const user={id,is_anonymous:false,app_metadata:{provider:'google'},user_metadata:{}}

@@ -1,4 +1,7 @@
 import { playCipherRecovery } from './chapter1-trace-v9'
+import { withPlatform } from './v151-local-platform'
+import { playV13Episode1 } from './v13-episode1-helper'
+import { readPrimarySave } from './scene01-helper'
 import { playV8Opening } from './chapter1-v8-opening'
 import { expect,test,type Page } from '@playwright/test'
 import { openSophie,sceneReply } from './scene01-helper'
@@ -20,8 +23,28 @@ async function resumeAfterReload(page:Page) {
  if(await unlock.isVisible())await unlock.click()
 }
 test.use({viewport:{width:390,height:844},reducedMotion:'reduce'})
-test('public V11 reaches Chapter 1 completion without starting Chapter 2', {tag:'@production'}, async({page})=>{
+const playerShell=(process.env.PLAYWRIGHT_QA_OPENING==='1'||process.env.PLAYWRIGHT_RELEASE_DIR?.includes('public-soft-launch'))
+test(playerShell?'authenticated public player finishes free Episode 1 with paid episodes locked':'public V11 reaches Chapter 1 completion without starting Chapter 2', {tag:'@production'}, async({page,browser,baseURL})=>{
  test.setTimeout(900000)
+ if(playerShell)return withPlatform(browser,baseURL!,async({connect,owner,errors,db})=>{
+   await page.clock.install()
+   const requested:number[]=[]
+   page.on('request',r=>{
+     if(new URL(r.url()).pathname==='/api/protected-content') requested.push(r.postDataJSON().chapter)
+   })
+   await connect(page,owner)
+   await page.getByText('Save name').click()
+   await page.getByText('Begin Investigation').click()
+   await playV13Episode1(page,false,true)
+   const save=await readPrimarySave(page)
+   expect(save.deliveredEvents).toContain('TA-CH01-COMPLETE')
+   expect(save.deliveredEvents).not.toContain('TA-V13-EP02-PRIVATE-START')
+   expect(save.chapter2Warning).toBeUndefined()
+   expect(save.traceCampaign?.completed).toBe(0)
+   expect(new Set(requested)).toEqual(new Set([1]))
+   expect((await db.query('select * from player_entitlements')).rows).toHaveLength(0)
+   expect(errors).toEqual([])
+ })
  page.setDefaultTimeout(15000)
  const flow='v11',v11=true
  await playV8Opening(page,false,flow)
@@ -70,10 +93,10 @@ test('public V11 reaches Chapter 1 completion without starting Chapter 2', {tag:
  await expect(page.getByText('Voice call with Sophie',{exact:true})).toHaveCount(1)
  await expect(page.getByText('Call ended',{exact:true})).toHaveCount(1)
  await page.clock.runFor(45000)
- await expect(page.getByText("I'm sending you the copy.",{exact:true})).toBeVisible()
+ await expect(page.getByText("I'll keep this between us.",{exact:true})).toBeVisible()
  await page.clock.runFor(10000)
  await sceneReply(page,"Do you know who had access to Daniel's shared folder?")
- await expect(page.getByText("I'm not going to send the whole export there.",{exact:true})).toBeVisible()
+ await expect(page.getByText("Those last few weeks, he'd text instead.",{exact:true})).toBeVisible()
  await expect(page.getByText('Optional group sharing')).toHaveCount(0)
  await page.getByRole('button',{name:"It's okay to take your time with this."}).click()
  await page.waitForFunction(()=>!sessionStorage.getItem('the-archive-reboot:pending-save:v1'))

@@ -1,6 +1,6 @@
 import { captureEntry } from './qaCapture'
 import { expect, type Locator, type Page } from '@playwright/test'
-import { chapter5V13DecisionIds, chapter5V13Screenplay } from '../../src/content/chapter5ScreenplayV13'
+import { chapter5PreviousMorning, chapter5PreviousMorningIds, chapter5V13DecisionIds, chapter5V13Screenplay } from '../../src/content/chapter5ScreenplayV13'
 import { chapter3Names } from '../../src/game/chapter3'
 import { chapter3V13Documents, chapter5V13Deliveries } from '../../src/content/chapter3V13Documents'
 import { readPrimarySave } from './scene01-helper'
@@ -18,6 +18,7 @@ export async function playV13Episode5(page:Page, inspect:boolean,protectedRun=fa
  await dismiss()
  if(!protectedRun&&!process.env.ARCHIVE_QA_CODE) await button('Continue to Episode 05').click()
  await captureEntry(page,5)
+ const priorMorning=!(await readPrimarySave(page)).chapter5?.blueBoat
  let thread=''
  let rowan=false
  const openThread=async(next:keyof typeof chapter3Names)=>{
@@ -41,13 +42,13 @@ export async function playV13Episode5(page:Page, inspect:boolean,protectedRun=fa
   thread=''
   await openThread(contact)
  }
- for(const [scene,turns] of chapter5V13Screenplay){
+ for(const [scene,turns] of priorMorning?[chapter5PreviousMorning,...chapter5V13Screenplay.slice(1)]:chapter5V13Screenplay){
   if(scene===41)await page.setViewportSize({width:360,height:800})
   if(scene===45)await page.setViewportSize({width:320,height:720})
   if(scene===48)await page.setViewportSize({width:390,height:844})
   if(scene===50)await page.setViewportSize({width:430,height:932})
   for(const [index,[contact]] of turns.entries()){
-   const decision=chapter5V13DecisionIds[scene][index]
+   const decision=(scene===41&&priorMorning?chapter5PreviousMorningIds:chapter5V13DecisionIds[scene])[index]
    await openThread(contact)
    const choices=page.locator('.scene01-options button')
    await reveal(choices.first())
@@ -55,7 +56,7 @@ export async function playV13Episode5(page:Page, inspect:boolean,protectedRun=fa
    if(scene===44&&decision===3){
     expect((await readPrimarySave(page)).deliveredEvents).not.toContain('TA-S44-IDENTITY')
    }
-   const choice=choices.nth((index+(inspect?0:1))%3)
+   const choice=choices.nth(scene===41&&decision===11?0:(index+(inspect?0:1))%3)
    await choice.click()
    if(inspect&&scene===42&&decision===3){
     await reloadConversation(contact)

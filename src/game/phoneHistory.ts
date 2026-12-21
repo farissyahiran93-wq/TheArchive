@@ -35,8 +35,8 @@ export function phoneHistory(save:GameSave):PhoneHistoryEntry[] {
   history.push({id:'TA-S10-CALL',name:'Sophie Mercer',character:'sophie',thread:'sophie',scene:'Chapter 1 · Scene 10',at,label:master.phase==='ringing'?'Incoming call':master.phase==='missed'?'Missed or declined incoming call':'Voice call'})
  }
  if(import.meta.env.MODE!=='public-soft-launch'||Number(import.meta.env.VITE_RUNTIME_EPISODE)>=4){
- const chapter4=save.chapter4?.lines.find(line=>line.thread==='unknown-number'&&(/^TA-S40-C4-NEXT/.test(line.id)||/^TA-S40-C5-NEXT/.test(line.id)))
- if(chapter4)history.push({id:'TA-S40-CALL',name:campaignContactName(save,'unknown-number'),character:'unknown',thread:'unknown-number',scene:'Chapter 4 · Scene 40',at:chapter4.at,label:(save.chapter4?.turn??0)<5?'Incoming call':'Voice call'})
+ const chapter4=save.chapter4?.lines.find(line=>line.thread==='unknown-number'&&(save.chapter4?.blueBoat?line.id==='TA-S40-C3-NEXT-0':/^TA-S40-C[45]-NEXT/.test(line.id)))
+ if(chapter4)history.push({id:'TA-S40-CALL',name:campaignContactName(save,'unknown-number'),character:'unknown',thread:'unknown-number',scene:'Chapter 4 · Scene 40',at:chapter4.at,label:(save.chapter4?.turn??0)<(save.chapter4?.blueBoat?2:5)?'Incoming call':'Voice call'})
  const legacyDaniel=save.chapter5 && !save.chapter5.cinematicRescue && save.chapter5.lines.find(line=>line.id==='TA-S49-C2-NEXT-0'&&line.thread==='daniel')
  if(legacyDaniel)history.push({id:'TA-S49-LEGACY-CALL',name:'Daniel Mercer',character:'daniel',thread:'daniel',scene:'Chapter 5 · Scene 49',at:legacyDaniel.at,label:save.chapter5?.lines.some(line=>line.id==='TA-S49-C3-PLAYER')?'Call offer · continued in Messages':'Incoming call'})
  const calls=[['TA-S46-C4-REPLY-1','noah',46],['TA-S48-C4-REPLY-1','noah',48],['TA-S49-C3-REPLY-1','daniel',49]] as const

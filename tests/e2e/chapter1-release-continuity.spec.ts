@@ -1,8 +1,8 @@
 import { playChapter5 } from './chapter5-playthrough'
 import { playCipherRecovery } from './chapter1-trace-v9'
 import { playV8Opening } from './chapter1-v8-opening'
-import { expect,test,type Page } from '@playwright/test'
-import { openSophie,sceneReply } from './scene01-helper'
+import { expect,test,type Page,type BrowserContext } from '@playwright/test'
+import { openSophie,readPrimarySave,sceneReply,seedScene } from './scene01-helper'
 import { playChapter2 } from './chapter2-playthrough'
 import { playChapter3 } from './chapter3-playthrough'
 import { playChapter4 } from './chapter4-playthrough'
@@ -30,7 +30,12 @@ async function resumeAfterReload(page:Page) {
 
 test.use({viewport:{width:390,height:844},reducedMotion:'reduce'})
 
-for(const flow of ['v10','v11'] as const) test(flow==='v11'?'V11 New Game completes Scenes 1–50 with ten actual TRACE missions':'V10 compatibility save completes Chapters 1–5 on mobile', { tag: '@production' },async({page},info)=>{
+for(const flow of ['v10','v11'] as const) test.describe.serial(flow+' historical campaign', {tag:'@trace-history'},()=>{
+ let state: Awaited<ReturnType<BrowserContext['storageState']>>
+ let capturedAt:number
+ let release:string
+ let boundary:GameSave
+ test('Completes the original opening, upgrades and earns the Chapter 3 checkpoint',async({page},info)=>{
 
  test.setTimeout(900000)
  page.setDefaultTimeout(15000)
@@ -91,10 +96,10 @@ for(const flow of ['v10','v11'] as const) test(flow==='v11'?'V11 New Game comple
  await expect(page.getByText('Voice call with Sophie',{exact:true})).toHaveCount(1)
  await expect(page.getByText('Call ended',{exact:true})).toHaveCount(1)
  await page.clock.runFor(45000)
- await expect(page.getByText("I'm sending you the copy.",{exact:true})).toBeVisible()
+ await expect(page.getByText("I'll keep this between us.",{exact:true})).toBeVisible()
  await page.clock.runFor(10000)
  await sceneReply(page,"Do you know who had access to Daniel's shared folder?")
- await expect(page.getByText("I'm not going to send the whole export there.",{exact:true})).toBeVisible()
+ await expect(page.getByText("Those last few weeks, he'd text instead.",{exact:true})).toBeVisible()
  await expect(page.getByText('Optional group sharing')).toHaveCount(0)
  await page.getByRole('button',{name:"It's okay to take your time with this."}).click()
  await page.waitForFunction(()=>!sessionStorage.getItem('the-archive-reboot:pending-save:v1'))
@@ -138,8 +143,52 @@ for(const flow of ['v10','v11'] as const) test(flow==='v11'?'V11 New Game comple
  await page.clock.runFor(35000)
  await openSophie(page)
  await expect(page.getByText("But I can't stop thinking about that card.",{exact:true})).toBeVisible()
- await playChapter2(page,0,{v9:true,automatic:true,v11})
- await playChapter3(page,info,'phone-home',v11)
- await playChapter4(page,info,'ending',false,v11)
- await playChapter5(page,info,true,v11)
+ // The production migration pins this existing warning. Exercise a real
+ // upgrade using the complete saved fixture, including all replay entries.
+ const checkpoint=await readPrimarySave(page)
+ expect(checkpoint.chapter2Warning).toBeDefined()
+ expect(checkpoint.deliveredEvents).toContain('TA-CH01-COMPLETE')
+ release=info.config.projects.find(project=>project.name==='production')!.use.baseURL!
+ expect(new URL(release).hostname).toBe('127.0.0.1')
+ const context=await page.context().browser()!.newContext({...info.project.use,baseURL:release,viewport:page.viewportSize()})
+ try {
+  const resumed=await context.newPage()
+  resumed.setDefaultTimeout(15000)
+  await seedScene(resumed,checkpoint,{release:true})
+  const loaded=await readPrimarySave(resumed)
+  expect(loaded.deliveredEvents).toEqual(expect.arrayContaining(checkpoint.deliveredEvents))
+  expect(loaded.choices).toMatchObject(checkpoint.choices)
+  expect(loaded.evidence).toMatchObject(checkpoint.evidence)
+  expect(loaded.traceCampaign?.completed).toBe(checkpoint.traceCampaign?.completed)
+  await playChapter2(resumed,0,{v9:true,automatic:true,v11})
+  boundary=await readPrimarySave(resumed)
+  expect(boundary.deliveredEvents).toContain('TA-CH03-ELIGIBLE')
+  state=await context.storageState({indexedDB:true})
+  capturedAt=await resumed.evaluate(()=>Date.now())
+ }finally{await context.close()}
+ })
+
+ // Only the checkpoint actually earned in this run can enter this test.
+ test('Reopens the same IndexedDB checkpoint and completes the remaining missions and ending',async({browser},info)=>{
+ test.setTimeout(900000)
+ const v11=flow==='v11'
+ const context=await browser.newContext({...info.project.use,baseURL:release,storageState:state})
+ try{
+  const resumed=await context.newPage()
+  resumed.setDefaultTimeout(15000)
+  await resumed.clock.install({time:capturedAt})
+  await resumed.goto('/')
+  await resumed.getByRole('button',{name:/CONTINUE GAME/}).click()
+  const unlock=resumed.getByRole('button',{name:'Unlock phone',exact:true})
+  if(await unlock.isVisible())await unlock.click()
+  const loaded=await readPrimarySave(resumed)
+  expect(loaded.deliveredEvents).toEqual(expect.arrayContaining(boundary.deliveredEvents))
+  expect(loaded.choices).toMatchObject(boundary.choices)
+  expect(loaded.evidence).toMatchObject(boundary.evidence)
+  expect(loaded.traceCampaign?.completed).toBe(v11?4:8)
+  await playChapter3(resumed,info,'phone-home',v11)
+  await playChapter4(resumed,info,'ending',false,v11)
+  await playChapter5(resumed,info,true,v11)
+ }finally{await context.close()}
+ })
 })

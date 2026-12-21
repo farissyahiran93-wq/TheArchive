@@ -41,5 +41,5 @@ test('V13 Files retains both received documents across reload', {tag:'@productio
  await page.getByRole('button',{name:'Open Messages',exact:true}).first().click()
  await page.getByRole('button',{name:'Open Sophie conversation'}).click()
  await page.clock.runFor(25000)
- await expect(page.getByText("There's something I think you should hear from me.",{exact:true})).toBeVisible()
+ await expect(page.getByText("Do you have a minute?",{exact:true})).toBeVisible()
 })

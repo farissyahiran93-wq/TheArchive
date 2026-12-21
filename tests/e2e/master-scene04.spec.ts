@@ -20,7 +20,7 @@ function before():GameSave{
  return s
 }
 test.use({reducedMotion:'reduce',viewport:{width:390,height:844}})
-test('V10 compatibility save adopts Cipher and continues after deferring TRACE', { tag: '@production' },async({page})=>{
+test('V10 compatibility save adopts Cipher and continues after deferring TRACE', { tag: '@trace-history' },async({page})=>{
  test.setTimeout(480000)
  await playV8Opening(page,true,'v10')
  await playCipherRecovery(page)

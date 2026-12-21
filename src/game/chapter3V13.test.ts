@@ -39,6 +39,19 @@ it.each([0,1,2])('V13 scene 21–30 branch %i uses no recovery gates and retains
   for(const [turn,[thread,,choices]] of turns.entries()){
    drain4()
    expect(four.chapter4?.scene).toBe(number)
+   if(number===40&&turn===1){
+    expect(chapter3Options(four.chapter4,thread)).toHaveLength(0)
+    four=chapter4Action(four,{type:'answer-daniel'},now)
+    continue
+   }
+   while(four.chapter4?.danielClip){
+    const clip=four.chapter4.danielClip
+    expect(chapter3Options(four.chapter4,thread)).toHaveLength(0)
+    four=normalizeSave(JSON.parse(JSON.stringify(four)))
+    four=chapter4Action(four,{type:'finish-clip',clip},now)
+    expect(chapter4Action(four,{type:'finish-clip',clip},now)).toBe(four)
+   }
+   drain4()
    expect(chapter3Options(four.chapter4,thread)).toHaveLength(3)
    if(number===37&&turn<2){
     four=normalizeSave(JSON.parse(JSON.stringify(four)))
@@ -56,6 +69,7 @@ it.each([0,1,2])('V13 scene 21–30 branch %i uses no recovery gates and retains
   drain4();four=normalizeSave(JSON.parse(JSON.stringify(four)))
  }
  expect(four.chapter4?.complete).toBe(true)
+ expect(four.chapter4?.lines.at(-1)).toMatchObject({thread:'sophie',text:'I get to be his little sister again.'})
  expect(four.deliveredEvents).toContain('TA-S37-IDENTITY')
  expect(four.deliveredEvents).toContain('TA-V13-S35-EVIDENCE-DELIVERED')
  expect(four.deliveredEvents).toContain('TA-V13-S39-EVIDENCE-DELIVERED')
@@ -85,8 +99,9 @@ it.each([0,1,2])('V13 scene 21–30 branch %i uses no recovery gates and retains
     expect(campaignContactName(five,'unknown-number')).toBe('Unknown Number')
     expect(five.evidence['TA-S44-number-identification']).toBeUndefined()
    }
-   expect(chapter3Options(five.chapter5,thread)).toHaveLength(3)
-   five=chapter5Action(five,{type:'draft',thread,index})
+   const report=number===41&&turn===2
+   expect(chapter3Options(five.chapter5,thread)).toHaveLength(report?1:3)
+   five=chapter5Action(five,{type:'draft',thread,index:report?0:index})
    five=chapter5Action(five,{type:'send',thread},now)
    if(number===44&&turn===0){
     drain5()

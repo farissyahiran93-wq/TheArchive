@@ -24,14 +24,19 @@ export const sophiePrivacyFinal = "If I decide Maya needs to know something, I'l
 /** New private text exchanges surrounding the unchanged recorded call. */
 export const sophieScene07Chat = {
   intro: ['Hey.', 'Sorry to bother you again.', 'I went back to that file I mentioned.', "There's something I think you should hear from me."],
-  invite: ["It's about the starred number.", 'Can I call you?'],
-  export: ['I found the copy again.', "It's the same file I was talking about.", 'The number matches yours.', "But there's something wrong with the remarks beside it.", "I can't read that part properly.", "I'm sending you the copy.", 'Daniel_Contacts_Export'],
-  opened: ['Did you manage to open it?'],
-  privacy: ['I wish I knew.', 'The folder was already there before he disappeared.', "I never thought I'd have a reason to question anything in it.", 'Not until now.', "I've been thinking about the group.", 'Lucas is already upset, and Maya has enough to deal with.', "I'm not going to send the whole export there.", "Not when I don't even understand it myself."],
-  relay: ["If there's something Maya needs to know, I'll speak to her myself.", 'Oh, and Maya messaged me.', 'She found an old conversation with Daniel.', 'She said there was something in it she wanted to show you.', 'Maybe talk to her when you get a chance?'],
+  invite: ["I missed something the first time.", 'Can I call you?'],
+  export: ["I've got the copy open.", "Look under Remarks.", "There are a few letters left.", "The rest is unreadable.", "I'll keep this between us.", "Sending it now.", 'Daniel_Contacts_Export'],
+  opened: ["Funny. Daniel spent all day checking records and here I am wishing I could ask him about one."],
+  privacy: ["I don't know.", "We used to ring each other on his walk home from work.", "I'd be making dinner. He'd try to guess what it was.", "He could tell when I was chopping onions.", "Apparently I sniff in a very particular way.", "Those last few weeks, he'd text instead.", "Usually just to say he'd be late.", "I'd still reach for the phone when I started dinner."],
+  relay: ["I'm going to put some music on and cook something I like tonight.", 'Oh, and Maya messaged me.', 'She found an old conversation with Daniel.', 'She said there was something in it she wanted to show you.', 'Maybe talk to her when you get a chance?'],
 } as const
 export const sophieScene07Choices = {
   intro: ["Of course. What's wrong?", 'Did you find something?', "I'm listening."],
-  opened: ['I can see the starred number, but some of the text is damaged.', "Do you know who had access to Daniel's shared folder?", "I don't think this copy tells us who added the star."],
-  privacy: ["I understand. You've got a lot to carry already.", "It's okay to take your time with this.", "We still don't know who marked the number."],
+  opened: ['Could he have read the damaged bit?', "Do you know who had access to Daniel's shared folder?", "Do you think he was still working on it?"],
+  privacy: ["What would you make just for yourself?", "It's okay to take your time with this.", "I bet he missed those calls too."],
 } as const
+export const sophieDinnerReplies = [
+  "Pasta with far too much garlic. Daniel always complained about the smell.",
+  "Thanks. I think I need an evening away from that folder.",
+  "I hope so. He'd never admit he liked my cooking.",
+]

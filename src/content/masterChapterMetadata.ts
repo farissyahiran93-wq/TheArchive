@@ -180,7 +180,7 @@ export const masterChapterMetadata = [
       },
       {
         "number": 10,
-        "title": "He's Still Alive"
+        "title": "The Blue Boat"
       }
     ]
   },

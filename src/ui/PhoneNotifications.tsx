@@ -26,6 +26,8 @@ export function PhoneNotifications({ save, onOpen, onDismiss, activeThread }: { 
     const timer = window.setTimeout(() => { setQueue(items => items.filter(item => item.id !== notice.id)); setDrag({ x: 0, y: 0 }) }, 5000)
     return () => window.clearTimeout(timer)
   }, [notice])
+  const call=save.chapter4
+  if (call?.blueBoat&&!save.chapter5&&call.turn>=2&&(call.turn<4||call.turn===5||call.queue[0]?.id==='TA-S40-C8-NEXT-0')) return null
   if (!notice) return null
   const dismiss = (opened = false) => { if (!opened) onDismiss?.(notice); setQueue(items => items.filter(item => item.id !== notice.id)); setDrag({ x: 0, y: 0 }); start.current = null }
   return <aside className={`phone-notification-layer${activeThread ? ' thread-open' : ''}`} aria-label="Incoming notification" aria-live="polite">

@@ -8,11 +8,12 @@ import { playV13Episode5 } from './v13-episode5-helper'
 import { readPrimarySave, sceneReply } from './scene01-helper'
 import { playEpisode4 } from './v13-episode4-helper'
 
-test('V13 private New Game through all fifty scenes and reload', {tag:'@production'}, async ({page,baseURL})=>{
+const openings=process.env.ARCHIVE_CAPTURE_QA==='1' || process.env.ARCHIVE_QA_CODE ? [false] : [false,true]
+for(const migrated of openings) test(migrated?'V10 opening migrates through all fifty V13 scenes and reload':'V13 private New Game through all fifty scenes and reload', {tag:'@production'}, async ({page,baseURL})=>{
  test.setTimeout(1500000)
  const localOrigin=new URL(baseURL!).origin
  await page.context().route('**/*',route=>new URL(route.request().url()).origin===localOrigin?route.continue():route.abort())
- await playV8Opening(page,false,'v13')
+ await playV8Opening(page,false,'v13',migrated)
  await page.clock.runFor(30000)
  const reply=async()=>{await page.locator('.scene01-options .opening-choice').first().click();await page.getByRole('button',{name:'Send',exact:true}).click();await page.clock.runFor(40000)}
  await reply()
@@ -28,6 +29,7 @@ test('V13 private New Game through all fifty scenes and reload', {tag:'@producti
  await reply()
  await page.waitForFunction(()=>!sessionStorage.getItem('the-archive-reboot:pending-save:v1'))
  const saved=await readPrimarySave(page)
+ expect(saved.deliveredEvents.filter(id=>id==='TA-V13-CAMPAIGN')).toHaveLength(1)
  expect(saved.deliveredEvents).toContain('TA-V13-S06-CONVERSATION-COMPLETE')
  expect(saved.evidence['TA-V13-DANIEL-NOTES']).toBeDefined()
  expect(saved.evidence['TA-V13-S06-TIMELINE-DELIVERED']).toBeDefined()
@@ -45,8 +47,8 @@ test('V13 private New Game through all fifty scenes and reload', {tag:'@producti
  expect(reloaded.evidence['TA-V13-S06-TIMELINE-DELIVERED']).toBeDefined()
  await page.getByRole('button',{name:'Open Sophie conversation'}).click()
  await page.clock.runFor(25000)
- await expect(page.getByText("There's something I think you should hear from me.",{exact:true})).toBeVisible()
- await sceneReply(page,"Of course. What's wrong?")
+ await expect(page.getByText("Do you have a minute?",{exact:true})).toBeVisible()
+ await sceneReply(page,"Of course. What’s up?")
  await page.getByRole('button',{name:'Answer'}).click()
  for(let i=0;i<10;i++){
   await expect(page.locator('.phone-call-controls .opening-choice').first()).toBeVisible({timeout:120000})
@@ -59,8 +61,8 @@ test('V13 private New Game through all fifty scenes and reload', {tag:'@producti
  await expect(page.getByRole('dialog',{name:'Daniel contacts export document'})).toContainText('Unreadable')
  await page.getByRole('button',{name:'Close document'}).click()
  await page.clock.runFor(10000)
- await sceneReply(page,"Do you know who had access to Daniel's shared folder?")
- await sceneReply(page,"It's okay to take your time with this.")
+ await sceneReply(page,"We can come back to it another time.")
+ await sceneReply(page,"I’m with Daniel. I’d ask for some too.")
  await page.getByRole('button',{name:'Back to inbox'}).click()
  await page.getByRole('button',{name:'Open Maya Scene 8 conversation'}).click()
  await page.clock.runFor(20000)

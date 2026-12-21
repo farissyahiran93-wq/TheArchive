@@ -18,10 +18,10 @@ function drain(s:GameSave) {
 function send(s:GameSave,index:number){
   return drain(sendScene01Choice(s,scene01Choices(s)[index].id,s.prologue?.scene01?.nameDisclosed?'':'Alex',true,100_000+10_000*Object.keys(s.choices).length))
 }
-function groupStart(){
+function groupStart(branch:number){
   let save=drain(beginScene01({...newGame(),masterOpening:true},1000))
   save=send(send(save,0),2)
-  for(let i=0;i<9;i++)save=send(save,0)
+  for(let i=0;i<9;i++)save=send(save,branch)
   return save
 }
 function pm(s:GameSave,contact:V8Contact,index:number){
@@ -33,9 +33,17 @@ function pm(s:GameSave,contact:V8Contact,index:number){
   return result
 }
 it.each([0,1,2])('plays all ten group decisions and ten private decisions on branch %i',branch=>{
- let s=groupStart()
+ let s=groupStart(branch)
  expect(s.player?.pronouns).toBe('they/them')
- expect(s.prologue!.scene01!.messages.some(l=>l.text.startsWith('Before I add you'))).toBe(true)
+ const lines=s.prologue!.scene01!.messages.map(l=>l.text)
+ expect(lines.slice(-6)).toEqual([
+   'Anyway...', 'Would you mind if I added you to our group chat?',
+   "I think it'd be easier if you met everyone yourself.",
+   ["Sure. I'd like to meet them.","As long as they're okay with it.","I wasn't expecting to make new friends today."][branch],
+   ['Great! Give me a second.',"We'll figure it out. Come on.",'Haha. Neither was I, actually.'][branch],
+   'Okay, adding you now.',
+ ])
+ expect(lines.join(' ')).not.toMatch(/barely been sleeping|trust strangers|before I add you/i)
  expect(s.prologue!.scene01!.messages.some(l=>l.text.startsWith('Especially someone whose number'))).toBe(false)
  expect(s.prologue!.scene01!.groupMessages.filter(m=>m.sender==='system')).toHaveLength(1)
  expect(Object.values(s.prologue!.scene01!.groupMembers!).filter(Boolean)).toHaveLength(7)

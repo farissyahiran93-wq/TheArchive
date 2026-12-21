@@ -8,11 +8,20 @@ import { runtimeManifest } from '../server/runtimeManifest.mjs'
 import { loadPaidManifest } from '../server/v15Manifest.mjs'
 
 process.env.NODE_ENV='production'
-const root='dist-ssr/v15-delivery/'
+const qaOpening=process.argv.includes('--qa-opening')
+const delivery='dist-ssr/v15-delivery/'
+const root=qaOpening?'dist-ssr/playwright-opening/':delivery
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
-const raw=readFileSync(root+'manifest.json','utf8')
+const raw=readFileSync(delivery+'manifest.json','utf8')
 const assets=loadPaidManifest(raw,sha(raw))
 const releases={}, media={}, graphs={}
+// Never overwrite delivery artifacts when testing the current free episode.
+if(qaOpening){
+  const previous=readFileSync(delivery+'runtime-manifest.json','utf8')
+  for(const [id,entry] of Object.entries(runtimeManifest(previous,sha(previous)))){
+    if(entry.chapter!==1)releases[id]=entry
+  }
+}
 const server=await createServer({configFile:false,appType:'custom',server:{middlewareMode:true,hmr:false,watch:null},optimizeDeps:{noDiscovery:true}})
 const {masterChapterMetadata}=await server.ssrLoadModule('/src/content/masterChapterMetadata.ts')
 const registry=await server.ssrLoadModule('/src/game/chapterContentRegistry.ts')
@@ -30,7 +39,7 @@ function limitedRegistry(chapter) {
   return Object.entries(values).map(([name,data])=>'export const '+name+'='+JSON.stringify(data)).join(';\n')
 }
 
-for (let chapter=1;chapter<=5;chapter++){
+for (let chapter=1;chapter<=(qaOpening?1:5);chapter++){
   const audio=chapter===1?[...[1,2,3,4].map(n=>'ch01_s10_sophie_call_0'+n+'.mp3'),'leberch-suspense-586318.mp3']:
     chapter===4?['yevhenastafiev-suspenseful-suspenseful-music-629127.mp3']:[]
   for(const file of audio){

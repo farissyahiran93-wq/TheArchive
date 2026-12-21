@@ -5,7 +5,7 @@ export const cipherV13Introduction = {
  replies: [
   ["Someone who wants to find him too. I can't give you my real name yet."],
   ["He was looking into records that didn't seem to agree. He shared some of what he found with me."],
-  ["Sophie reached out to you because of that number. I thought you deserved to know what Daniel was looking into."],
+  ["You're helping Sophie. I have something Daniel left me that might help you both."],
  ],
  closing: ['Call me Cipher.', 'Daniel was looking into something before he disappeared.', "I have copies of a few of his notes. I think you should see them."],
 } as const

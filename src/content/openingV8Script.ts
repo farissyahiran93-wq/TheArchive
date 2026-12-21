@@ -23,13 +23,21 @@ export const v8Group: V8Beat[] = [
     after: [{"actor": "sophie", "text": "Maybe we should actually introduce ourselves properly."}, {"actor": "noah", "text": "Fine."}, {"actor": "noah", "text": "I'm Noah. The reasonable one."}, {"actor": "ana", "text": "He's not."}, {"actor": "ana", "text": "I'm Ana, by the way."}, {"actor": "eli", "text": "Eli. Nice to meet you."}, {"actor": "maya", "text": "I'm Maya."}, {"actor": "maya", "text": "Daniel's fiancée."}, {"actor": "lucas", "text": "Lucas."}, {"actor": "lucas", "text": "Daniel and I have been friends for years."}, {"actor": "noah", "text": "And Sophie is the person responsible for adding you to this mess."}, {"actor": "sophie", "text": "Very helpful introduction, thanks."}],
   },
   {
-    before: [{"actor": "lucas", "text": "Okay, introductions aside."}, {"actor": "lucas", "text": "What exactly does this have to do with Daniel?"}, {"actor": "sophie", "text": "I found their number in Daniel's contacts."}, {"actor": "sophie", "text": "I reached out because I wanted to know if they knew him."}, {"actor": "lucas", "text": "And?"}, {"actor": "sophie", "text": "They don't seem to know him."}, {"actor": "lucas", "text": "So why are we bringing someone into the group when we don't know what the connection is?"}, {"actor": "maya", "text": "Lucas."}, {"actor": "maya", "text": "Let them explain."}],
-    options: [
-      { text: "I've never met Daniel. Sophie contacted me, and I'm trying to understand what's happening.", reply: [{"actor": "maya", "text": "Thank you for being honest."}, {"actor": "lucas", "text": "Okay."}, {"actor": "lucas", "text": "I just wanted to hear that directly."}] },
-      { text: "I don't know what my connection is, but I'm willing to help if I can.", reply: [{"actor": "sophie", "text": "And I really appreciate that."}, {"actor": "lucas", "text": "I understand."}, {"actor": "lucas", "text": "I'm just not sure what we're expecting to find."}] },
-      { text: "I didn't expect to be involved in any of this either.", reply: [{"actor": "ana", "text": "Fair enough."}, {"actor": "ana", "text": "It probably feels pretty strange from your side."}, {"actor": "lucas", "text": "Yeah."}, {"actor": "lucas", "text": "I suppose it does."}] },
+    before: [
+      {actor:'lucas',text:"Soph, is this the starred number you found?"},
+      {actor:'sophie',text:"Yeah, in Daniel's contacts. I asked if they'd met him."},
+      {actor:'eli',text:"I worked with Daniel. Maybe I can fill in a few gaps."},
     ],
-    after: [{"actor": "eli", "text": "We don't need to have all the answers right now."}, {"actor": "ana", "text": "Exactly."}, {"actor": "ana", "text": "We're just talking."}, {"actor": "sophie", "text": "Nobody's expecting you to solve everything."}, {"actor": "sophie", "text": "I just thought it might help if everyone knew what was going on."}, {"actor": "noah", "text": "Which would be a refreshing change for this group."}, {"actor": "maya", "text": "Noah."}, {"actor": "noah", "text": "Sorry. Bad timing."}],
+    options: [
+      {text:"What did he do at work?",reply:[{actor:'eli',text:"He checked records. He could spot a date that was off by a day on a page full of them."}]},
+      {text:"What was he like to work with?",reply:[{actor:'eli',text:"He'd stay late to help you finish, then swear he was only there for the free coffee."}]},
+      {text:"Did you two ever talk about anything besides work?",reply:[{actor:'eli',text:"Mostly lunch. He'd start asking what we were having at nine in the morning."}]},
+    ],
+    after: [
+      {actor:'noah',text:"He used to send me a photo of his lunch every day."},
+      {actor:'maya',text:"He sent those to you too?"},
+      {actor:'noah',text:"Wait. I thought we had a thing."},
+    ],
   },
   {
     before: [{"actor": "ana", "text": "Maya, have you managed to get some rest today?"}, {"actor": "maya", "text": "A little."}, {"actor": "sophie", "text": "You said that yesterday too."}, {"actor": "maya", "text": "I know."}, {"actor": "noah", "text": "Did you at least eat something?"}, {"actor": "maya", "text": "Yes, Noah."}, {"actor": "noah", "text": "Something that wasn't coffee?"}, {"actor": "maya", "text": "Coffee doesn't count as food, Noah."}, {"actor": "noah", "text": "That's exactly what I'm saying."}, {"actor": "maya", "text": "I'm okay."}, {"actor": "maya", "text": "It's just..."}, {"actor": "maya", "text": "Every time my phone lights up, I think it might be Daniel."}, {"actor": "maya", "text": "And then it isn't."}],
