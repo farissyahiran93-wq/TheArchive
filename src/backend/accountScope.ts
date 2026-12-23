@@ -1,4 +1,4 @@
-import { storyStorageKey } from '../platform/stories'
+import { storyStorageKey } from '../platform/storageKey'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 export let accountClient: SupabaseClient | undefined

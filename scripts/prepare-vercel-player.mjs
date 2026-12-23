@@ -72,8 +72,20 @@ export function prepareCheckout(inventory) {
   for (const [source, reviewed] of pending) writeFileSync(source, reviewed)
 }
 
+export async function verifyDeployment(env, request = fetch) {
+  if (env.VERCEL_ENV !== 'production') return
+  const root='https://pekrbzxfcxtcrdpvvxaw.supabase.co'
+  if(env.SUPABASE_URL?.replace(/\/$/,'')!==root || env.VITE_PLATFORM_V16!=='true' ||
+    env.V16_CALLBACK_ORIGIN!=='https://www.thearchivegame.space')
+    throw Error('Unexpected production target, callback origin or platform version')
+  const result=await request(root+'/rest/v1/rpc/v16_ready',{method:'POST',redirect:'error',cache:'no-store',
+    signal:AbortSignal.timeout(10000),body:'{}',headers:{apikey:env.SUPABASE_SECRET_KEY,'Content-Type':'application/json'}})
+  if(!result.ok || await result.json()!==true) throw Error('Platform database, publication or storage is not ready')
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const inventory = json('docs/V15_1_INVENTORY.json')
+  await verifyDeployment(process.env)
   await checkPlayerConfig(process.env, inventory)
   prepareCheckout(inventory)
 }

@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { visibleStories } from './stories'
 import './library.css'
 
-export function Library({catalog,position,open,profile,restore}:{catalog:Parameters<typeof visibleStories>[0];position?:string;open:(id:string)=>void;profile:ReactNode;restore?:ReactNode}) {
+export function Library({catalog,positions={},position,open,profile,restore}:{catalog:Parameters<typeof visibleStories>[0];position?:string;positions?:Record<string,{episode:number;scene:number}>;open:(id:string)=>void;profile:ReactNode;restore?:ReactNode}) {
   const available = visibleStories(catalog)
   const [tab,setTab] = useState('Home')
   return <main className="archive-library">
@@ -14,19 +14,20 @@ export function Library({catalog,position,open,profile,restore}:{catalog:Paramet
       <p className="archive-motto">Every Story Hides a Truth.</p>
       <h1>{tab==='Home'?'Choose Your Investigation':tab}</h1>
       {tab==='Profile'?profile:<>
-        {tab==='My Cases' && !position && <p>Begin an investigation from Home to see it here.</p>}
+        {tab==='My Cases' && !position && !available.some(s=>positions[s.id]) && <p>Begin an investigation from Home to see it here.</p>}
         {!available.length && <p>Greyhaven is currently unavailable.</p>}
         {!available.length && restore}
         {available.map(story=>{
-          const progress = story.id==='greyhaven'?position:undefined
+          const saved=positions[story.id]
+          const progress = story.id==='greyhaven'?position:saved?'Episode '+saved.episode+' · Scene '+saved.scene:undefined
           if (tab==='My Cases' && !progress) return null
           return <article key={story.id} className="archive-feature">
             <img src={story.cover} alt=""/>
             <div><small>{story.genre}</small><h2>{story.title}</h2>
               <p>{story.description}</p>
-              <p>{story.episodes.length} episodes · Episode 1 free</p>
+              <p>{story.episodes.length} episodes · {story.episodes.filter(e=>e.free).length===1?'Episode 1 free':story.episodes.filter(e=>e.free).length+' free'}</p>
               {progress && <p>{progress}</p>}
-              {restore || <button onClick={()=>open(story.id)}>{progress?'Continue':'Begin'} Investigation <span aria-hidden="true">→</span></button>}
+              {(story.id==='greyhaven' && restore) || <button onClick={()=>open(story.id)}>{progress?'Continue':'Begin'} Investigation <span aria-hidden="true">→</span></button>}
             </div>
           </article>
         })}

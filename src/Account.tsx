@@ -1,9 +1,9 @@
-import { createClient } from '@supabase/supabase-js'
+import {googleClient,googleLogin,platformV16} from './platform/google'
 import { useEffect, useRef, useState } from 'react'
-import { publicBackendConfig } from './backend/config'
 import { bindAccount } from './backend/accountScope'
 import { loadRuntime, localSummary } from './platform/runtime'
 import { episodeOf, episodeTitles } from './platform/episode'
+import {additional} from './platform/integrations'
 import { Library } from './platform/Library'
 import { ArchiveHome } from './platform/ArchiveHome'
 import './account.css'
@@ -16,17 +16,20 @@ function Investigation({game,chapters,start}:{game:Game;chapters:number[];start:
   return <><style>{game.css}</style><div ref={host}/></>
 }
 function configure() {
-  try {
-    const config = publicBackendConfig(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY)
-    if (config) return createClient(config.url, config.publishableKey, {
-      auth: { flowType: 'pkce', persistSession:true, autoRefreshToken:true, storageKey: 'greyhaven-google-v14', detectSessionInUrl: true }
-    })
-  } catch { return undefined }
+  try { return googleClient() } catch { return undefined }
 }
 const client = configure()
 const verificationFailed = 'Unable to verify account. Check your connection and retry.'
 const profileUnavailable = 'Google sign-in succeeded, but the player profile service is unavailable. Contact support.'
+type Extra = Awaited<ReturnType<typeof additional.open>>
+function OtherStory({game}:{game:Extra}){
+ const host=useRef<HTMLDivElement>(null)
+ useEffect(()=>game.mount(host.current!),[game])
+ return <div ref={host}/>
+}
 type Profile = {
+  positions?:Record<string,{episode:number;scene:number}>
+  products?:{story_id:string;episode:number;price_minor:number;currency:string}[]
   name: string | null
   id: string
   chapters: number[]
@@ -42,6 +45,7 @@ export default function Account() {
   const accountId = useRef('')
   const [selected,select] = useState(0)
   const [localPosition,setPosition] = useState<string>()
+  const [extra,setExtra]=useState<Extra>()
   const [profile,setProfile] = useState<Profile>()
   const [ready,setReady] = useState(false)
   const [editing,setEditing] = useState(false)
@@ -78,7 +82,7 @@ export default function Account() {
           location.reload()
           return
         }
-        const {data:record,error} = await api.rpc('v15_profile')
+        const {data:record,error} = await api.rpc(platformV16?'v16_account':'v15_profile')
         const current = await api.auth.getSession()
         if (current.data.session?.user.id !== user.id) {
           location.reload()
@@ -87,7 +91,11 @@ export default function Account() {
         if (!active || request !== sequence) return
         // PostgREST could not resolve the profile RPC. Auth has already verified this Google user.
         if (error?.code === 'PGRST202') failureNotice = profileUnavailable
-        if (error || !record?.id || record.story !== 'greyhaven') throw Error()
+        if (!error && platformV16 && ['admin','owner','challenge'].includes(record?.role)) {
+          location.assign('/admin')
+          return
+        }
+        if (error || !record?.id || record.story !== 'greyhaven' || (platformV16 && record.role!=='player')) throw Error()
         owner = user.id
         accountId.current = owner
         if (running.current && Array.from({length:running.current.chapter-1},(_,i)=>i+2).some(n=>!record.chapters.includes(n))) {
@@ -113,6 +121,8 @@ export default function Account() {
         }
         previousProfile = true
         setNotice(current => current === verificationFailed || current === profileUnavailable ? '' : current)
+        setExtra(current=>record.catalog?.some((s:{id:string;version:string;status:string})=>s.id===current?.id &&
+          s.version===current?.version && s.status==='published')?current:undefined)
         setProfile(record)
         setReady(true)
       } catch {
@@ -121,6 +131,7 @@ export default function Account() {
           setReady(true)
           running.current=undefined
           setPlaying(undefined)
+          setExtra(undefined)
           setProfile(undefined)
         }
       }
@@ -170,8 +181,7 @@ export default function Account() {
   const feedback = <p role="status">{notice}</p>
   if (!profile) return <ArchiveHome login={
     <button disabled={busy} onClick={()=>void run(async()=>{
-      const {error} = await api.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/',queryParams:{prompt:'select_account'}}})
-      if (error) throw error
+      await googleLogin(api)
     })}>Continue with Google</button>} notice={notice && <>{feedback}
     <button onClick={()=>location.reload()}>Retry</button></>}/>
   const progress = profile.progress
@@ -227,6 +237,12 @@ export default function Account() {
     <p>Chapter 1 · Free</p>
     {[2,3,4,5].map(n=><p key={n}>Chapter {n} · {profile.chapters.includes(n)?'Unlocked':'Locked'}</p>)}
     {!restore && [2,3,4,5].map(n=><button key={n} onClick={()=>select(n)}>Episode {n} · {episodeTitles[n]}</button>)}
+    {platformV16 && profile.products?.map(p=><button key={p.story_id+p.episode} disabled={busy} onClick={()=>void run(async()=>{
+      if(!confirm('Request manual verification for '+p.story_id+' · '+(p.episode||'Full story')+'?'))return
+      const {data,error}=await api.rpc('v16_order',{p_id:crypto.randomUUID(),p_story:p.story_id,p_episode:p.episode})
+      if(error)throw error
+      setNotice('Pending manual verification · '+data)
+    })}>{p.story_id} · {p.episode?'Episode '+p.episode:'Full story'} · {p.currency} {(p.price_minor/100).toFixed(2)}</button>)}
     <button onClick={()=>window.dispatchEvent(new Event('account-refresh'))}>Refresh Access</button>{logout}{feedback}
     </div>
   const position = localPosition ?? (progress?.scene ? 'Episode '+progress.chapter+' · Scene '+progress.scene : undefined)
@@ -251,8 +267,10 @@ export default function Account() {
   }
   const unlocked=profile.chapters.includes(selected)
   return <>
-    {playing ? <Investigation game={playing.game} start={playing.start} chapters={profile.chapters}/> :
-      <Library catalog={profile.catalog ?? []} position={position} profile={account} restore={restorePrompt} open={id=>{if(id==='greyhaven'&&!restore)openStory()}}/>}
+    {extra ? <><button onClick={()=>setExtra(undefined)}>Back to library</button><OtherStory game={extra}/></> : playing ? <Investigation game={playing.game} start={playing.start} chapters={profile.chapters}/> :
+      <Library positions={profile.positions} catalog={profile.catalog ?? []} position={position} profile={account} restore={restorePrompt} open={id=>{if((restore&&id==='greyhaven')||busy)return
+        if(id==='greyhaven')openStory()
+        else if(platformV16)void run(async()=>setExtra(await additional.open(id,api,accountId.current,profile.id,localStorage)))}}/>}
     {!!selected && <div className="gh-account episode-access" role="dialog" aria-modal="true" aria-labelledby="episode-title">
       <section>
         <small>GREYHAVEN · EPISODE {selected}</small>

@@ -1,3 +1,5 @@
+import {additional} from './integrations'
+import {verifyManifest,type Manifest} from './manifest'
 export interface Story {
   id: string
   slug: string
@@ -8,12 +10,13 @@ export interface Story {
   status: 'draft' | 'coming-soon' | 'testing' | 'published' | 'archived'
   available: boolean
   order: number
-  episodes: { number: number; scenes: number; free: boolean }[]
+  episodes: { number: number; scenes: number; free: boolean; sha256?: string }[]
   contentVersion: string
   released?: string
 }
 
-export const greyhaven: Story = {
+export const greyhaven: Manifest = {
+  manifestVersion:1, adapter:"greyhaven", runtimeApi:{min:1,max:1}, saveSchema:1,
   id:'greyhaven', slug:'greyhaven', title:'Greyhaven',
   genre:'Interactive Detective Mystery',
   description:'Daniel Mercer is missing. His sister Sophie found your number in his contacts. Can you find out why?',
@@ -23,19 +26,16 @@ export const greyhaven: Story = {
   contentVersion:'V13'
 }
 
-export const stories = [greyhaven]
+export const stories: Manifest[] = [verifyManifest(greyhaven), ...additional.stories]
 
-export function visibleStories(catalog: readonly {id:string;status:string;sort_order:number}[]) {
+export function visibleStories(catalog: readonly {id:string;status:string;sort_order:number;version?:string}[]) {
   const records = new Map(catalog.map(item=>[item.id,item]))
   return stories.filter(story=>{
     const record = records.get(story.id)
-    return story.available && record && ['testing','published'].includes(record.status)
+    return story.available && record && ((!record.version && import.meta.env.VITE_PLATFORM_V16!=='true') || record.version===story.contentVersion) &&
+      (import.meta.env.VITE_PLATFORM_V16!=='true'||record.status==='published') && ['testing','published'].includes(record.status)
       && ['testing','published'].includes(story.status)
   }).sort((a,b)=>(records.get(a.id)?.sort_order ?? a.order)-(records.get(b.id)?.sort_order ?? b.order))
 }
 
-export function storyStorageKey(key:string, owner:string, story:string) {
-  if (!owner || !/^[a-z][a-z0-9-]*$/.test(story)) throw Error('Invalid account or story')
-  // The V14 owner-only namespace belongs exclusively to Greyhaven.
-  return story==='greyhaven' ? key+':'+owner : 'story:'+story+':'+key+':'+owner
-}
+export {storyStorageKey} from './storageKey'

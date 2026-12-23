@@ -84,7 +84,7 @@ export function PlayerManagement({client}:{client:SupabaseClient}) {
     {catalog.map(story=><form key={story.id} onSubmit={event=>{
       event.preventDefault()
       const order = Number(new FormData(event.currentTarget).get('order'))
-      void loadCatalog(story.id,order)
+      if(window.confirm('Change display order for '+story.title+' to '+order+'?'))void loadCatalog(story.id,order)
     }}>
       <label>{story.title} · {story.status} · Display order <input type="number" required name="order" defaultValue={story.sort_order}/></label>
       <button>Save order</button>

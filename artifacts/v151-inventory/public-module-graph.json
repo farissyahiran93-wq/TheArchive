@@ -2,7 +2,7 @@
   "version": 3,
   "chunks": [
     {
-      "file": "assets/index-DLD30qIw.js",
+      "file": "assets/index-1PIrF3k_.js",
       "modules": [
         "\u0000rolldown/runtime.js",
         "\u0000vite/modulepreload-polyfill.js",
@@ -16,10 +16,15 @@
         "src/platform/ArchiveHome.tsx",
         "src/platform/Library.tsx",
         "src/platform/episode.ts",
+        "src/platform/google.ts",
         "src/platform/home.css",
+        "src/platform/integrations.ts",
         "src/platform/library.css",
+        "src/platform/manifest.ts",
         "src/platform/runtime.ts",
-        "src/platform/stories.ts"
+        "src/platform/storageKey.ts",
+        "src/platform/stories.ts",
+        "src/platform/storyService.ts"
       ],
       "lucideModules": [
         "node_modules/lucide-react/dist/esm/Icon.mjs",
@@ -40,34 +45,32 @@
       ],
       "imports": [],
       "dynamicImports": [
-        "assets/playerBackend-DeElX7eE.js",
-        "assets/syncJournal-DrXOWICV.js"
+        "assets/playerBackend-B9XsxQTt.js",
+        "assets/syncJournal-AIZq6NCa.js"
       ],
-      "sha256": "fd1dd11ce6d1f986180ce054709463b2a3b1fec731b276b5914a10c75be6bcfd"
+      "sha256": "c1112fd370ee78db7630bf20533e740b2aae49767f11b649a070d959a9dc027b"
     },
     {
-      "file": "assets/playerBackend-DeElX7eE.js",
+      "file": "assets/playerBackend-B9XsxQTt.js",
       "modules": [
         "src/backend/playerBackend.ts"
       ],
       "lucideModules": [],
-      "imports": [
-        "assets/index-DLD30qIw.js"
-      ],
+      "imports": [],
       "dynamicImports": [],
-      "sha256": "df3987a7729521f29e55d0c1a29ca2b7373352aa9eb33c7fc95a80192aca2f5e"
+      "sha256": "1bddf6d9b7dcd7527d455052e4669bdea4edde938da8f101c340a44ede0c390b"
     },
     {
-      "file": "assets/syncJournal-DrXOWICV.js",
+      "file": "assets/syncJournal-AIZq6NCa.js",
       "modules": [
         "src/backend/syncJournal.ts"
       ],
       "lucideModules": [],
       "imports": [
-        "assets/index-DLD30qIw.js"
+        "assets/index-1PIrF3k_.js"
       ],
       "dynamicImports": [],
-      "sha256": "49a815e9e21a08614037310717334fe5d7e0a225a001f05f9cbe68c301996b14"
+      "sha256": "90b1a18391e508ef08021e0503d19d1278edb73bb20525e09f9dbdee3a2da49d"
     }
   ],
   "importers": {
@@ -414,23 +417,29 @@
     },
     "node_modules/@supabase/supabase-js/dist/index.mjs": {
       "static": [
-        "src/Account.tsx",
-        "src/backend/playerBackend.ts"
+        "src/backend/playerBackend.ts",
+        "src/platform/google.ts"
       ],
       "dynamic": []
     },
     "src/backend/config.ts": {
       "static": [
-        "src/Account.tsx",
-        "src/backend/playerBackend.ts"
+        "src/backend/playerBackend.ts",
+        "src/platform/google.ts"
       ],
       "dynamic": []
     },
-    "src/platform/stories.ts": {
+    "src/platform/google.ts": {
+      "static": [
+        "src/Account.tsx"
+      ],
+      "dynamic": []
+    },
+    "src/platform/storageKey.ts": {
       "static": [
         "src/backend/accountScope.ts",
-        "src/platform/ArchiveHome.tsx",
-        "src/platform/Library.tsx"
+        "src/platform/stories.ts",
+        "src/platform/storyService.ts"
       ],
       "dynamic": []
     },
@@ -472,7 +481,35 @@
     },
     "src/platform/runtime.ts": {
       "static": [
-        "src/Account.tsx"
+        "src/Account.tsx",
+        "src/platform/integrations.ts"
+      ],
+      "dynamic": []
+    },
+    "src/platform/manifest.ts": {
+      "static": [
+        "src/platform/integrations.ts",
+        "src/platform/stories.ts"
+      ],
+      "dynamic": []
+    },
+    "src/platform/storyService.ts": {
+      "static": [
+        "src/platform/integrations.ts"
+      ],
+      "dynamic": []
+    },
+    "src/platform/integrations.ts": {
+      "static": [
+        "src/Account.tsx",
+        "src/platform/stories.ts"
+      ],
+      "dynamic": []
+    },
+    "src/platform/stories.ts": {
+      "static": [
+        "src/platform/ArchiveHome.tsx",
+        "src/platform/Library.tsx"
       ],
       "dynamic": []
     },

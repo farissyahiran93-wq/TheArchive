@@ -1,3 +1,4 @@
+import { isolateLiveBackend } from './isolated-live-backend'
 import { expect,test } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
 import { beginScene01 } from '../../src/game/scene01'
@@ -6,6 +7,7 @@ import { readPrimarySave,seedScene } from './scene01-helper'
 
 test('existing local V11 save is linked without rewriting its progress', {tag:'@production'}, async ({page})=>{
  test.skip(process.env.V12_LIVE_TEST!=='1','Live test only')
+ await isolateLiveBackend(page)
  test.setTimeout(120000)
  page.on('response',response=>{
   if(response.url().includes('/rest/v1/rpc/v12_start_game') && response.ok())void response.json().then(rows=>{
@@ -29,7 +31,7 @@ test('existing local V11 save is linked without rewriting its progress', {tag:'@
   const db=await new Promise<IDBDatabase>((resolve,reject)=>{const r=indexedDB.open('the-archive-cloud-registration');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
   const value=await new Promise<any>((resolve,reject)=>{const r=db.transaction('state').objectStore('state').get(`request:${requestId}`);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
   db.close()
-  const session=JSON.parse(localStorage.getItem('sb-pekrbzxfcxtcrdpvvxaw-auth-token')||'null')
+  const session=JSON.parse(localStorage.getItem('sb-'+new URL(url).hostname.split('.')[0]+'-auth-token')||'null')
   if(!value?.result?.playthrough_id||!session?.access_token)return false
   const response=await fetch(`${url}/rest/v1/rpc/v12_read_save`,{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:`Bearer ${session.access_token}`},body:JSON.stringify({p_playthrough:value.result.playthrough_id})})
   if(!response.ok)return false

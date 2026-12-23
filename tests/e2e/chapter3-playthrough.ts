@@ -19,7 +19,28 @@ export async function playChapter3(page:Page,info:TestInfo,entry:'chapter2-endin
  const openMessages=button('Open Messages').first()
  if(entry==='chapter2-ending')await openMessages.click()
  let contact=''
+ const longCheckpoint=info.file.includes('v12-long-')
+ const requests=new Set<unknown>()
+ if(longCheckpoint){
+  page.on('request',r=>requests.add(r))
+  page.on('requestfinished',r=>requests.delete(r))
+  page.on('requestfailed',r=>{requests.delete(r);console.log('REQUEST_FAILED',r.resourceType(),r.failure()?.errorText)})
+  page.on('pageerror',e=>console.log('PAGE_ERROR',e.name))
+  page.on('console',m=>{if(m.type()==='error')console.log('CONSOLE_ERROR',m.location().lineNumber)})
+ }
+ const started=Date.now()
  for(const [scene,turns] of chapter3Screenplay){
+  if(longCheckpoint){
+   // Multi-MB V10 journals are synchronously compressed on each write.
+   // Grant time only on reaching a new scene. Keep all action limits intact.
+   const elapsed=Date.now()-started
+   const state=await page.evaluate(()=>({
+    pendingJournal:sessionStorage.getItem('the-archive-reboot:pending-save:v1')?.length??0,
+    visibleChoices:document.querySelectorAll('.scene01-options button').length
+   }))
+   console.log('CHECKPOINT_SCENE',scene,elapsed,state,'pendingRequests',requests.size)
+   if(scene>21) info.setTimeout(900000+(scene-21)*240000)
+  }
   if(v11&&(scene===23||scene===28)){
    await recoverBeforeScene(page,scene===23?5:6,dismiss)
    contact=''
@@ -46,7 +67,12 @@ export async function playChapter3(page:Page,info:TestInfo,entry:'chapter2-endin
     await dismiss();await button('Open Sophie Mercer conversation').click()
     await expect(button(label!)).toHaveAttribute('aria-pressed','true')
    }
-   await button('Send').click()
+   const send=button('Send')
+   if(longCheckpoint){
+    // Preserve readiness checks separately from synchronous journal compression.
+    await expect(send).toBeEnabled({timeout:15000})
+    await send.click({timeout:45000})
+   } else await send.click()
    if(scene===23&&index===1||scene===28&&index===1){
     await dismiss();await button('Go home').click();await button('Open TRACE').click()
     if(v11)await button('OPEN RECOVERED ARCHIVE').click()

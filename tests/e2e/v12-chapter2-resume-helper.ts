@@ -47,7 +47,9 @@ export async function playChapter2(page:Page,branch:0|2=2,{interrupt=false,v9=fa
       const choice=page.locator('.opening-v4-composer .scene01-options .opening-choice').nth(branch)
       await reveal(choice)
       await choice.click()
-      await button('Send').click()
+      const send=button('Send')
+      await expect(send).toBeEnabled({timeout:15000})
+      await send.click({timeout:45000}) // multi-MB journal compression after input
       sent++
       await page.clock.fastForward(15_000)
     }

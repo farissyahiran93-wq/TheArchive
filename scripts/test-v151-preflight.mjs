@@ -12,7 +12,8 @@ const pending = [
   '202612160001_v14_accounts.sql', '202612160002_v15_story_platform.sql',
   '202612170001_v15_delivery_boundary.sql', '202612170002_v151_release.sql',
 ]
-assert.deepEqual(files.filter(f=>f.endsWith('.sql') && f.split('_')[0]>'202612090004').sort(),pending)
+const platform='202612230001_v16_platform.sql'
+assert.deepEqual(files.filter(f=>f.endsWith('.sql') && f.split('_')[0]>'202612090004').sort(),[...pending,platform])
 const versions = pending.map(f=>f.split('_')[0])
 
 async function capture() {
@@ -75,6 +76,16 @@ try {
   ])
   if (process.argv.includes('--fresh')) await rehearseFreshStart()
   else await rehearseLegacy()
+  if(process.argv.includes('--v16')){
+    await db.exec('reset role')
+    if(process.argv.includes('--benchmark'))await (await import('./v16-db-benchmark.mjs')).measure(db,false)
+    const before=await capture()
+    await apply([platform.split('_')[0]])
+    assert.deepEqual((await capture()).preserved,before.preserved)
+    if(process.argv.includes('--benchmark'))await (await import('./v16-db-benchmark.mjs')).measure(db,true)
+    else if(process.argv.includes('--fresh')) await (await import('./v16-acceptance.mjs')).exercise(db)
+    console.log('V16 migration preserves historical rows')
+  }
 } finally {
   await db.close()
 }
@@ -220,5 +231,25 @@ async function rehearseLegacy() {
   const id=await profile()
   assert.match(id,/^GH-[0-9A-F]{5}-[0-9A-F]{5}$/)
   assert.equal(await profile(),id)
+  // A different Google subject must not see the anonymous owner's save.
+  await db.exec('reset role')
+  const legacy = (await db.query("select playthrough_id,revision,save_data from game_saves")).rows
+  assert.equal(legacy.length,1)
+  const readLegacy = async () => (await db.query(
+    'select revision,save_data from public.v12_read_save($1)',[legacy[0].playthrough_id])).rows
+  await db.exec('set role authenticated')
+  assert.deepEqual(await readLegacy(),[])
+  // Model the DB effect of a provider upgrade only. No real OAuth exchange.
+  await db.exec(`reset role; begin;
+    set local test.uid='11111111-1111-4111-8111-111111111111';
+    update auth.users set is_anonymous=false where id=auth.uid();
+    set local role authenticated`)
+  try {
+    assert.equal(await profile(),'GH-000001')
+    assert.equal(await profile(),'GH-000001')
+    assert.deepEqual(await readLegacy(),[{revision:legacy[0].revision,save_data:legacy[0].save_data}])
+  } finally { await db.exec('rollback; reset role') }
+  assert.equal((await db.query("select count(*)::int n from players")).rows[0].n,3)
+  assert.deepEqual((await db.query("select playthrough_id,revision,save_data from game_saves")).rows,legacy)
   console.log('Six pending migrations verified offline with preserved V12 rows, ID and Storage refusal tests.')
 }

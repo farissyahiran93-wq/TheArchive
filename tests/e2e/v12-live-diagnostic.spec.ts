@@ -1,12 +1,14 @@
+import { isolateLiveBackend } from './isolated-live-backend'
 import { expect,test } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
 
 test('diagnose live cloud registration and accelerated clock', {tag:'@production'}, async ({page})=>{
  test.skip(process.env.V12_LIVE_TEST !== '1','Live test only')
+ const backendOrigin=await isolateLiveBackend(page)
  test.setTimeout(180000)
  const failures:{path:string;status:number;code?:string}[]=[]
  page.on('response', response=>{
-  if (!response.url().includes('pekrbzxfcxtcrdpvvxaw.supabase.co')) return
+  if (new URL(response.url()).origin!==backendOrigin) return
   if(response.status()>=400) void response.json().then(body=>failures.push({path:new URL(response.url()).pathname,status:response.status(),code:body?.code})).catch(()=>failures.push({path:new URL(response.url()).pathname,status:response.status()}))
   if(response.url().includes('/rest/v1/rpc/v12_start_game') && response.ok()) void response.json().then(rows=>{
    const playerId=rows?.[0]?.player_id

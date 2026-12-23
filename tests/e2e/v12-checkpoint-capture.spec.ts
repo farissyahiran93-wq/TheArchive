@@ -29,7 +29,9 @@ async function resumeAfterReload(page:Page) {
 test.use({viewport:{width:390,height:844},reducedMotion:'reduce'})
 test.skip(!process.env.V12_LONG_CHECKPOINT,'Opt-in long-running V10 checkpoint diagnostic')
 
-for(const flow of ['v10','v11'] as const) test(flow==='v11'?'V11 New Game completes Scenes 1–50 with ten actual TRACE missions':'V10 compatibility save completes Chapters 1–5 on mobile', { tag: '@production' },async({page},info)=>{
+// Capture pre-migration checkpoints with the historical engine. The production
+// migration is exercised separately by v13-migrated-episode and v13-three-episodes.
+for(const flow of ['v10','v11'] as const) test(flow+' historical TRACE checkpoint through Chapter 2', { tag: '@trace-history' },async({page},info)=>{
 
  test.setTimeout(900000)
  page.setDefaultTimeout(15000)

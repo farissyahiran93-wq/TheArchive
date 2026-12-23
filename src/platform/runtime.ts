@@ -26,23 +26,24 @@ export async function localSummary() {
   } finally {db.close()}
 }
 
-export async function authorizedBytes(api:SupabaseClient,owner:string,chapter:number,asset:string) {
+export async function authorizedBytes(api:SupabaseClient,owner:string,chapter:number,asset:string,story?:import('./manifest').Manifest) {
   const session = (await api.auth.getSession()).data.session
   if (!session || session.user.id!==owner) throw Error('Account changed')
   const ticket = await fetch('/api/protected-content',{
     method:'POST',cache:'no-store',redirect:'error',
     headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},
-    body:JSON.stringify({story:'greyhaven',chapter,asset})
+    body:JSON.stringify({story:story?.id??'greyhaven',version:story?.contentVersion,chapter,asset})
   })
   if (!ticket.ok) throw Error(ticket.status===403?'Access pending':'Delivery unavailable')
   const {url,sha256} = await ticket.json()
   const signed = new URL(url)
   const project = new URL(import.meta.env.VITE_SUPABASE_URL)
   const runtime = asset==='runtime-'+chapter
-  const prefix = '/storage/v1/object/sign/chapter-0'+chapter+'/'+(runtime?'runtime':'media')+'/'+sha256
+  if (story && (asset!=='story-package'||story.episodes[chapter-1]?.sha256!==sha256)) throw Error('Untrusted package')
+  const prefix = story ? '/storage/v1/object/sign/chapter-01/stories/'+story.id+'/'+story.contentVersion+'/episodes/'+chapter+'/'+sha256 : '/storage/v1/object/sign/chapter-0'+chapter+'/'+(runtime?'runtime':'media')+'/'+sha256
   if (project.protocol!=='https:' || signed.origin!==project.origin || signed.username || signed.password ||
       signed.hash || !signed.searchParams.get('token') || !/^[0-9a-f]{64}$/.test(sha256) ||
-      !(runtime?['.json']:['.png','.mp3','.mp4']).some(ext=>signed.pathname===prefix+ext))
+      !(story||runtime?['.json']:['.png','.mp3','.mp4']).some(ext=>signed.pathname===prefix+ext))
     throw Error('Invalid asset ticket')
   const response = await fetch(signed,{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'})
   if (!response.ok) throw Error('Download failed')

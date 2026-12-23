@@ -1,3 +1,4 @@
+import { isolateLiveBackend } from './isolated-live-backend'
 import { writeFileSync } from 'node:fs'
 import { readPrimarySave } from './scene01-helper'
 import { playCipherRecovery } from './chapter1-trace-v9'
@@ -48,19 +49,21 @@ async function resumeAfterReload(page:Page) {
 test.use({viewport:{width:390,height:844},reducedMotion:'reduce'})
 test('live Supabase Chapter 1 saves and resumes', {tag:'@production'}, async ({page}) => {
  test.skip(process.env.V12_LIVE_TEST !== '1', 'Runs only against an explicitly configured test project')
+ const backendOrigin=await isolateLiveBackend(page)
  const failures: {path:string; status:number; code?:string}[]=[]
  // The story test advances the browser clock by many hours in seconds. Keep
  // the client-side expiry hint beyond that artificial time; the real signed
  // access token remains subject to Supabase's real server-side expiry.
  await page.route('**/auth/v1/signup', async route => {
-  const response=await route.fetch()
+  if(new URL(route.request().url()).origin!==backendOrigin) return route.abort()
+  const response=await route.fetch({maxRedirects:0})
   if (!response.ok()) return route.fulfill({response})
   const body=await response.json()
   if (body.access_token) { body.expires_in=3153600000; body.expires_at=Math.floor(Date.now()/1000)+3153600000 }
   await route.fulfill({response,json:body})
  })
  page.on('response', response => {
-  if (response.url().includes('pekrbzxfcxtcrdpvvxaw.supabase.co') && response.status() >= 400) {
+  if (new URL(response.url()).origin===backendOrigin && response.status() >= 400) {
    void response.json().then(body=>failures.push({path:new URL(response.url()).pathname,status:response.status(),code:body?.code})).catch(()=>failures.push({path:new URL(response.url()).pathname,status:response.status()}))
   }
   if (!response.url().includes('/rest/v1/rpc/v12_start_game') || !response.ok()) return
@@ -179,7 +182,7 @@ test('live Supabase Chapter 1 saves and resumes', {tag:'@production'}, async ({p
    const db=await open('the-archive-cloud-registration')
    const registration=await new Promise<any>((resolve,reject)=>{const r=db.transaction('state').objectStore('state').get(`request:${requestId}`);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
    db.close()
-   const session=JSON.parse(localStorage.getItem('sb-pekrbzxfcxtcrdpvvxaw-auth-token')||'null')
+   const session=JSON.parse(localStorage.getItem('sb-'+new URL(projectUrl).hostname.split('.')[0]+'-auth-token')||'null')
    if (!registration?.result?.playthrough_id || !session?.access_token) return null
    const response=await fetch(`${projectUrl}/rest/v1/rpc/v12_read_save`,{method:'POST',headers:{'Content-Type':'application/json',apikey:publicKey,Authorization:`Bearer ${session.access_token}`},body:JSON.stringify({p_playthrough:registration.result.playthrough_id})})
    if(!response.ok)return null

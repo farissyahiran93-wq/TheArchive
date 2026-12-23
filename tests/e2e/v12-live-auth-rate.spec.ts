@@ -1,7 +1,9 @@
+import { isolateLiveBackend } from './isolated-live-backend'
 import { expect,test } from '@playwright/test'
 import { writeFileSync } from 'node:fs'
 test('rate-limited token refresh retains the anonymous session', {tag:'@production'}, async ({page})=>{
  test.skip(process.env.V12_LIVE_TEST!=='1','Live test only')
+ await isolateLiveBackend(page)
  test.setTimeout(180000)
  let limited=0
  await page.route('**/auth/v1/token?grant_type=refresh_token',async route=>{limited++;await route.fulfill({status:429,json:{code:'over_request_rate_limit',msg:'Test rate limit'}})})

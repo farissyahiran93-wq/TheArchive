@@ -23,13 +23,14 @@ export default async function handler(req,res) {
       return result.ok && await result.json() === true
     }
     const runtime=typeof req.body?.asset==='string'&&req.body.asset.startsWith('runtime-')
-    const paid=runtime||typeof req.body?.asset==='string'&&req.body.asset.startsWith('paid-')
+    const extra=process.env.VITE_PLATFORM_V16==='true' && req.body?.asset==='story-package' && req.body.story!=='greyhaven'
+    const paid=extra||runtime||typeof req.body?.asset==='string'&&req.body.asset.startsWith('paid-')
     if (!paid && (process.env.V15_PRIVATE_PILOT!=='true'||process.env.V15_MANIFEST_SHA256||process.env.V151_RUNTIME_SHA256||process.env.VERCEL_ENV==='production'))
       return res.status(404).json({error:'Not found'})
-    if (paid && req.body.story!=='greyhaven') return res.status(404).json({error:'Not found'})
+    if (paid && !extra && req.body.story!=='greyhaven') return res.status(404).json({error:'Not found'})
     const assets=runtime?runtimeManifest(process.env.V151_RUNTIME_MANIFEST,process.env.V151_RUNTIME_SHA256):paid?loadPaidManifest(process.env.V15_PAID_ASSET_MANIFEST,process.env.V15_MANIFEST_SHA256):manifest
     const deliver=createProtectedDelivery({projectUrl,publicKey,serviceKey:process.env.SUPABASE_SECRET_KEY,manifest:assets,progressionCheck,paid})
-    const result=await deliver({authorization:req.headers.authorization,story:req.body?.story,chapter:req.body?.chapter,asset:req.body?.asset})
+    const result=await deliver({authorization:req.headers.authorization,story:req.body?.story,chapter:req.body?.chapter,asset:req.body?.asset,version:req.body?.version})
     return res.status(result.status).json(result.body)
   } catch { return res.status(503).json({error:'Content unavailable'}) }
 }
