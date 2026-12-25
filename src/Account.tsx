@@ -69,6 +69,7 @@ export default function Account() {
     async function refresh() {
       const request = ++sequence
       let failureNotice = verificationFailed
+      let denied = false
       try {
         const {data} = await api.auth.getSession()
         if (!data.session) {
@@ -80,7 +81,7 @@ export default function Account() {
           return
         }
         const {data:{user}} = await api.auth.getUser()
-        if (!user || user.is_anonymous || user.app_metadata.provider !== 'google') throw Error()
+        if (!user || user.is_anonymous || user.app_metadata.provider !== 'google') {denied = true; throw Error()}
         if (user.id !== data.session.user.id || (owner && user.id !== owner)) {
           location.reload()
           return
@@ -94,6 +95,8 @@ export default function Account() {
         if (!active || request !== sequence) return
         // PostgREST could not resolve the profile RPC. Auth has already verified this Google user.
         if (error?.code === 'PGRST202') failureNotice = profileUnavailable
+        // Only an actual answer may end a session. A timeout or outage is not a refusal.
+        denied = error ? ['401','403'].includes(error.code) : true
         if(firebaseMode&&['admin','owner'].includes(record?.role)&&sessionStorage.getItem('player-view')===user.id){
           record.role='player'
           record.staffView=true
@@ -136,6 +139,10 @@ export default function Account() {
         if (active && request === sequence) {
           setNotice(failureNotice)
           setReady(true)
+          if (firebaseMode && running.current && !denied) {
+            window.setTimeout(()=>{if (active && request === sequence) void refresh()},15000)
+            return
+          }
           running.current=undefined
           setPlaying(undefined)
           setExtra(undefined)

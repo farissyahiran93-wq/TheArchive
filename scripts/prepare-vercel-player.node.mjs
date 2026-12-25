@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import { strict as assert } from 'node:assert'
+import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { checkPlayerConfig, reviewedBytes } from './prepare-vercel-player.mjs'
@@ -17,10 +18,7 @@ const env = {
 test('Vercel serves only the audited player output', () => {
   const config = JSON.parse(readFileSync('vercel.json'))
   assert.equal(config.outputDirectory, 'dist-ssr/public-soft-launch-candidate')
-  assert.deepEqual(config.buildCommand.split(' && '), [
-    'node scripts/prepare-vercel-player.mjs', 'node scripts/package-v15-private.mjs',
-    'node scripts/package-v151.mjs', 'npm run build:public',
-  ])
+  assert.equal(config.buildCommand, 'node scripts/vercel-build.mjs')
 })
 
 test('missing configuration, owner mode, mismatched content and disabled Google stop the build', async () => {
@@ -55,4 +53,17 @@ test('Git text reconstruction never approves modified bytes', () => {
   assert.equal(reviewedBytes(data, hash(mixed), {cr:[0]}), undefined)
   assert.equal(reviewedBytes(Buffer.from('one\nother\n'), hash(mixed), {cr:[1]}), undefined)
   assert.equal(reviewedBytes(Buffer.from([0,10]), hash(Buffer.from([0,13,10]))), undefined)
+})
+
+test('a Firebase build stops before publishing when its settings are incomplete or unsafe', () => {
+  const live = { VITE_BACKEND: 'firebase', ARCHIVE_BACKEND: 'firebase', VITE_FIREBASE_PROJECT_ID: 'thearchive-ad91f',
+    VITE_FIREBASE_LIVE: 'approved', ARCHIVE_FIREBASE_LIVE: 'approved', VITE_PLATFORM_V16: 'true', VITE_CLOUD_REGISTRATION_ENABLED: 'true',
+    VITE_FIREBASE_API_KEY: 'x', VITE_FIREBASE_AUTH_DOMAIN: 'x', VITE_FIREBASE_APP_ID: 'x', VITE_FIREBASE_STORAGE_BUCKET: 'x',
+    VITE_FIREBASE_MESSAGING_SENDER_ID: 'x', FIREBASE_SERVICE_ACCOUNT_JSON: '{"project_id":"other"}' }
+  for (const [change, message] of [[{}, /another project/], [{ FIREBASE_SERVICE_ACCOUNT_JSON: '' }, /FIREBASE_SERVICE_ACCOUNT_JSON/],
+    [{ ARCHIVE_FIREBASE_LIVE: '' }, /ARCHIVE_FIREBASE_LIVE/], [{ FIRESTORE_EMULATOR_HOST: '127.0.0.1:8080' }, /must be removed/]]) {
+    const result = spawnSync('node', ['scripts/vercel-build.mjs'], { encoding: 'utf8', env: { PATH: process.env.PATH, ...live, ...change } })
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, message)
+  }
 })

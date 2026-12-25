@@ -36,3 +36,5 @@ playwright-report
 !.env.firebase.example
 firebase-debug.log
 firestore-debug.log
+
+*firebase-adminsdk*.json

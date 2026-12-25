@@ -65,12 +65,14 @@ export async function authorizedBytes(api:SupabaseClient,owner:string,chapter:nu
   if (!ticket.ok) throw Error(ticket.status===403?'Access pending':'Delivery unavailable')
   const {url,sha256} = await ticket.json()
   const signed = new URL(url)
-  const project = new URL(import.meta.env.VITE_SUPABASE_URL)
+  const firebase = import.meta.env.VITE_BACKEND==='firebase'
+  const project = new URL(firebase ? 'https://storage.googleapis.com' : import.meta.env.VITE_SUPABASE_URL)
   const runtime = asset==='runtime-'+chapter
   if (story && (asset!=='story-package'||story.episodes[chapter-1]?.sha256!==sha256)) throw Error('Untrusted package')
-  const prefix = story ? '/storage/v1/object/sign/chapter-01/stories/'+story.id+'/'+story.contentVersion+'/episodes/'+chapter+'/'+sha256 : '/storage/v1/object/sign/chapter-0'+chapter+'/'+(runtime?'runtime':'media')+'/'+sha256
+  if (firebase && story) throw Error('Untrusted package')
+  const prefix = firebase ? '/thearchive-ad91f-greyhaven-private/chapter-0'+chapter+'/'+(runtime?'runtime':'media')+'/'+sha256 : story ? '/storage/v1/object/sign/chapter-01/stories/'+story.id+'/'+story.contentVersion+'/episodes/'+chapter+'/'+sha256 : '/storage/v1/object/sign/chapter-0'+chapter+'/'+(runtime?'runtime':'media')+'/'+sha256
   if (project.protocol!=='https:' || signed.origin!==project.origin || signed.username || signed.password ||
-      signed.hash || !signed.searchParams.get('token') || !/^[0-9a-f]{64}$/.test(sha256) ||
+      signed.hash || !signed.searchParams.get(firebase?'X-Goog-Signature':'token') || !/^[0-9a-f]{64}$/.test(sha256) ||
       !(story||runtime?['.json']:['.png','.mp3','.mp4']).some(ext=>signed.pathname===prefix+ext))
     throw Error('Invalid asset ticket')
   const response = await fetch(signed,{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'})

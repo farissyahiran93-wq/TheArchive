@@ -125,7 +125,7 @@ export default defineConfig(({ mode }) => ({
     { watch: { ignored: ['**/dist-ssr/**', '**/android/**', '**/.npm-cache/**', '**/.gradle-user-home/**', '**/test-results/**'] } },
   test: {
     environment: 'jsdom',
-    exclude: [...configDefaults.exclude, 'dist-ssr/**', 'tests/e2e/**', '**/test-results/**'],
+    exclude: [...configDefaults.exclude, 'dist-ssr/**', 'tests/e2e/**', 'tests/firebase/**', '**/test-results/**'],
   },
 }))
 

@@ -7,7 +7,7 @@ import { firebaseInventory, extraInputs } from './v17-audit-inventory.mjs'
 import { classifications, classifyReviewedArtifact, unauthorizedModules } from './v12-classification.mjs'
 
 // Detection is a release gate, not proof that an incomplete inventory is safe.
-const markers = [
+export const markers = [
   'v14_qa_entry',
   'QA Testing Mode',
   'Play From This Chapter',

@@ -1,7 +1,8 @@
 import {initializeApp} from 'firebase/app'
-import {getAuth,GoogleAuthProvider,connectAuthEmulator,onAuthStateChanged,signInWithCredential,signInWithPopup,signOut,type User} from 'firebase/auth'
+import {getAuth,GoogleAuthProvider,connectAuthEmulator,onAuthStateChanged,signInWithCredential,signOut,type User} from 'firebase/auth'
 import type {SupabaseClient} from '@supabase/supabase-js'
 import {episodeOf} from './episode'
+import {googleWithTotp} from './staffChallenge'
 
 export const firebaseMode=import.meta.env.VITE_BACKEND==='firebase'
 const config={
@@ -93,7 +94,7 @@ export function firebaseClient(){
       sessionStorage.setItem('demo-sub',sub)
       const token=JSON.stringify({sub,email:sub+'@example.invalid',email_verified:true})
       await signInWithCredential(auth,GoogleAuthProvider.credential(token))
-     }else await signInWithPopup(auth,provider)
+     }else await googleWithTotp(auth,provider)
      location.reload()
      return {error:null}
     }finally{pending=false}

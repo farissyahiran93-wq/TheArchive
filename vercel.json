@@ -1,12 +1,25 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "buildCommand": "node scripts/prepare-vercel-player.mjs && node scripts/package-v15-private.mjs && node scripts/package-v151.mjs && npm run build:public",
+  "buildCommand": "node scripts/vercel-build.mjs",
   "outputDirectory": "dist-ssr/public-soft-launch-candidate",
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin/index.html" },
+    { "source": "/admin/:section(overview|players|stories|payments|entitlements|audit-logs|settings)", "destination": "/admin/index.html" },
+    { "source": "/:page(login|home|my-cases|profile)", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/",
       "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    },
+    {
+      "source": "/:page(login|home|my-cases|profile|admin)",
+      "headers": [{ "key": "Cache-Control", "value": "no-store" }]
+    },
+    {
+      "source": "/admin/:path*",
+      "headers": [{ "key": "X-Frame-Options", "value": "DENY" }]
     }
   ]
 }
