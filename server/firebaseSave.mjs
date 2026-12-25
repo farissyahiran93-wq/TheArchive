@@ -10,10 +10,12 @@ export function key(value){
 export const hash=value=>createHash('sha256').update(value).digest('hex')
 export const timestamp=()=>FieldValue.serverTimestamp()
 export const iso=time=>time?.toDate().toISOString()
-async function requireStoryAccess(reader,user,config,story,episode,scene){
- check(config?.status==='published'&&episode<=config.episodes&&config.released?.[episode]===true,'Forbidden')
+// Staff (active admin or owner, MFA-verified) test every chapter of a published or testing story without purchase or release.
+export const storyOpen=(config,staff)=>config?.status==='published'||!!staff&&config?.status==='testing'
+async function requireStoryAccess(reader,user,config,story,episode,scene,staff=false){
+ check(storyOpen(config,staff)&&episode<=config.episodes&&(staff||config.released?.[episode]===true),'Forbidden')
  check(Number.isSafeInteger(config.scenes?.[episode])&&scene<=config.scenes[episode])
- if(episode>config.free){
+ if(!staff&&episode>config.free){
   const grant=await reader.get(user.collection('entitlements').doc(story+'_'+episode))
   check(grant.get('active')===true,'Forbidden')
  }
@@ -30,7 +32,7 @@ export function unpack(row){
  check(hash(raw)===row.checkpoint,'Invalid checkpoint')
  return JSON.parse(raw)
 }
-export async function saveAction({db,uid},op,p){
+export async function saveAction({db,uid,staff},op,p){
  const user=db.collection('users').doc(uid)
  const grey=op.startsWith('v12_')
  const story=grey?'greyhaven':key(p.p_story)
@@ -56,7 +58,7 @@ export async function saveAction({db,uid},op,p){
   if(!row?.revision)return grey?[]:null
   if(!grey)await db.runTransaction(async t=>{
    const config=(await t.get(db.collection('stories').doc(story))).data()
-   await requireStoryAccess(t,user,config,story,row.episode,row.scene)
+   await requireStoryAccess(t,user,config,story,row.episode,row.scene,staff)
   })
   const snapshot=unpack(row)
   return grey?[{revision:row.revision,save_version:row.version,updated_at:iso(row.saved),save_data:snapshot}]:
@@ -78,11 +80,11 @@ export async function saveAction({db,uid},op,p){
  const ref=runRef(run)
  return db.runTransaction(async t=>{
   const config=(await t.get(db.collection('stories').doc(story))).data()
-  check(config?.status==='published'&&config.schema===version&&episode<=config.episodes)
+  check((grey?config?.status==='published':storyOpen(config,staff))&&config.schema===version&&episode<=config.episodes)
   if(grey)check(episode<=5&&Math.ceil(scene/10)===episode)
   else{
    check(expected===0?p.p_run===null:!!p.p_run)
-   await requireStoryAccess(t,user,config,story,episode,scene)
+   await requireStoryAccess(t,user,config,story,episode,scene,staff)
   }
   const prior=(await t.get(receipt)).data()
   if(prior){

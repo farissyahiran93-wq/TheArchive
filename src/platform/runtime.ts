@@ -44,6 +44,32 @@ export async function localSummary() {
   } finally {db.close()}
 }
 
+const privateBucket = 'thearchive-ad91f-greyhaven-private'
+const digest = async (bytes:ArrayBuffer) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')
+const mediaTypes: Record<string,string> = {jpg:'image/jpeg',png:'image/png',webp:'image/webp',mp3:'audio/mpeg',mp4:'video/mp4'}
+
+/** One media file of an additional story's chapter (Firebase only). The server checks access; the digest is verified here. */
+export async function storyMedia(api:SupabaseClient,owner:string,story:import('./manifest').Manifest,chapter:number,name:string) {
+  const session = (await api.auth.getSession()).data.session
+  if (!session || session.user.id!==owner) throw Error('Account changed')
+  if (import.meta.env.VITE_BACKEND!=='firebase' || story.id==='greyhaven') throw Error('Story media unavailable')
+  const ticket = await fetch('/api/protected-content',{method:'POST',cache:'no-store',redirect:'error',
+    headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},
+    body:JSON.stringify({story:story.id,version:story.contentVersion,chapter,asset:'story-media',name})})
+  if (!ticket.ok) throw Error(ticket.status===403?'Access pending':'Delivery unavailable')
+  const {url,sha256,ext} = await ticket.json() as {url:string;sha256:string;ext:string}
+  const signed = new URL(url)
+  if (signed.origin!=='https://storage.googleapis.com' || signed.username || signed.password || signed.hash ||
+      !signed.searchParams.get('X-Goog-Signature') || !/^[0-9a-f]{64}$/.test(sha256) || !Object.hasOwn(mediaTypes,ext) ||
+      signed.pathname!=='/'+privateBucket+'/stories/'+story.id+'/'+story.contentVersion+'/media/'+sha256+'.'+ext)
+    throw Error('Invalid asset ticket')
+  const response = await fetch(signed,{cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'})
+  if (!response.ok) throw Error('Download failed')
+  const bytes = await response.arrayBuffer()
+  if (await digest(bytes)!==sha256 || (await api.auth.getSession()).data.session?.user.id!==owner) throw Error('Content verification failed')
+  return new Blob([bytes],{type:mediaTypes[ext]})
+}
+
 export async function authorizedBytes(api:SupabaseClient,owner:string,chapter:number,asset:string,story?:import('./manifest').Manifest) {
   const session = (await api.auth.getSession()).data.session
   if (!session || session.user.id!==owner) throw Error('Account changed')
@@ -69,8 +95,8 @@ export async function authorizedBytes(api:SupabaseClient,owner:string,chapter:nu
   const project = new URL(firebase ? 'https://storage.googleapis.com' : import.meta.env.VITE_SUPABASE_URL)
   const runtime = asset==='runtime-'+chapter
   if (story && (asset!=='story-package'||story.episodes[chapter-1]?.sha256!==sha256)) throw Error('Untrusted package')
-  if (firebase && story) throw Error('Untrusted package')
-  const prefix = firebase ? '/thearchive-ad91f-greyhaven-private/chapter-0'+chapter+'/'+(runtime?'runtime':'media')+'/'+sha256 : story ? '/storage/v1/object/sign/chapter-01/stories/'+story.id+'/'+story.contentVersion+'/episodes/'+chapter+'/'+sha256 : '/storage/v1/object/sign/chapter-0'+chapter+'/'+(runtime?'runtime':'media')+'/'+sha256
+  const prefix = firebase ? (story ? '/'+privateBucket+'/stories/'+story.id+'/'+story.contentVersion+'/episodes/'+chapter+'/'+sha256 :
+    '/'+privateBucket+'/chapter-0'+chapter+'/'+(runtime?'runtime':'media')+'/'+sha256) : story ? '/storage/v1/object/sign/chapter-01/stories/'+story.id+'/'+story.contentVersion+'/episodes/'+chapter+'/'+sha256 : '/storage/v1/object/sign/chapter-0'+chapter+'/'+(runtime?'runtime':'media')+'/'+sha256
   if (project.protocol!=='https:' || signed.origin!==project.origin || signed.username || signed.password ||
       signed.hash || !signed.searchParams.get(firebase?'X-Goog-Signature':'token') || !/^[0-9a-f]{64}$/.test(sha256) ||
       !(story||runtime?['.json']:['.png','.mp3','.mp4']).some(ext=>signed.pathname===prefix+ext))

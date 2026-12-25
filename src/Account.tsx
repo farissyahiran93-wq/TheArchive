@@ -32,6 +32,7 @@ type Profile = {
   staffView?:boolean
   orders?:PlayerOrder[]
   payment?:PaymentDetails|null
+  access?:Record<string,number[]>
   positions?:Record<string,{episode:number;scene:number}>
   products?:{story_id:string;episode:number;price_minor:number;currency:string}[]
   name: string | null
@@ -50,6 +51,7 @@ export default function Account() {
   const [selected,select] = useState(0)
   const [localPosition,setPosition] = useState<string>()
   const [extra,setExtra]=useState<Extra>()
+  const [extraUnlock,setExtraUnlock]=useState<{story:string;title:string;episode:number}>()
   const [profile,setProfile] = useState<Profile>()
   const [ready,setReady] = useState(false)
   const [editing,setEditing] = useState(false)
@@ -297,7 +299,9 @@ export default function Account() {
     {extra ? <><button onClick={()=>setExtra(undefined)}>Back to library</button><OtherStory game={extra}/></> : playing ? <Investigation game={playing.game} start={playing.start} chapters={profile.chapters}/> :
       <Library positions={profile.positions} catalog={profile.catalog ?? []} position={position} profile={account} restore={restorePrompt} open={id=>{if((restore&&id==='greyhaven')||busy)return
         if(id==='greyhaven')openStory()
-        else if(platformV16)void run(async()=>setExtra(await additional.open(id,api,accountId.current,profile.id,localStorage)))}}/>}
+        else if(platformV16)void run(async()=>setExtra(await additional.open(id,api,accountId.current,profile.id,localStorage,{
+          access:profile.access?.[id]??[],
+          requestAccess:episode=>setExtraUnlock({story:id,title:additional.stories.find(s=>s.id===id)?.title??id,episode})})))}}/>}
     {!!selected && <div className="gh-account episode-access" role="dialog" aria-modal="true" aria-labelledby="episode-title">
       <section>
         <small>GREYHAVEN · EPISODE {selected}</small>
@@ -313,6 +317,20 @@ export default function Account() {
         <button disabled={busy} onClick={()=>window.dispatchEvent(new Event('account-refresh'))}>Refresh Access</button>
         <button disabled={busy} onClick={()=>{select(0);if(playing)window.dispatchEvent(new Event('archive-home'))}}>Return to story menu</button>
         {playing&&<button disabled={busy} onClick={()=>select(0)}>Close</button>}
+        {feedback}
+      </section>
+    </div>}
+    {extraUnlock && <div className="gh-account episode-access" role="dialog" aria-modal="true" aria-labelledby="extra-episode-title">
+      <section>
+        <small>{extraUnlock.title.toUpperCase()} · CHAPTER {extraUnlock.episode}</small>
+        <h1 id="extra-episode-title">Chapter {extraUnlock.episode}</h1>
+        <strong>{profile.access?.[extraUnlock.story]?.includes(extraUnlock.episode)?'Unlocked':'Chapter locked'}</strong>
+        <EpisodePurchase story={extraUnlock.story} call={async(op,params)=>{const {error}=await api.rpc(op,params);if(error)throw error}}
+          episode={extraUnlock.episode} playerId={profile.id} products={profile.products} orders={profile.orders} payment={profile.payment} busy={busy} run={run}
+          copy={(text,label)=>void run(async()=>{await navigator.clipboard.writeText(text);setNotice(label)})}
+          fallback={import.meta.env.VITE_PAYMENT_INSTRUCTIONS?.trim() || 'Provide your Player ID to the administrator for manual access approval.'}/>
+        <button disabled={busy} onClick={()=>window.dispatchEvent(new Event('account-refresh'))}>Refresh Access</button>
+        <button disabled={busy} onClick={()=>setExtraUnlock(undefined)}>Close</button>
         {feedback}
       </section>
     </div>}
@@ -359,16 +377,16 @@ export function OrderHistory({orders}:{orders?:PlayerOrder[]}) {
  * Locked-episode purchase: choose an item, pay by the owner's published method, then report the transfer reference.
  * An administrator checks the transfer and approves; access opens on the next account refresh.
  */
-export function EpisodePurchase({call,episode,playerId,products,orders,payment,busy,run,copy,fallback}:{
-  call:(op:string,params:Record<string,unknown>)=>Promise<void>;episode:number;playerId:string;products?:Product[];orders?:PlayerOrder[];payment?:PaymentDetails|null
+export function EpisodePurchase({story='greyhaven',call,episode,playerId,products,orders,payment,busy,run,copy,fallback}:{
+  story?:string;call:(op:string,params:Record<string,unknown>)=>Promise<void>;episode:number;playerId:string;products?:Product[];orders?:PlayerOrder[];payment?:PaymentDetails|null
   busy:boolean;run:(action:()=>Promise<void>)=>Promise<void>;copy:(text:string,label:string)=>void;fallback:string
 }) {
   const [reference,setReference] = useState('')
   const [note,setNote] = useState('')
   const [editing,setEditing] = useState(false)
   const covers = (n?:number) => n===episode || n===0
-  const options = (products??[]).filter(p=>p.story_id==='greyhaven'&&covers(p.episode))
-  const mine = (orders??[]).filter(o=>(o.story??'greyhaven')==='greyhaven'&&covers(o.episode))
+  const options = (products??[]).filter(p=>p.story_id===story&&covers(p.episode))
+  const mine = (orders??[]).filter(o=>(o.story??'greyhaven')===story&&covers(o.episode))
   const open = mine.find(o=>o.state==='pending')
   const rejected = !open && mine[0]?.state==='rejected'
   if (!payment || (!open && !options.length)) return <p className="payment-instructions">{fallback}</p>
@@ -377,7 +395,7 @@ export function EpisodePurchase({call,episode,playerId,products,orders,payment,b
     {rejected&&<p className="gh-purchase-warning">Your last payment report was not approved. Check the amount and reference, then try again or contact support.</p>}
     <p>Choose what to unlock. You will see how to pay on the next step.</p>
     {options.map(p=><button key={p.episode} disabled={busy} onClick={()=>void run(async()=>{
-      await call('v16_order',{p_id:crypto.randomUUID(),p_story:'greyhaven',p_episode:p.episode})
+      await call('v16_order',{p_id:crypto.randomUUID(),p_story:story,p_episode:p.episode})
       refresh()
     })}>Unlock {itemLabel(p.episode).toLowerCase()} · {money(p.price_minor,p.currency)}</button>)}
   </div>

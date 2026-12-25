@@ -33,7 +33,8 @@ export function visibleStories(catalog: readonly {id:string;status:string;sort_o
   return stories.filter(story=>{
     const record = records.get(story.id)
     return story.available && record && ((!record.version && import.meta.env.VITE_PLATFORM_V16!=='true') || record.version===story.contentVersion) &&
-      (import.meta.env.VITE_PLATFORM_V16!=='true'||record.status==='published') && ['testing','published'].includes(record.status)
+      // The server lists testing stories to staff only.
+      (import.meta.env.VITE_PLATFORM_V16!=='true'||['published','testing'].includes(record.status)) && ['testing','published'].includes(record.status)
       && ['testing','published'].includes(story.status)
   }).sort((a,b)=>(records.get(a.id)?.sort_order ?? a.order)-(records.get(b.id)?.sort_order ?? b.order))
 }

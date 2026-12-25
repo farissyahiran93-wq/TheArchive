@@ -1,4 +1,4 @@
-import {useCallback,useEffect,useState,type FormEvent,type ReactNode} from 'react'
+import {Fragment,useCallback,useEffect,useState,type FormEvent,type ReactNode} from 'react'
 import type {SupabaseClient} from '@supabase/supabase-js'
 
 // Staff console for the Firebase backend. Every action is authorized again by the API (role, MFA, audit log).
@@ -24,6 +24,8 @@ type Notify=(text:string,tone?:'ok'|'error')=>void
 const offset=new Date().getTimezoneOffset()
 const money=(minor?:number|null,currency?:string|null)=>minor==null||!currency?'—':currency+' '+(minor/100).toFixed(2)
 const item=(episode?:number|null)=>episode?'Episode '+episode:'All paid episodes'
+const titles:Record<string,string>={greyhaven:'Greyhaven',apartment307:'Apartment 307'}
+const title=(story?:string|null)=>story?titles[story]??story:'—'
 const date=(iso?:string|null)=>iso?new Date(iso).toLocaleString():'—'
 function ago(iso?:string|null){
  if(!iso)return '—'
@@ -139,7 +141,7 @@ function OverviewView({call,go}:Shared){
    </div>
    <h3 className="adm-sub">Recent approved payments</h3>
    {o.recent?.length?<table className="adm-table"><thead><tr><th>Player</th><th>Item</th><th>Amount</th><th>Reference</th><th>Approved</th></tr></thead>
-    <tbody>{o.recent.map((r,i)=><tr key={i}><td><button className="adm-link" onClick={()=>go('players',r.player)}>{r.player}</button></td><td>{item(r.episode)}</td>
+    <tbody>{o.recent.map((r,i)=><tr key={i}><td><button className="adm-link" onClick={()=>go('players',r.player)}>{r.player}</button></td><td>{title(r.story)} · {item(r.episode)}</td>
      <td>{money(r.price,r.currency)}</td><td><code>{r.reference??'—'}</code></td><td>{when(r.reviewed)}</td></tr>)}</tbody></table>:
     <p className="adm-empty">No payments approved this month.</p>}
   </>}
@@ -195,7 +197,7 @@ function OrderCard({order:o,call,notify,go,done}:{order:Order;call:Call;notify:N
    <div><button className="adm-link adm-strong" onClick={()=>go('players',o.player)}>{o.name||'Unnamed player'}</button> <code>{o.player}</code></div>
    <strong className="adm-amount">{money(o.price,o.currency)}</strong>
   </div>
-  <p className="adm-order-item">{o.story==='greyhaven'?'Greyhaven':o.story} · {item(o.episode)} · ordered {when(o.created)}</p>
+  <p className="adm-order-item">{title(o.story)} · {item(o.episode)} · ordered {when(o.created)}</p>
   {o.reference?<div className="adm-claim"><span>Reported reference</span><code>{o.reference}</code>
    {o.note&&<q>{o.note}</q>}<small>reported {when(o.claimed)}</small></div>:
    <p className="adm-muted">No payment reported yet.</p>}
@@ -221,7 +223,7 @@ function History({call,go}:Shared){
   <Loading rows={rows} error={error} empty="No payments reviewed yet."/>
   {!!rows?.length&&<table className="adm-table"><thead><tr><th>Result</th><th>Player</th><th>Item</th><th>Amount</th><th>Reference</th><th>Reason</th><th>Reviewed</th></tr></thead>
    <tbody>{rows.map(r=><tr key={r.id}><td><span className={'adm-pill adm-'+r.state}>{r.state}</span></td>
-    <td>{r.player?<button className="adm-link" onClick={()=>go('players',r.player??'')}>{r.name||r.player}</button>:'—'}</td><td>{item(r.episode)}</td>
+    <td>{r.player?<button className="adm-link" onClick={()=>go('players',r.player??'')}>{r.name||r.player}</button>:'—'}</td><td>{title(r.story)} · {item(r.episode)}</td>
     <td>{money(r.price,r.currency)}</td><td><code>{r.reference??'—'}</code></td><td>{r.reason}</td><td>{when(r.reviewed)}</td></tr>)}</tbody></table>}
  </>
 }
@@ -255,21 +257,22 @@ function PlayersView({call,notify,owner,initial,go}:Shared&{initial:string}){
 }
 function PlayerProfile({id,call,notify,owner,close}:{id:string;call:Call;notify:Notify;owner:boolean;close:()=>void;go:Shared['go']}){
  const {rows,error,load}=useRows<Profile>(call,'player-profile',{player:id})
- const [pending,setPending]=useState<{action:string;episode?:number}>()
+ const {rows:stories}=useRows<Story>(call,'stories')
+ const [pending,setPending]=useState<{action:string;episode?:number;story?:string}>()
  const [reason,setReason]=useState('')
  const [busy,setBusy]=useState(false)
  const p=rows?.[0]
- const owns=(n:number)=>p?.entitlements.some(e=>e.story==='greyhaven'&&e.episode===n&&e.active)
- const progress=p?.progress.find(x=>x.story==='greyhaven')
+ const owns=(story:string,n:number)=>p?.entitlements.some(e=>e.story===story&&e.episode===n&&e.active)
+ const shown=(stories??[]).filter(s=>s.cursor&&Number.isSafeInteger(s.episodes))
  const labels:Record<string,string>={grant:'Give access to',revoke:'Remove access to',verify:'Mark completed:',suspend:'Suspend account',restore:'Restore account'}
- function ask(action:string,episode?:number){setPending({action,episode});setReason(action==='grant'?'Manual access granted':action==='revoke'?'Access removed':action==='verify'?'Completion verified':'')}
+ function ask(action:string,episode?:number,story?:string){setPending({action,episode,story});setReason(action==='grant'?'Manual access granted':action==='revoke'?'Access removed':action==='verify'?'Completion verified':'')}
  async function submit(e:FormEvent){
   e.preventDefault()
   if(!pending||busy)return
   setBusy(true)
   try{
-   await call('manage',{action:pending.action,target:id,reason:reason.trim(),story:'greyhaven',episode:pending.episode})
-   notify('Saved: '+labels[pending.action]+(pending.episode?' episode '+pending.episode:'')+' for '+(p?.name??id)+'.')
+   await call('manage',{action:pending.action,target:id,reason:reason.trim(),story:pending.story??'greyhaven',episode:pending.episode})
+   notify('Saved: '+labels[pending.action]+(pending.episode?' '+title(pending.story)+' episode '+pending.episode:'')+' for '+(p?.name??id)+'.')
    setPending(undefined)
    await load()
   }catch(error){notify(failure(error),'error')}
@@ -282,21 +285,23 @@ function PlayerProfile({id,call,notify,owner,close}:{id:string;call:Call;notify:
    <div className="adm-profile-head">{p.avatar?<img src={p.avatar} alt="" referrerPolicy="no-referrer"/>:<i>{(p.name??'?').slice(0,1).toUpperCase()}</i>}
     <div><h3>{p.name||'Unnamed player'}</h3><code>{p.id}</code> <span className={'adm-pill adm-'+p.status}>{p.status}</span></div></div>
    <dl className="adm-facts"><dt>Joined</dt><dd>{date(p.created)}</dd><dt>Last active</dt><dd>{date(p.lastLogin)}</dd>
-    <dt>Greyhaven progress</dt><dd>{progress?'Episode '+(progress.episode??'—')+' · Scene '+(progress.scene??'—'):'Not started'}{progress?.saved&&<small> · saved {ago(progress.saved)}</small>}</dd></dl>
-   <h4>Greyhaven episodes</h4>
-   <ul className="adm-episodes"><li><span>Episode 1</span><b>Free</b></li>{[2,3,4,5].map(n=><li key={n}><span>Episode {n}</span>
-    {owns(n)?<b className="adm-yes">Unlocked</b>:<b className="adm-no">Locked</b>}
-    <span className="adm-mini">{owns(n)?<button onClick={()=>ask('revoke',n)}>Remove</button>:<button onClick={()=>ask('grant',n)}>Give access</button>}
-     <button onClick={()=>ask('verify',n-1)} title={'Lets the player continue past episode '+(n-1)}>Verify ep. {n-1}</button></span></li>)}</ul>
+    {p.progress.map(x=><Fragment key={x.story}><dt>{title(x.story)}</dt><dd>{'Episode '+(x.episode??'—')+' · Scene '+(x.scene??'—')}{x.saved&&<small> · saved {ago(x.saved)}</small>}</dd></Fragment>)}
+    {!p.progress.length&&<><dt>Progress</dt><dd>Not started</dd></>}</dl>
+   {shown.map(st=>{const sid=st.cursor!,free=st.free??0
+    return <Fragment key={sid}><h4>{title(sid)} episodes</h4>
+     <ul className="adm-episodes">{Array.from({length:st.episodes!},(_,i)=>i+1).map(n=>n<=free?<li key={n}><span>Episode {n}</span><b>Free</b></li>:
+      <li key={n}><span>Episode {n}</span>{owns(sid,n)?<b className="adm-yes">Unlocked</b>:<b className="adm-no">Locked</b>}
+       <span className="adm-mini">{owns(sid,n)?<button onClick={()=>ask('revoke',n,sid)}>Remove</button>:<button onClick={()=>ask('grant',n,sid)}>Give access</button>}
+        {sid==='greyhaven'&&<button onClick={()=>ask('verify',n-1,sid)} title={'Lets the player continue past episode '+(n-1)}>Verify ep. {n-1}</button>}</span></li>)}</ul></Fragment>})}
    {pending&&<form className="adm-review" onSubmit={e=>void submit(e)}>
-    <p><b>{labels[pending.action]}{pending.episode?' episode '+pending.episode:''}</b></p>
+    <p><b>{labels[pending.action]}{pending.episode?' '+title(pending.story)+' episode '+pending.episode:''}</b></p>
     <label>{pending.action==='verify'?'Completion evidence':'Reason (kept in the audit log)'}<input value={reason} onChange={e=>setReason(e.target.value)} required minLength={5} maxLength={300} autoFocus/></label>
     <div className="adm-actions"><button className={['revoke','suspend'].includes(pending.action)?'adm-danger':'adm-primary'} disabled={busy||reason.trim().length<5}>{busy?'Saving…':'Confirm'}</button>
      <button type="button" className="adm-ghost" onClick={()=>setPending(undefined)}>Cancel</button></div>
    </form>}
    <h4>Purchases</h4>
    {p.orders.length?<ul className="adm-history">{p.orders.map(o=><li key={o.id}><span className={'adm-pill adm-'+o.state}>{o.state==='pending'&&o.reference?'reported':o.state}</span>
-    <span>{item(o.episode)} · {money(o.price,o.currency)}</span>{o.reference&&<code>{o.reference}</code>}<small>{ago(o.created)}</small></li>)}</ul>:<p className="adm-muted">No purchases.</p>}
+    <span>{title(o.story)} · {item(o.episode)} · {money(o.price,o.currency)}</span>{o.reference&&<code>{o.reference}</code>}<small>{ago(o.created)}</small></li>)}</ul>:<p className="adm-muted">No purchases.</p>}
    {owner&&<div className="adm-actions adm-account">{p.status==='suspended'?<button className="adm-primary" onClick={()=>ask('restore')}>Restore account</button>:
     <button className="adm-danger" onClick={()=>ask('suspend')}>Suspend account</button>}</div>}
   </>}

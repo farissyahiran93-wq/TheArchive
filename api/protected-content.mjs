@@ -17,8 +17,8 @@ export default async function handler(req,res) {
   if (process.env.ARCHIVE_BACKEND==='firebase' && process.env.VITE_BACKEND==='firebase') {
     try {
       const {createFirebaseDelivery}=await import('../server/firebaseDelivery.mjs')
-      const {story,chapter,asset}=req.body??{}
-      const result=await createFirebaseDelivery()({authorization:req.headers.authorization,story,chapter,asset})
+      const {story,chapter,asset,version,name}=req.body??{}
+      const result=await createFirebaseDelivery()({authorization:req.headers.authorization,story,chapter,asset,version,name})
       return res.status(result.status).json(result.body)
     } catch { return res.status(503).json({error:'Content unavailable'}) }
   }

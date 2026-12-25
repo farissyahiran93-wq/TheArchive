@@ -61,9 +61,10 @@ function playerSummary(doc){
 }
 
 async function account({db,uid},profile){
+ const staff=profile.role==='admin'||profile.role==='owner'
  const user=db.collection('users').doc(uid)
  const [stories,progress,access,history]=await Promise.all([
-  db.collection('stories').where('status','==','published').limit(50).get(),
+  db.collection('stories').where('status','in',staff?['published','testing']:['published']).limit(50).get(),
   user.collection('progress').limit(50).get(),user.collection('entitlements').limit(200).get(),
   db.collection('orders').where('uid','==',uid).limit(30).get()])
  const settings=(await db.doc('platformSettings/main').get()).data()
@@ -75,12 +76,19 @@ async function account({db,uid},profile){
   if(s.sales)for(const [n,item] of Object.entries(s.products??{})){
    if(item.enabled)products.push({story_id:doc.id,episode:Number(n),currency:item.currency,price_minor:item.price})
   }
-  return {id:doc.id,status:s.status,version:s.version,sort_order:s.order??1}
+  return {id:doc.id,status:s.status,version:s.version,sort_order:s.order??1,episodes:s.episodes,free:s.free}
  })
- const chapters=[1,...access.docs.filter(d=>d.get('story')==='greyhaven'&&d.get('active')).map(d=>d.get('episode'))]
+ // Episodes each story opens for this account: free ones and purchases; staff test every episode.
+ const owned=story=>access.docs.filter(d=>d.get('story')===story&&d.get('active')).map(d=>d.get('episode'))
+ const range=n=>Array.from({length:Number.isSafeInteger(n)&&n>0&&n<=100?n:0},(_,i)=>i+1)
+ const unlocked=Object.fromEntries(stories.docs.map(doc=>{
+  const s=doc.data()
+  return [doc.id,staff?range(s.episodes):[...new Set([...range(s.free),...owned(doc.id)])].sort((a,b)=>a-b)]
+ }))
+ const chapters=staff?range(5):[1,...owned('greyhaven')]
  return {id:profile.id,name:profile.name,role:profile.role,story:'greyhaven',catalog,positions,products,chapters,
   registered:iso(profile.created),active:iso(profile.lastLogin),orders:history.docs.map(orderSummary).sort(newestFirst),
-  payment:settings?.ordersEnabled===true?publicPayment(settings.payment):null,
+  payment:settings?.ordersEnabled===true?publicPayment(settings.payment):null,access:unlocked,
   progress:latest&&{chapter:latest.episode,scene:latest.scene,saved:iso(latest.saved)}}
 }
 
@@ -336,7 +344,7 @@ export async function dispatch(ctx,op,p={}){
    return true
   }
   case 'v12_start_game':case 'v12_list_playthroughs':case 'v12_read_save':case 'v12_write_save':
-  case 'v15_read_save':case 'v16_save':return saveAction(ctx,op,p)
+  case 'v15_read_save':case 'v16_save':return saveAction({...ctx,staff:profile.role==='admin'||profile.role==='owner'},op,p)
   case 'v16_order':return order(ctx,p,profile)
   case 'v16_order_claim':return claim(ctx,p)
   case 'dashboard':case 'manage':

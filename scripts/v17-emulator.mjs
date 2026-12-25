@@ -129,6 +129,10 @@ try{
  const story='fixture-north'
  const draft={p_owner:player.uid,p_story:story,p_request:id(),p_run:null,p_revision:0,p_episode:1,p_scene:1,p_version:1,p_snapshot:{story,clue:true}}
  await assert.rejects(call(player,'v16_save',{...draft,p_episode:2}),/Forbidden/)
+ // Staff test any chapter without purchase: saves in a paid chapter and every Greyhaven episode.
+ assert.equal((await call(admin,'v16_save',{...draft,p_owner:admin.uid,p_request:id(),p_episode:2})).revision,1)
+ assert.equal(await episodeAccess(admin,'greyhaven',5),true)
+ assert.deepEqual((await call(admin,'v16_account')).access['fixture-north'],[1,2,3,4,5])
  await assert.rejects(call(player,'v16_save',{...draft,p_scene:11}))
  const initial=await call(player,'v16_save',draft)
  assert.deepEqual(await call(player,'v16_save',draft),initial)
