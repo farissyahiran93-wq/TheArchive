@@ -1,5 +1,17 @@
 # Payments, receipts and entitlements
 
+## Firebase manual payment report · 25 December 2026
+
+Owner decision: payments stay manual for now (no gateway); Android buys on the web only, so the app shows no payment link.
+
+1. The owner saves payment details in Administration → Settings (method, optional bank, account name, account number or DuitNow ID, optional note; `manage` action `payment`, owner only, audited) and turns orders on. `settings` now merges, so switching orders keeps the details.
+2. A locked episode shows its price options. Choosing one creates the existing `v16_order`. The player then sees the details with their Player ID as the transfer note.
+3. After paying, the player sends the transaction reference with **I've paid** (`v16_order_claim`): own pending order only; spaces removed, then 4–40 letters, numbers, `-` or `_`; optional note up to 200 characters. It can be changed while the order is pending. It never grants access by itself.
+4. Administration → Payments lists pending orders, reported ones first, with player name, item, amount and reference. Staff check the transfer in the bank or e-wallet, then Approve (reference prefilled, still unique per payment) or Reject. Approval unlocks the episodes in the same transaction as before. The reference is now also kept on the order and its review for the History tab.
+5. Overview counts payments to review and payments still waiting, plus this month's approved revenue (month in the operator's time zone). Players can be searched by Player ID or name prefix; a profile shows progress, episode access (give/remove/verify), purchases and, for the owner, suspend/restore.
+
+All new queries use single fields, so no composite Firestore index is needed. Payment components live in `src/Account.tsx` (already approved for the public player) so the release audit's module list is unchanged. Tests: `src/backend/firebasePayments.test.js`; emulator coverage added to `scripts/v17-emulator.mjs`.
+
 ## V16 local implementation · 23 December 2026
 
 Enable a priced story_products row and sales separately through owner-only v16_manage. A player supplies an order UUID, story and product to v16_order. The database snapshots price, currency and coverage. Zero covers all paid episodes. A pending overlap or existing access refuses the request. Keep the order UUID for retries. The UI displays price in hundredths, so configure two-decimal currencies only in this pilot.

@@ -30,7 +30,8 @@ function OtherStory({game}:{game:Extra}){
 }
 type Profile = {
   staffView?:boolean
-  orders?:{id:string;state:string}[]
+  orders?:PlayerOrder[]
+  payment?:PaymentDetails|null
   positions?:Record<string,{episode:number;scene:number}>
   products?:{story_id:string;episode:number;price_minor:number;currency:string}[]
   name: string | null
@@ -253,7 +254,7 @@ export default function Account() {
     <button onClick={()=>setEditing(true)}>Edit name</button>
     <p>Player ID · {profile.id}</p>
     {profile.staffView&&<a href="/admin">Administration</a>}
-    {profile.orders?.map(order=><p key={order.id}>Order {order.id} · {order.state}</p>)}
+    <OrderHistory orders={profile.orders}/>
     <button onClick={()=>void run(async()=>{await navigator.clipboard.writeText(profile.id);setNotice('ID copied.')})}>Copy Player ID</button>
     {profile.registered && <p>Joined · {new Date(profile.registered).toLocaleDateString()}</p>}
     {profile.active && <p>Last active · {new Date(profile.active).toLocaleString()}</p>}
@@ -306,7 +307,9 @@ export default function Account() {
         <button disabled={busy} onClick={()=>void run(async()=>{await navigator.clipboard.writeText(profile.id);setNotice('Player ID copied.')})}>Copy Player ID</button>
         {unlocked?<><p>Previous episodes must be completed and verified.</p>
           <button disabled={busy} onClick={()=>openStory(selected)}>Start or continue Episode {selected}</button></>:
-          <p className="payment-instructions">{import.meta.env.VITE_PAYMENT_INSTRUCTIONS?.trim() || 'Provide your Player ID to the administrator for manual access approval.'}</p>}
+          <EpisodePurchase call={async(op,params)=>{const {error}=await api.rpc(op,params);if(error)throw error}} episode={selected} playerId={profile.id} products={platformV16?profile.products:undefined} orders={profile.orders}
+            payment={profile.payment} busy={busy} run={run} copy={(text,label)=>void run(async()=>{await navigator.clipboard.writeText(text);setNotice(label)})}
+            fallback={import.meta.env.VITE_PAYMENT_INSTRUCTIONS?.trim() || 'Provide your Player ID to the administrator for manual access approval.'}/>}
         <button disabled={busy} onClick={()=>window.dispatchEvent(new Event('account-refresh'))}>Refresh Access</button>
         <button disabled={busy} onClick={()=>{select(0);if(playing)window.dispatchEvent(new Event('archive-home'))}}>Return to story menu</button>
         {playing&&<button disabled={busy} onClick={()=>select(0)}>Close</button>}
@@ -316,4 +319,108 @@ export default function Account() {
     {busy && !selected && <output className="gh-update">Checking account and story access…</output>}
     {notice && !selected && <output className="gh-update">{notice}</output>}
   </>
+}
+
+// ---------- Manual payment: details, "I've paid" report and order status ----------
+type PaymentDetails = {method:string;bank:string;accountName:string;account:string;note:string}
+type PlayerOrder = {
+  id:string;state:string;story?:string;episode?:number;price?:number;currency?:string
+  created?:string|null;reference?:string|null;note?:string;claimed?:string|null
+}
+type Product = {story_id:string;episode:number;price_minor:number;currency:string}
+
+const money = (minor?:number,currency?:string) => minor===undefined||!currency ? '' : currency+' '+(minor/100).toFixed(2)
+const itemLabel = (episode?:number) => episode ? 'Episode '+episode : 'All paid episodes'
+/** Same rule as the server: spaces are ignored, then 4–40 letters, numbers, - or _. */
+const cleanReference = (value:string) => value.replace(/\s+/g,'')
+const validReference = (value:string) => /^[A-Za-z0-9_-]{4,40}$/.test(cleanReference(value))
+
+function orderStatus(order:PlayerOrder) {
+  if (order.state==='approved') return 'Approved'
+  if (order.state==='rejected') return 'Not approved'
+  return order.reference ? 'Payment reported · waiting for approval' : 'Waiting for payment'
+}
+const refresh = () => window.dispatchEvent(new Event('account-refresh'))
+
+/** The player's own orders for this story, newest first. Shown in the profile. */
+export function OrderHistory({orders}:{orders?:PlayerOrder[]}) {
+  if (!orders?.length) return null
+  return <section className="gh-orders" aria-label="Purchases">
+    <h3>Purchases</h3>
+    <ul>{orders.map(o=><li key={o.id} data-state={o.state}>
+      <span>{itemLabel(o.episode)}{o.price!==undefined?' · '+money(o.price,o.currency):''}</span>
+      <strong>{orderStatus(o)}</strong>
+      {o.reference&&<small>Ref {o.reference}</small>}
+    </li>)}</ul>
+  </section>
+}
+
+/**
+ * Locked-episode purchase: choose an item, pay by the owner's published method, then report the transfer reference.
+ * An administrator checks the transfer and approves; access opens on the next account refresh.
+ */
+export function EpisodePurchase({call,episode,playerId,products,orders,payment,busy,run,copy,fallback}:{
+  call:(op:string,params:Record<string,unknown>)=>Promise<void>;episode:number;playerId:string;products?:Product[];orders?:PlayerOrder[];payment?:PaymentDetails|null
+  busy:boolean;run:(action:()=>Promise<void>)=>Promise<void>;copy:(text:string,label:string)=>void;fallback:string
+}) {
+  const [reference,setReference] = useState('')
+  const [note,setNote] = useState('')
+  const [editing,setEditing] = useState(false)
+  const covers = (n?:number) => n===episode || n===0
+  const options = (products??[]).filter(p=>p.story_id==='greyhaven'&&covers(p.episode))
+  const mine = (orders??[]).filter(o=>(o.story??'greyhaven')==='greyhaven'&&covers(o.episode))
+  const open = mine.find(o=>o.state==='pending')
+  const rejected = !open && mine[0]?.state==='rejected'
+  if (!payment || (!open && !options.length)) return <p className="payment-instructions">{fallback}</p>
+
+  if (!open) return <div className="gh-purchase">
+    {rejected&&<p className="gh-purchase-warning">Your last payment report was not approved. Check the amount and reference, then try again or contact support.</p>}
+    <p>Choose what to unlock. You will see how to pay on the next step.</p>
+    {options.map(p=><button key={p.episode} disabled={busy} onClick={()=>void run(async()=>{
+      await call('v16_order',{p_id:crypto.randomUUID(),p_story:'greyhaven',p_episode:p.episode})
+      refresh()
+    })}>Unlock {itemLabel(p.episode).toLowerCase()} · {money(p.price_minor,p.currency)}</button>)}
+  </div>
+
+  const report = !open.reference || editing
+  return <div className="gh-purchase">
+    <ol className="gh-steps">
+      <li>
+        <b>Pay {money(open.price,open.currency)}</b> for {itemLabel(open.episode).toLowerCase()}
+        <dl className="gh-paydetails">
+          <dt>Method</dt><dd>{payment.method}</dd>
+          {payment.bank&&<><dt>Bank</dt><dd>{payment.bank}</dd></>}
+          <dt>Account name</dt><dd>{payment.accountName}</dd>
+          <dt>Account / ID</dt><dd><span>{payment.account}</span>
+            <button type="button" className="gh-copy" onClick={()=>copy(payment.account,'Account number copied.')}>Copy</button></dd>
+          <dt>Transfer note</dt><dd><span>{playerId}</span>
+            <button type="button" className="gh-copy" onClick={()=>copy(playerId,'Player ID copied.')}>Copy</button></dd>
+        </dl>
+        {payment.note&&<p className="gh-paynote">{payment.note}</p>}
+      </li>
+      <li>
+        <b>Report your payment</b>
+        {report ? <form onSubmit={e=>{
+          e.preventDefault()
+          if (busy || !validReference(reference)) return
+          void run(async()=>{
+            await call('v16_order_claim',{p_order:open.id,p_reference:cleanReference(reference),p_note:note.trim()})
+            setEditing(false)
+            refresh()
+          })
+        }}>
+          <label>Transaction reference<input value={reference} onChange={e=>setReference(e.target.value)} maxLength={60}
+            placeholder="As shown in your bank or e-wallet receipt" autoComplete="off" required aria-invalid={!!reference&&!validReference(reference)}/></label>
+          {!!reference&&!validReference(reference)&&<small role="alert">Use 4–40 letters, numbers, - or _.</small>}
+          <label>Note (optional)<input value={note} onChange={e=>setNote(e.target.value)} maxLength={200} placeholder="e.g. paid from Maybank at 9:15 pm"/></label>
+          <button disabled={busy||!validReference(reference)}>I've paid</button>
+          {editing&&<button type="button" disabled={busy} onClick={()=>setEditing(false)}>Cancel</button>}
+        </form> : <div className="gh-reported">
+          <p>Payment reported · Ref <b>{open.reference}</b></p>
+          <p>An administrator will check it and unlock the episode. Tap Refresh Access to see the result.</p>
+          <button type="button" disabled={busy} onClick={()=>{setReference(open.reference??'');setNote(open.note??'');setEditing(true)}}>Change reference</button>
+        </div>}
+      </li>
+    </ol>
+  </div>
 }
