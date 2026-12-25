@@ -83,3 +83,7 @@ details.gh-profile:not(.qa-tools):not([open]) {display:none}
 .gh-orders li strong {font-size:.85rem;color:#bde5d3}
 .gh-orders li[data-state="rejected"] strong {color:#f0c18a}
 .gh-orders li small {color:#8fb3a8}
+/* Additional stories fill the screen below a thin bar back to the library */
+.gh-extra-bar {position:fixed;top:0;left:0;right:0;height:40px;z-index:1500;display:flex;align-items:center;gap:.6rem;padding:0 .5rem;background:#091211;border-bottom:1px solid #20363d;color:#bde5d3;font:600 .9rem system-ui,sans-serif}
+.gh-extra-bar button {margin:0;padding:.3rem .7rem;font-size:.85rem}
+.story-host {position:fixed;top:40px;left:0;right:0;bottom:0;display:block;z-index:1400}

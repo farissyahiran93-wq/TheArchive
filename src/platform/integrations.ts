@@ -2,6 +2,7 @@ import type {SupabaseClient} from '@supabase/supabase-js'
 import {registry,type Manifest} from './manifest'
 import {authorizedBytes,storyMedia} from './runtime'
 import {storyService} from './storyService'
+import {apartment307} from '../stories/apartment307/manifest.generated'
 
 export type Adapter = (context:{
  story:Manifest
@@ -47,4 +48,7 @@ export function integrations(entries:Manifest[],adapters:ReadonlyMap<string,Adap
   }
  }
 }
-export const additional=integrations([],new Map())
+// Apartment 307: the manifest pins each chapter package; the app itself loads only when the story is opened.
+export const additional=integrations([apartment307],new Map<string,Adapter>([
+ ['apartment307',async context=>(await import('../stories/apartment307/adapter')).apartment307Adapter(context)],
+]))

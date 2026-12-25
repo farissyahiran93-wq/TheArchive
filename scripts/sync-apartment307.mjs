@@ -1,0 +1,87 @@
+// Copies the Apartment 307 app (engine, screens, media registry) from the Apartment308 project into
+// src/stories/apartment307/app. Chapter content is NOT copied: chapters ship as protected packages
+// (scripts/package-apartment307.mjs). Apartment308 stays the source; rerun this after changing it.
+//   node scripts/sync-apartment307.mjs "D:\Web app\Apartment308"
+import {createHash} from 'node:crypto'
+import {existsSync,mkdirSync,readFileSync,readdirSync,rmSync,statSync,writeFileSync} from 'node:fs'
+import {join,relative,resolve} from 'node:path'
+
+const source=resolve(process.argv[2]??'')
+const src=join(source,'src')
+if(!process.argv[2]||!existsSync(join(src,'platform.ts'))||!existsSync(join(src,'narrative','index.ts')))
+ throw Error('Give the Apartment308 folder (it must contain src/platform.ts and src/narrative/index.ts)')
+const target=resolve('src/stories/apartment307/app')
+
+// Everything the app needs at runtime, except chapter content, the standalone entry and tests.
+const skip=rel=>rel==='main.tsx'||rel==='narrative/index.ts'||rel.startsWith('narrative/chapters/')||/\.test\.tsx?$/.test(rel)
+const files=[]
+function walk(dir){
+ for(const name of readdirSync(dir).sort()){
+  const path=join(dir,name),rel=relative(src,path).replaceAll('\\','/')
+  if(statSync(path).isDirectory())walk(path)
+  else if(!skip(rel))files.push(rel)
+ }
+}
+walk(src)
+
+rmSync(target,{recursive:true,force:true})
+mkdirSync(target,{recursive:true})
+const record={},copies={}
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
+for(const rel of files){
+ mkdirSync(join(target,rel,'..'),{recursive:true})
+ // line endings are normalised so the copy (and its hash) is the same on Windows and on the build server
+ let bytes=Buffer.from(readFileSync(join(src,rel),'utf8').replace(/\r\n/g,'\n'))
+ record[rel]=sha(bytes)
+ if(rel==='styles.css'){
+  // The app is mounted inside a shadow root: page-level selectors become the host.
+  let css=bytes.toString('utf8').replace(/\r\n/g,'\n')
+  css=css.replace(/^:root\s*\{/m,':host {').replace(/^html,\s*body,\s*#root\s*\{/m,'.apt-root { position:relative;')
+  // The host gives the app the screen below The Archive's bar, so the phone fills its box instead of the viewport.
+  if((css.match(/100dvh/g)??[]).length!==1)throw Error('styles.css: expected one 100dvh (the .phone box)')
+  css=css.replace('100dvh','100%')
+  // the game fills the story frame below the Library bar, not the browser window
+  if(!css.includes('.stage { min-height:100%;')||(css.match(/96vh/g)??[]).length!==1)throw Error('styles.css changed shape: update the stage sizing rewrite')
+  css=css.replace('.stage { min-height:100%;','.stage { min-height:100%; height:100%;').replace('96vh','96%')
+  if(!css.includes(':host {')||!css.includes('.apt-root { position:relative;'))throw Error('styles.css changed shape: update the shadow-root rewrite')
+  bytes=Buffer.from(css)
+ }
+ if(rel==='media/manifest.ts'){
+  // Media entries (descriptions, transcripts) travel with their chapter's package; the app starts with none.
+  const text=bytes.toString('utf8'),at=text.indexOf('export const MEDIA: Record<string, MediaAsset> =')
+  if(at<0||!/\] as MediaAsset\[\]\)\.map\(\(a\) => \[a\.id, a\]\)\);\s*$/.test(text))throw Error('media/manifest.ts changed shape: update the MEDIA rewrite')
+  bytes=Buffer.from(text.slice(0,at)+'/** Filled from chapter packages as chapters load (see ../../chapters.ts). */\nexport const MEDIA: Record<string, MediaAsset> = {};\n')
+ }
+ if(rel==='narrative/ending.ts'){
+  // Ending text travels with the last chapter's package.
+  const text=bytes.toString('utf8'),start=text.indexOf('// ENDING-TEXT-START'),end=text.indexOf('// ENDING-TEXT-END')
+  if(start<0||end<start)throw Error('narrative/ending.ts changed shape: update the ending rewrite')
+  let rest=text.slice(0,start)+"// Filled from the last chapter's package (see ../../chapters.ts).\nexport const ENDING_TEXT: EndingText = { title: 'Apartment 307', verdict: '', routes: [], moments: [], leaves: '', undecided: '', stayed: '', last: '' };\n"+text.slice(end+'// ENDING-TEXT-END'.length)
+  // the route and moment tables now only exist in the package
+  rest=rest.replace(/const ROUTE_LINES: \[flag: string, line: string\]\[\] = \[[\s\S]*?\n\];\n/,'').replace(/\/\*\*[^\n]*\*\/\nconst MOMENTS: \[flag: string, line: string\]\[\] = \[[\s\S]*?\n\];\n/,'').replace(/\/\*\*[^\n]*\*\/\n(?=\n*export interface EndingSummary)/,'')
+  if(/ROUTE_LINES|MOMENTS/.test(rest))throw Error('narrative/ending.ts tables not removed')
+  bytes=Buffer.from(rest)
+ }
+ writeFileSync(join(target,rel),bytes)
+ copies[rel]=sha(bytes)
+}
+
+// Chapter list without content: chapters are added in order from their packages (see ../chapters.ts).
+const index=readFileSync(join(src,'narrative','index.ts'),'utf8')
+const planned=/export const PLANNED_CHAPTERS = \[[\s\S]*?\];/.exec(index)?.[0]
+if(!planned)throw Error('PLANNED_CHAPTERS not found in narrative/index.ts')
+writeFileSync(join(target,'narrative','index.ts'),`// Generated by scripts/sync-apartment307.mjs. Do not edit: chapters arrive as packages (../../chapters.ts).
+import type { ChapterDef, CompiledScene } from '../engine/types';
+
+${planned}
+
+/** Every planned chapter is offered in The Archive (paid ones through the purchase dialog); content is filled in on load. */
+export const CHAPTERS: ChapterDef[] = PLANNED_CHAPTERS.map((c) => ({ number: c.number, title: c.title, objective: '', scenes: [] }));
+
+/** Compiled scenes of the chapters loaded so far, in story order. Shared with the engine by reference. */
+export const SCENES: CompiledScene[] = [];
+`)
+copies['narrative/index.ts']=sha(Buffer.from(readFileSync(join(target,'narrative','index.ts'),'utf8').replace(/\r\n/g,'\n')))
+// files: the Apartment308 sources; copies: what was written here. The release audit only lets these exact copies into the player.
+writeFileSync(resolve('src/stories/apartment307/SOURCE.json'),JSON.stringify({source:'Apartment308',files:record,copies},null,1)+'\n')
+console.log('Copied',files.length,'files to',relative(process.cwd(),target))

@@ -296,7 +296,7 @@ export default function Account() {
   }
   const unlocked=profile.chapters.includes(selected)
   return <>
-    {extra ? <><button onClick={()=>setExtra(undefined)}>Back to library</button><OtherStory game={extra}/></> : playing ? <Investigation game={playing.game} start={playing.start} chapters={profile.chapters}/> :
+    {extra ? <><div className="gh-extra-bar"><button onClick={()=>setExtra(undefined)}>‹ Library</button><span>{additional.stories.find(s=>s.id===extra.id)?.title}</span></div><OtherStory game={extra}/></> : playing ? <Investigation game={playing.game} start={playing.start} chapters={profile.chapters}/> :
       <Library positions={profile.positions} catalog={profile.catalog ?? []} position={position} profile={account} restore={restorePrompt} open={id=>{if((restore&&id==='greyhaven')||busy)return
         if(id==='greyhaven')openStory()
         else if(platformV16)void run(async()=>setExtra(await additional.open(id,api,accountId.current,profile.id,localStorage,{
