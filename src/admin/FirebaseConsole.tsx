@@ -20,6 +20,8 @@ type Log={cursor?:string;action:string;target?:string;story?:string;episode?:num
 type Call=<T>(op:string,params?:Record<string,unknown>)=>Promise<T>
 type Notify=(text:string,tone?:'ok'|'error')=>void
 
+// Operator's time zone for "this month" (e.g. -480 for Malaysia), read once rather than during render.
+const offset=new Date().getTimezoneOffset()
 const money=(minor?:number|null,currency?:string|null)=>minor==null||!currency?'—':currency+' '+(minor/100).toFixed(2)
 const item=(episode?:number|null)=>episode?'Episode '+episode:'All paid episodes'
 const date=(iso?:string|null)=>iso?new Date(iso).toLocaleString():'—'
@@ -67,7 +69,7 @@ export function FirebaseConsole({client,logout,owner}:{client:SupabaseClient;log
   return ()=>removeEventListener('popstate',back)
  },[])
  const refreshBadge=useCallback(()=>{
-  call<Overview[]>('dashboard',{section:'overview',offset:new Date().getTimezoneOffset()}).then(([o])=>setBadge(o?.awaitingReview??0)).catch(()=>{})
+  call<Overview[]>('dashboard',{section:'overview',offset}).then(([o])=>setBadge(o?.awaitingReview??0)).catch(()=>{})
  },[call])
  useEffect(()=>{refreshBadge()},[refreshBadge])
  const shared={call,notify,owner,refreshBadge,go}
@@ -119,7 +121,7 @@ function Head({title,children,sub}:{title:string;children?:ReactNode;sub?:ReactN
 
 // ---------- Overview ----------
 function OverviewView({call,go}:Shared){
- const {rows,error,load}=useRows<Overview>(call,'overview',{offset:new Date().getTimezoneOffset()})
+ const {rows,error,load}=useRows<Overview>(call,'overview',{offset})
  const o=rows?.[0]
  const revenue=Object.entries(o?.revenueMonth??{})
  return <>
