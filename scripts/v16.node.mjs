@@ -2,6 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {verifyDeployment} from './prepare-vercel-player.mjs'
 import {createProtectedDelivery} from '../server/protectedDelivery.mjs'
+test('Firebase selection stops legacy deployment before any network request',async()=>{
+ for(const key of ['VITE_BACKEND','ARCHIVE_BACKEND'])
+  await assert.rejects(verifyDeployment({[key]:'firebase',VERCEL_ENV:'production'},()=>assert.fail()),/Firebase release review required/)
+})
 test('deployment rejects target mismatch, absent readiness or nullable result',async()=>{
  const env={VERCEL_ENV:'production',SUPABASE_URL:'https://pekrbzxfcxtcrdpvvxaw.supabase.co',VITE_PLATFORM_V16:'true',V16_CALLBACK_ORIGIN:'https://www.thearchivegame.space',SUPABASE_SECRET_KEY:'test'}
  for(const key of ['SUPABASE_URL','VITE_PLATFORM_V16','V16_CALLBACK_ORIGIN'])await assert.rejects(verifyDeployment({...env,[key]:'wrong'},()=>assert.fail()),/Unexpected/)

@@ -4,11 +4,12 @@ import './library.css'
 
 export function Library({catalog,positions={},position,open,profile,restore}:{catalog:Parameters<typeof visibleStories>[0];position?:string;positions?:Record<string,{episode:number;scene:number}>;open:(id:string)=>void;profile:ReactNode;restore?:ReactNode}) {
   const available = visibleStories(catalog)
-  const [tab,setTab] = useState('Home')
+  const firebase=import.meta.env.VITE_BACKEND==='firebase'
+  const [tab,setTab] = useState(firebase&&location.pathname==='/profile'?'Profile':firebase&&location.pathname==='/my-cases'?'My Cases':'Home')
   return <main className="archive-library">
     <header><strong>THEARCHIVE</strong><nav aria-label="Platform">
       {['Home','My Cases','Profile'].map(label=><button key={label} aria-current={tab===label?'page':undefined}
-        onClick={()=>setTab(label)}>{label}</button>)}
+        onClick={()=>{setTab(label);if(firebase)history.replaceState(null,'','/'+label.toLowerCase().replace(' ','-'))}}>{label}</button>)}
     </nav></header>
     <section key={tab}>
       <p className="archive-motto">Every Story Hides a Truth.</p>

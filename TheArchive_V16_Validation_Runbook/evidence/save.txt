@@ -1,0 +1,6 @@
+Preflight passed with 5 private buckets and 16 statements
+Fresh V12 to V15.1 passed with two distinct accounts, stable IDs and free-only runtime access.
+V16 roles, catalogue, isolation, receipts, payment replay, bundles, revoke, progression and audit passed
+ready [ { v16_ready: true } ]
+save/read/retry/conflict/account separation OK
+V16 migration preserves historical rows

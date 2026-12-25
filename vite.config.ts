@@ -94,8 +94,10 @@ export default defineConfig(({ mode }) => ({
         [...new Set(chunks.flatMap(chunk => chunk.lucideModules))].map(async path =>
           [path, createHash('sha256').update(await readFile(path)).digest('hex')]),
       ))
-      await mkdir('artifacts/v151-inventory', {recursive:true})
-      await writeFile('artifacts/v151-inventory/public-module-graph.json',JSON.stringify({version:3,chunks,importers:publicModuleImporters,lucideSourceHashes},null,2)+'\n')
+      const graphDir = process.env.VITE_BACKEND === 'firebase' ? 'dist-ssr/v17-inventory'
+        : process.env.PLAYWRIGHT_QA_OPENING === '1' ? 'dist-ssr/playwright-inventory' : 'artifacts/v151-inventory'
+      await mkdir(graphDir, {recursive:true})
+      await writeFile(graphDir+'/public-module-graph.json',JSON.stringify({version:3,chunks,importers:publicModuleImporters,lucideSourceHashes},null,2)+'\n')
     },
   } satisfies Plugin, {
     name: 'public-reviewed-media',
@@ -118,10 +120,12 @@ export default defineConfig(({ mode }) => ({
       }
     },
   }, episodeRegistry(1)] : [])],
-  server: { watch: { ignored: ['**/dist-ssr/**', '**/android/**', '**/.npm-cache/**', '**/.gradle-user-home/**', '**/test-results/**'] } },
+  // A dev-server reload resets the phone during long, clock-controlled scenarios.
+  server: mode === 'compatibility-qa' ? { hmr: false, watch: null } :
+    { watch: { ignored: ['**/dist-ssr/**', '**/android/**', '**/.npm-cache/**', '**/.gradle-user-home/**', '**/test-results/**'] } },
   test: {
     environment: 'jsdom',
-    exclude: [...configDefaults.exclude, 'tests/e2e/**', '**/test-results/**'],
+    exclude: [...configDefaults.exclude, 'dist-ssr/**', 'tests/e2e/**', '**/test-results/**'],
   },
 }))
 

@@ -1,0 +1,326 @@
+{
+  "scope": "demo-thearchive",
+  "base": "5a734f8deadfb6f7efde13a25d868393495243fe8c1371a0508fb09583e712d6",
+  "graph": "4a682a905beb1507a8c288f4bfaecc439948ebcd417541c67d55f9a256008b04",
+  "entry": "assets/index-tkRy_x9o.js",
+  "shell": {
+    "index.html": "67f06ff032016fe575720d1e10c52c3929c6948397c9fe7039379721c36e2b16",
+    "assets/index-tkRy_x9o.js": "2399c13f3e80d26d2810e36ffb022df4731a50ae980147e536efb3ad4ade8741",
+    "assets/playerBackend-B9XsxQTt.js": "1bddf6d9b7dcd7527d455052e4669bdea4edde938da8f101c340a44ede0c390b",
+    "assets/syncJournal-aSZRlecv.js": "e5e1f548a7f3517e569fd909bbad950f0e5da6202b3992b4b77e12e460543fe6"
+  },
+  "inputs": {
+    ".env.firebase.example": "94526e5e5c95d361e370624832a0c1bfe4ef3ccdb4c3c3031bb09fe351fe4045",
+    "api/admin-overview.mjs": "86b319f95787432cbc77ff5c18291aa139ff0ca62ab9cfd00d04c95298f7da93",
+    "api/firebase.mjs": "ef3539696879d1e1dbefb134fddb1eb8ebdbcc8c6ea62333cfbc4ba2bdaf8afc",
+    "api/protected-content.mjs": "3a6af55be21138938387cdd5b5bb5370f838aff0a44ebae5ad381bf6ac39af02",
+    "firebase.json": "b6c17d9c8086b8837202bdea8b2cfa82d652f3b8f7381a3ab12beed3680d8819",
+    "firestore.indexes.json": "dcf4b0067badea08f169923bbc72c71755a1d07f22f7a6ab1f266ba789a00159",
+    "firestore.rules": "d8bf6bb4348b8c9e7914b426918b858f542f1aed64bb27c8e9a6b499244d4951",
+    "package-lock.json": "0762e8ee2f1a95c720c5281abbcfbfeea6e20bfd8f8e64cb1a5050890a43f2db",
+    "package.json": "8481eb1548d2dfeabc884014a2799644ca3432038575096aaed7085ffc3bfca6",
+    "scripts/audit-public-soft-launch.mjs": "a546d225b603be741fa58127541ad362a442348e842795df716427a4a3c4691c",
+    "scripts/package-v151.mjs": "957d1f5567851703aef315c72439de6096df167dbca93a084690d3360bd3f657",
+    "scripts/prepare-vercel-player.mjs": "d466344a7391cd6e4ea0ace66e79fd7e462c935c387a425e6f156728bfca0ace",
+    "scripts/v16-candidate-check.mjs": "249876582ad744b1212657f1df5dcd0cdecd97624c5f292849cefde8d865fbb1",
+    "scripts/v17-audit-inventory.mjs": "188575715ad8577976354094901cf17abd3a631a312eda223ecd9958d614551c",
+    "scripts/v17-audit.node.mjs": "343f9233e1624ebf2e1517871ff44beb6c36e84274ef428d277cb23b2be7acb5",
+    "scripts/v17-local.mjs": "5a89a37d2469ce60fa3d75586d48bb53d34568423ef531d36bd7b646ea0f6eaa",
+    "scripts/verify-v151.mjs": "7f46110d26317609dc3b380e4d1174e00a6536c3564bc5cc9ec037faa5328923",
+    "server/firebaseAccess.mjs": "50e050068c55379200a0236785b3b78be5ff053a7a6748b38c76aecdd595dd91",
+    "server/firebaseAdmin.mjs": "e7b26f286d1dd5a74a8c62d713ccafee237bfaf82cfb821dd523ee05b4d8575f",
+    "server/firebasePlatform.mjs": "1874746973e9edfb5eecd4432fcdfe65beb524306c9ebd381f239d66e03173b5",
+    "server/firebaseSave.mjs": "ed0866383deb9ffc9979eb6f613fde2d75f2de464e712d3711627405120b80a0",
+    "server/protectedDelivery.mjs": "8bb4eb36f5cb11a8d21c0c103500e90f203bfc24bf1cbae9e2d089fd41fa80c7",
+    "src/Account.tsx": "44fdd5fe842d25b5d9bc94171353939abd5b879b4bf1a448350b10ab45e0c481",
+    "src/admin/AdminApp.tsx": "305ed9ff75cd41401ec7a2d2a88ea1aadd23d6d36677eb846997df5fe4d970a6",
+    "src/admin/FirebaseConsole.tsx": "c22fb6bee47856871404909d0c2f421170343b3a694f07498eed3f4053d5480d",
+    "src/admin/PlatformConsole.tsx": "8cfc07aad73d9e8bfa0c904ba877cfce3f64ac1e599dcc0e8e7727067b74c8f9",
+    "src/admin/PlayerManagement.tsx": "f9463568a4a8fa4b02d92652f88118854ad8b734bfa59defdb5e615438698f64",
+    "src/admin/admin.css": "98076818410659842a2760d3f079b15c93fb6ced59a9ad0860ccbc2228b4bc12",
+    "src/backend/accountScope.ts": "2c5eca8fa16390cf0e3d119b2eb65843a04e9f6b0dfcd92ab38f100f68dd60c6",
+    "src/backend/playerBackend.ts": "5f99f87c1c97fc5f5c28904060e78831e6f313a3d9292f7c7bfb33eed95eefd1",
+    "src/game/journalCompression.ts": "a917911acb3f49be6f7a2d934cbd284e52a6c92399e9f74f0ebdceaf512974f0",
+    "src/game/save.ts": "7c0e94fcf4bb5ccab1fcb493816458505e2a5196c28c2a1df4708febc521f827",
+    "src/platform/Library.tsx": "1aea31357fb9ed87604cfbaa8ccd0b3c7095e64d00d8a1f8884dc013e2d34699",
+    "src/platform/firebase.test.ts": "9fadf61612465e6db12bbccbaeb23c0f013262295ca9b5bacc46392afc1aaca9",
+    "src/platform/firebase.ts": "07f2f92cc2e6070753381cc88bac422e613cc62841d09cb8b4e69be6fd9529d1",
+    "src/platform/google.ts": "36a51c5d2de4fded9b1553955ed7a62f1366217e67a1ed95c0d53207ddd3ee61",
+    "src/platform/integrations.ts": "14f5d74439593acbd0351a9322eef86d5feed43bc20a8f23a82d20e8ea64b2b6",
+    "src/platform/manifest.ts": "4a0caeb5cf05a27aaaaacc0037b2446942a4a85c41a0e2524f985c85c6191188",
+    "src/platform/runtime.ts": "02b019cd9c0dad6ae352ae3d6b6c55a201720cd9bda0e6850c4214b0fc2945be",
+    "src/platform/storageKey.ts": "26b566665e1664d99226f27d40e97b4e7f9673948cb9e3ba21318bc6545b08e7",
+    "src/platform/stories.ts": "a2d0dd3790b30f832e68005ec4cdf4e3f1917521b7fd7555f45559c3e91ee631",
+    "src/platform/storyService.ts": "350332240a4cc32a7eb625158a2c13e886c0283809096443b76c508d22b3bd67",
+    "src/platform/v16.test.ts": "ab359a7784fe6aff8f4fdc86727a6fba6736dad47c5643a6d88dd87406b2d4f3",
+    "vite.config.ts": "9cf376ba702b8a283b46b215063f1c8779831cf3d03094e8fdac8bbe4f079cfd"
+  },
+  "dependencies": [
+    {
+      "path": "node_modules/@firebase/app/dist/esm/index.esm.js",
+      "origin": "@firebase/app",
+      "sha256": "5088cabbc4f270300dbedbafa009dd1e8001ecd94e03ef9f401e66c079101298",
+      "integrity": "sha512-S2FpkaySmG+sUTJ93c8GwySfUOKSLaHJVuQokWHoZmH3qrQQKvWk3A3lYfKu7ytpBbsppNB/+WbJDzOvaoGKlA==",
+      "version": "0.16.8"
+    },
+    {
+      "path": "node_modules/@firebase/app/node_modules/idb/build/index.js",
+      "origin": "@firebase/app/node_modules/idb",
+      "sha256": "5550d5cad84dcf5a27a95e18a2147f74aaca9e71f03e08b42a813865bcac939e",
+      "integrity": "sha512-gchesWBzyvGHRO9W8tzUWFDycow5gwjvFKfyV9FF32Y7F50yZMp7mP+T2mJIWFx49zicqyC4uefHM17o6xKIVQ==",
+      "version": "7.1.1"
+    },
+    {
+      "path": "node_modules/@firebase/app/node_modules/idb/build/wrap-idb-value.js",
+      "origin": "@firebase/app/node_modules/idb",
+      "sha256": "242ebd613b0184fed073ea2c108fa0a809eb09b97c6078edd61fe80e37338d5d",
+      "integrity": "sha512-gchesWBzyvGHRO9W8tzUWFDycow5gwjvFKfyV9FF32Y7F50yZMp7mP+T2mJIWFx49zicqyC4uefHM17o6xKIVQ==",
+      "version": "7.1.1"
+    },
+    {
+      "path": "node_modules/@firebase/auth/dist/esm/index-C5ZymWcx.js",
+      "origin": "@firebase/auth",
+      "sha256": "675b3753f1b8eb5bc0e34f37f83a0a02d527f9918767aa79221d6ef8227d0899",
+      "integrity": "sha512-KVNtiRybyOrNoIaYAvp68brQd3JXx2mjxm8ujXmkSF0jJdrGuEe06ftaXxo1/hmRGFzWn6+rwzW3GA4fdqpyvA==",
+      "version": "1.13.13"
+    },
+    {
+      "path": "node_modules/@firebase/auth/dist/esm/index.js",
+      "origin": "@firebase/auth",
+      "sha256": "befa02b6eec3484f213a459002baec1eb3665df63e53704376a3e64033fb1591",
+      "integrity": "sha512-KVNtiRybyOrNoIaYAvp68brQd3JXx2mjxm8ujXmkSF0jJdrGuEe06ftaXxo1/hmRGFzWn6+rwzW3GA4fdqpyvA==",
+      "version": "1.13.13"
+    },
+    {
+      "path": "node_modules/@firebase/component/dist/esm/index.esm.js",
+      "origin": "@firebase/component",
+      "sha256": "df1c58be13f8a725bdc38465bfdd6298ecb4d54b39cda7ab8b74309c258bbc02",
+      "integrity": "sha512-M9+ay4ux2loCZdhZtzTiQZCuP3TSfJRQ4jBKRUj5iPZyJj7Rxch/9PL2DijRV8142Ma8fpdo7tu0Bh1IGtDi5w==",
+      "version": "0.7.6"
+    },
+    {
+      "path": "node_modules/@firebase/logger/dist/esm/index.esm.js",
+      "origin": "@firebase/logger",
+      "sha256": "f055d17650d5409ae05a29d1be09f0b30b98e39e7f0cbc319897f8e21607eb52",
+      "integrity": "sha512-J2VO4NFTc0xQFrxV1B/lm5balicm9cwuX2acR9Yn41fN8KgUeQFo+VJV222IqW2FPSXKDu9uo5WdQFWf9TPbYg==",
+      "version": "0.5.2"
+    },
+    {
+      "path": "node_modules/@firebase/util/dist/index.esm.js",
+      "origin": "@firebase/util",
+      "sha256": "fd13f9655f28c8e33e2a6bda449aa8df7b1bc815e8b7af1469d7b0df808d8dc4",
+      "integrity": "sha512-gH8uzWK4Iar/utbiSDqYTaCFVI9rGDGgbGt6eebInKmobQ+jm5aWvDPsFG8YJ9aP+rk/gOYNWa7XFSTS1+aXbA==",
+      "version": "1.15.4"
+    },
+    {
+      "path": "node_modules/@firebase/util/dist/postinstall.mjs",
+      "origin": "@firebase/util",
+      "sha256": "a0ec9b2db0b68e1c8a6d8753b806aea69e81a5371db59be0ac2b4ed01809af96",
+      "integrity": "sha512-gH8uzWK4Iar/utbiSDqYTaCFVI9rGDGgbGt6eebInKmobQ+jm5aWvDPsFG8YJ9aP+rk/gOYNWa7XFSTS1+aXbA==",
+      "version": "1.15.4"
+    },
+    {
+      "path": "node_modules/firebase/app/dist/esm/index.esm.js",
+      "origin": "firebase",
+      "sha256": "a8c6af0205a66ff1867755ffd212433adb75ce8fe98023d6c0f9d786bea07ded",
+      "integrity": "sha512-xNH0fYknwGxctmTjY34Zvfhwzup9NqCCZH7G93eGeBmsQ9SRdEtYQ0RtqVzYy+IbCftVbwoREsfnc2Ko3qLRFg==",
+      "version": "13.5.1"
+    },
+    {
+      "path": "node_modules/firebase/auth/dist/esm/index.esm.js",
+      "origin": "firebase",
+      "sha256": "31e283ccd12967db1bdf7fe995686a15fcb0c3b89c8ac0902b8b5898e07a439f",
+      "integrity": "sha512-xNH0fYknwGxctmTjY34Zvfhwzup9NqCCZH7G93eGeBmsQ9SRdEtYQ0RtqVzYy+IbCftVbwoREsfnc2Ko3qLRFg==",
+      "version": "13.5.1"
+    },
+    {
+      "path": "node_modules/idb/build/index.js",
+      "origin": "idb",
+      "sha256": "e01b45d2e088a7197e8b41ba9b51a0876969da67cc08e6efbc3d5d7ab6ac836c",
+      "integrity": "sha512-jd0ITCrN+Zah4J7R/Z2jnR3W7A4BXDAjmo62MwWuSjxCiueUAf7X5rbodEdidWzeknwXHmLpdZkoiiCppNi30Q==",
+      "version": "8.0.4"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.mjs",
+      "origin": "lucide-react",
+      "sha256": "d4ec491a70892afded580e5b72d506364821c60b9a8c07fcb6dd96e03322c949",
+      "integrity": "sha512-kVmnVCBoLztTGe3S76xu8utwxijRLOinknNq9e8btZ0R2fm6WCgxY+weaLiA50odo/yi+apm/4B2A/LsFZhTrw==",
+      "version": "1.54.0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/context.mjs",
+      "origin": "lucide-react",
+      "sha256": "cbe45c9adc2186ec7bd02100b271a5c62aca3528c99298e2334b35e9490bb949",
+      "integrity": "sha512-kVmnVCBoLztTGe3S76xu8utwxijRLOinknNq9e8btZ0R2fm6WCgxY+weaLiA50odo/yi+apm/4B2A/LsFZhTrw==",
+      "version": "1.54.0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.mjs",
+      "origin": "lucide-react",
+      "sha256": "a4e52fd5e782c1c7c0698e2439d5621612c772dd22c2b9129fe3bc8c6e505727",
+      "integrity": "sha512-kVmnVCBoLztTGe3S76xu8utwxijRLOinknNq9e8btZ0R2fm6WCgxY+weaLiA50odo/yi+apm/4B2A/LsFZhTrw==",
+      "version": "1.54.0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/arrow-right.mjs",
+      "origin": "lucide-react",
+      "sha256": "ec86604d7d6f8bb9bed3cf6a37243ef34a952348be3844908359197485b798a0",
+      "integrity": "sha512-kVmnVCBoLztTGe3S76xu8utwxijRLOinknNq9e8btZ0R2fm6WCgxY+weaLiA50odo/yi+apm/4B2A/LsFZhTrw==",
+      "version": "1.54.0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/folder-open.mjs",
+      "origin": "lucide-react",
+      "sha256": "5d566c568a0c50fb120238b50dfab15b4b79b6ec8c42ec9ce6d96511bdc08640",
+      "integrity": "sha512-kVmnVCBoLztTGe3S76xu8utwxijRLOinknNq9e8btZ0R2fm6WCgxY+weaLiA50odo/yi+apm/4B2A/LsFZhTrw==",
+      "version": "1.54.0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/x.mjs",
+      "origin": "lucide-react",
+      "sha256": "3eab3ed1ad7f3d266bbb8bfa28b21d55ccd05b0c945bf5342dfc4c77284b59f8",
+      "integrity": "sha512-kVmnVCBoLztTGe3S76xu8utwxijRLOinknNq9e8btZ0R2fm6WCgxY+weaLiA50odo/yi+apm/4B2A/LsFZhTrw==",
+      "version": "1.54.0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconForReact.mjs",
+      "origin": "lucide-react",
+      "sha256": "647a901632a442cdc421a378e138f0498241f2f1e9a316d0bdf700f75cbbea03",
+      "integrity": "sha512-kVmnVCBoLztTGe3S76xu8utwxijRLOinknNq9e8btZ0R2fm6WCgxY+weaLiA50odo/yi+apm/4B2A/LsFZhTrw==",
+      "version": "1.54.0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/buildLucideIconNode.mjs",
+      "origin": "lucide-react",
+      "sha256": "b523dff0f1159fa0c20e050f5608ce0f5a23c2f6fa318a5b6abab6f3f5feac63",
+      "integrity": "sha512-kVmnVCBoLztTGe3S76xu8utwxijRLOinknNq9e8btZ0R2fm6WCgxY+weaLiA50odo/yi+apm/4B2A/LsFZhTrw==",
+      "version": "1.54.0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/build/defaultAttributes.mjs",
+      "origin": "lucide-react",
+      "sha256": "4e1c65f0a12edccb6bf021c0d8ecf27429da09d988a40f2346783e4dc6c477bc",
+      "integrity": "sha512-kVmnVCBoLztTGe3S76xu8utwxijRLOinknNq9e8btZ0R2fm6WCgxY+weaLiA50odo/yi+apm/4B2A/LsFZhTrw==",
+      "version": "1.54.0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/utils/hasA11yProp.mjs",
+      "origin": "lucide-react",
+      "sha256": "6052e59f94a28c78957e55dd496024fc75e8ddee50f30cda3fdf868a116e06c1",
+      "integrity": "sha512-kVmnVCBoLztTGe3S76xu8utwxijRLOinknNq9e8btZ0R2fm6WCgxY+weaLiA50odo/yi+apm/4B2A/LsFZhTrw==",
+      "version": "1.54.0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/utils/mergeClasses.mjs",
+      "origin": "lucide-react",
+      "sha256": "677cd2aa2745057e32502760c9a068767ccc8dbb48f2fb5e37e06b48ee89f5cc",
+      "integrity": "sha512-kVmnVCBoLztTGe3S76xu8utwxijRLOinknNq9e8btZ0R2fm6WCgxY+weaLiA50odo/yi+apm/4B2A/LsFZhTrw==",
+      "version": "1.54.0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/utils/toCamelCase.mjs",
+      "origin": "lucide-react",
+      "sha256": "d72d11511f6b8ffc12fc1ccd3d526d49804d7ef5fd780e9e5706df14133f5e16",
+      "integrity": "sha512-kVmnVCBoLztTGe3S76xu8utwxijRLOinknNq9e8btZ0R2fm6WCgxY+weaLiA50odo/yi+apm/4B2A/LsFZhTrw==",
+      "version": "1.54.0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/utils/toKebabCase.mjs",
+      "origin": "lucide-react",
+      "sha256": "11534699b3853d9d6b140196e5ecfc0ff9255df54af6f3cf42d22b0367beb8e0",
+      "integrity": "sha512-kVmnVCBoLztTGe3S76xu8utwxijRLOinknNq9e8btZ0R2fm6WCgxY+weaLiA50odo/yi+apm/4B2A/LsFZhTrw==",
+      "version": "1.54.0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/utils/toLucideIconData.mjs",
+      "origin": "lucide-react",
+      "sha256": "97dac4941f9105ef49d35cfd8766f8625987bbf78686103489a2cd29349a4568",
+      "integrity": "sha512-kVmnVCBoLztTGe3S76xu8utwxijRLOinknNq9e8btZ0R2fm6WCgxY+weaLiA50odo/yi+apm/4B2A/LsFZhTrw==",
+      "version": "1.54.0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/utils/toPascalCase.mjs",
+      "origin": "lucide-react",
+      "sha256": "ef8805fcdddc72146a9e9767786830589dabf54b23d9d35107572973d0c54a8a",
+      "integrity": "sha512-kVmnVCBoLztTGe3S76xu8utwxijRLOinknNq9e8btZ0R2fm6WCgxY+weaLiA50odo/yi+apm/4B2A/LsFZhTrw==",
+      "version": "1.54.0"
+    },
+    {
+      "path": "node_modules/lz-string/libs/lz-string.js",
+      "origin": "lz-string",
+      "sha256": "550034b821027008776cb9bcd1700bb5d31e8b3de224cb130fc966a75dab0e5e",
+      "integrity": "sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==",
+      "version": "1.5.0"
+    },
+    {
+      "path": "node_modules/react-dom/cjs/react-dom-client.production.js",
+      "origin": "react-dom",
+      "sha256": "8a8147c1cebdb19d82fd11bdb76391be9b20d00edf67cc8e8b30f44e850ce693",
+      "integrity": "sha512-JDk8dgif51OjFoDE70+OT9ICyYr+69HlmihNwp1+Nsfbna3t5sIiCa9ZJktDmQ4/1b/rn26hIAR2uYXDMr5r0Q==",
+      "version": "19.3.0"
+    },
+    {
+      "path": "node_modules/react-dom/cjs/react-dom.production.js",
+      "origin": "react-dom",
+      "sha256": "fd016e2c887f97b82f466ca435ae259d08cf7d4e7fef37e087963336d4770c01",
+      "integrity": "sha512-JDk8dgif51OjFoDE70+OT9ICyYr+69HlmihNwp1+Nsfbna3t5sIiCa9ZJktDmQ4/1b/rn26hIAR2uYXDMr5r0Q==",
+      "version": "19.3.0"
+    },
+    {
+      "path": "node_modules/react-dom/client.js",
+      "origin": "react-dom",
+      "sha256": "00e348ab3d6bc2eef908345d0bc4e008c95bcfecec060dfda5c4967953761396",
+      "integrity": "sha512-JDk8dgif51OjFoDE70+OT9ICyYr+69HlmihNwp1+Nsfbna3t5sIiCa9ZJktDmQ4/1b/rn26hIAR2uYXDMr5r0Q==",
+      "version": "19.3.0"
+    },
+    {
+      "path": "node_modules/react-dom/index.js",
+      "origin": "react-dom",
+      "sha256": "ba1a3e33489f868371561777607e3ee5091df0f7ea3f1a10f789d6b86e4c1505",
+      "integrity": "sha512-JDk8dgif51OjFoDE70+OT9ICyYr+69HlmihNwp1+Nsfbna3t5sIiCa9ZJktDmQ4/1b/rn26hIAR2uYXDMr5r0Q==",
+      "version": "19.3.0"
+    },
+    {
+      "path": "node_modules/react/cjs/react-jsx-runtime.production.js",
+      "origin": "react",
+      "sha256": "1e46f15002696985e80c61d47aaa30dabb03c954270a690f5f7dfbbacfa9002b",
+      "integrity": "sha512-E8LUcbtBWt20bbl2YoHfx4ZDBdxVTfOKtCZn9cDSJ4l6/nuoApcpIBcj47t2wZoVX8g2ZHuMHbiShgCR1T5Sog==",
+      "version": "19.3.0"
+    },
+    {
+      "path": "node_modules/react/cjs/react.production.js",
+      "origin": "react",
+      "sha256": "6b28feb9dbe9781ab1e1b64dea7b29a7c70f03d2dc10eaa966363053d8a9b4e5",
+      "integrity": "sha512-E8LUcbtBWt20bbl2YoHfx4ZDBdxVTfOKtCZn9cDSJ4l6/nuoApcpIBcj47t2wZoVX8g2ZHuMHbiShgCR1T5Sog==",
+      "version": "19.3.0"
+    },
+    {
+      "path": "node_modules/react/index.js",
+      "origin": "react",
+      "sha256": "60caffdecbdc5db3bc4ec4e83df9488345ccb271d07533b9210bf5750918d97e",
+      "integrity": "sha512-E8LUcbtBWt20bbl2YoHfx4ZDBdxVTfOKtCZn9cDSJ4l6/nuoApcpIBcj47t2wZoVX8g2ZHuMHbiShgCR1T5Sog==",
+      "version": "19.3.0"
+    },
+    {
+      "path": "node_modules/react/jsx-runtime.js",
+      "origin": "react",
+      "sha256": "b392951a77d0a2e6a6bd017e49d768481ae5b63c4109c6c31f622cf7b2433edc",
+      "integrity": "sha512-E8LUcbtBWt20bbl2YoHfx4ZDBdxVTfOKtCZn9cDSJ4l6/nuoApcpIBcj47t2wZoVX8g2ZHuMHbiShgCR1T5Sog==",
+      "version": "19.3.0"
+    },
+    {
+      "path": "node_modules/scheduler/cjs/scheduler.production.js",
+      "origin": "scheduler",
+      "sha256": "679adff761d31e9426604f80c0e99be44a3e6f4c6834b0218ecf0312a67c171f",
+      "integrity": "sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==",
+      "version": "0.28.0"
+    },
+    {
+      "path": "node_modules/scheduler/index.js",
+      "origin": "scheduler",
+      "sha256": "145965504d60007bc25486ab930b0367867dcd5d579ccd343c148d69349a7cfb",
+      "integrity": "sha512-juorfCmIkIw8tT+p5BXSm6PJjQF/ycEYmKyzURCIt/RaZIhL+PulbQ9Yu2z1HdOJDdqDTlxA1+xKBmHXJsczAw==",
+      "version": "0.28.0"
+    }
+  ]
+}

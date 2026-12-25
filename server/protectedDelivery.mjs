@@ -1,5 +1,5 @@
 /** Server-only delivery. Asset keys are resolved against a trusted manifest. */
-export function createProtectedDelivery({ projectUrl, publicKey, serviceKey, manifest, progressionCheck, paid = false, fetcher = fetch }) {
+export function createProtectedDelivery({ projectUrl, publicKey, serviceKey, manifest, progressionCheck, paid = false, fetcher = fetch, firebaseAccess }) {
   const root = new URL(projectUrl)
   if (root.protocol !== 'https:' || root.username || root.password || root.search || root.hash) throw new Error('Invalid project URL')
   if (!publicKey || !serviceKey || !manifest || typeof manifest !== 'object') throw new Error('Missing server configuration')
@@ -15,6 +15,14 @@ export function createProtectedDelivery({ projectUrl, publicKey, serviceKey, man
     const headers = { apikey: publicKey, authorization, 'content-type': 'application/json' }
     let verified, decision
     try {
+      if(firebaseAccess){
+        if(!paid)return {status:403,body:{error:'Pilot disabled'}}
+        const result=await firebaseAccess(authorization,story,chapter,version)
+        if(additional&&typeof result==='string'&&/^[0-9a-f]{64}$/.test(result)){
+          entry.sha256=result
+          entry.path=`stories/${story}/${version}/episodes/${chapter}/${result}.json`
+        }else if(additional||result!==true)return {status:403,body:{error:'Access denied'}}
+      }else{
       verified = await fetcher(new URL('/auth/v1/user',root), { headers, redirect:'error', cache:'no-store' })
       if (!verified.ok) return { status: 401, body: { error: 'Invalid session' } }
       if (paid) {
@@ -37,6 +45,7 @@ export function createProtectedDelivery({ projectUrl, publicKey, serviceKey, man
       if (!paid) {
         if (typeof progressionCheck !== 'function') return { status: 503, body: { error: 'Progress verification unavailable' } }
         if (await progressionCheck({ authorization, chapter }) !== true) return { status: 403, body: { error: 'Progress requirement not met' } }
+      }
       }
       }
       const path=entry.path.split('/').map(encodeURIComponent).join('/')

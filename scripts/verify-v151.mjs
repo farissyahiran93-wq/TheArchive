@@ -25,10 +25,11 @@ export function checkHistoricalLines(texts) {
 }
 
 // Additional checks. Public graph, path, asset and secret detection still run independently.
-export function verifyBoundary(snapshot, graph, publicText, outputHashes) {
+export function verifyBoundary(snapshot, graph, publicText, outputHashes, firebaseDemo=false) {
   const errors=[]
   const root='dist-ssr/v15-delivery/'
-  if(snapshot.version!=='15.1'||snapshot.graph!==sha('artifacts/v151-inventory/public-module-graph.json'))
+  const graphPath=firebaseDemo?'dist-ssr/v17-inventory/public-module-graph.json':'artifacts/v151-inventory/public-module-graph.json'
+  if(snapshot.version!==(firebaseDemo?'17-demo':'15.1')||snapshot.graph!==sha(graphPath))
     errors.push('Unreviewed shell dependency graph')
   const lock=JSON.parse(read('package-lock.json')).packages
   const dependencies=new Map(snapshot.dependencies.map(x=>[x.path,x]))
@@ -36,7 +37,9 @@ export function verifyBoundary(snapshot, graph, publicText, outputHashes) {
   if(nodes.length!==dependencies.size||dependencies.size!==snapshot.dependencies.length)errors.push('Dependency inventory mismatch')
   for(const path of nodes){
     const row=dependencies.get(path)
-    if(!row||path.includes('..')||!path.startsWith('node_modules/'+row.origin+'/')||sha(path)!==row.sha256||
+    if(!row||path.includes('..')||!path.startsWith('node_modules/'+row.origin+'/')||
+      path.slice(('node_modules/'+row.origin+'/').length).includes('node_modules/')||
+      !row.integrity||sha(path)!==row.sha256||
       lock['node_modules/'+row.origin]?.integrity!==row.integrity||
       lock['node_modules/'+row.origin]?.version!==row.version||
       JSON.parse(read('node_modules/'+row.origin+'/package.json')).version!==row.version)

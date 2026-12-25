@@ -1,0 +1,25 @@
+{
+  "source": "V151_BACKUP_READINESS_20261221.md",
+  "sourceMigration": "202612090004",
+  "inspection": "Historical local restore report only. No live read or real import.",
+  "baseline": {
+    "authUsers": 6,
+    "googleIdentitiesWithoutProfiles": 2,
+    "playerIds": 4,
+    "anonymousSaves": 4,
+    "playthroughs": 4,
+    "saveReceipts": 11,
+    "nameReceipts": 4,
+    "chapterProgress": 12,
+    "sceneProgress": 72,
+    "entitlements": 0,
+    "adminAudit": 0,
+    "payments": null,
+    "buckets": 1,
+    "objects": 5
+  },
+  "verifiedMappings": [],
+  "unresolvedAnonymousSaves": 4,
+  "imported": 0,
+  "cutoverApproved": false
+}

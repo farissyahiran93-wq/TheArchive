@@ -1,3 +1,4 @@
+import { flushCheckpoint } from './game/flushCheckpoint'
 import { TraceRecoveryPreview } from './ui/TraceRecoveryPreview'
 import { cloudRegistrationEnabled, queueCloudRegistration, syncCloudName, syncCloudSave, syncCloudProgress, syncArchivedCloudSaves, loadTesterScene11 } from './backend/cloudRegistration'
 import { developmentToolsEnabled } from './game/development'
@@ -125,14 +126,29 @@ export default function GameEntry({startEpisode}:{startEpisode?:number}={}) {
       else { resumeRuntime(); setPlaying(true) }
     })
   },[ready,recoveryRequired,startEpisode])
-  const leave=()=>{suspendRuntime();setPage('main');setPlaying(false)}
-  const exitDialog=exitPrompt&&<div className="native-exit-backdrop" role="dialog" aria-modal="true" aria-labelledby="native-exit-title"><div><h2 id="native-exit-title">Do you want to leave the game?</h2><p>Your progress is saved on this device.</p><button onClick={()=>setExitPrompt(false)}>CANCEL</button><button onClick={()=>{void flushGameWrites().finally(()=>NativeApp.exitApp())}}>LEAVE GAME</button></div></div>
+  async function saveBeforeExit() {
+    try {
+      await flushCheckpoint()
+      setCloudSaveWarning('')
+      return true
+    } catch {
+      setCloudSaveWarning('Save not confirmed. Check your connection and retry before leaving.')
+      return false
+    }
+  }
+  const leave=()=>{
+    suspendRuntime()
+    setPage('main')
+    setPlaying(false)
+    void saveBeforeExit()
+  }
+  const exitDialog=exitPrompt&&<div className="native-exit-backdrop" role="dialog" aria-modal="true" aria-labelledby="native-exit-title"><div><h2 id="native-exit-title">Do you want to leave the game?</h2><p>Your progress is saved on this device.</p><button onClick={()=>setExitPrompt(false)}>CANCEL</button><button onClick={()=>{void saveBeforeExit().then(ok=>{if(ok)void NativeApp.exitApp();else setExitPrompt(false)})}}>LEAVE GAME</button></div></div>
   // Reuse the existing recoverable-save screen, preserving its backup controls.
   if(recoveryRequired)return <><App/>{exitDialog}</>
   if(!ready)return <><div className="boot-message">Opening GREYHAVEN…</div>{exitDialog}</>
   if(developmentToolsEnabled&&!playing&&new URLSearchParams(location.search).has('trace-recovery-preview'))return <TraceRecoveryPreview/>
   const cloudNotice=(cloudRegistrationEnabled && cloudWarning || chapterLoadWarning) ? <div className="cloud-sync-notice" role="status">{cloudWarning||chapterLoadWarning}<button aria-label="Dismiss cloud notice" onClick={()=>{setCloudNameWarning('');setCloudSaveWarning('');setCloudArchiveWarning('');setChapterLoadWarning('')}}>×</button></div> : null
-  if(playing)return <><App key={session} onMenu={leave} onChapterSelect={developmentToolsEnabled ? ()=>{suspendRuntime();setPage('chapters');setPlaying(false)} : undefined} startScene={startScene}/>{cloudNotice}{exitDialog}</>
+  if(playing)return <><App key={session} beforeExit={saveBeforeExit} onMenu={leave} onChapterSelect={developmentToolsEnabled ? ()=>{suspendRuntime();setPage('chapters');setPlaying(false)} : undefined} startScene={startScene}/>{cloudNotice}{exitDialog}</>
   return <><MainMenu save={save} page={page} onPage={setPage} error={error||saveError||cloudWarning||undefined} onContinue={enter} onBeginChapter2={()=>{if(!compatibilityFixturesEnabled)return;if(!useGameStore.getState().save.chapter2Access)useGameStore.getState().continueChapter2();enter()}} onRestore={async key=>useGameStore.getState().restoreHistorical(key)} onNewGame={async()=>{
     setError('')
     const previous = useGameStore.getState().save.cloudRegistrationRequest

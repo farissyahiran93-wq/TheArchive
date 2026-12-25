@@ -1,7 +1,8 @@
 import {googleClient,googleLogin,platformV16} from './platform/google'
+import {firebaseMode} from './platform/firebase'
 import { useEffect, useRef, useState } from 'react'
 import { bindAccount } from './backend/accountScope'
-import { loadRuntime, localSummary } from './platform/runtime'
+import { loadRuntime, localSummary, syncBeforeLogout } from './platform/runtime'
 import { episodeOf, episodeTitles } from './platform/episode'
 import {additional} from './platform/integrations'
 import { Library } from './platform/Library'
@@ -28,6 +29,8 @@ function OtherStory({game}:{game:Extra}){
  return <div ref={host}/>
 }
 type Profile = {
+  staffView?:boolean
+  orders?:{id:string;state:string}[]
   positions?:Record<string,{episode:number;scene:number}>
   products?:{story_id:string;episode:number;price_minor:number;currency:string}[]
   name: string | null
@@ -91,6 +94,10 @@ export default function Account() {
         if (!active || request !== sequence) return
         // PostgREST could not resolve the profile RPC. Auth has already verified this Google user.
         if (error?.code === 'PGRST202') failureNotice = profileUnavailable
+        if(firebaseMode&&['admin','owner'].includes(record?.role)&&sessionStorage.getItem('player-view')===user.id){
+          record.role='player'
+          record.staffView=true
+        }
         if (!error && platformV16 && ['admin','owner','challenge'].includes(record?.role)) {
           location.assign('/admin')
           return
@@ -141,7 +148,7 @@ export default function Account() {
     })
     async function returnHome() {
       try {setPosition(await running.current?.flush())}
-      catch {window.alert('Resolve the save warning first.');return}
+      catch {window.alert('Save not confirmed. Check your connection and retry before leaving.');return}
       running.current=undefined
       select(0)
       setPlaying(undefined)
@@ -157,7 +164,7 @@ export default function Account() {
     void refresh()
     window.addEventListener('focus',refresh)
     window.addEventListener('account-refresh',refresh)
-    const timer = window.setInterval(refresh,60000)
+    const timer = window.setInterval(refresh,firebaseMode?300000:60000)
     return () => {
       window.removeEventListener('archive-home',returnHome)
       active = false
@@ -175,18 +182,28 @@ export default function Account() {
   async function run(action: () => Promise<void>) {
     setBusy(true)
     setNotice('')
-    try { await action() } catch { setNotice('Action failed. Please retry.') }
+    try { await action() } catch(error) {
+      const code=(error as {code?:string})?.code
+      setNotice(code==='auth/popup-blocked'?'Allow pop-ups for Google sign-in.':code==='auth/popup-closed-by-user'?'Google sign-in cancelled.':code==='auth/network-request-failed'?'Check your connection and sign in again.':'Action failed. Please retry.')
+    }
     finally { setBusy(false) }
   }
   const feedback = <p role="status">{notice}</p>
   if (!profile) return <ArchiveHome login={
     <button disabled={busy} onClick={()=>void run(async()=>{
       await googleLogin(api)
-    })}>Continue with Google</button>} notice={notice && <>{feedback}
+    })}>Continue with Google{firebaseMode&&import.meta.env.VITE_FIREBASE_PROJECT_ID==='demo-thearchive'?' (local simulation)':''}</button>} notice={notice && <>{feedback}
     <button onClick={()=>location.reload()}>Retry</button></>}/>
   const progress = profile.progress
   const logout = <button disabled={busy} onClick={()=>void run(async()=>{
-    await running.current?.flush()
+    try {
+      if (running.current) await running.current.flush()
+      else if (firebaseMode && accountId.current) await syncBeforeLogout(accountId.current)
+    } catch {
+      setNotice('Save not confirmed. Check your connection and retry sign out.')
+      return
+    }
+    if(firebaseMode)sessionStorage.removeItem('player-view')
     const {error} = await api.auth.signOut({scope:'local'})
     if (error) throw error
   })}>Sign out</button>
@@ -228,6 +245,8 @@ export default function Account() {
     <h2>{avatar ? <img src={avatar} referrerPolicy="no-referrer" alt="" width={36} height={36}/> : profile.name.slice(0,1).toUpperCase()} · {profile.name}</h2>
     <button onClick={()=>setEditing(true)}>Edit name</button>
     <p>Player ID · {profile.id}</p>
+    {profile.staffView&&<a href="/admin">Administration</a>}
+    {profile.orders?.map(order=><p key={order.id}>Order {order.id} · {order.state}</p>)}
     <button onClick={()=>void run(async()=>{await navigator.clipboard.writeText(profile.id);setNotice('ID copied.')})}>Copy Player ID</button>
     {profile.registered && <p>Joined · {new Date(profile.registered).toLocaleDateString()}</p>}
     {profile.active && <p>Last active · {new Date(profile.active).toLocaleString()}</p>}

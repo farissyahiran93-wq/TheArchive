@@ -29,7 +29,15 @@ export default async function handler(req,res) {
       return res.status(404).json({error:'Not found'})
     if (paid && !extra && req.body.story!=='greyhaven') return res.status(404).json({error:'Not found'})
     const assets=runtime?runtimeManifest(process.env.V151_RUNTIME_MANIFEST,process.env.V151_RUNTIME_SHA256):paid?loadPaidManifest(process.env.V15_PAID_ASSET_MANIFEST,process.env.V15_MANIFEST_SHA256):manifest
-    const deliver=createProtectedDelivery({projectUrl,publicKey,serviceKey:process.env.SUPABASE_SECRET_KEY,manifest:assets,progressionCheck,paid})
+    const selected=process.env.ARCHIVE_BACKEND??'supabase'
+    if(selected!==(process.env.VITE_BACKEND??'supabase')||!['firebase','supabase'].includes(selected))throw Error()
+    const firebaseAccess=selected==='firebase'?async(header,story,chapter,version)=>{
+      if(process.env.VITE_FIREBASE_PROJECT_ID!=='thearchive-ad91f')return false
+      const {identity}=await import('../server/firebaseAdmin.mjs')
+      const {episodeAccess}=await import('../server/firebaseAccess.mjs')
+      try{return await episodeAccess(await identity(header),story,chapter,version)}catch{return false}
+    }:undefined
+    const deliver=createProtectedDelivery({projectUrl,publicKey,serviceKey:process.env.SUPABASE_SECRET_KEY,manifest:assets,progressionCheck,paid,firebaseAccess})
     const result=await deliver({authorization:req.headers.authorization,story:req.body?.story,chapter:req.body?.chapter,asset:req.body?.asset,version:req.body?.version})
     return res.status(result.status).json(result.body)
   } catch { return res.status(503).json({error:'Content unavailable'}) }

@@ -1,0 +1,22 @@
+✔ two stories (1.66398ms)
+✔ version (0.290845ms)
+✔ runtime (0.088667ms)
+✔ hash (0.079897ms)
+✔ duplicate slug (0.124228ms)
+✔ legacy adapter protected (0.760671ms)
+✔ wrong owner fails before RPC (0.735838ms)
+✔ conflict preserves draft across story and account switches (2.286591ms)
+✔ retry reuses request and clears confirmed draft (1.768081ms)
+✔ guard production (0.614136ms)
+✔ guard staging (0.347729ms)
+✔ guard local (2.088643ms)
+✔ deployment rejects target mismatch, absent readiness or nullable result (9.304789ms)
+✔ only approved caller ticket can cause scoped package signing (3.584081ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 231.479455

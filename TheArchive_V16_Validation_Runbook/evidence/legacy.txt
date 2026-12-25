@@ -1,0 +1,4 @@
+Preflight passed with 0 private buckets and 16 statements
+Preflight passed with 5 private buckets and 16 statements
+Six pending migrations verified offline with preserved V12 rows, ID and Storage refusal tests.
+V16 migration preserves historical rows

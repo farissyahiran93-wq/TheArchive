@@ -1,0 +1,14 @@
+import {defineConfig,devices} from '@playwright/test'
+process.env.ARCHIVE_COMPATIBILITY_FIXTURES='1'
+const port=Number(process.env.PLAYWRIGHT_PORT)
+if(port!==5182||process.env.VITE_SUPABASE_URL!=='http://127.0.0.1:57321'||process.env.QA_DISPOSABLE_ORIGIN!==process.env.VITE_SUPABASE_URL||process.env.V12_LIVE_TEST!=='1'||process.env.PLAYWRIGHT_RELEASE_DIR)throw Error('Requires isolated local services')
+const legacy=process.env.HISTORY_ONLY==='1'
+const dir=legacy?'dist-ssr/live-history':'dist-ssr/live-current'
+const baseURL='http://127.0.0.1:'+port
+export default defineConfig({
+ testDir:'tests/e2e',timeout:90000,workers:1,
+ projects:[{name:legacy?'trace-history':'production',testMatch:legacy?/v12-live-chapter1\.spec\.ts$/:/(v12-live-(auth-rate|diagnostic|existing-save)|v16-live-current)\.spec\.ts$/}],
+ use:{...devices['Pixel 7'],channel:'chrome',baseURL,actionTimeout:15000},
+ webServer:{command:'node node_modules/vite/bin/vite.js build --configLoader native '+(legacy?'--mode compatibility-qa ':'')+'--outDir '+dir+' && node node_modules/vite/bin/vite.js preview --configLoader native --host 127.0.0.1 --port '+port+' --strictPort --outDir '+dir,
+ url:baseURL,reuseExistingServer:false,timeout:180000,env:{VITE_FINAL_RELEASE:legacy?'false':'true',VITE_GAME_PLAYTEST:'false',VITE_CLOUD_REGISTRATION_ENABLED:'true'}}
+})

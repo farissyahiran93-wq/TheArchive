@@ -8,6 +8,24 @@ import type { prepare } from './episodeRuntime'
 
 export type Runtime = Awaited<ReturnType<typeof prepare>>
 
+export async function syncBeforeLogout(owner: string) {
+  if (import.meta.env.VITE_CLOUD_REGISTRATION_ENABLED !== 'true') return
+  const db = await openDB(scopedKey('the-archive-reboot'),1,{
+    upgrade(connection){connection.createObjectStore('saves')}
+  })
+  try {
+    const save: GameSave | undefined = await db.get('saves','primary')
+    if (sessionStorage.getItem(scopedKey('the-archive-reboot:pending-save:v1'))) throw Error('Pending local save')
+    if (!save?.cloudRegistrationRequest || save.cloudSyncSuspended) return
+    const {SyncJournal} = await import('../backend/syncJournal')
+    const state = await new SyncJournal().inspect(save.cloudRegistrationRequest)
+    if (state && state.playerId !== owner) throw Error('Account changed')
+    if (state && !state.latest && !state.pending && state.acknowledgedLocalRevision >= (save.saveRevision ?? 0)) return
+    const {syncCloudSave} = await import('../backend/cloudCheckpoint')
+    await syncCloudSave(save.cloudRegistrationRequest, save)
+  } finally { db.close() }
+}
+
 export async function localSummary() {
   const db = await openDB(scopedKey('the-archive-reboot'),1,{
     upgrade(connection){connection.createObjectStore('saves')}
@@ -29,6 +47,16 @@ export async function localSummary() {
 export async function authorizedBytes(api:SupabaseClient,owner:string,chapter:number,asset:string,story?:import('./manifest').Manifest) {
   const session = (await api.auth.getSession()).data.session
   if (!session || session.user.id!==owner) throw Error('Account changed')
+  if(import.meta.env.VITE_BACKEND==='firebase'&&import.meta.env.VITE_FIREBASE_PROJECT_ID==='demo-thearchive'){
+    if(location.origin!=='http://localhost:4398'||chapter!==1||story||!/^runtime-1(-[a-f0-9]{24})?$/.test(asset))throw Error('Demo opening only')
+    const res=await fetch('/api/demo-opening',{method:'POST',cache:'no-store',redirect:'error',
+      headers:{Authorization:'Bearer '+session.access_token,'X-Asset':asset}})
+    if(!res.ok)throw Error('Opening unavailable')
+    const bytes=await res.arrayBuffer()
+    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('')
+    if(digest!==res.headers.get('X-Content-SHA256')||(await api.auth.getSession()).data.session?.user.id!==owner)throw Error('Content verification failed')
+    return bytes
+  }
   const ticket = await fetch('/api/protected-content',{
     method:'POST',cache:'no-store',redirect:'error',
     headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token},

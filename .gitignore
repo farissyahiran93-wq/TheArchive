@@ -33,3 +33,6 @@ playwright-report
 .env
 .env.*
 !.env.example
+!.env.firebase.example
+firebase-debug.log
+firestore-debug.log

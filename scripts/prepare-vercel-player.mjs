@@ -73,6 +73,8 @@ export function prepareCheckout(inventory) {
 }
 
 export async function verifyDeployment(env, request = fetch) {
+  if ([env.ARCHIVE_BACKEND,env.VITE_BACKEND].some(value=>value&&value!=='supabase'))
+    throw Error('Legacy deployment preflight cannot authorize another backend. Firebase release review required.')
   if (env.VERCEL_ENV !== 'production') return
   const root='https://pekrbzxfcxtcrdpvvxaw.supabase.co'
   if(env.SUPABASE_URL?.replace(/\/$/,'')!==root || env.VITE_PLATFORM_V16!=='true' ||

@@ -11,7 +11,8 @@ export async function prepare(api:SupabaseClient, owner:string, name:string, med
   bindAccount(api,owner,name)
   configureMedia(media,fetchMedia)
   const {default:Game} = await import('../GameEntry')
-  const {flushGameWrites,useGameStore,suspendRuntime} = await import('../game/store')
+  const {flushCheckpoint} = await import('../game/flushCheckpoint')
+  const {useGameStore,suspendRuntime} = await import('../game/store')
   const {restoreEmptyDevice} = await import('../game/save')
   const {resumeLabel,hasInvestigation} = await import('../game/sceneLibrary')
   const episode = Number(import.meta.env.VITE_RUNTIME_EPISODE)
@@ -26,7 +27,7 @@ export async function prepare(api:SupabaseClient, owner:string, name:string, med
       }
     },
     async flush() {
-      await flushGameWrites()
+      await flushCheckpoint()
       const {save,saveError,recoveryRequired} = useGameStore.getState()
       if (saveError || recoveryRequired) throw Error('Resolve the save warning first.')
       return hasInvestigation(save) ? resumeLabel(save) : undefined

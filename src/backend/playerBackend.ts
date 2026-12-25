@@ -10,7 +10,8 @@ export type RemoteSave = { save_version: number; revision: number; save_data: un
 
 /** Explicitly opt in with public project settings; callers must never pass a service key. */
 export function createPlayerBackend(url: string, anonKey: string) {
-  if (import.meta.env.MODE === 'public-soft-launch') {
+  if(import.meta.env.VITE_BACKEND&&!['firebase','supabase'].includes(import.meta.env.VITE_BACKEND))throw Error('Unknown backend')
+  if (import.meta.env.MODE === 'public-soft-launch'||import.meta.env.VITE_BACKEND==='firebase') {
     if (!accountClient) throw new Error('Sign in required')
     return new PlayerBackend(accountClient)
   }

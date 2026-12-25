@@ -1,6 +1,7 @@
 import {useCallback,useEffect,useState,type FormEvent} from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import {PlayerManagement} from './PlayerManagement'
+import {FirebaseConsole} from './FirebaseConsole'
 
 type Report={
  role:'admin'|'owner';players:number;runs:number;events:number
@@ -9,7 +10,11 @@ type Report={
  payments:{id:string;support_id:string;story_id:string;episode:number;price_minor:number;currency:string;state:string;reference:string}[]
  audit:{created_at:string;action:string;reason:string}[]
 }
-export function PlatformConsole({client,logout}:{client:SupabaseClient;logout:()=>Promise<void>}){
+export function PlatformConsole({client,logout,owner=false}:{client:SupabaseClient;logout:()=>Promise<void>;owner?:boolean}){
+ if(import.meta.env.VITE_BACKEND==='firebase')return <FirebaseConsole client={client} logout={logout} owner={owner}/>
+ return <LegacyConsole client={client} logout={logout}/>
+}
+function LegacyConsole({client,logout}:{client:SupabaseClient;logout:()=>Promise<void>}){
  const [report,setReport]=useState<Report>()
  const [status,setStatus]=useState('Verifying operator access…')
  const [busy,setBusy]=useState(false)

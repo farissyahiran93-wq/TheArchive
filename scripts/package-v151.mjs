@@ -10,7 +10,7 @@ import { loadPaidManifest } from '../server/v15Manifest.mjs'
 process.env.NODE_ENV='production'
 const qaOpening=process.argv.includes('--qa-opening')
 const delivery='dist-ssr/v15-delivery/'
-const root=qaOpening?'dist-ssr/playwright-opening/':delivery
+const root=qaOpening?(process.argv.includes('--firebase-demo')?'dist-ssr/v17-private/':'dist-ssr/playwright-opening/'):delivery
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex')
 const raw=readFileSync(delivery+'manifest.json','utf8')
 const assets=loadPaidManifest(raw,sha(raw))
